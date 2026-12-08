@@ -1,0 +1,63 @@
+module origen_027571(
+    input [5:0] Opcode,
+    input [5:0] Function_opcode,
+    input [21:0] Alu_resultHigh,
+    output reg RegDST,
+    output reg ALUSrc,
+    output reg MemtoReg,
+    output reg RegWrite,
+    output reg MemRead,
+    output reg MemWrite,
+    output reg Branch,
+    output reg nBranch,
+    output reg Jmp,
+    output reg Jal,
+    output reg I_format,
+    output reg Sftmd,
+    output reg [1:0] ALUOp,
+    output reg Alu_resultHigh_ctrl,
+    output reg IORead,
+    output reg IOWrite
+);
+
+    wire R_format;
+    assign R_format = (Opcode == 6'b000000);
+
+    always @(*) begin
+        RegDST = R_format;
+        I_format = (Opcode[5:3] == 3'b001);
+        
+        ALUSrc = I_format || Opcode == 6'b100011 || Opcode == 6'b101011;
+        
+        MemtoReg = (Opcode == 6'b100011);
+        
+        RegWrite = (I_format && Opcode != 6'b000100 && Opcode != 6'b000101) ||
+                   (R_format && Function_opcode != 6'b001000) ||
+                   Opcode == 6'b100011 || Opcode == 6'b000011;
+        
+        MemRead = (Opcode == 6'b100011) && (Alu_resultHigh != 22'h3fffff);
+        MemWrite = (Opcode == 6'b101011) && (Alu_resultHigh != 22'h3fffff);
+        
+        IORead = (Opcode == 6'b100011) && (Alu_resultHigh == 22'h3fffff);
+        IOWrite = (Opcode == 6'b101011) && (Alu_resultHigh == 22'h3fffff);
+        
+        Branch = (Opcode == 6'b000100);
+        nBranch = (Opcode == 6'b000101);
+        
+        Jmp = (Opcode == 6'b000010);
+        Jal = (Opcode == 6'b000011);
+        
+        Sftmd = R_format && (Function_opcode[5:3] == 3'b000);
+        
+        if (R_format) begin
+            ALUOp = 2'b10;
+        end else if (Branch || nBranch) begin
+            ALUOp = 2'b01;
+        end else begin
+            ALUOp = 2'b00;
+        end
+        
+        Alu_resultHigh_ctrl = (Opcode == 6'b100011 || Opcode == 6'b101011);
+    end
+
+endmodule

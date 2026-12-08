@@ -1,0 +1,29 @@
+module Regfile (
+  input clk,
+  input rst,
+  input [4:0] Rs1_addr,
+  input [4:0] Rs2_addr,
+  input [4:0] Wt_addr,
+  input [31:0] Wt_data,
+  input RegWrite,
+  output reg [31:0] Rs1_data,
+  output reg [31:0] Rs2_data
+);
+  reg [31:0] regs[31:0];
+  integer i;
+
+  // Read logic
+  always @(*) begin
+    Rs1_data = regs[Rs1_addr];
+    Rs2_data = regs[Rs2_addr];
+  end
+
+  // Write logic
+  always @(posedge clk or posedge rst) begin
+    if (rst) begin
+      for (i = 0; i < 32; i = i + 1) regs[i] <= 32'b0;
+    end else if (RegWrite) begin
+      regs[Wt_addr] <= Wt_data;
+    end
+  end
+endmodule

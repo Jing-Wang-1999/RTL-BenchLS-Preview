@@ -1,0 +1,32 @@
+{
+  "repository": "lowRISC/ibex",
+  "base_commit": "0945aa84c635a1756311c076a6a7a5b5c239532f",
+  "head_commit": "667fd20d2ede51caececccbcbda3652074424ce2",
+  "task_id": "lowRISC_ibex_fpga_counter_reset_667fd20d2ede",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "rtl/ibex_counter.sv"
+  ],
+  "additions": 25,
+  "deletions": 17,
+  "issue_info": {
+    "title": "Wide FPGA performance counters retain their value when reset asserts between clocks",
+    "body": "Counter widths beyond the FPGA DSP width use ordinary flip-flops. Those\ncounters should reset as soon as reset asserts. Preserve synchronous reset\nfor the narrower DSP configuration and keep the existing counter interface."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/lowRISC/ibex/commit/667fd20d2ede51caececccbcbda3652074424ce2"
+  },
+  "patches": [
+    {
+      "filename": "rtl/ibex_counter.sv",
+      "additions": 25,
+      "deletions": 17,
+      "changes": 42,
+      "patch": "@@ -51,27 +51,38 @@ module ibex_counter #(\n   end\n \n `ifdef FPGA_XILINX\n-  // Set DSP pragma for supported xilinx FPGAs\n-  localparam int DspPragma = CounterWidth < 49 ? \"yes\" : \"no\";\n-  (* use_dsp = DspPragma *) logic [CounterWidth-1:0] counter_q;\n-\n-  // DSP output register requires synchronous reset.\n-  `define COUNTER_FLOP_RST posedge clk_i\n+  // On Xilinx FPGAs, 48-bit DSPs are available that can be used for the\n+  // counter. Hence, use Xilinx specific flop implementation. The datatype for\n+  // UseDsp is on purpose int as with string Xilinx throws an error for the\n+  // use_dsp pragma.\n+  localparam int UseDsp = CounterWidth < 49 ? \"yes\" : \"no\";\n+  (* use_dsp = UseDsp *) logic [CounterWidth-1:0] counter_q;\n `else\n+  localparam int UseDsp = \"no\";\n   logic [CounterWidth-1:0] counter_q;\n-\n-  `define COUNTER_FLOP_RST posedge clk_i or negedge rst_ni\n `endif\n \n-  // Counter flop\n-  always_ff @(`COUNTER_FLOP_RST) begin\n-    if (!rst_ni) begin\n-      counter_q <= '0;\n-    end else begin\n-      counter_q <= counter_d;\n+  if (UseDsp == \"yes\") begin : g_cnt_dsp\n+    // Use sync. reset for DSP.\n+    always_ff @(posedge clk_i) begin\n+      if (!rst_ni) begin\n+        counter_q <= '0;\n+      end else begin\n+        counter_q <= counter_d;\n+      end\n+    end\n+  end else begin : g_cnt_no_dsp\n+    // Use async. reset for flop.\n+    always_ff @(posedge clk_i or negedge rst_ni) begin\n+      if (!rst_ni) begin\n+        counter_q <= '0;\n+      end else begin\n+        counter_q <= counter_d;\n+      end\n     end\n   end\n \n+\n   if (CounterWidth < 64) begin : g_counter_narrow\n     logic [63:CounterWidth] unused_counter_load;\n \n@@ -98,6 +109,3 @@ module ibex_counter #(\n   assign counter_val_o = counter;\n \n endmodule\n-\n-// Keep helper defines file-local.\n-`undef COUNTER_FLOP_RST"
+    }
+  ]
+}

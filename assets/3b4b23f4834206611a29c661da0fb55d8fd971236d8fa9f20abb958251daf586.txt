@@ -1,0 +1,41 @@
+module autovcoder_076780 (
+    nsel_out0b,
+    nsel_out1b,
+    nsel_out2b,
+    nsel_out3b,
+    psel_out0,
+    psel_out1,
+    psel_out2,
+    psel_out3,
+    enable,
+    nsel_in,
+    psel_in,
+    vccl_aibndauxcustom,
+    vss_aibndauxcustom
+);
+
+  output nsel_out0b, nsel_out1b, nsel_out2b, nsel_out3b, psel_out0, psel_out1, psel_out2, psel_out3;
+
+  input enable, vccl_aibndauxcustom, vss_aibndauxcustom;
+
+  input [1:0] psel_in;
+  input [1:0] nsel_in;
+
+  wire psel_out1, psel0_en, psel_out2, nsel0_en, enable, psel_out3, nsel1_en, nsel_out2b, nsel_out1b, nsel_out3b, psel_out0, nsel_out0b; // Conversion Sript Generated
+
+
+
+  assign psel_out1  = psel0_en | psel_out2;
+  assign nsel0_en   = nsel_in[0] & enable;
+  assign psel_out2  = psel_in[1] & enable;
+  assign psel0_en   = psel_in[0] & enable;
+  assign psel_out3  = enable & psel_in[0] & psel_in[1];
+  assign nsel1_en   = !nsel_out2b;
+  assign nsel_out2b = !(nsel_in[1] & enable);
+  assign nsel_out1b = !(nsel0_en | nsel1_en);
+  assign nsel_out3b = !(enable & nsel_in[0] & nsel_in[1]);
+  assign psel_out0  = !nsel_out0b;
+  assign nsel_out0b = !enable;
+
+endmodule
+

@@ -1,0 +1,110 @@
+module origen_188321(
+    input  [5:0] op,
+    input  zero,
+    output reg RegOut,
+    output reg InsMenRW,
+    output reg ExtSel,
+    output reg DataMenRW,
+    output reg ALUM2Reg,
+    output reg ALUSrcB,
+    output reg PCSrc,
+    output reg RegWre,
+    output reg PCWre,
+    output reg [2:0] ALUOp
+);
+
+    parameter ADD = 6'b000000;
+    parameter SUB = 6'b000001;
+    parameter ORI = 6'b000010;
+    parameter AND = 6'b000011;
+    parameter OR  = 6'b000100;
+    parameter MOVE = 6'b000101;
+    parameter SW = 6'b000110;
+    parameter LW = 6'b000111;
+    parameter BEQ = 6'b001000;
+    parameter HALT = 6'b001001;
+    parameter SLT = 6'b001010;
+    parameter SLTI = 6'b001011;
+
+    reg i_add, i_sub, i_ori, i_and, i_or, i_move, i_sw, i_lw, i_beq, i_halt, i_slt, i_slti;
+
+    always @(*) begin
+        // Default values
+        RegOut = 1'b0;
+        InsMenRW = 1'b1; // Read
+        ExtSel = 1'b0; // Sign-extend
+        DataMenRW = 1'b0; // Read
+        ALUM2Reg = 1'b0;
+        ALUSrcB = 1'b0;
+        PCSrc = 1'b0;
+        RegWre = 1'b0;
+        PCWre = 1'b1;
+        ALUOp = 3'b000;
+
+        // Instruction decoding
+        i_add = (op == ADD);
+        i_sub = (op == SUB);
+        i_ori = (op == ORI);
+        i_and = (op == AND);
+        i_or = (op == OR);
+        i_move = (op == MOVE);
+        i_sw = (op == SW);
+        i_lw = (op == LW);
+        i_beq = (op == BEQ);
+        i_halt = (op == HALT);
+        i_slt = (op == SLT);
+        i_slti = (op == SLTI);
+
+        // Control signal generation
+        if (i_add) begin
+            RegOut = 1'b1;
+            RegWre = 1'b1;
+            ALUOp = 3'b000;
+        end else if (i_sub) begin
+            RegOut = 1'b1;
+            RegWre = 1'b1;
+            ALUOp = 3'b001;
+        end else if (i_ori) begin
+            RegOut = 1'b1;
+            RegWre = 1'b1;
+            ExtSel = 1'b1;
+            ALUOp = 3'b010;
+        end else if (i_and) begin
+            RegOut = 1'b1;
+            RegWre = 1'b1;
+            ALUOp = 3'b011;
+        end else if (i_or) begin
+            RegOut = 1'b1;
+            RegWre = 1'b1;
+            ALUOp = 3'b100;
+        end else if (i_move) begin
+            RegOut = 1'b1;
+            RegWre = 1'b1;
+            ALUSrcB = 1'b1;
+            ALUOp = 3'b000;
+        end else if (i_sw) begin
+            DataMenRW = 1'b1; // Write
+            ALUSrcB = 1'b1;
+        end else if (i_lw) begin
+            RegOut = 1'b1;
+            RegWre = 1'b1;
+            DataMenRW = 1'b0; // Read
+            ALUSrcB = 1'b1;
+        end else if (i_beq) begin
+            PCSrc = zero;
+            PCWre = 1'b0;
+        end else if (i_halt) begin
+            PCWre = 1'b0;
+        end else if (i_slt) begin
+            RegOut = 1'b1;
+            RegWre = 1'b1;
+            ALUOp = 3'b101;
+        end else if (i_slti) begin
+            RegOut = 1'b1;
+            RegWre = 1'b1;
+            ExtSel = 1'b1;
+            ALUOp = 3'b110;
+        end
+    end
+
+endmodule

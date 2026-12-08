@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/a1892ee6be791e47ec11057fadb056a28231e1ebe65b2ee74e3713f38a9d5fc0.txt","module IBUFGDS (O, I, IB);\n    output O;\n    input  I, IB;\n    \n    // It's a Differential Signalling buffer, typically this would balance\n    // the positive and negative signals.\n    assign O = (I & ~IB); // Simple differential buffer logic\nendmodule");

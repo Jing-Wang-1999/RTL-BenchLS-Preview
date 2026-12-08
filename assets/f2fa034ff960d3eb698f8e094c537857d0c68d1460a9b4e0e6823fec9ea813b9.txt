@@ -1,0 +1,40 @@
+module rtlpp_03807(
+    input A, 
+    input B, 
+    input C, 
+    output O0, 
+    output O1, 
+    output O2, 
+    output O3, 
+    output O4, 
+    output O5, 
+    output O6, 
+    output O7
+);
+
+    wire XLXN_11;
+    wire XLXN_15;
+    wire XLXN_18;
+    wire XLXN_26;
+    wire XLXN_27;
+    wire XLXN_29;
+    wire XLXN_31;
+
+    assign XLXN_15 = ~A;
+    assign XLXN_11 = ~B;
+    assign XLXN_18 = ~C;
+
+    assign XLXN_26 = XLXN_11 & XLXN_15;
+    assign XLXN_27 = XLXN_11 & A;
+    assign XLXN_31 = B & XLXN_15;
+    assign XLXN_29 = B & A;
+
+    assign O0 = XLXN_18 & XLXN_26;
+    assign O1 = XLXN_18 & XLXN_27;
+    assign O2 = XLXN_18 & XLXN_31;
+    assign O3 = XLXN_18 & XLXN_29;
+    assign O4 = C & XLXN_26;
+    assign O5 = C & XLXN_27;
+    assign O6 = C & XLXN_31;
+    assign O7 = C & XLXN_29;
+endmodule

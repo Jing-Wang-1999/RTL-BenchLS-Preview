@@ -1,0 +1,41 @@
+module origen_167969(
+    input [31:0] IN,
+    output reg [31:0] OUT,
+    input [2:0] CON,
+    output reg MEM_READ
+);
+
+always @(*) begin
+    case (CON)
+        3'b000: begin
+            MEM_READ = 1'b0;
+            OUT = 32'b0;
+        end
+        3'b001: begin
+            MEM_READ = 1'b1;
+            OUT = {24'b0, IN[7:0]};
+        end
+        3'b010: begin
+            MEM_READ = 1'b1;
+            OUT = {16'b0, IN[15:0]};
+        end
+        3'b011: begin
+            MEM_READ = 1'b1;
+            OUT = IN;
+        end
+        3'b100: begin
+            MEM_READ = 1'b1;
+            OUT = {24'b0, IN[7:0]};
+        end
+        3'b101: begin
+            MEM_READ = 1'b1;
+            OUT = {16'b0, IN[15:0]};
+        end
+        default: begin
+            MEM_READ = 1'b0;
+            OUT = 32'b0;
+        end
+    endcase
+end
+
+endmodule

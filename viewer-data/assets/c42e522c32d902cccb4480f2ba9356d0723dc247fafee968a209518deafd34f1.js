@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c42e522c32d902cccb4480f2ba9356d0723dc247fafee968a209518deafd34f1.txt","{\n  \"top_module\": \"ct_spsram_4096x32\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

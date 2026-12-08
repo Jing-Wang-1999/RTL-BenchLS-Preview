@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/aebe67340664d0e7b2dfc576515060d8905b91b6c9e90d84cb37429fc3b4bc72.txt","{\n  \"top_module\": \"altera_avalon_st_idle_inserter\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

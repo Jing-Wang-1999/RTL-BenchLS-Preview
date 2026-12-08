@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/24dc1494b606622933c4c6b223b390b73bf79bd4cdc31d2e0b68b652cb1be62a.txt","{\n  \"top_module\": \"or_gate\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

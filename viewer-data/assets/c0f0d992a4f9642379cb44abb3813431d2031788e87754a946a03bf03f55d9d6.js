@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c0f0d992a4f9642379cb44abb3813431d2031788e87754a946a03bf03f55d9d6.txt","Changelog\n=========\n\n.. changelog::\n    :changelog-url: https://cv32e40p-user-manual.readthedocs.io/en/stable/#changelog\n    :github: https://github.com/openhwgroup/cv32e40p/releases/\n\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/78f7c31a6014e1befe8254d4abe1a1367a6b00ccfed0a18a056733c42d6aa91b.txt","module mg_04391 (data_out,data_in_scan,data_in_func,scan_mode);\noutput data_out; \n input data_in_scan; \n input data_in_func; \n input scan_mode; \n assign data_out = scan_mode ? data_in_scan : data_in_func; \n endmodule");

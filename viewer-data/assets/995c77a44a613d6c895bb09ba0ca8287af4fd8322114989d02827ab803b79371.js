@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/995c77a44a613d6c895bb09ba0ca8287af4fd8322114989d02827ab803b79371.txt","always @(posedge clk) begin\n    if ( CE ) begin\n      out <= out_d2;\n    end else begin\n      out <= 'b0;\n    end\n  end");

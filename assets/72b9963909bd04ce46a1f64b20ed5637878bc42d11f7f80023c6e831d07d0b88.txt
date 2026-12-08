@@ -1,0 +1,41 @@
+module origen_073609 (
+    input [1:0] coded,
+    output reg y0, y1, y2, y3
+);
+
+always @(*) begin
+    case(coded)
+        2'b00: begin
+            y0 = 1'b1;
+            y1 = 1'b0;
+            y2 = 1'b0;
+            y3 = 1'b0;
+        end
+        2'b01: begin
+            y0 = 1'b0;
+            y1 = 1'b1;
+            y2 = 1'b0;
+            y3 = 1'b0;
+        end
+        2'b10: begin
+            y0 = 1'b0;
+            y1 = 1'b0;
+            y2 = 1'b1;
+            y3 = 1'b0;
+        end
+        2'b11: begin
+            y0 = 1'b0;
+            y1 = 1'b0;
+            y2 = 1'b0;
+            y3 = 1'b1;
+        end
+        default: begin
+            y0 = 1'b0;
+            y1 = 1'b0;
+            y2 = 1'b0;
+            y3 = 1'b0;
+        end
+    endcase
+end
+
+endmodule

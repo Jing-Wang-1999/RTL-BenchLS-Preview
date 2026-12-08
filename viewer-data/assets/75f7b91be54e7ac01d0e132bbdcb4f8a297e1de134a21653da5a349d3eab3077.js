@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/75f7b91be54e7ac01d0e132bbdcb4f8a297e1de134a21653da5a349d3eab3077.txt","NAME=`basename $0`\n\nmkdir -p run\nmkdir -p vcd\niverilog ${SOURCE} -o run/run_${NAME} $1 || exit 1\n\ncd vcd\n../run/run_${NAME}\n");

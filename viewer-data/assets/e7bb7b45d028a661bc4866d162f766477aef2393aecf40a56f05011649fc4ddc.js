@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e7bb7b45d028a661bc4866d162f766477aef2393aecf40a56f05011649fc4ddc.txt","module mg_06141 (port_out,default_port,alt_port,switch);\noutput port_out; \n  input default_port; \n  input alt_port; \n  input switch; \n  assign port_out = switch ? alt_port : default_port; \n endmodule");

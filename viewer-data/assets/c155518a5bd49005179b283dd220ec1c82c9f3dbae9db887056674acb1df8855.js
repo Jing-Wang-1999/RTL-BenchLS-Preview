@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c155518a5bd49005179b283dd220ec1c82c9f3dbae9db887056674acb1df8855.txt","{\n  \"top_module\": \"simple_pic\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

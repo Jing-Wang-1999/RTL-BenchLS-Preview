@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/98c902fa377fda246e3d87a5fef339c37c7200c1fda22784dca5d65e06a5bb2a.txt","{\n  \"top_module\": \"asic_oa211\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

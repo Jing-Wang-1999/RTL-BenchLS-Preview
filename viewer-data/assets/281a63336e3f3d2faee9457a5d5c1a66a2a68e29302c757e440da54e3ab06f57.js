@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/281a63336e3f3d2faee9457a5d5c1a66a2a68e29302c757e440da54e3ab06f57.txt","assign ibus_req_o = bus_req & !(stepping_i & ibus_ack_i)  |\n\t\t       (execute_waiting_deasserted &\n\t\t\t!(insn_buffered & next_insn_will_branch)) |\n\t\t       fetch_take_exception_branch_r;");

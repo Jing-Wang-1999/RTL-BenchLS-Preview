@@ -1,0 +1,43 @@
+module origen_209238(
+    input [2:0] floorCall,
+    input [2:0] actualState,
+    input [2:0] firstPosMem,
+    input up_down_actual,
+    input up_down_call,
+    output reg [1:0] action
+);
+
+always @(*) begin
+    case ({up_down_actual, up_down_call, actualState, floorCall, firstPosMem})
+        // Stop at current floor if floor call matches current floor
+        {1'b0, 1'b0, 3'b000, 3'b000, 3'b000}: action = 2'b00;
+        {1'b1, 1'b1, 3'b111, 3'b111, 3'b111}: action = 2'b00;
+
+        // Continue in the same direction if floor call is ahead
+        {1'b0, 1'b0, 3'b000, 3'b001, 3'b000}: action = 2'b01;
+        {1'b0, 1'b0, 3'b001, 3'b010, 3'b001}: action = 2'b01;
+        {1'b0, 1'b0, 3'b010, 3'b011, 3'b010}: action = 2'b01;
+        {1'b1, 1'b1, 3'b111, 3'b110, 3'b111}: action = 2'b01;
+        {1'b1, 1'b1, 3'b110, 3'b101, 3'b110}: action = 2'b01;
+        {1'b1, 1'b1, 3'b101, 3'b100, 3'b101}: action = 2'b01;
+
+        // Change direction if floor call is behind
+        {1'b0, 1'b1, 3'b000, 3'b111, 3'b000}: action = 2'b10;
+        {1'b0, 1'b1, 3'b001, 3'b000, 3'b001}: action = 2'b10;
+        {1'b1, 1'b0, 3'b111, 3'b000, 3'b111}: action = 2'b10;
+        {1'b1, 1'b0, 3'b110, 3'b001, 3'b110}: action = 2'b10;
+
+        // Stop at the current floor if the floor call matches the first position in memory
+        {1'b0, 1'b0, 3'b000, 3'b000, 3'b000}: action = 2'b00;
+        {1'b0, 1'b0, 3'b001, 3'b001, 3'b001}: action = 2'b00;
+        {1'b0, 1'b0, 3'b010, 3'b010, 3'b010}: action = 2'b00;
+        {1'b1, 1'b1, 3'b111, 3'b111, 3'b111}: action = 2'b00;
+        {1'b1, 1'b1, 3'b110, 3'b110, 3'b110}: action = 2'b00;
+        {1'b1, 1'b1, 3'b101, 3'b101, 3'b101}: action = 2'b00;
+
+        // Default case, continue in the same direction
+        default: action = 2'b01;
+    endcase
+end
+
+endmodule

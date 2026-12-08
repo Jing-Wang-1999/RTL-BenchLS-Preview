@@ -1,0 +1,6 @@
+# Ordinary packed halfword dot product changes with the complex lane selector
+
+With the local DSP multiplier enabled, an ordinary halfword dot product
+should multiply corresponding lanes and add the accumulator. Changing the
+complex imaginary selector during an ordinary operation can swap the lanes
+and give an incorrect sum. Preserve the complex operations and interface.

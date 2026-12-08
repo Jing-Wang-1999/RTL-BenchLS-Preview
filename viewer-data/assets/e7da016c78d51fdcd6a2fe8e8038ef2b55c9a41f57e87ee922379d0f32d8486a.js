@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e7da016c78d51fdcd6a2fe8e8038ef2b55c9a41f57e87ee922379d0f32d8486a.txt","always @(posedge clk) begin\n                if (in_valid && in_ready)\n                    mem[wr_ptr] <= in_payload;\n\n                internal_out_payload <= mem[mem_rd_ptr];\n            end");

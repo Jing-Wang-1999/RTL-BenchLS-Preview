@@ -1,0 +1,33 @@
+module autovcoder_034160 (  // @[:example.TestHarness.MediumBoomConfig.fir@73952.2]
+    input [1:0] io_prio_0,  // @[:example.TestHarness.MediumBoomConfig.fir@73955.4]
+    input [1:0] io_prio_1,  // @[:example.TestHarness.MediumBoomConfig.fir@73955.4]
+    input [1:0] io_ip,  // @[:example.TestHarness.MediumBoomConfig.fir@73955.4]
+    output [1:0] io_dev,  // @[:example.TestHarness.MediumBoomConfig.fir@73955.4]
+    output [1:0] io_max  // @[:example.TestHarness.MediumBoomConfig.fir@73955.4]
+);
+  wire _T;  // @[Plic.scala 331:59:example.TestHarness.MediumBoomConfig.fir@73961.4]
+  wire _T_1;  // @[Plic.scala 331:59:example.TestHarness.MediumBoomConfig.fir@73962.4]
+  wire [2:0] effectivePriority_1; // @[Cat.scala 30:58:example.TestHarness.MediumBoomConfig.fir@73963.4]
+  wire [2:0] effectivePriority_2; // @[Cat.scala 30:58:example.TestHarness.MediumBoomConfig.fir@73964.4]
+  wire _T_2;  // @[Plic.scala 327:20:example.TestHarness.MediumBoomConfig.fir@73965.4]
+  wire [2:0] _T_4;  // @[Misc.scala 33:9:example.TestHarness.MediumBoomConfig.fir@73967.4]
+  wire _T_5;  // @[Misc.scala 33:36:example.TestHarness.MediumBoomConfig.fir@73968.4]
+  wire _T_6;  // @[Plic.scala 327:20:example.TestHarness.MediumBoomConfig.fir@73969.4]
+  wire [2:0] maxPri;  // @[Misc.scala 33:9:example.TestHarness.MediumBoomConfig.fir@73971.4]
+  assign _T = io_ip[0];  // @[Plic.scala 331:59:example.TestHarness.MediumBoomConfig.fir@73961.4]
+  assign _T_1 = io_ip[1];  // @[Plic.scala 331:59:example.TestHarness.MediumBoomConfig.fir@73962.4]
+  assign effectivePriority_1 = {
+    _T, io_prio_0
+  };  // @[Cat.scala 30:58:example.TestHarness.MediumBoomConfig.fir@73963.4]
+  assign effectivePriority_2 = {
+    _T_1, io_prio_1
+  };  // @[Cat.scala 30:58:example.TestHarness.MediumBoomConfig.fir@73964.4]
+  assign _T_2 = 3'h4 >= effectivePriority_1; // @[Plic.scala 327:20:example.TestHarness.MediumBoomConfig.fir@73965.4]
+  assign _T_4 = _T_2 ? 3'h4 : effectivePriority_1; // @[Misc.scala 33:9:example.TestHarness.MediumBoomConfig.fir@73967.4]
+  assign _T_5 = _T_2 ? 1'h0 : 1'h1; // @[Misc.scala 33:36:example.TestHarness.MediumBoomConfig.fir@73968.4]
+  assign _T_6 = _T_4 >= effectivePriority_2; // @[Plic.scala 327:20:example.TestHarness.MediumBoomConfig.fir@73969.4]
+  assign maxPri = _T_6 ? _T_4 : effectivePriority_2; // @[Misc.scala 33:9:example.TestHarness.MediumBoomConfig.fir@73971.4]
+  assign io_dev = _T_6 ? {{1'd0}, _T_5} : 2'h2; // @[Plic.scala 334:10:example.TestHarness.MediumBoomConfig.fir@73974.4]
+  assign io_max = maxPri[1:0]; // @[Plic.scala 333:10:example.TestHarness.MediumBoomConfig.fir@73973.4]
+endmodule
+

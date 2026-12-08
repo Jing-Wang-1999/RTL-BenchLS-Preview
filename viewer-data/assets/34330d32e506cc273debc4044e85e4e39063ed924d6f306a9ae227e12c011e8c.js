@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/34330d32e506cc273debc4044e85e4e39063ed924d6f306a9ae227e12c011e8c.txt","module NOR3_X1(A1, A2, A3, ZN);\n  input A1;\n  wire A1;\n  input A2;\n  wire A2;\n  input A3;\n  wire A3;\n  output ZN;\n  wire ZN;\n  wire _0_;\n  wire _1_;\n  assign _0_ = A1 | A2;\n  assign _1_ = _0_ | A3;\n  assign ZN = ~_1_;\nendmodule");

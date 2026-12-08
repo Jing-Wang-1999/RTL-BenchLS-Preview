@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7968a136472d838188763cedcaa92dbfc98d0dd3a63edffeb5f536380f62368a.txt","\nsource $ad_hdl_dir/projects/common/a10gx/a10gx_system_qsys.tcl\nsource ../common/daq2_qsys.tcl\n\nsave_system \"system_bd.qsys\"\n\n");

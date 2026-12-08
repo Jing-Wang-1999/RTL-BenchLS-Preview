@@ -1,0 +1,47 @@
+module origen_173553(
+    input wire src1,
+    input wire src2,
+    input wire less,
+    input wire A_invert,
+    input wire B_invert,
+    input wire cin,
+    input wire [1:0] operation,
+    input wire equal,
+    input wire [2:0] cmp,
+    output wire result,
+    output wire cout,
+    output wire set
+);
+
+    wire s1, s2;
+    wire xor_result;
+    wire and_result, or_result;
+    wire cmp_result;
+
+    // Invert operands based on A_invert and B_invert
+    assign s1 = A_invert ? ~src1 : src1;
+    assign s2 = B_invert ? ~src2 : src2;
+
+    // Perform selected operation
+    assign and_result = s1 & s2;
+    assign or_result = s1 | s2;
+    assign xor_result = s1 ^ s2 ^ cin;
+    assign cmp_result = less;
+
+    // Assign result based on operation
+    assign result = (operation == 2'b00) ? and_result :
+                    (operation == 2'b01) ? or_result :
+                    (operation == 2'b10) ? xor_result :
+                    cmp_result;
+
+    // Assign carry-out
+    assign cout = (operation == 2'b10) ? xor_result & s1 & s2 : 1'b0;
+
+    // Assign set signal based on comparison
+    assign set = (cmp == 3'b000) ? equal :
+                 (cmp == 3'b001) ? ~equal :
+                 (cmp == 3'b010) ? less :
+                 (cmp == 3'b011) ? ~less :
+                 (cmp == 3'b100) ? ~less : 1'b0;
+
+endmodule

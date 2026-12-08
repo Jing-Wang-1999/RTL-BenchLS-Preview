@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7a70b3b89dc653ac57c086f856b4ab959a5accb36bedbdeb22849fa3a97ce1db.txt","{\n  \"top_module\": \"AOI21_X1\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

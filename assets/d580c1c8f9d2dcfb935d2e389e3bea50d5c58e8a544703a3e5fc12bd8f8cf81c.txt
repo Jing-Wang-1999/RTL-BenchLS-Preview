@@ -1,0 +1,46 @@
+module origen_026240 (
+    input wire IC_stall, DC_stall,
+    input wire [4:0] ID_Rs, ID_Rt, EX_WR_out,
+    input wire EX_MemtoReg,
+    input wire [1:0] EX_JumpOP,
+    output reg PCWrite, IF_IDWrite, ID_EXWrite, EX_MWrite, M_WBWrite,
+    output reg IF_Flush, ID_Flush
+);
+
+    always @(*) begin
+        // Default: No hazard, normal operation
+        PCWrite = 1'b1;
+        IF_IDWrite = 1'b1;
+        ID_EXWrite = 1'b1;
+        EX_MWrite = 1'b1;
+        M_WBWrite = 1'b1;
+        IF_Flush = 1'b0;
+        ID_Flush = 1'b0;
+
+        // Cache stall (highest priority)
+        if (IC_stall || DC_stall) begin
+            PCWrite = 1'b0;
+            IF_IDWrite = 1'b0;
+            ID_EXWrite = 1'b0;
+            EX_MWrite = 1'b0;
+            M_WBWrite = 1'b0;
+            IF_Flush = 1'b0;
+            ID_Flush = 1'b0;
+        end
+        // Jump operation
+        else if (EX_JumpOP != 2'b00) begin
+            PCWrite = 1'b1;
+            IF_Flush = 1'b1;
+            ID_Flush = 1'b1;
+        end
+        // Load-Use hazard
+        else if (EX_MemtoReg && (EX_WR_out == ID_Rs || EX_WR_out == ID_Rt)) begin
+            PCWrite = 1'b0;
+            IF_IDWrite = 1'b0;
+            ID_EXWrite = 1'b0;
+            EX_MWrite = 1'b0;
+            M_WBWrite = 1'b0;
+        end
+    end
+
+endmodule

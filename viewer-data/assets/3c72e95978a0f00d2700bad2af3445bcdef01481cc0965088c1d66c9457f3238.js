@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3c72e95978a0f00d2700bad2af3445bcdef01481cc0965088c1d66c9457f3238.txt","SECTIONS {\n\t.memory : {\n\t\t. = 0x000000;\n\t\t*(.text);\n\t\t*(*);\n\t\tend = .;\n\t}\n}\n\n");

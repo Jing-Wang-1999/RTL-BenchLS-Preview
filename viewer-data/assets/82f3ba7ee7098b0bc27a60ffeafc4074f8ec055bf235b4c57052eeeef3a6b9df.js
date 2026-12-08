@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/82f3ba7ee7098b0bc27a60ffeafc4074f8ec055bf235b4c57052eeeef3a6b9df.txt","vsim -t ps \\\n     tb\n\n#turn off disturbing warnings...\nset StdArithNoWarnings 1\nset StdNumNoWarnings 1\nset NumericStdNoWarnings 1\n\nrun -all\nexit -f\n\n");

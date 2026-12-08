@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d33c8694fa09bd52be3cc7843b372c499ff1b2fdf0336ffe91d21b5e0712bf1c.txt","# Programmer's Guide\n\n## Device Interface Functions (DIFs)\n\n- [Device Interface Functions](../../../../../sw/device/lib/dif/dif_rstmgr.h)\n");

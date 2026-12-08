@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5f7d98eef99cb0fa724e9fc8e2333abb041aa8ffb03ffd1a0dc1f9262167bf95.txt","#!/bin/bash\nset -e\ncd \"$(dirname \"${BASH_SOURCE[0]}\")/..\"\n[ -d tmp ] || rm -rf tmp\nmkdir -p tmp\n");

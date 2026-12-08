@@ -1,0 +1,46 @@
+module origen_177395(
+    input [31:0] addr,
+    input [1:0] num,
+    input MemRead_i,
+    input MemWrite_i,
+    output reg MemWrite_o,
+    output reg MemRead_o,
+    output reg error_addressOverflow_o,
+    output reg error_dataMisalign_o
+);
+
+always @(*) begin
+    // Default assignments
+    MemWrite_o = MemWrite_i;
+    MemRead_o = MemRead_i;
+    error_addressOverflow_o = 1'b0;
+    error_dataMisalign_o = 1'b0;
+
+    // Check for address overflow
+    if (addr > 32'h3FF) begin
+        MemWrite_o = 1'b0;
+        MemRead_o = 1'b0;
+        error_addressOverflow_o = 1'b1;
+    end
+
+    // Check for data misalignment
+    case (num)
+        2'b11: begin // Word access
+            if (addr[1:0] != 2'b00) begin
+                MemWrite_o = 1'b0;
+                MemRead_o = 1'b0;
+                error_dataMisalign_o = 1'b1;
+            end
+        end
+        2'b10: begin // Half-word access
+            if (addr[0] != 1'b0) begin
+                MemWrite_o = 1'b0;
+                MemRead_o = 1'b0;
+                error_dataMisalign_o = 1'b1;
+            end
+        end
+        // No additional checks for byte access (num = 2'b01)
+    endcase
+end
+
+endmodule

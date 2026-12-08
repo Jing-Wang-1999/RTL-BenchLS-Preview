@@ -1,0 +1,47 @@
+module origen_032954 (
+    input wire [7:0] read_value,
+    input wire [2:0] scale,
+    output reg [7:0] scaled_value,
+    output reg [1:0] out_of_range
+);
+
+    reg signed [16:0] intermediate;
+    reg signed [8:0] signed_value;
+    reg signed [8:0] scaled_signed;
+
+    always @(*) begin
+        // Convert unsigned input to signed
+        signed_value = {1'b0, read_value} - 9'd127;
+
+        // Left-shift by 8 bits
+        intermediate = {signed_value, 8'b0};
+
+        // Arithmetic right-shift based on scale
+        case (scale)
+            3'd0: intermediate = intermediate;
+            3'd1: intermediate = intermediate >>> 1;
+            3'd2: intermediate = intermediate >>> 2;
+            3'd3: intermediate = intermediate >>> 3;
+            3'd4: intermediate = intermediate >>> 4;
+            3'd5: intermediate = intermediate >>> 5;
+            3'd6: intermediate = intermediate >>> 6;
+            3'd7: intermediate = intermediate >>> 7;
+        endcase
+
+        // Truncate to 9 bits
+        scaled_signed = intermediate[16:8];
+
+        // Convert back to unsigned
+        scaled_value = scaled_signed[7:0] + 8'd127;
+
+        // Range checking
+        if (intermediate[16] == 1'b0 && |intermediate[15:8]) begin
+            out_of_range = 2'b10; // Greater than 255
+        end else if (intermediate[16] == 1'b1 && ~&intermediate[15:8]) begin
+            out_of_range = 2'b01; // Less than 0
+        end else begin
+            out_of_range = 2'b00; // Within range
+        end
+    end
+
+endmodule

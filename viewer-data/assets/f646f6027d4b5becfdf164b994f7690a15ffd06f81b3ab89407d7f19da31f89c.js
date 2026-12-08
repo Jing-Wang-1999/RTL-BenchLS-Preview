@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f646f6027d4b5becfdf164b994f7690a15ffd06f81b3ab89407d7f19da31f89c.txt","{\n  \"top_module\": \"encode_logic\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

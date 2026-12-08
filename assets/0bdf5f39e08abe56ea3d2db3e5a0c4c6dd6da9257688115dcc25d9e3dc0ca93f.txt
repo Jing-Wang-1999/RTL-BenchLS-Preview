@@ -1,0 +1,112 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+module axi_dmac_ext_sync #(
+  parameter USE_EXT_SYNC = 0,
+  parameter ASYNC_CLK_REQ_SRC = 1,
+  parameter ASYNC_CLK_DEST_REQ = 1
+) (
+
+  input req_clk,
+  input req_resetn,
+
+  input src_clk,
+  input src_resetn,
+
+  input dest_clk,
+  input dest_resetn,
+
+  
+  input src_ext_sync,
+  input dest_ext_sync,
+
+  
+  output ext_sync_ready,
+  input ext_sync_valid
+);
+
+  generate if (USE_EXT_SYNC == 1) begin
+
+    reg src_ext_sync_d = 1'b0;
+    reg dest_ext_sync_d = 1'b0;
+    reg ext_sync_ready_s = 1'b0;
+
+    wire req_ext_sync;
+    wire req_src_ext_sync;
+    wire req_dest_ext_sync;
+
+    always @(posedge src_clk) begin
+      src_ext_sync_d <= src_ext_sync;
+    end
+
+    always @(posedge dest_clk) begin
+      dest_ext_sync_d <= dest_ext_sync;
+    end
+
+    sync_event #(
+      .ASYNC_CLK(ASYNC_CLK_REQ_SRC)
+    ) sync_src_sync (
+      .in_clk(src_clk),
+      .in_event(src_ext_sync & ~src_ext_sync_d),
+      .out_clk(req_clk),
+      .out_event(req_src_ext_sync));
+
+    sync_event #(
+      .ASYNC_CLK(ASYNC_CLK_DEST_REQ)
+    ) sync_dest_sync (
+      .in_clk(dest_clk),
+      .in_event(dest_ext_sync & ~dest_ext_sync_d),
+      .out_clk(req_clk),
+      .out_event(req_dest_ext_sync));
+
+    always @(posedge req_clk) begin
+      if (req_resetn == 1'b0) begin
+        ext_sync_ready_s <= 1'b0;
+      end else if (req_ext_sync == 1'b1) begin
+        ext_sync_ready_s <= 1'b1;
+      end else if (ext_sync_valid == 1'b1) begin
+        ext_sync_ready_s <= 1'b0;
+      end
+    end
+
+    assign req_ext_sync = req_src_ext_sync | req_dest_ext_sync;
+    assign ext_sync_ready = ext_sync_ready_s;
+
+  end else begin
+    assign ext_sync_ready = 1'b1;
+  end
+  endgenerate
+
+endmodule

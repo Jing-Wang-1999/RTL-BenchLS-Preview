@@ -1,0 +1,38 @@
+module origen_037837(
+    input [5:0] funct_i,
+    input [2:0] ALUOp_i,
+    output reg [3:0] ALU_operation_o,
+    output reg [1:0] FURslt_o
+);
+
+always @(*) begin
+    case(ALUOp_i)
+        3'b010: begin
+            case(funct_i)
+                6'b010010: ALU_operation_o = 4'b0010; // Addition
+                6'b010000: ALU_operation_o = 4'b0110; // Subtraction
+                6'b010100: ALU_operation_o = 4'b0000; // AND
+                6'b010110: ALU_operation_o = 4'b0001; // OR
+                6'b010101: ALU_operation_o = 4'b1100; // NOR
+                6'b100000: ALU_operation_o = 4'b0111; // Set Less Than
+                6'b000000, 6'b000110: ALU_operation_o = 4'b1000; // Shift operations
+                default: ALU_operation_o = 4'b0000; // Default to AND
+            endcase
+
+            case(funct_i)
+                6'b000000, 6'b000010: FURslt_o = 2'b01;
+                default: FURslt_o = 2'b00;
+            endcase
+        end
+        3'b100: begin
+            ALU_operation_o = 4'b0010; // Addition
+            FURslt_o = 2'b00;
+        end
+        default: begin
+            ALU_operation_o = 4'b0010; // Default to Addition
+            FURslt_o = 2'b10;
+        end
+    endcase
+end
+
+endmodule

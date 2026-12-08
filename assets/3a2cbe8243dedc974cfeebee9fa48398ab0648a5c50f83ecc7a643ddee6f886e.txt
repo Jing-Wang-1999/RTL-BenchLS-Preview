@@ -1,0 +1,45 @@
+module rtlpp_04785 (
+  input wire X,
+  input wire RST,
+  input wire CLK,
+  output wire y
+);
+
+  reg PR_STATE_B, PR_STATE_C;
+  wire NX_STATE_C_0_combout;
+  wire y_1_combout;
+  wire clk_ctrl_outclk;
+  wire rst_ctrl_outclk;
+
+  assign clk_ctrl_outclk = CLK;
+  assign rst_ctrl_outclk = RST;
+
+  // Logic for Selector1~0
+  wire Selector1_0_combout = X & PR_STATE_C;
+
+  // Logic for PR_STATE.B
+  always @(posedge clk_ctrl_outclk or posedge rst_ctrl_outclk) begin
+    if (rst_ctrl_outclk) 
+      PR_STATE_B <= 1'b0;
+    else 
+      PR_STATE_B <= Selector1_0_combout;
+  end
+
+  // Logic for NX_STATE.C~0
+  assign NX_STATE_C_0_combout = PR_STATE_B & X;
+
+  // Logic for PR_STATE.C
+  always @(posedge clk_ctrl_outclk or posedge rst_ctrl_outclk) begin
+    if (rst_ctrl_outclk) 
+      PR_STATE_C <= 1'b0;
+    else 
+      PR_STATE_C <= NX_STATE_C_0_combout;
+  end
+
+  // Logic for y~1
+  assign y_1_combout = PR_STATE_C ^ X;
+
+  // Logic for y
+  assign y = ~y_1_combout;
+
+endmodule

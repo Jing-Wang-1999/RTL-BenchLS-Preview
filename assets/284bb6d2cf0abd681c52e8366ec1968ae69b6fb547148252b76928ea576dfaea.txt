@@ -1,0 +1,11 @@
+# Registered channel and flow-control forwarding
+
+Implement the sequential module `router_wrap` in `solution.v`.
+
+Retain the port order reset, clk, router_address, channel_in_ip,
+flow_ctrl_in_op, error, channel_out_op, and flow_ctrl_out_ip. Use packed
+ascending declarations [0:0] for reset, clk and error, [0:5] for the
+unused router_address, [0:339] for both channel buses, and [0:9] for both
+flow-control buses. High reset asynchronously clears all outputs. On
+each rising clk edge outside reset, set error high and copy both input
+buses to their corresponding output buses in the declared order.

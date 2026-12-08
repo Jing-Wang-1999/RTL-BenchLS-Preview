@@ -1,0 +1,44 @@
+module origen_158187(
+    input [3:0] i_state,
+    input [5:0] opcode,
+    output reg [3:0] next_state
+);
+
+parameter s0 = 4'b0000, s1 = 4'b0001, s2 = 4'b0010, s3 = 4'b0011, s4 = 4'b0100, s5 = 4'b0101,
+          s6 = 4'b0110, s7 = 4'b0111, s8 = 4'b1000, s9 = 4'b1001, s10 = 4'b1010, s11 = 4'b1011;
+
+always @(*) begin
+    case (i_state)
+        s0: next_state = s1;
+        s1: begin
+            case (opcode)
+                6'b000000: next_state = s6;
+                6'b001000: next_state = s9;
+                6'b100011: next_state = s2;
+                6'b101011: next_state = s2;
+                6'b000010: next_state = s11;
+                6'b000111: next_state = s8;
+                default: next_state = s0;
+            endcase
+        end
+        s2: begin
+            case (opcode)
+                6'b100011: next_state = s3;
+                6'b101011: next_state = s5;
+                default: next_state = s0;
+            endcase
+        end
+        s3: next_state = s4;
+        s4: next_state = s0;
+        s5: next_state = s0;
+        s6: next_state = s7;
+        s7: next_state = s0;
+        s8: next_state = s0;
+        s9: next_state = s10;
+        s10: next_state = s0;
+        s11: next_state = s0;
+        default: next_state = s0;
+    endcase
+end
+
+endmodule

@@ -1,0 +1,50 @@
+module origen_071808(
+    input wire video_on,
+    input wire [1:0] world,
+    input wire [1:0] icon,
+    output reg [3:0] red,
+    output reg [3:0] green,
+    output reg [3:0] blue
+);
+
+    // Color constants
+    localparam [11:0] BLACK  = 12'h000;
+    localparam [11:0] BLUE   = 12'h00F;
+    localparam [11:0] RED    = 12'hF00;
+    localparam [11:0] GREEN  = 12'h0F0;
+    localparam [11:0] WHITE  = 12'hFFF;
+    localparam [11:0] YELLOW = 12'hFF0;
+
+    reg [11:0] rgb;
+
+    always @(*) begin
+        if (video_on) begin
+            case ({world, icon})
+                4'b0000: rgb = BLACK;
+                4'b0001: rgb = BLUE;
+                4'b0010: rgb = RED;
+                4'b0011: rgb = GREEN;
+                4'b0100: rgb = WHITE;
+                4'b0101: rgb = YELLOW;
+                4'b0110: rgb = BLUE;
+                4'b0111: rgb = RED;
+                4'b1000: rgb = GREEN;
+                4'b1001: rgb = WHITE;
+                4'b1010: rgb = YELLOW;
+                4'b1011: rgb = BLUE;
+                4'b1100: rgb = RED;
+                4'b1101: rgb = GREEN;
+                4'b1110: rgb = WHITE;
+                4'b1111: rgb = YELLOW;
+                default: rgb = BLACK;
+            endcase
+        end else begin
+            rgb = BLACK;
+        end
+
+        red   = rgb[11:8];
+        green = rgb[7:4];
+        blue  = rgb[3:0];
+    end
+
+endmodule

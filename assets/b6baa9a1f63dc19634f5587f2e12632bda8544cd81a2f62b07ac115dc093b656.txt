@@ -1,0 +1,48 @@
+module autovcoder_093437 (
+    opcode,
+    i_arith,
+    i_addi,
+    i_sw,
+    i_lw,
+    i_svga,
+    i_j,
+    i_bne,
+    i_jal,
+    i_jr,
+    i_blt,
+    i_beq,
+    i_bex,
+    i_setx
+);
+  input [4:0] opcode;
+  output i_arith, i_addi, i_sw, i_lw, i_svga, i_j, i_bne, i_jal, i_jr, i_blt, i_beq, i_bex, i_setx;
+
+  // i_arith governs all ALU operations (add, sub, and, or, sll, sra, mul, div, and custom_r)
+  assign i_arith = ~opcode[4] & ~opcode[3] & ~opcode[2] & ~opcode[1] & ~opcode[0];
+
+  assign i_addi = ~opcode[4] & ~opcode[3] & opcode[2] & ~opcode[1] & opcode[0];
+
+  assign i_sw = ~opcode[4] & ~opcode[3] & opcode[2] & opcode[1] & opcode[0];
+
+  assign i_lw = ~opcode[4] & opcode[3] & ~opcode[2] & ~opcode[1] & ~opcode[0];
+
+  assign i_svga = ~opcode[4] & opcode[3] & opcode[2] & opcode[1] & opcode[0];
+
+  assign i_j = ~opcode[4] & ~opcode[3] & ~opcode[2] & ~opcode[1] & opcode[0];
+
+  assign i_bne = ~opcode[4] & ~opcode[3] & ~opcode[2] & opcode[1] & ~opcode[0];
+
+  assign i_beq = opcode[4] & opcode[3] & opcode[2] & ~opcode[1] & opcode[0];
+
+  assign i_jal = ~opcode[4] & ~opcode[3] & ~opcode[2] & opcode[1] & opcode[0];
+
+  assign i_jr = ~opcode[4] & ~opcode[3] & opcode[2] & ~opcode[1] & ~opcode[0];
+
+  assign i_blt = ~opcode[4] & ~opcode[3] & opcode[2] & opcode[1] & ~opcode[0];
+
+  assign i_bex = opcode[4] & ~opcode[3] & opcode[2] & opcode[1] & ~opcode[0];
+
+  assign i_setx = opcode[4] & ~opcode[3] & opcode[2] & ~opcode[1] & opcode[0];
+
+endmodule
+

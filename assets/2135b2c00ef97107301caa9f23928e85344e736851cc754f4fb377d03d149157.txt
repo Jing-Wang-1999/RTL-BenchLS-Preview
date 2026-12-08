@@ -1,0 +1,46 @@
+module origen_211975 (
+    input reset,
+    input generated_clk,
+    input mac_tx_er,
+    input [7:0] mac_txd,
+    input mac_tx_en,
+    input [3:0] phy_rxd_rising,
+    input [3:0] phy_rxd_falling,
+    input phy_rx_ctl_rising,
+    input phy_rx_ctl_falling,
+    input phy_rx_clk,
+    output [3:0] phy_txd_rising,
+    output [3:0] phy_txd_falling,
+    output phy_tx_ctl_rising,
+    output phy_tx_ctl_falling,
+    output phy_gtx_clk,
+    output mac_tx_clk,
+    output mac_col,
+    output [7:0] mac_rxd,
+    output mac_rx_er,
+    output mac_rx_clk,
+    output mac_crs,
+    output mac_rx_dv
+);
+
+    // Transmit Path
+    assign phy_txd_rising = mac_txd[7:4];
+    assign phy_txd_falling = mac_txd[3:0];
+    assign phy_tx_ctl_rising = mac_tx_en;
+    assign phy_tx_ctl_falling = mac_tx_en ^ mac_tx_er;
+    assign phy_gtx_clk = generated_clk;
+
+    // Receive Path
+    assign mac_rxd = {phy_rxd_rising, phy_rxd_falling};
+    assign mac_rx_er = phy_rx_ctl_falling ^ phy_rx_ctl_rising;
+    assign mac_rx_clk = phy_rx_clk;
+    assign mac_crs = (mac_rx_dv & mac_rx_er) | (~mac_rx_dv & (|mac_rxd));
+    assign mac_rx_dv = phy_rx_ctl_rising;
+
+    // Collision Detection
+    assign mac_col = mac_crs & mac_tx_en;
+
+    // Clock Assignments
+    assign mac_tx_clk = generated_clk;
+
+endmodule

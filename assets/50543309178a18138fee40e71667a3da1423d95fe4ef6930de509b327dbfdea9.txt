@@ -1,0 +1,263 @@
+`timescale 1ns / 1ps
+module i2c_master_wbs_16 #
+(
+    parameter DEFAULT_PRESCALE = 1,
+    parameter FIXED_PRESCALE = 0,
+    parameter CMD_FIFO = 1,
+    parameter CMD_FIFO_DEPTH = 32,
+    parameter WRITE_FIFO = 1,
+    parameter WRITE_FIFO_DEPTH = 32,
+    parameter READ_FIFO = 1,
+    parameter READ_FIFO_DEPTH = 32
+)
+(
+    input  wire        clk,
+    input  wire        rst,
+    input  wire  [2:0] wbs_adr_i,
+    input  wire [15:0] wbs_dat_i,
+    output wire [15:0] wbs_dat_o,
+    input  wire        wbs_we_i,
+    input  wire  [1:0] wbs_sel_i,
+    input  wire        wbs_stb_i,
+    output wire        wbs_ack_o,
+    input  wire        wbs_cyc_i,
+    input  wire        i2c_scl_i,
+    output wire        i2c_scl_o,
+    output wire        i2c_scl_t,
+    input  wire        i2c_sda_i,
+    output wire        i2c_sda_o,
+    output wire        i2c_sda_t
+);
+reg [15:0] wbs_dat_o_reg = 16'd0, wbs_dat_o_next;
+reg wbs_ack_o_reg = 1'b0, wbs_ack_o_next;
+reg [6:0] cmd_address_reg = 7'd0, cmd_address_next;
+reg cmd_start_reg = 1'b0, cmd_start_next;
+reg cmd_read_reg = 1'b0, cmd_read_next;
+reg cmd_write_reg = 1'b0, cmd_write_next;
+reg cmd_write_multiple_reg = 1'b0, cmd_write_multiple_next;
+reg cmd_stop_reg = 1'b0, cmd_stop_next;
+reg cmd_valid_reg = 1'b0, cmd_valid_next;
+wire cmd_ready;
+reg [7:0] data_in_reg = 8'd0, data_in_next;
+reg data_in_valid_reg = 1'b0, data_in_valid_next;
+wire data_in_ready;
+reg data_in_last_reg = 1'b0, data_in_last_next;
+wire [7:0] data_out;
+wire data_out_valid;
+reg data_out_ready_reg = 1'b0, data_out_ready_next;
+wire data_out_last;
+reg [15:0] prescale_reg = DEFAULT_PRESCALE, prescale_next;
+reg missed_ack_reg = 1'b0, missed_ack_next;
+assign wbs_dat_o = wbs_dat_o_reg;
+assign wbs_ack_o = wbs_ack_o_reg;
+wire [6:0] cmd_address_int;
+wire cmd_start_int;
+wire cmd_read_int;
+wire cmd_write_int;
+wire cmd_write_multiple_int;
+wire cmd_stop_int;
+wire cmd_valid_int;
+wire cmd_ready_int;
+wire [7:0] data_in_int;
+wire data_in_valid_int;
+wire data_in_ready_int;
+wire data_in_last_int;
+wire [7:0] data_out_int;
+wire data_out_valid_int;
+wire data_out_ready_int;
+wire data_out_last_int;
+wire busy_int;
+wire bus_control_int;
+wire bus_active_int;
+wire missed_ack_int;
+wire cmd_fifo_empty = ~cmd_valid_int;
+wire cmd_fifo_full = ~cmd_ready;
+wire write_fifo_empty = ~data_in_valid_int;
+wire write_fifo_full = ~data_in_ready;
+wire read_fifo_empty = ~data_out_valid;
+wire read_fifo_full = ~data_out_ready_int;
+reg cmd_fifo_overflow_reg = 1'b0, cmd_fifo_overflow_next;
+reg write_fifo_overflow_reg = 1'b0, write_fifo_overflow_next;
+generate
+if (CMD_FIFO) begin
+    axis_fifo #(
+        .DEPTH(CMD_FIFO_DEPTH),
+        .DATA_WIDTH(7+5),
+        .KEEP_ENABLE(0),
+        .LAST_ENABLE(0),
+        .ID_ENABLE(0),
+        .DEST_ENABLE(0),
+        .USER_ENABLE(0),
+        .FRAME_FIFO(0)
+    )
+    cmd_fifo_inst (
+        .clk(clk),
+        .rst(rst),
+        .s_axis_tdata({cmd_address_reg, cmd_start_reg, cmd_read_reg, cmd_write_reg, cmd_write_multiple_reg, cmd_stop_reg}),
+        .s_axis_tkeep(0),
+        .s_axis_tvalid(cmd_valid_reg),
+        .s_axis_tready(cmd_ready),
+        .s_axis_tlast(1'b0),
+        .s_axis_tid(0),
+        .s_axis_tdest(0),
+        .s_axis_tuser(1'b0),
+        .m_axis_tdata({cmd_address_int, cmd_start_int, cmd_read_int, cmd_write_int, cmd_write_multiple_int, cmd_stop_int}),
+        .m_axis_tkeep(),
+        .m_axis_tvalid(cmd_valid_int),
+        .m_axis_tready(cmd_ready_int),
+        .m_axis_tlast(),
+        .m_axis_tid(),
+        .m_axis_tdest(),
+        .m_axis_tuser()
+    );
+end else begin
+    assign cmd_address_int = cmd_address_reg;
+    assign cmd_start_int = cmd_start_reg;
+    assign cmd_read_int = cmd_read_reg;
+    assign cmd_write_int = cmd_write_reg;
+    assign cmd_write_multiple_int = cmd_write_multiple_reg;
+    assign cmd_stop_int = cmd_stop_reg;
+    assign cmd_valid_int = cmd_valid_reg;
+    assign cmd_ready = cmd_ready_int;
+end
+if (WRITE_FIFO) begin
+    axis_fifo #(
+        .DEPTH(WRITE_FIFO_DEPTH),
+        .DATA_WIDTH(8),
+        .KEEP_ENABLE(0),
+        .LAST_ENABLE(1),
+        .ID_ENABLE(0),
+        .DEST_ENABLE(0),
+        .USER_ENABLE(0),
+        .FRAME_FIFO(0)
+    )
+    write_fifo_inst (
+        .clk(clk),
+        .rst(rst),
+        .s_axis_tdata(data_in_reg),
+        .s_axis_tkeep(0),
+        .s_axis_tvalid(data_in_valid_reg),
+        .s_axis_tready(data_in_ready),
+        .s_axis_tlast(data_in_last_reg),
+        .s_axis_tid(0),
+        .s_axis_tdest(0),
+        .s_axis_tuser(1'b0),
+        .m_axis_tdata(data_in_int),
+        .m_axis_tkeep(),
+        .m_axis_tvalid(data_in_valid_int),
+        .m_axis_tready(data_in_ready_int),
+        .m_axis_tlast(data_in_last_int),
+        .m_axis_tid(),
+        .m_axis_tdest(),
+        .m_axis_tuser()
+    );
+end else begin
+    assign data_in_int = data_in_reg;
+    assign data_in_valid = data_in_valid_reg;
+    assign data_in_ready = data_in_ready_int;
+    assign data_in_last = data_in_last_reg;
+end
+if (READ_FIFO) begin
+    axis_fifo #(
+        .DEPTH(READ_FIFO_DEPTH),
+        .DATA_WIDTH(8),
+        .KEEP_ENABLE(0),
+        .LAST_ENABLE(1),
+        .ID_ENABLE(0),
+        .DEST_ENABLE(0),
+        .USER_ENABLE(0),
+        .FRAME_FIFO(0)
+    )
+    read_fifo_inst (
+        .clk(clk),
+        .rst(rst),
+        .s_axis_tdata(data_out_int),
+        .s_axis_tkeep(0),
+        .s_axis_tvalid(data_out_valid_int),
+        .s_axis_tready(data_out_ready_int),
+        .s_axis_tlast(data_out_last_int),
+        .s_axis_tid(0),
+        .s_axis_tdest(0),
+        .s_axis_tuser(0),
+        .m_axis_tdata(data_out),
+        .m_axis_tkeep(),
+        .m_axis_tvalid(data_out_valid),
+        .m_axis_tready(data_out_ready_reg),
+        .m_axis_tlast(data_out_last),
+        .m_axis_tid(),
+        .m_axis_tdest(),
+        .m_axis_tuser()
+    );
+end else begin
+    assign data_out = data_out_int;
+    assign data_out_valid = data_out_valid_int;
+    assign data_out_ready_int = data_out_ready_reg;
+    assign data_out_last = data_out_last_int;
+end
+endgenerate
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+always @(posedge clk) begin
+    wbs_dat_o_reg <= wbs_dat_o_next;
+    wbs_ack_o_reg <= wbs_ack_o_next;
+    cmd_address_reg <= cmd_address_next;
+    cmd_start_reg <= cmd_start_next;
+    cmd_read_reg <= cmd_read_next;
+    cmd_write_reg <= cmd_write_next;
+    cmd_write_multiple_reg <= cmd_write_multiple_next;
+    cmd_stop_reg <= cmd_stop_next;
+    cmd_valid_reg <= cmd_valid_next;
+    data_in_reg <= data_in_next;
+    data_in_valid_reg <= data_in_valid_next;
+    data_in_last_reg <= data_in_last_next;
+    data_out_ready_reg <= data_out_ready_next;
+    prescale_reg <= prescale_next;
+    missed_ack_reg <= missed_ack_next;
+    cmd_fifo_overflow_reg <= cmd_fifo_overflow_next;
+    write_fifo_overflow_reg <= write_fifo_overflow_next;
+    if (rst) begin
+        wbs_ack_o_reg <= 1'b0;
+        cmd_valid_reg <= 1'b0;
+        data_in_valid_reg <= 1'b0;
+        data_out_ready_reg <= 1'b0;
+        prescale_reg <= DEFAULT_PRESCALE;
+        missed_ack_reg <= 1'b0;
+        cmd_fifo_overflow_reg <= 0;
+        write_fifo_overflow_reg <= 0;
+    end
+end
+i2c_master
+i2c_master_inst (
+    .clk(clk),
+    .rst(rst),
+    .s_axis_cmd_address(cmd_address_int),
+    .s_axis_cmd_start(cmd_start_int),
+    .s_axis_cmd_read(cmd_read_int),
+    .s_axis_cmd_write(cmd_write_int),
+    .s_axis_cmd_write_multiple(cmd_write_multiple_int),
+    .s_axis_cmd_stop(cmd_stop_int),
+    .s_axis_cmd_valid(cmd_valid_int),
+    .s_axis_cmd_ready(cmd_ready_int),
+    .s_axis_data_tdata(data_in_int),
+    .s_axis_data_tvalid(data_in_valid_int),
+    .s_axis_data_tready(data_in_ready_int),
+    .s_axis_data_tlast(data_in_last_int),
+    .m_axis_data_tdata(data_out_int),
+    .m_axis_data_tvalid(data_out_valid_int),
+    .m_axis_data_tready(data_out_ready_int),
+    .m_axis_data_tlast(data_out_last_int),
+    .scl_i(i2c_scl_i),
+    .scl_o(i2c_scl_o),
+    .scl_t(i2c_scl_t),
+    .sda_i(i2c_sda_i),
+    .sda_o(i2c_sda_o),
+    .sda_t(i2c_sda_t),
+    .busy(busy_int),
+    .bus_control(bus_control_int),
+    .bus_active(bus_active_int),
+    .missed_ack(missed_ack_int),
+    .prescale(prescale_reg),
+    .stop_on_idle(1'b0)
+);
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/53a59ca00731d28f98ea53f9ca91ab622ebcc2d08d2356e13053512d1b3c6800.txt","#!/bin/bash\n\nSOURCE=\"rx_ctrl_tb.v\"\nSOURCE+=\" ../jesd204_rx/jesd204_rx_ctrl.v\"\n\ncd `dirname $0`\nsource run_tb.sh\n");

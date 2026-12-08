@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/6815163af5bf9e74d41100b388c6994377b73c537582b889744a307fb0aa1750.txt","// Copyright lowRISC contributors (OpenTitan project).\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\nmodule dma_cov_bind;\n  bind dma dma_cov_if u_dma_cov_if (.clk(clk_i), .reg2hw);\nendmodule\n");

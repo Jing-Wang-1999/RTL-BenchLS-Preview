@@ -1,0 +1,47 @@
+module origen_074023(
+    input [3:0] switch,
+    output reg [6:0] num0,
+    output reg [6:0] num1
+);
+
+    wire comparator;
+    reg [3:0] mux;
+    wire [3:0] MAGIC;
+
+    assign comparator = (switch > 4'b1001);
+    assign MAGIC[3] = 1'b0;
+    assign MAGIC[2] = switch[2] & switch[1];
+    assign MAGIC[1] = switch[2] & ~switch[1];
+    assign MAGIC[0] = switch[0];
+
+    always @(*) begin
+        mux = comparator ? MAGIC : switch;
+    end
+
+    always @(*) begin
+        num1 = 7'b1111111;
+        if (comparator) begin
+            num1[0] = 0;
+            num1[3] = 0;
+            num1[4] = 0;
+            num1[5] = 0;
+        end
+    end
+
+    always @(*) begin
+        case(mux)
+            4'b0000: num0 = 7'b1000000;
+            4'b0001: num0 = 7'b1111001;
+            4'b0010: num0 = 7'b0100100;
+            4'b0011: num0 = 7'b0110000;
+            4'b0100: num0 = 7'b0011001;
+            4'b0101: num0 = 7'b0010010;
+            4'b0110: num0 = 7'b0000010;
+            4'b0111: num0 = 7'b1111000;
+            4'b1000: num0 = 7'b0000000;
+            4'b1001: num0 = 7'b0010000;
+            default: num0 = 7'b1111111;
+        endcase
+    end
+
+endmodule

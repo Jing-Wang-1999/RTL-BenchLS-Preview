@@ -1,0 +1,43 @@
+module origen_218882(
+    input [31:0] RD1,
+    input [31:0] RD2,
+    input [4:0] ALU_Control,
+    output reg [31:0] ALU_Result,
+    output reg Zero
+);
+
+always @(*) begin
+    case (ALU_Control)
+        5'b00000: begin // Addition
+            ALU_Result = RD1 + RD2;
+        end
+        5'b00010: begin // Subtraction
+            ALU_Result = RD1 - RD2;
+        end
+        5'b11100: begin // Bitwise AND
+            ALU_Result = RD1 & RD2;
+        end
+        5'b10000: begin // Bitwise XOR
+            ALU_Result = RD1 ^ RD2;
+        end
+        5'b00100: begin // Left Shift
+            ALU_Result = RD1 << RD2[4:0];
+        end
+        5'b10100: begin // Right Shift
+            ALU_Result = RD1 >> RD2[4:0];
+        end
+        5'b10110: begin // Arithmetic Right Shift
+            ALU_Result = RD1 >>> RD2[4:0];
+        end
+        5'b11111: begin // Addition with immediate
+            ALU_Result = RD1 + RD2;
+        end
+        default: begin
+            ALU_Result = 32'b0;
+        end
+    endcase
+
+    Zero = (ALU_Result == 32'b0) ? 1'b1 : 1'b0;
+end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f542a105815b322a4894d6d1b909abfa70b30532bb59b5c78fdc59d571d91a8c.txt","{\n  \"top_module\": \"dcache_mux\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,44 @@
+# PWM does not get the duty cycle correct
+
+checkout `pwm_dbg`
+reproduce run
+```./util/dvsim/dvsim.py hw/ip/pwm/dv/pwm_sim_cfg.hjson -i pwm_smoke -r 1 -t xcelium --xprop-off --job-prefix="nc run -C ncsim_interactive -Il" -w=shm -s=1```
+
+currently the settings are fixed to
+
+ ```
+   cfg.pwm_cfg.DcResn       = 12;
+    cfg.pwm_cfg.ClkDiv       = 'h1;
+    cfg.pwm_cfg.CntrEn       = 1;
+    cfg.duty_cycle[0].A      = 6500;
+    cfg.duty_cycle[0].B      = 0;
+    cfg.blink[0].A           = 0;
+    cfg.blink[0].B           = 0;
+    cfg.pwm_param[0].BlinkEn = 0;
+```
+
+if my calculations are correct each pulse should be
+ 2^13 = 8192 beats
+ each beat is 2 clks wide
+ and the duty cycle should be 6500>>3 = 812/8192 or 1624/16384 clks
+ 
+ but what I see in simulation is 
+
+Expected ITEM 
+------| PWM ITEM |------
+ Item from channel           0
+ Period       16384 clocks
+ Duty cycle 0 pct 
+ inverted 0
+ Num of active cycles        1624
+ Num of inactive cycles       14760
+ phase cnt           0
+
+Actual item seen on wire 
+------| PWM ITEM |------
+ Item from channel           0
+ Period       16384 clocks
+ Duty cycle 0 pct 
+ inverted 0
+ Num of active cycles       13000
+ Num of inactive cycles        3384

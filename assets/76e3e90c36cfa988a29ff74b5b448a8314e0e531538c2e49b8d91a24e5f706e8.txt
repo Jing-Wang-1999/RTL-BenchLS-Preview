@@ -1,0 +1,50 @@
+module rtlpp_07655 (
+        input wire clk,
+        input wire reset,
+        input wire tr,
+        input wire [1:0] multiplier, 
+        output reg cf
+    );
+    
+    parameter [31:0] tvalue = 4; 
+    
+    reg [31:0] counter;
+    reg [31:0] next_counter;
+
+    always @(posedge clk) begin
+        if (reset == 1'b1) begin
+            counter <= 0;
+        end
+        else begin
+            counter <= next_counter;
+        end
+    end
+
+    always @(*) begin
+        next_counter = counter;
+        if (tr == 1'b1 && counter == 0) begin
+            case (multiplier)
+                2'b00: begin
+                    next_counter = tvalue - 1;
+                end
+                2'b01: begin
+                    next_counter = 2*tvalue - 1;
+                end
+                2'b10: begin
+                    next_counter = 4*tvalue - 1;
+                end
+                2'b11: begin
+                    next_counter = 8*tvalue - 1;
+                end
+            endcase
+        end
+        if (counter > 0) begin
+            next_counter = counter - 1;
+        end
+    end
+    
+    always @(*) begin
+        cf = (counter > 0) ? 0 : 1;
+    end
+
+endmodule

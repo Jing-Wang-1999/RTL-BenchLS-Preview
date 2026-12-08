@@ -1,0 +1,112 @@
+module origen_003482(
+    input [5:0] opcode,
+    input [5:0] func,
+    output reg [1:0] RegDst,
+    output reg [1:0] PCSrc,
+    output reg ALUSrc,
+    output reg ALUSrc1,
+    output reg [1:0] MemtoReg,
+    output reg RegWr,
+    output reg MemWr,
+    output reg nPC_sel,
+    output reg [1:0] EXTOp,
+    output reg [1:0] ALUop,
+    output reg sb,
+    output reg lh
+);
+
+    // Instruction type macros
+    localparam R_TYPE = 6'b000000;
+    localparam LUI    = 6'b001111;
+    localparam ORI    = 6'b001101;
+    localparam LW     = 6'b100011;
+    localparam SW     = 6'b101011;
+    localparam BEQ    = 6'b000100;
+    localparam JAL    = 6'b000011;
+    localparam J      = 6'b000010;
+    localparam SB     = 6'b101000;
+    localparam LH     = 6'b100001;
+
+    // Function code macros
+    localparam JR     = 6'b001000;
+    localparam SLL    = 6'b000000;
+
+    always @(*) begin
+        // Default values
+        RegDst   = 2'b00;
+        PCSrc    = 2'b00;
+        ALUSrc   = 1'b0;
+        ALUSrc1  = 1'b0;
+        MemtoReg = 2'b00;
+        RegWr    = 1'b0;
+        MemWr    = 1'b0;
+        nPC_sel  = 1'b0;
+        EXTOp    = 2'b00;
+        ALUop    = 2'b00;
+        sb       = 1'b0;
+        lh       = 1'b0;
+
+        case(opcode)
+            R_TYPE: begin
+                RegDst   = 2'b01;
+                RegWr    = 1'b1;
+                ALUop    = 2'b10;
+                if (func == JR) begin
+                    PCSrc = 2'b10;
+                    RegWr = 1'b0;
+                end else if (func == SLL) begin
+                    ALUSrc1 = 1'b1;
+                end
+            end
+            LUI: begin
+                RegWr   = 1'b1;
+                ALUSrc  = 1'b1;
+                EXTOp   = 2'b10;
+            end
+            ORI: begin
+                RegWr   = 1'b1;
+                ALUSrc  = 1'b1;
+                ALUop   = 2'b11;
+            end
+            LW: begin
+                ALUSrc   = 1'b1;
+                MemtoReg = 2'b01;
+                RegWr    = 1'b1;
+                EXTOp    = 2'b01;
+            end
+            SW: begin
+                ALUSrc  = 1'b1;
+                MemWr   = 1'b1;
+                EXTOp   = 2'b01;
+            end
+            BEQ: begin
+                nPC_sel = 1'b1;
+                ALUop   = 2'b01;
+                EXTOp   = 2'b01;
+            end
+            JAL: begin
+                PCSrc    = 2'b01;
+                RegDst   = 2'b10;
+                MemtoReg = 2'b10;
+                RegWr    = 1'b1;
+            end
+            J: begin
+                PCSrc = 2'b01;
+            end
+            SB: begin
+                ALUSrc  = 1'b1;
+                MemWr   = 1'b1;
+                EXTOp   = 2'b01;
+                sb      = 1'b1;
+            end
+            LH: begin
+                ALUSrc   = 1'b1;
+                MemtoReg = 2'b01;
+                RegWr    = 1'b1;
+                EXTOp    = 2'b01;
+                lh       = 1'b1;
+            end
+        endcase
+    end
+
+endmodule

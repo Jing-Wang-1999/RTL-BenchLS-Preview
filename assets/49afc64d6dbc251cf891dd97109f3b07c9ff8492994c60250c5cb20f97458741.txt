@@ -1,0 +1,41 @@
+module origen_076796 (
+    input [8:0] bcdIn,
+    output reg [8:0] binary
+);
+
+always @(*) begin
+    binary = 9'b0;
+
+    // Process ones digit
+    case(bcdIn[3:0])
+        4'd1: binary = binary + 9'd1;
+        4'd2: binary = binary + 9'd2;
+        4'd3: binary = binary + 9'd3;
+        4'd4: binary = binary + 9'd4;
+        4'd5: binary = binary + 9'd5;
+        4'd6: binary = binary + 9'd6;
+        4'd7: binary = binary + 9'd7;
+        4'd8: binary = binary + 9'd8;
+        4'd9: binary = binary + 9'd9;
+        default: binary = binary;
+    endcase
+
+    // Process tens digit
+    case(bcdIn[7:4])
+        4'd1: binary = binary + 9'd10;
+        4'd2: binary = binary + 9'd20;
+        4'd3: binary = binary + 9'd30;
+        4'd4: binary = binary + 9'd40;
+        4'd5: binary = binary + 9'd50;
+        4'd6: binary = binary + 9'd60;
+        4'd7: binary = binary + 9'd70;
+        4'd8: binary = binary + 9'd80;
+        4'd9: binary = binary + 9'd90;
+        default: binary = binary;
+    endcase
+
+    // Set sign bit
+    binary[8] = bcdIn[8];
+end
+
+endmodule

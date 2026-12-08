@@ -1,0 +1,45 @@
+module origen_217215(
+    input [3:0] ADDRESS,
+    output reg [7:0] OUT
+);
+
+    parameter MEM_0 = 8'b10110111;
+    parameter MEM_1 = 8'b00000001;
+    parameter MEM_2 = 8'b11100001;
+    parameter MEM_3 = 8'b00000001;
+    parameter MEM_4 = 8'b11100011;
+    parameter MEM_5 = 8'b10110110;
+    parameter MEM_6 = 8'b00000001;
+    parameter MEM_7 = 8'b11100110;
+    parameter MEM_8 = 8'b00000001;
+    parameter MEM_9 = 8'b11101000;
+    parameter MEM_A = 8'b10110000;
+    parameter MEM_B = 8'b10110100;
+    parameter MEM_C = 8'b00000001;
+    parameter MEM_D = 8'b11101010;
+    parameter MEM_E = 8'b10111000;
+    parameter MEM_F = 8'b11111111;
+
+    always @(*) begin
+        case (ADDRESS)
+            4'b0000: OUT = MEM_0;
+            4'b0001: OUT = MEM_1;
+            4'b0010: OUT = MEM_2;
+            4'b0011: OUT = MEM_3;
+            4'b0100: OUT = MEM_4;
+            4'b0101: OUT = MEM_5;
+            4'b0110: OUT = MEM_6;
+            4'b0111: OUT = MEM_7;
+            4'b1000: OUT = MEM_8;
+            4'b1001: OUT = MEM_9;
+            4'b1010: OUT = MEM_A;
+            4'b1011: OUT = MEM_B;
+            4'b1100: OUT = MEM_C;
+            4'b1101: OUT = MEM_D;
+            4'b1110: OUT = MEM_E;
+            4'b1111: OUT = MEM_F;
+            default: OUT = 8'b0;
+        endcase
+    end
+
+endmodule

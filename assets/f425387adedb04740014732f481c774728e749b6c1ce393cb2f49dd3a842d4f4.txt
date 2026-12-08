@@ -1,0 +1,32 @@
+{
+  "repository": "openhwgroup/cv32e40p",
+  "base_commit": "b957c6f682aff721bd71e7718c6baa127728ebb2",
+  "head_commit": "9f5beb527fe6ea001d9ac26d9cde4d2342efc4e7",
+  "task_id": "openhwgroup_cv32e40p_ri5cy_unsigned_compare_9f5beb527fe6",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "alu.sv"
+  ],
+  "additions": 2,
+  "deletions": 2,
+  "issue_info": {
+    "title": "Unsigned ALU comparisons use the wrong ordering for operands with different sign bits",
+    "body": "An unsigned comparison can treat an operand with bit 31 set as smaller than a low\npositive operand. Preserve the unsigned ordering and the signed comparison behavior,\nincluding the strict greater-than result when operands are equal."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/openhwgroup/cv32e40p/commit/9f5beb527fe6ea001d9ac26d9cde4d2342efc4e7"
+  },
+  "patches": [
+    {
+      "filename": "alu.sv",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "patch": "@@ -167,9 +167,9 @@ module riscv_alu\n   end\n \n   assign is_equal   = (operand_a_i == operand_b_i);\n-  assign is_greater = $signed({operand_a_i[31] & cmp_signed, operand_a_i[30:0]})\n+  assign is_greater = $signed({operand_a_i[31] & cmp_signed, operand_a_i[31:0]})\n                       >\n-                      $signed({operand_b_i[31] & cmp_signed, operand_b_i[30:0]});\n+                      $signed({operand_b_i[31] & cmp_signed, operand_b_i[31:0]});\n \n   // generate comparison result\n   always_comb"
+    }
+  ]
+}

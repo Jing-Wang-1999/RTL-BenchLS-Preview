@@ -1,0 +1,49 @@
+module origen_181473 (
+    input in_MEM_WB_RegWrite,
+    input in_EX_MEM_RegWrite,
+    input [4:0] in_MEM_WB_Rd_address_5,
+    input [4:0] in_EX_MEM_Rd_address_5,
+    input in_EX_MEM_memWrite,
+    input [4:0] in_ID_EX_Rt_address_5,
+    input [4:0] in_ID_EX_Rs_address_5,
+    input [4:0] in_EX_MEM_Rt_address_5,
+    output reg o_forward_lw,
+    output reg [1:0] o_forwardA_2,
+    output reg [1:0] o_forwardB_2
+);
+
+    wire w_exHazardRs, w_exHazardRt, w_memHazardRs, w_memHazardRt;
+
+    // Detect EX hazards
+    assign w_exHazardRs = (in_ID_EX_Rs_address_5 != 0) && (in_ID_EX_Rs_address_5 == in_EX_MEM_Rd_address_5) && in_EX_MEM_RegWrite;
+    assign w_exHazardRt = (in_ID_EX_Rt_address_5 != 0) && (in_ID_EX_Rt_address_5 == in_EX_MEM_Rd_address_5) && in_EX_MEM_RegWrite;
+
+    // Detect MEM hazards
+    assign w_memHazardRs = (in_ID_EX_Rs_address_5 != 0) && (in_ID_EX_Rs_address_5 == in_MEM_WB_Rd_address_5) && in_MEM_WB_RegWrite;
+    assign w_memHazardRt = (in_ID_EX_Rt_address_5 != 0) && (in_ID_EX_Rt_address_5 == in_MEM_WB_Rd_address_5) && in_MEM_WB_RegWrite;
+
+    // Generate forwarding control signals
+    always @(*) begin
+        o_forward_lw = in_EX_MEM_memWrite && (in_EX_MEM_Rt_address_5 == in_ID_EX_Rt_address_5);
+        
+        if (w_exHazardRs) begin
+            o_forwardA_2 = 2'b10;
+        end
+        else if (w_memHazardRs) begin
+            o_forwardA_2 = 2'b01;
+        end
+        else begin
+            o_forwardA_2 = 2'b00;
+        end
+
+        if (w_exHazardRt) begin
+            o_forwardB_2 = 2'b10;
+        end
+        else if (w_memHazardRt) begin
+            o_forwardB_2 = 2'b01;
+        end
+        else begin
+            o_forwardB_2 = 2'b00;
+        end
+    end
+endmodule

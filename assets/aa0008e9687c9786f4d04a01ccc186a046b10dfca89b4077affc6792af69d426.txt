@@ -1,0 +1,47 @@
+module origen_013384 (
+    input [31:0] a,
+    input [31:0] b,
+    output reg [31:0] max
+);
+
+    wire sign_a, sign_b;
+    wire [7:0] exp_a, exp_b;
+    wire [22:0] mant_a, mant_b;
+
+    assign sign_a = a[31];
+    assign sign_b = b[31];
+    assign exp_a = a[30:23];
+    assign exp_b = b[30:23];
+    assign mant_a = a[22:0];
+    assign mant_b = b[22:0];
+
+    always @(*) begin
+        if (sign_a == 0 && sign_b == 0) begin
+            // Both positive
+            if (exp_a > exp_b) max = a;
+            else if (exp_a < exp_b) max = b;
+            else begin
+                if (mant_a >= mant_b) max = a;
+                else max = b;
+            end
+        end
+        else if (sign_a == 1 && sign_b == 1) begin
+            // Both negative
+            if (exp_a < exp_b) max = a;
+            else if (exp_a > exp_b) max = b;
+            else begin
+                if (mant_a <= mant_b) max = a;
+                else max = b;
+            end
+        end
+        else if (sign_a == 0 && sign_b == 1) begin
+            // a is positive, b is negative
+            max = a;
+        end
+        else begin
+            // a is negative, b is positive
+            max = b;
+        end
+    end
+
+endmodule

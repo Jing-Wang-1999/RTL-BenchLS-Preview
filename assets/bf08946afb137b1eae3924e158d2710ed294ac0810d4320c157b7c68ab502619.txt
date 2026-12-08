@@ -1,0 +1,52 @@
+module origen_020463 (
+    input wire enable_forward,
+    input wire [4:0] src1,
+    input wire [4:0] src2,
+    input wire [4:0] idexe_dest,
+    input wire [4:0] exemem_dest,
+    input wire [4:0] wb_dest,
+    input wire mem_wb_en,
+    input wire wb_wb_en,
+    input wire two_regs,
+    output reg [1:0] src2_val_selector,
+    output reg [1:0] val1_selector,
+    output reg [1:0] val2_selector
+);
+
+    always @(*) begin
+        if (enable_forward) begin
+            // val1_selector logic
+            if (src1 == exemem_dest && mem_wb_en)
+                val1_selector = 2'b01;
+            else if (src1 == wb_dest && wb_wb_en)
+                val1_selector = 2'b10;
+            else
+                val1_selector = 2'b00;
+
+            // val2_selector logic
+            if (two_regs) begin
+                if (src2 == exemem_dest && mem_wb_en)
+                    val2_selector = 2'b01;
+                else if (src2 == wb_dest && wb_wb_en)
+                    val2_selector = 2'b10;
+                else
+                    val2_selector = 2'b00;
+            end else begin
+                val2_selector = 2'b00;
+            end
+
+            // src2_val_selector logic
+            if (idexe_dest == exemem_dest && mem_wb_en)
+                src2_val_selector = 2'b01;
+            else if (idexe_dest == wb_dest && wb_wb_en)
+                src2_val_selector = 2'b10;
+            else
+                src2_val_selector = 2'b00;
+        end else begin
+            val1_selector = 2'b00;
+            val2_selector = 2'b00;
+            src2_val_selector = 2'b00;
+        end
+    end
+
+endmodule

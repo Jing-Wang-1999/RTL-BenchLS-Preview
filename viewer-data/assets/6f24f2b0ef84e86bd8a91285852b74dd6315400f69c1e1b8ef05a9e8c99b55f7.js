@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/6f24f2b0ef84e86bd8a91285852b74dd6315400f69c1e1b8ef05a9e8c99b55f7.txt","{\n  \"top_module\": \"led_sreg_driver\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

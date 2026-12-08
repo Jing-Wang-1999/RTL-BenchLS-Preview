@@ -1,0 +1,5 @@
+# Wide FPGA performance counters retain their value when reset asserts between clocks
+
+Counter widths beyond the FPGA DSP width use ordinary flip-flops. Those
+counters should reset as soon as reset asserts. Preserve synchronous reset
+for the narrower DSP configuration and keep the existing counter interface.

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/03e996e32863cbedff68cead2f133007096b55defee85548f3a9bb8d9f593c56.txt","{\n  \"repository\": \"lowRISC/opentitan\",\n  \"revision\": \"7d962c8f6a9dc8703970b4432767232d0fa77cf9\",\n  \"required_files\": [\n    \"hw/ip/clkmgr/rtl/clkmgr_trans.sv\"\n  ]\n}\n");

@@ -1,0 +1,8 @@
+# Remove reg-reg loads
+
+reg-reg load (i.e., offset taken from a register and not from an immediate) should not be part of the Ibex ISA.
+
+The code at line 261 here:
+https://github.com/lowRISC/ibex/blob/master/rtl/ibex_decoder.sv
+
+is a piece of code coming from RISCY and it should be removed.

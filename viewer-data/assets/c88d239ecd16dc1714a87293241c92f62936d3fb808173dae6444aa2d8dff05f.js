@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c88d239ecd16dc1714a87293241c92f62936d3fb808173dae6444aa2d8dff05f.txt","{\n  \"top_module\": \"single_port_ram\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

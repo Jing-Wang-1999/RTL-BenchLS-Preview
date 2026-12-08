@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e2039da936020af7c08c1d45336e9e4267ebfff1c349e1a5884dc0919fe21ae2.txt","{\n  \"mode\": \"hard\",\n  \"required_files\": [\n    \"rtl/axi_fifo.v\",\n    \"rtl/axi_fifo_wr.v\",\n    \"rtl/axi_fifo_rd.v\"\n  ],\n  \"protocol\": \"round_trip\",\n  \"max_target_paths\": 1,\n  \"localization_read_only\": true\n}\n");

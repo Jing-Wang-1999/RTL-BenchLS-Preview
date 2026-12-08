@@ -1,0 +1,47 @@
+module origen_092170(
+    input ZeroSum,
+    input [8:0] NormE,
+    input [22:0] NormM,
+    input R,
+    input S,
+    input G,
+    input Sa,
+    input Sb,
+    input Ctrl,
+    input MaxAB,
+    output [31:0] Z,
+    output EOF
+);
+
+    wire [23:0] RoundM;
+    wire [8:0] RoundE;
+    wire FSgn;
+    wire RoundUp;
+    wire [24:0] RoundUpM;
+    wire [7:0] ExpAdd;
+
+    // Rounding logic
+    assign RoundUp = (G & ((R | S) | NormM[0]));
+    assign RoundUpM = (NormM + 1'b1);
+
+    // Mantissa rounding
+    assign RoundM = (RoundUp ? RoundUpM[23:0] : NormM);
+
+    // Exponent adjustment
+    assign ExpAdd = (RoundUp & RoundUpM[24]);
+    assign RoundE = (ZeroSum ? 9'd0 : (NormE + ExpAdd));
+
+    // Sign determination
+    assign FSgn = (ZeroSum & (Sa ^ Sb)) |
+                  (~ZeroSum & ((~Ctrl & Sa & ~Sb & ~MaxAB) |
+                               (~Ctrl & ~Sa & Sb & MaxAB) |
+                               (Ctrl & ~Sa & Sb & ~MaxAB) |
+                               (Ctrl & Sa & ~Sb & MaxAB)));
+
+    // Result composition
+    assign Z = {FSgn, RoundE[7:0], RoundM};
+
+    // Overflow detection
+    assign EOF = RoundE[8];
+
+endmodule

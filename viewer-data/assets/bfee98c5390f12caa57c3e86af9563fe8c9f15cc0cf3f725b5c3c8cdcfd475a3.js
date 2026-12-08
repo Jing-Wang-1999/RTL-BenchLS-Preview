@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/bfee98c5390f12caa57c3e86af9563fe8c9f15cc0cf3f725b5c3c8cdcfd475a3.txt","{\n  \"top_module\": \"dffsr_cell\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

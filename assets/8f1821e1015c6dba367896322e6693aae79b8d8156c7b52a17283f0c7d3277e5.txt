@@ -1,0 +1,52 @@
+module origen_213162(
+    input reset,
+    input [5:0] opCode,
+    output reg [3:0] EX,
+    output reg [2:0] MEM,
+    output reg [1:0] WB,
+    output reg if_flush
+);
+
+    always @(*) begin
+        if (reset) begin
+            EX = 4'b0000;
+            MEM = 3'b000;
+            WB = 2'b00;
+            if_flush = 1'b0;
+        end else begin
+            case (opCode)
+                6'b000000: begin // R-type
+                    EX = {1'b1, 1'b0, 2'b10};
+                    MEM = 3'b000;
+                    WB = {1'b1, 1'b0};
+                    if_flush = 1'b0;
+                end
+                6'b100011: begin // Load
+                    EX = {1'b0, 1'b1, 2'b00};
+                    MEM = {1'b0, 1'b1, 1'b0};
+                    WB = {1'b1, 1'b1};
+                    if_flush = 1'b0;
+                end
+                6'b101011: begin // Store
+                    EX = {1'b0, 1'b1, 2'b00};
+                    MEM = {1'b0, 1'b0, 1'b1};
+                    WB = 2'b00;
+                    if_flush = 1'b0;
+                end
+                6'b000100: begin // Branch
+                    EX = {1'b0, 1'b0, 2'b01};
+                    MEM = {1'b1, 1'b0, 1'b0};
+                    WB = 2'b00;
+                    if_flush = 1'b1;
+                end
+                default: begin
+                    EX = 4'b0000;
+                    MEM = 3'b000;
+                    WB = 2'b00;
+                    if_flush = 1'b0;
+                end
+            endcase
+        end
+    end
+
+endmodule

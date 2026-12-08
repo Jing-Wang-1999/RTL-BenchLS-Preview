@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1482c087bac199a653ec7309509b8ae9af86bfd8d4426dcc9c7a8a3639483bb0.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n#define UJSON_SERDE_IMPL 1\n#include \"sw/device/lib/testing/json/ottf.h\"\n");

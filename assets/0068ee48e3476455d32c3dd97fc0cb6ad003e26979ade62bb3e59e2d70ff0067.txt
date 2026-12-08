@@ -1,0 +1,42 @@
+module origen_105200 (
+    input wire system_reset,
+    input wire interupt_a,
+    input wire interupt_b,
+    input wire interupt_c,
+    input wire interupt_d,
+    input wire interupt_e,
+    input wire interupt_f,
+    input wire interupt_g,
+    input wire interupt_h,
+    input wire [31:0] cpu_interupt_ack,
+    output reg [31:0] cpu_interupt_out,
+    output wire interupt_a_ack,
+    output wire interupt_b_ack,
+    output wire interupt_c_ack,
+    output wire interupt_d_ack,
+    output wire interupt_e_ack,
+    output wire interupt_f_ack,
+    output wire interupt_g_ack,
+    output wire interupt_h_ack
+);
+
+    always @(*) begin
+        if (system_reset) begin
+            cpu_interupt_out = 32'b0;
+        end else begin
+            cpu_interupt_out = {interupt_h, interupt_g, interupt_f, interupt_e,
+                                interupt_d, interupt_c, interupt_b, interupt_a,
+                                24'b0};
+        end
+    end
+
+    assign interupt_a_ack = cpu_interupt_ack[24];
+    assign interupt_b_ack = cpu_interupt_ack[25];
+    assign interupt_c_ack = cpu_interupt_ack[26];
+    assign interupt_d_ack = cpu_interupt_ack[27];
+    assign interupt_e_ack = cpu_interupt_ack[28];
+    assign interupt_f_ack = cpu_interupt_ack[29];
+    assign interupt_g_ack = cpu_interupt_ack[30];
+    assign interupt_h_ack = cpu_interupt_ack[31];
+
+endmodule

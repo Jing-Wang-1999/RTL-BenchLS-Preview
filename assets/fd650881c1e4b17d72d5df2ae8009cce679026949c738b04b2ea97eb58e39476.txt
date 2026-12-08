@@ -1,0 +1,129 @@
+module origen_078526(
+    input [6:0] opcode,
+    output reg op1sel,
+    output reg [1:0] op2sel,
+    output reg memwr,
+    output reg regwr,
+    output reg ra2sel,
+    output reg wasel,
+    output reg [1:0] wbsel,
+    output reg isbr,
+    output reg willjmp
+);
+
+    always @* begin
+        case(opcode)
+            7'b0110011: begin // R-type
+                op1sel = 1'b0;
+                op2sel = 2'b00;
+                memwr = 1'b0;
+                regwr = 1'b1;
+                ra2sel = 1'b0;
+                wasel = 1'b0;
+                wbsel = 2'b00;
+                isbr = 1'b0;
+                willjmp = 1'b0;
+            end
+            7'b0010011: begin // I-type
+                op1sel = 1'b0;
+                op2sel = 2'b01;
+                memwr = 1'b0;
+                regwr = 1'b1;
+                ra2sel = 1'b1;
+                wasel = 1'b0;
+                wbsel = 2'b00;
+                isbr = 1'b0;
+                willjmp = 1'b0;
+            end
+            7'b1100011: begin // B-type
+                op1sel = 1'b0;
+                op2sel = 2'b00;
+                memwr = 1'b0;
+                regwr = 1'b0;
+                ra2sel = 1'b0;
+                wasel = 1'b0;
+                wbsel = 2'b00;
+                isbr = 1'b1;
+                willjmp = 1'b0;
+            end
+            7'b0000011: begin // Load
+                op1sel = 1'b0;
+                op2sel = 2'b01;
+                memwr = 1'b0;
+                regwr = 1'b1;
+                ra2sel = 1'b1;
+                wasel = 1'b0;
+                wbsel = 2'b01;
+                isbr = 1'b0;
+                willjmp = 1'b0;
+            end
+            7'b0100011: begin // Store
+                op1sel = 1'b0;
+                op2sel = 2'b01;
+                memwr = 1'b1;
+                regwr = 1'b0;
+                ra2sel = 1'b0;
+                wasel = 1'b0;
+                wbsel = 2'b00;
+                isbr = 1'b0;
+                willjmp = 1'b0;
+            end
+            7'b1100111: begin // JALR
+                op1sel = 1'b0;
+                op2sel = 2'b01;
+                memwr = 1'b0;
+                regwr = 1'b1;
+                ra2sel = 1'b1;
+                wasel = 1'b1;
+                wbsel = 2'b10;
+                isbr = 1'b0;
+                willjmp = 1'b1;
+            end
+            7'b1101111: begin // JAL
+                op1sel = 1'b1;
+                op2sel = 2'b10;
+                memwr = 1'b0;
+                regwr = 1'b1;
+                ra2sel = 1'b1;
+                wasel = 1'b1;
+                wbsel = 2'b10;
+                isbr = 1'b0;
+                willjmp = 1'b1;
+            end
+            7'b0110111: begin // LUI
+                op1sel = 1'b0;
+                op2sel = 2'b10;
+                memwr = 1'b0;
+                regwr = 1'b1;
+                ra2sel = 1'b1;
+                wasel = 1'b0;
+                wbsel = 2'b00;
+                isbr = 1'b0;
+                willjmp = 1'b0;
+            end
+            7'b0010111: begin // AUIPC
+                op1sel = 1'b1;
+                op2sel = 2'b10;
+                memwr = 1'b0;
+                regwr = 1'b1;
+                ra2sel = 1'b1;
+                wasel = 1'b0;
+                wbsel = 2'b00;
+                isbr = 1'b0;
+                willjmp = 1'b0;
+            end
+            default: begin // Undefined opcode
+                op1sel = 1'b0;
+                op2sel = 2'b00;
+                memwr = 1'b0;
+                regwr = 1'b0;
+                ra2sel = 1'b0;
+                wasel = 1'b0;
+                wbsel = 2'b00;
+                isbr = 1'b0;
+                willjmp = 1'b0;
+            end
+        endcase
+    end
+
+endmodule

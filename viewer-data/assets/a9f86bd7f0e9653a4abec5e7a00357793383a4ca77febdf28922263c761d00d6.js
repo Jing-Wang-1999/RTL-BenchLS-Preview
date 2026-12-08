@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/a9f86bd7f0e9653a4abec5e7a00357793383a4ca77febdf28922263c761d00d6.txt","module mux2_1(\n    input [31:0] in0,\n    input [31:0] in1,\n    input sel,\n    output [31:0] out\n);\n    assign out = sel ? in1 : in0;\nendmodule");

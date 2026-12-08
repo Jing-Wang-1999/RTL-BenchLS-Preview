@@ -1,0 +1,49 @@
+module origen_047216(
+    input [5:0] func,
+    input [5:0] OP,
+    input [4:0] Branch,
+    output reg beq, bgez, bgtz, blez, bltz, bne,
+    output reg j, jal, jr,
+    output reg addu, subu,
+    output reg ori, lw, sw, lui,
+    output reg slti, sltiu,
+    output reg ALUSrc, memRE, memWE, regWE,
+    output reg [1:0] ALUOp, EXTOp, regDst, regStr
+);
+
+    always @(*) begin
+        // Default values
+        {beq, bgez, bgtz, blez, bltz, bne, j, jal, jr, addu, subu, ori, lw, sw, lui, slti, sltiu} = 17'b0;
+        {ALUSrc, memRE, memWE, regWE} = 4'b0;
+        {ALUOp, EXTOp, regDst, regStr} = 8'b0;
+
+        case(OP)
+            6'b000000: begin // R-format
+                case(func)
+                    6'b100001: begin addu = 1'b1; regWE = 1'b1; regDst = 2'b01; ALUOp = 2'b10; end // addu
+                    6'b100011: begin subu = 1'b1; regWE = 1'b1; regDst = 2'b01; ALUOp = 2'b10; end // subu
+                    6'b001000: begin jr = 1'b1; end // jr
+                endcase
+            end
+            6'b001101: begin ori = 1'b1; ALUSrc = 1'b1; regWE = 1'b1; ALUOp = 2'b11; end // ori
+            6'b100011: begin lw = 1'b1; ALUSrc = 1'b1; memRE = 1'b1; regWE = 1'b1; EXTOp = 2'b01; end // lw
+            6'b101011: begin sw = 1'b1; ALUSrc = 1'b1; memWE = 1'b1; EXTOp = 2'b01; end // sw
+            6'b001111: begin lui = 1'b1; regWE = 1'b1; ALUOp = 2'b00; end // lui
+            6'b000100: begin beq = 1'b1; end // beq
+            6'b000101: begin bne = 1'b1; end // bne
+            6'b000010: begin j = 1'b1; end // j
+            6'b000011: begin jal = 1'b1; regWE = 1'b1; regStr = 2'b10; end // jal
+            6'b001010: begin slti = 1'b1; ALUSrc = 1'b1; regWE = 1'b1; EXTOp = 2'b01; ALUOp = 2'b01; end // slti
+            6'b001011: begin sltiu = 1'b1; ALUSrc = 1'b1; regWE = 1'b1; EXTOp = 2'b00; ALUOp = 2'b01; end // sltiu
+            6'b000001: begin // Branch variations
+                case(Branch)
+                    5'b00001: bgez = 1'b1;
+                    5'b00000: bltz = 1'b1;
+                endcase
+            end
+            6'b000111: begin bgtz = 1'b1; end // bgtz
+            6'b000110: begin blez = 1'b1; end // blez
+        endcase
+    end
+
+endmodule

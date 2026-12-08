@@ -1,0 +1,44 @@
+module origen_114317 (
+    input [4:0] iDat,
+    output oNegative,
+    output [3:0] oBoothSel,
+    output [3:0] oShiftSel
+);
+
+    wire b10Eq00, b10Eq11, b10Xor;
+    wire [3:0] b32Oh;
+    wire [8:1] factorVld;
+
+    // Bit pattern detection
+    assign b10Eq00 = (iDat[1:0] == 2'b00);
+    assign b10Eq11 = (iDat[1:0] == 2'b11);
+    assign b10Xor = iDat[1] ^ iDat[0];
+
+    // One-hot encoding
+    assign b32Oh[0] = ~iDat[3] & ~iDat[2];
+    assign b32Oh[1] = ~iDat[3] &  iDat[2];
+    assign b32Oh[2] =  iDat[3] & ~iDat[2];
+    assign b32Oh[3] =  iDat[3] &  iDat[2];
+
+    // Factor validation
+    assign factorVld[1] = ~iDat[4] & b32Oh[0] & b10Eq00;
+    assign factorVld[2] = ~iDat[4] & b32Oh[0] & b10Xor;
+    assign factorVld[3] = ~iDat[4] & b32Oh[0] & b10Eq11;
+    assign factorVld[4] = ~iDat[4] & b32Oh[1];
+    assign factorVld[5] = ~iDat[4] & b32Oh[2];
+    assign factorVld[6] = ~iDat[4] & b32Oh[3];
+    assign factorVld[7] =  iDat[4] & (b32Oh[0] | b32Oh[1]);
+    assign factorVld[8] =  iDat[4] & (b32Oh[2] | b32Oh[3]);
+
+    // Output generation
+    assign oNegative = iDat[4] | (b32Oh[3] & b10Eq11);
+    assign oBoothSel[0] = factorVld[2] | factorVld[4] | factorVld[6] | factorVld[8];
+    assign oBoothSel[1] = factorVld[3] | factorVld[4] | factorVld[5] | factorVld[6];
+    assign oBoothSel[2] = factorVld[5] | factorVld[6] | factorVld[7] | factorVld[8];
+    assign oBoothSel[3] = factorVld[7] | factorVld[8];
+    assign oShiftSel[0] = factorVld[2] | factorVld[3] | factorVld[4] | factorVld[7];
+    assign oShiftSel[1] = factorVld[4] | factorVld[5] | factorVld[7] | factorVld[8];
+    assign oShiftSel[2] = factorVld[5] | factorVld[6] | factorVld[8];
+    assign oShiftSel[3] = factorVld[6] | factorVld[8];
+
+endmodule

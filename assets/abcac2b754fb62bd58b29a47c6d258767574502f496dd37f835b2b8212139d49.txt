@@ -1,0 +1,32 @@
+{
+  "repository": "openhwgroup/cv32e40p",
+  "base_commit": "5bf76abb6625ab9c5708c0de90c842b42de39ff8",
+  "head_commit": "ccdf02ecf84cb3d648254b8c4835de4a199741af",
+  "task_id": "openhwgroup_cv32e40p_vector_insert_ccdf02ecf84c",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "alu.sv"
+  ],
+  "additions": 46,
+  "deletions": 26,
+  "issue_info": {
+    "title": "Vector insert uses the wrong byte and destination lanes",
+    "body": "A byte or halfword insert must copy the low byte or halfword of the source\noperand into the selected lane of the previous destination. All other lanes\nmust keep the previous destination data. Check both lane widths."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/openhwgroup/cv32e40p/commit/ccdf02ecf84cb3d648254b8c4835de4a199741af"
+  },
+  "patches": [
+    {
+      "filename": "alu.sv",
+      "additions": 46,
+      "deletions": 26,
+      "changes": 72,
+      "patch": "@@ -435,27 +435,7 @@ module riscv_alu\n   assign do_min   = (operator_i == `ALU_MIN)  || (operator_i == `ALU_MINU) ||\n                     (operator_i == `ALU_CLIP) || (operator_i == `ALU_CLIPU);\n \n-  // the mux now handles: min, max, abs, ins\n-  always_comb\n-  begin\n-    sel_minmax[3:0] = is_greater ^ {4{do_min}};\n-\n-    if(operator_i == `ALU_INS)\n-    begin\n-      if(vector_mode_i == `VEC_MODE16)\n-      begin\n-        sel_minmax[1:0] = {2{imm_vec_ext_i[0]}};\n-        sel_minmax[3:2] = ~{2{imm_vec_ext_i[0]}};\n-      end\n-      else // `VEC_MODE8\n-      begin\n-        sel_minmax[0] = (imm_vec_ext_i != 2'b00);\n-        sel_minmax[1] = (imm_vec_ext_i != 2'b01);\n-        sel_minmax[2] = (imm_vec_ext_i != 2'b10);\n-        sel_minmax[3] = (imm_vec_ext_i != 2'b11);\n-      end\n-    end\n-  end\n+  assign sel_minmax[3:0]      = is_greater ^ {4{do_min}};\n \n   assign result_minmax[31:24] = (sel_minmax[3] == 1'b1) ? operand_a_i[31:24] : minmax_b[31:24];\n   assign result_minmax[23:16] = (sel_minmax[2] == 1'b1) ? operand_a_i[23:16] : minmax_b[23:16];\n@@ -485,6 +465,7 @@ module riscv_alu\n   logic [ 3: 0][1:0] shuffle_byte_sel; // select byte in register: 31:24, 23:16, 15:8, 7:0\n   logic [ 3: 0]      shuffle_reg_sel;  // select register: rD/rS2 or rS1\n   logic [ 1: 0]      shuffle_reg1_sel; // select register rD or rS2 for next stage\n+  logic [ 1: 0]      shuffle_reg0_sel;\n   logic [ 3: 0]      shuffle_through;\n \n   logic [31: 0]      shuffle_r1, shuffle_r0;\n@@ -497,6 +478,7 @@ module riscv_alu\n   begin\n     shuffle_reg_sel  = '0;\n     shuffle_reg1_sel = 2'b01;\n+    shuffle_reg0_sel = 2'b10;\n     shuffle_through  = '1;\n \n     unique case(operator_i)\n@@ -546,7 +528,37 @@ module riscv_alu\n             shuffle_reg_sel[1] = operand_b_i[ 1];\n             shuffle_reg_sel[0] = operand_b_i[ 1];\n           end\n+          default:;\n+        endcase\n+      end\n \n+      `ALU_INS: begin\n+        unique case (vector_mode_i)\n+          `VEC_MODE8: begin\n+            shuffle_reg0_sel = 2'b00;\n+            unique case (imm_vec_ext_i)\n+              2'b00: begin\n+                shuffle_reg_sel[3:0] = 4'b1110;\n+              end\n+              2'b01: begin\n+                shuffle_reg_sel[3:0] = 4'b1101;\n+              end\n+              2'b10: begin\n+                shuffle_reg_sel[3:0] = 4'b1011;\n+              end\n+              2'b11: begin\n+                shuffle_reg_sel[3:0] = 4'b0111;\n+              end\n+              default:;\n+            endcase\n+          end\n+          `VEC_MODE16: begin\n+            shuffle_reg0_sel = 2'b01;\n+            shuffle_reg_sel[3] = ~imm_vec_ext_i[ 0];\n+            shuffle_reg_sel[2] = ~imm_vec_ext_i[ 0];\n+            shuffle_reg_sel[1] =  imm_vec_ext_i[ 0];\n+            shuffle_reg_sel[0] =  imm_vec_ext_i[ 0];\n+          end\n           default:;\n         endcase\n       end\n@@ -619,16 +631,24 @@ module riscv_alu\n             shuffle_byte_sel[1] = {operand_b_i[ 0], 1'b1};\n             shuffle_byte_sel[0] = {operand_b_i[ 0], 1'b0};\n           end\n-\n           default:;\n         endcase\n       end\n \n+      `ALU_INS: begin\n+        shuffle_byte_sel[3] = 2'b11;\n+        shuffle_byte_sel[2] = 2'b10;\n+        shuffle_byte_sel[1] = 2'b01;\n+        shuffle_byte_sel[0] = 2'b00;\n+      end\n+\n       default:;\n     endcase\n   end\n \n-  assign shuffle_r0_in = operand_a_i;\n+  assign shuffle_r0_in = shuffle_reg0_sel[1] ?\n+                          operand_a_i :\n+                          (shuffle_reg0_sel[0] ? {2{operand_a_i[15:0]}} : {4{operand_a_i[7:0]}});\n \n   assign shuffle_r1_in = shuffle_reg1_sel[1] ?\n                                  {{8{operand_a_i[31]}}, {8{operand_a_i[23]}}, {8{operand_a_i[15]}}, {8{operand_a_i[7]}}} :\n@@ -871,13 +891,13 @@ module riscv_alu\n       // pack and shuffle operations\n       `ALU_SHUF,  `ALU_SHUF2,\n       `ALU_PCKLO, `ALU_PCKHI,\n-      `ALU_EXT,   `ALU_EXTS: result_o = pack_result;\n+      `ALU_EXT,   `ALU_EXTS,\n+      `ALU_INS: result_o = pack_result;\n \n       // Min/Max/Abs/Ins\n       `ALU_MIN, `ALU_MINU,\n       `ALU_MAX, `ALU_MAXU,\n-      `ALU_ABS,\n-      `ALU_INS: result_o = result_minmax;\n+      `ALU_ABS: result_o = result_minmax;\n \n       `ALU_CLIP, `ALU_CLIPU: result_o = clip_result;\n "
+    }
+  ]
+}

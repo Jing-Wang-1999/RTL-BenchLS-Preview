@@ -1,0 +1,24 @@
+module rtlpp_00964 (
+    X  ,
+    A  ,
+    B  ,
+    C_N,
+    VPWR,
+    VGND,
+    VPB ,
+    VNB 
+);
+
+    output X  ;
+    input  A  ;
+    input  B  ;
+    input  C_N;
+    input  VPWR;
+    input  VGND;
+    input  VPB ;
+    input  VNB ;
+
+    // Internal logic for OR3B gate: X = A | B | ~C_N
+    assign X = A | B | ~C_N;
+
+endmodule

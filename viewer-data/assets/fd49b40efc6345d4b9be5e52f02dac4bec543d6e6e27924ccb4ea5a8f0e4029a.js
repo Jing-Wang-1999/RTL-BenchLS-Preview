@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/fd49b40efc6345d4b9be5e52f02dac4bec543d6e6e27924ccb4ea5a8f0e4029a.txt","#!/bin/bash\n\nSOURCE=\"soft_pcs_pattern_align_tb.v\"\nSOURCE+=\" ../jesd204_soft_pcs_rx/jesd204_pattern_align.v\"\n\ncd `dirname $0`\nsource run_tb.sh\n");

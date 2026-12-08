@@ -1,0 +1,47 @@
+module origen_153669(
+    input stop,
+    input head,
+    output reg [7:0] Co00,
+    output reg [7:0] Co01,
+    output reg [7:0] Co02,
+    output reg [7:0] Co03,
+    output reg [7:0] Co04,
+    output reg [7:0] Co05,
+    output reg [7:0] Co06,
+    output reg [7:0] Co07
+);
+
+always @(*) begin
+    if (stop) begin
+        Co00 = 8'b0000_0000;
+        Co01 = 8'b0001_1000;
+        Co02 = 8'b0001_1000;
+        Co03 = 8'b0001_1000;
+        Co04 = 8'b0001_1000;
+        Co05 = 8'b0001_1000;
+        Co06 = 8'b0001_1000;
+        Co07 = 8'b0000_0000;
+    end else begin
+        if (head) begin
+            Co01 = 8'b0000_1100;
+            Co02 = 8'b0000_0110;
+            Co03 = 8'b0111_1111;
+            Co04 = 8'b0111_1111;
+            Co05 = 8'b0000_0110;
+            Co06 = 8'b0000_1100;
+            Co00 = 8'b0000_0000;
+            Co07 = 8'b0000_0000;
+        end else begin
+            Co01 = 8'b0011_0000;
+            Co02 = 8'b0110_0000;
+            Co03 = 8'b1111_1110;
+            Co04 = 8'b1111_1110;
+            Co05 = 8'b0110_0000;
+            Co06 = 8'b0011_0000;
+            Co00 = 8'b0000_0000;
+            Co07 = 8'b0000_0000;
+        end
+    end
+end
+
+endmodule

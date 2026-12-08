@@ -1,0 +1,45 @@
+module origen_202685(
+    input [3:0] a,
+    input [3:0] b,
+    input cin,
+    output [3:0] sum,
+    output carryout,
+    output [3:0] p,
+    output [3:0] g,
+    output [3:0] k
+);
+
+    wire [3:0] cg, cp, ccg, c;
+
+    assign p = a ^ b;
+    assign g = a & b;
+    assign k = ~a & ~b;
+
+    assign cg[0] = g[0];
+    assign cp[0] = p[0];
+    assign ccg[0] = cg[0];
+    assign c[0] = cin;
+
+    assign cg[1] = g[1] | (p[1] & cg[0]);
+    assign cp[1] = p[1] & cp[0];
+    assign ccg[1] = cg[1] | (cp[1] & ccg[0]);
+    assign c[1] = ccg[1];
+
+    assign cg[2] = g[2] | (p[2] & cg[1]);
+    assign cp[2] = p[2] & cp[1];
+    assign ccg[2] = cg[2] | (cp[2] & ccg[1]);
+    assign c[2] = ccg[2];
+
+    assign cg[3] = g[3] | (p[3] & cg[2]);
+    assign cp[3] = p[3] & cp[2];
+    assign ccg[3] = cg[3] | (cp[3] & ccg[2]);
+    assign c[3] = ccg[3];
+
+    assign sum[0] = p[0] ^ c[0];
+    assign sum[1] = p[1] ^ c[1];
+    assign sum[2] = p[2] ^ c[2];
+    assign sum[3] = p[3] ^ c[3];
+
+    assign carryout = c[3];
+
+endmodule

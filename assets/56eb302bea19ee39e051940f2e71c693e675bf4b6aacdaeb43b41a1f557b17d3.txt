@@ -1,0 +1,42 @@
+module origen_210334(
+    input  [5:0] in,
+    output       regdest,
+    output       alusrc,
+    output       memtoreg,
+    output       regwrite,
+    output       memread,
+    output       memwrite,
+    output       branch,
+    output       aluop1,
+    output       aluop2,
+    output [2:0] brjmpcont,
+    output       jump,
+    output       bn
+);
+
+    wire rformat, lw, sw, beq, bmz, jrsal, jump_op;
+
+    assign rformat = (in == 6'b000000);
+    assign lw      = (in == 6'b100011);
+    assign sw      = (in == 6'b101011);
+    assign beq     = (in == 6'b000100);
+    assign bmz     = (in == 6'b000001);
+    assign jrsal   = (in == 6'b001001);
+    assign jump_op = (in == 6'b000010);
+
+    assign regdest = rformat;
+    assign alusrc  = lw | sw;
+    assign memtoreg = lw;
+    assign regwrite = rformat | lw;
+    assign memread  = lw;
+    assign memwrite = sw;
+    assign branch   = beq | bmz;
+    assign aluop1   = rformat;
+    assign aluop2   = rformat;
+    assign jump     = jump_op;
+    assign bn       = bmz;
+
+    assign brjmpcont = (bmz & ~jrsal) ? 3'b001 : // Branch on negative
+                       (jrsal & ~bmz) ? 3'b100 : // Jump and link
+                       3'b000; // No branch or jump
+endmodule

@@ -1,0 +1,5 @@
+# Unsigned ALU comparisons use the wrong ordering for operands with different sign bits
+
+An unsigned comparison can treat an operand with bit 31 set as smaller than a low
+positive operand. Preserve the unsigned ordering and the signed comparison behavior,
+including the strict greater-than result when operands are equal.

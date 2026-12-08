@@ -1,0 +1,40 @@
+module origen_179085(
+    input wire [31:0] funct_i,
+    input wire [1:0] ALUOp_i,
+    output reg [2:0] ALUCtrl_o
+);
+
+wire [6:0] funct7;
+wire [2:0] funct3;
+
+assign funct7 = funct_i[31:25];
+assign funct3 = funct_i[14:12];
+
+always @(*) begin
+    case (ALUOp_i)
+        2'b10: begin
+            if (funct7 == 7'b0000000) begin
+                case (funct3)
+                    3'b110: ALUCtrl_o = 3'b001; // Subtract
+                    3'b111: ALUCtrl_o = 3'b000; // OR
+                    3'b000: ALUCtrl_o = 3'b010; // Add
+                    default: ALUCtrl_o = 3'b010; // Add (default)
+                endcase
+            end
+            else if (funct7 == 7'b0100000) begin
+                ALUCtrl_o = 3'b110; // Subtract
+            end
+            else if (funct7 == 7'b0000001) begin
+                ALUCtrl_o = 3'b011; // Multiply
+            end
+            else begin
+                ALUCtrl_o = 3'b010; // Add (default)
+            end
+        end
+        2'b00: ALUCtrl_o = 3'b010; // Add
+        2'b01: ALUCtrl_o = 3'b110; // Subtract
+        default: ALUCtrl_o = 3'b010; // Add (default)
+    endcase
+end
+
+endmodule

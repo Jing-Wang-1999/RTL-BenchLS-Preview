@@ -1,0 +1,7 @@
+# [usbdev] Change of interrupt types to status
+
+### Description
+
+Split out from #15378:
+
+pkt_received, pkt_sent, av_empty, and rx_full all come with explanations that the underlying condition needs to be addressed, before the interrupt can be cleared, and that it will otherwise re-assert. I would be more natural to make these status-type, as that is basically how they already work.

@@ -1,0 +1,40 @@
+module origen_047322 (
+    input [7:0] alu_in_a,
+    input [7:0] alu_in_b,
+    input [2:0] opcode,
+    output reg [7:0] alu_out,
+    output reg carry,
+    output reg out_zero
+);
+
+    wire [8:0] sum;
+    assign sum = alu_in_a + alu_in_b;
+
+    always @(*) begin
+        out_zero = (alu_in_a == alu_in_b);
+
+        case (opcode)
+            3'b000: begin
+                alu_out = sum[7:0];
+                carry = sum[8];
+            end
+            3'b001: begin
+                alu_out = alu_in_a - alu_in_b;
+                carry = 1'b0;
+            end
+            3'b100: begin
+                alu_out = alu_in_a & alu_in_b;
+                carry = 1'b0;
+            end
+            3'b101: begin
+                alu_out = alu_in_a ^ alu_in_b;
+                carry = 1'b0;
+            end
+            default: begin
+                alu_out = 8'b0;
+                carry = 1'b0;
+            end
+        endcase
+    end
+
+endmodule

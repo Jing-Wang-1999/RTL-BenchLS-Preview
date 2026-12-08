@@ -1,0 +1,12 @@
+# Highest set bit and mask
+
+Implement the combinational module `mfp_hbit16` in `solution.v`.
+
+The 16-bit input value precedes the 16-bit output mask and
+four-bit output index. For a binary value, mask retains only the highest
+set bit, and index gives its position. Return both outputs as zero for
+zero input. To define four-state behavior, consider positions 15 down
+to 0. At position k test the high slice value[15:k] for logical equality
+with one. A true condition selects that position, a false condition
+continues to the next lower position, and an unknown condition merges
+the results bit by bit as in the Verilog conditional operator.

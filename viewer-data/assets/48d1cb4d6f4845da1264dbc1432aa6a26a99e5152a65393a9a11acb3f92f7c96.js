@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/48d1cb4d6f4845da1264dbc1432aa6a26a99e5152a65393a9a11acb3f92f7c96.txt","{\n  \"repository\": \"openhwgroup/cv32e40p\",\n  \"revision\": \"653650733dc8ecfba07588ce14725fbb440fda43\",\n  \"required_files\": [\n    \"rtl/riscv_aligner.sv\"\n  ]\n}\n");

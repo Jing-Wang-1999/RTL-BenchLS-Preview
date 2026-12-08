@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c5a199214f87fdbe772e736e053eec81609dfb890312c1633a7ca48be4d9628d.txt","\nsource $ad_hdl_dir/projects/common/a5soc/a5soc_system_qsys.tcl\nsource ../common/fmcjesdadc1_qsys.tcl\n\nset_instance_parameter_value avl_ad9250_xcvr {SYSCLK_FREQUENCY} {50.0}\nsave_system \"system_bd.qsys\"\n\n");

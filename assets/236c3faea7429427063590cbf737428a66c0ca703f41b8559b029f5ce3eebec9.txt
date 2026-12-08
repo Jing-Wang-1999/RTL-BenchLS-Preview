@@ -1,0 +1,51 @@
+module origen_048877 (
+    input [10:0] M,
+    output reg [3:0] Sig,
+    output reg [2:0] E,
+    output reg F
+);
+
+always @* begin
+    if (M[10:3] == 8'b0) begin
+        E = 3'b000;
+        Sig = {1'b0, M[2:0]};
+        F = 1'b0;
+    end
+    else if (M[10:4] == 7'b0) begin
+        E = 3'b001;
+        Sig = M[3:0];
+        F = 1'b0;
+    end
+    else if (M[10:5] == 6'b0) begin
+        E = 3'b010;
+        Sig = M[4:1];
+        F = M[0];
+    end
+    else if (M[10:6] == 5'b0) begin
+        E = 3'b011;
+        Sig = M[5:2];
+        F = M[1];
+    end
+    else if (M[10:7] == 4'b0) begin
+        E = 3'b100;
+        Sig = M[6:3];
+        F = M[2];
+    end
+    else if (M[10:8] == 3'b0) begin
+        E = 3'b101;
+        Sig = M[7:4];
+        F = M[3];
+    end
+    else if (M[10:9] == 2'b0) begin
+        E = 3'b110;
+        Sig = M[8:5];
+        F = M[4];
+    end
+    else begin
+        E = 3'b111;
+        Sig = M[9:6];
+        F = M[5];
+    end
+end
+
+endmodule

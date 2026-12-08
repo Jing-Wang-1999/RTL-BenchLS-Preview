@@ -1,0 +1,40 @@
+module origen_076257(
+    input [7:0] a,
+    input [7:0] b,
+    input [2:0] sel,
+    output reg [7:0] f,
+    output reg ovf,
+    output reg take_branch
+);
+
+    always @(*) begin
+        ovf = 1'b0;
+        take_branch = 1'b0;
+
+        case(sel)
+            3'b000: begin // Addition
+                f = a + b;
+                ovf = (a[7] == b[7]) && (f[7] != a[7]);
+            end
+            3'b001: f = ~b;                  // Bitwise NOT of b
+            3'b010: f = a & b;               // Bitwise AND
+            3'b011: f = a | b;               // Bitwise OR
+            3'b100: f = {a[7], a[7:1]};      // Arithmetic right shift
+            3'b101: f = a << 1;              // Logical left shift
+            3'b110: begin                    // Equality comparison
+                f = 8'b0;
+                take_branch = (a == b);
+            end
+            3'b111: begin                    // Inequality comparison
+                f = 8'b0;
+                take_branch = (a != b);
+            end
+            default: begin
+                f = 8'b0;
+                ovf = 1'b0;
+                take_branch = 1'b0;
+            end
+        endcase
+    end
+
+endmodule

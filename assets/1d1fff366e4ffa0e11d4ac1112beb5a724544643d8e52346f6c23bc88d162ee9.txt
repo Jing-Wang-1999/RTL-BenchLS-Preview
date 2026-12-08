@@ -1,0 +1,47 @@
+module autovcoder_033233 (
+    rs0i0_port,
+    rs0i0_ldst_flg,
+    rs1i0_port,
+    rs1i0_ldst_flg,
+    rs2i0_port,
+    rs2i0_ldst_flg,
+    rs0i1_port,
+    rs0i1_ldst_flg,
+    rs1i1_port,
+    rs1i1_ldst_flg,
+    rs2i1_port,
+    rs2i1_ldst_flg,
+    new_mask
+);
+
+  localparam PORT_WIDTH = 4;
+  localparam PORT_LOAD = 4'd1;
+
+  input [PORT_WIDTH-1:0] rs0i0_port;
+  input rs0i0_ldst_flg;
+  input [PORT_WIDTH-1:0] rs1i0_port;
+  input rs1i0_ldst_flg;
+  input [PORT_WIDTH-1:0] rs2i0_port;
+  input rs2i0_ldst_flg;
+  input [PORT_WIDTH-1:0] rs0i1_port;
+  input rs0i1_ldst_flg;
+  input [PORT_WIDTH-1:0] rs1i1_port;
+  input rs1i1_ldst_flg;
+  input [PORT_WIDTH-1:0] rs2i1_port;
+  input rs2i1_ldst_flg;
+
+  output [5:0] new_mask;
+
+  wire [5:0] in_inc;
+
+  assign in_inc[0] = rs0i0_port == PORT_LOAD && ~rs0i0_ldst_flg;
+  assign in_inc[1] = rs1i0_port == PORT_LOAD && ~rs1i0_ldst_flg;
+  assign in_inc[2] = rs2i0_port == PORT_LOAD && ~rs2i0_ldst_flg;
+  assign in_inc[3] = rs0i1_port == PORT_LOAD && ~rs0i1_ldst_flg;
+  assign in_inc[4] = rs1i1_port == PORT_LOAD && ~rs1i1_ldst_flg;
+  assign in_inc[5] = rs2i1_port == PORT_LOAD && ~rs2i1_ldst_flg;
+
+  assign new_mask  = in_inc;
+
+endmodule
+

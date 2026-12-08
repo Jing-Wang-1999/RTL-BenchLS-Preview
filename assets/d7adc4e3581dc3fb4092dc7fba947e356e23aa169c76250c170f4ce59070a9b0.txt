@@ -1,0 +1,43 @@
+module origen_194020(
+    input  [4:0] ra1, ra2, rdm, rdw, rdf,
+    input        rf_wr_m, rf_wr_w, rf_wr_f,
+    output reg [1:0] a_fwd, b_fwd
+);
+
+    always @(*) begin
+        if (rf_wr_m && (ra1 == rdm)) begin
+            a_fwd = 2'b01; // from_m
+        end
+        else if (rf_wr_w && (ra1 == rdw)) begin
+            a_fwd = 2'b10; // from_w
+        end
+        else if (rf_wr_f && (ra1 == rdf)) begin
+            a_fwd = 2'b11; // from_f
+        end
+        else if (ra1 == 5'b0) begin
+            a_fwd = 2'b00; // Ori
+        end
+        else begin
+            a_fwd = 2'b00; // Ori
+        end
+    end
+
+    always @(*) begin
+        if (rf_wr_m && (ra2 == rdm)) begin
+            b_fwd = 2'b01; // from_m
+        end
+        else if (rf_wr_w && (ra2 == rdw)) begin
+            b_fwd = 2'b10; // from_w
+        end
+        else if (rf_wr_f && (ra2 == rdf)) begin
+            b_fwd = 2'b11; // from_f
+        end
+        else if (ra2 == 5'b0) begin
+            b_fwd = 2'b00; // Ori
+        end
+        else begin
+            b_fwd = 2'b00; // Ori
+        end
+    end
+
+endmodule

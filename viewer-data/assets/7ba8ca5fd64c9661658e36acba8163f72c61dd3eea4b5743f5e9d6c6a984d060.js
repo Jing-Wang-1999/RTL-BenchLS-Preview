@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7ba8ca5fd64c9661658e36acba8163f72c61dd3eea4b5743f5e9d6c6a984d060.txt","# Programmer's Guide\n\n## Device Interface Functions (DIFs)\n\n- [Device Interface Functions](../../../../sw/device/lib/dif/dif_rv_core_ibex.h)\n");

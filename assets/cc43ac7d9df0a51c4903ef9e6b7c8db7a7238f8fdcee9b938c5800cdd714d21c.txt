@@ -1,0 +1,339 @@
+/
+   
+   output logic                            ifu_axi_awvalid,
+   output logic [pt.IFU_BUS_TAG-1:0]       ifu_axi_awid,
+   output logic [31:0]                     ifu_axi_awaddr,
+   output logic [3:0]                      ifu_axi_awregion,
+   output logic [7:0]                      ifu_axi_awlen,
+   output logic [2:0]                      ifu_axi_awsize,
+   output logic [1:0]                      ifu_axi_awburst,
+   output logic                            ifu_axi_awlock,
+   output logic [3:0]                      ifu_axi_awcache,
+   output logic [2:0]                      ifu_axi_awprot,
+   output logic [3:0]                      ifu_axi_awqos,
+
+   output logic                            ifu_axi_wvalid,
+   output logic [63:0]                     ifu_axi_wdata,
+   output logic [7:0]                      ifu_axi_wstrb,
+   output logic                            ifu_axi_wlast,
+
+   output logic                            ifu_axi_bready,
+   
+
+   
+   output logic                            ifu_axi_arvalid,
+   input  logic                            ifu_axi_arready,
+   output logic [pt.IFU_BUS_TAG-1:0]       ifu_axi_arid,
+   output logic [31:0]                     ifu_axi_araddr,
+   output logic [3:0]                      ifu_axi_arregion,
+   
+   
+   output logic [7:0]                      ifu_axi_arlen,
+   output logic [2:0]                      ifu_axi_arsize,
+   output logic [1:0]                      ifu_axi_arburst,
+   output logic                            ifu_axi_arlock,
+   output logic [3:0]                      ifu_axi_arcache,
+   output logic [2:0]                      ifu_axi_arprot,
+   output logic [3:0]                      ifu_axi_arqos,
+   
+
+   input  logic                            ifu_axi_rvalid,
+   
+   
+   output logic                            ifu_axi_rready,
+   
+   input  logic [pt.IFU_BUS_TAG-1:0]       ifu_axi_rid,
+   input  logic [63:0]                     ifu_axi_rdata,
+   input  logic [1:0]                      ifu_axi_rresp,
+
+   input  logic                      ifu_bus_clk_en,
+
+   input  logic                      dma_iccm_req,
+   input  logic [31:0]               dma_mem_addr,
+   input  logic [2:0]                dma_mem_sz,
+   input  logic                      dma_mem_write,
+   input  logic [63:0]               dma_mem_wdata,
+   input  logic [2:0]                dma_mem_tag,       
+
+
+   input  logic                      dma_iccm_stall_any,
+   output logic                      iccm_dma_ecc_error,
+   output logic                      iccm_dma_rvalid,
+   output logic [63:0]               iccm_dma_rdata,
+   output logic [2:0]                iccm_dma_rtag,     
+   output logic                      iccm_ready,
+
+   output logic       ifu_pmu_instr_aligned,
+   output logic       ifu_pmu_fetch_stall,
+   output logic       ifu_ic_error_start,     
+
+
+   output logic [31:1]               ic_rw_addr,         
+   output logic [pt.ICACHE_NUM_WAYS-1:0]                ic_wr_en,           
+   output logic                      ic_rd_en,           
+
+   output logic [pt.ICACHE_BANKS_WAY-1:0][70:0]               ic_wr_data,         
+   input  logic [141:0]                   ic_rd_data ,         
+   input  logic [1:0]                     ic_rd_addr_lo,       
+   input  logic [pt.ICACHE_BANKS_WAY-1:0] ic_rd_bank_check_en, 
+   input  logic [70:0]              ic_debug_rd_data ,        
+   input  logic [25:0]                     ictag_debug_rd_data,
+   output logic [70:0]               ic_debug_wr_data,   
+
+   output logic [70:0]               ifu_ic_debug_rd_data,
+
+   output logic [pt.ICACHE_INDEX_HI:3]               ic_debug_addr,      
+   output logic                      ic_debug_rd_en,     
+   output logic                      ic_debug_wr_en,     
+   output logic                      ic_debug_tag_array, 
+   output logic [pt.ICACHE_NUM_WAYS-1:0]                ic_debug_way,       
+
+
+   output logic [pt.ICACHE_NUM_WAYS-1:0]                ic_tag_valid,       
+
+   input  logic [pt.ICACHE_NUM_WAYS-1:0]                ic_rd_hit,          
+   input  logic                      ic_tag_perr,        
+
+
+   
+   output logic [pt.ICCM_BITS-1:1]               iccm_rw_addr,       
+   output logic                      iccm_wren,          
+   output logic                      iccm_rden,          
+   output logic [77:0]               iccm_wr_data,       
+   output logic [2:0]                iccm_wr_size,       
+
+   input  logic [77:0]               iccm_rd_data_ecc,   
+
+   
+   output logic                      ifu_iccm_dma_rd_ecc_single_err, 
+   output logic                      ifu_iccm_rd_ecc_single_err,     
+   output logic                      ifu_iccm_rd_ecc_double_err,     
+
+
+   output logic       ifu_pmu_ic_miss, 
+   output logic       ifu_pmu_ic_hit, 
+   output logic       ifu_pmu_bus_error, 
+   output logic       ifu_pmu_bus_busy,  
+   output logic       ifu_pmu_bus_trxn, 
+
+
+   output logic       ifu_i0_icaf,         
+   output logic [1:0] ifu_i0_icaf_type, 
+
+   output logic  ifu_i0_valid,        
+   output logic  ifu_i0_icaf_second,  
+   output logic  ifu_i0_dbecc,        
+   output logic  iccm_dma_sb_error,   
+   output logic[31:0] ifu_i0_instr,   
+   output logic[31:1] ifu_i0_pc,      
+   output logic ifu_i0_pc4,           
+
+   output logic ifu_miss_state_idle,   
+
+   output el2_br_pkt_t i0_brp,           
+   output logic [pt.BTB_ADDR_HI:pt.BTB_ADDR_LO] ifu_i0_bp_index, 
+   output logic [pt.BHT_GHR_SIZE-1:0] ifu_i0_bp_fghr, 
+   output logic [pt.BTB_BTAG_SIZE-1:0] ifu_i0_bp_btag, 
+   output logic [$clog2(pt.BTB_SIZE)-1:0]         ifu_i0_fa_index,          
+
+   input el2_predict_pkt_t  exu_mp_pkt, 
+   input logic [pt.BHT_GHR_SIZE-1:0] exu_mp_eghr, 
+   input logic [pt.BHT_GHR_SIZE-1:0]  exu_mp_fghr,                    
+   input logic [pt.BTB_ADDR_HI:pt.BTB_ADDR_LO]  exu_mp_index,         
+   input logic [pt.BTB_BTAG_SIZE-1:0]  exu_mp_btag,                   
+
+   input el2_br_tlu_pkt_t dec_tlu_br0_r_pkt, 
+   input logic [pt.BHT_GHR_SIZE-1:0] exu_i0_br_fghr_r, 
+   input logic [pt.BTB_ADDR_HI:pt.BTB_ADDR_LO] exu_i0_br_index_r, 
+   input logic [$clog2(pt.BTB_SIZE)-1:0] dec_fa_error_index, 
+
+   input dec_tlu_flush_lower_wb,
+
+   output logic [15:0] ifu_i0_cinst,
+
+    output logic [31:1] ifu_pmp_addr,
+    input  logic        ifu_pmp_error,
+
+
+   input  el2_cache_debug_pkt_t        dec_tlu_ic_diag_pkt ,
+   output logic                    ifu_ic_debug_rd_data_valid,
+   output logic                                iccm_buf_correct_ecc,
+   output logic                                iccm_correction_state,
+
+   
+   
+   input logic scan_mode
+   
+   );
+
+   localparam TAGWIDTH = 2 ;
+   localparam IDWIDTH  = 2 ;
+
+   logic                   ifu_fb_consume1, ifu_fb_consume2;
+   logic [31:1]            ifc_fetch_addr_f;
+   logic [31:1]            ifc_fetch_addr_bf;
+  assign ifu_pmp_addr = ifc_fetch_addr_bf;
+
+   logic [1:0]   ifu_fetch_val;  
+   logic [31:1]  ifu_fetch_pc;   
+
+   logic iccm_rd_ecc_single_err, iccm_dma_rd_ecc_single_err, ic_error_start;
+   assign ifu_iccm_dma_rd_ecc_single_err = iccm_dma_rd_ecc_single_err;
+   assign ifu_iccm_rd_ecc_single_err = iccm_rd_ecc_single_err;
+   assign ifu_ic_error_start = ic_error_start;
+
+
+   logic        ic_write_stall;
+   logic        ic_dma_active;
+   logic        ifc_dma_access_ok;
+   logic [1:0]  ic_access_fault_f;
+   logic [1:0]  ic_access_fault_type_f;
+   logic        ifu_ic_mb_empty;
+
+   logic ic_hit_f;
+
+   logic [1:0] ifu_bp_way_f; 
+   logic       ifu_bp_hit_taken_f; 
+   logic [31:1] ifu_bp_btb_target_f; 
+   logic        ifu_bp_inst_mask_f; 
+   logic [1:0]  ifu_bp_hist1_f; 
+   logic [1:0]  ifu_bp_hist0_f; 
+   logic [11:0] ifu_bp_poffset_f; 
+   logic [1:0]  ifu_bp_ret_f; 
+   logic [1:0]  ifu_bp_pc4_f; 
+   logic [1:0]  ifu_bp_valid_f; 
+   logic [pt.BHT_GHR_SIZE-1:0] ifu_bp_fghr_f;
+   logic [1:0] [$clog2(pt.BTB_SIZE)-1:0] ifu_bp_fa_index_f;
+
+
+   logic [1:0]   ic_fetch_val_f;
+   logic [31:0] ic_data_f;
+   logic [31:0] ifu_fetch_data_f;
+   logic ifc_fetch_req_f;
+   logic ifc_fetch_req_f_raw;
+   logic iccm_dma_rd_ecc_double_err;
+   logic [1:0] iccm_rd_ecc_double_err;  
+   assign ifu_iccm_rd_ecc_double_err = |iccm_rd_ecc_double_err || |iccm_dma_rd_ecc_double_err;
+
+   logic ifu_async_error_start;
+
+
+   assign ifu_fetch_data_f[31:0] = ic_data_f[31:0];
+   assign ifu_fetch_val[1:0] = ic_fetch_val_f[1:0];
+   assign ifu_fetch_pc[31:1] = ifc_fetch_addr_f[31:1];
+
+ logic                       ifc_fetch_uncacheable_bf;      
+ logic                       ifc_fetch_req_bf;              
+ logic                       ifc_fetch_req_bf_raw;          
+ logic                       ifc_iccm_access_bf;            
+ logic                       ifc_region_acc_fault_bf;       
+
+   
+   el2_ifu_ifc_ctl #(.pt(pt)) ifc (.*
+                    );
+
+   
+   if (pt.BTB_ENABLE==1) begin  : bpred
+      el2_ifu_bp_ctl #(.pt(pt)) bp (.*);
+   end
+   else begin : bpred
+      assign ifu_bp_hit_taken_f = '0;
+      
+      logic btb_wr_en_way0, btb_wr_en_way1,dec_tlu_error_wb;
+      logic [16+pt.BTB_BTAG_SIZE:0] btb_wr_data;
+      assign btb_wr_en_way0 = '0;
+      assign btb_wr_en_way1 = '0;
+      assign btb_wr_data = '0;
+      assign dec_tlu_error_wb ='0;
+      assign ifu_bp_inst_mask_f = 1'b1;
+   end
+
+
+
+   
+
+   el2_ifu_aln_ctl #(.pt(pt)) aln (
+                                    .*
+                                    );
+
+
+   
+   el2_ifu_mem_ctl #(.pt(pt)) mem_ctl
+     (.*,
+      .ic_data_f(ic_data_f[31:0])
+      );
+
+
+
+   
+   
+   
+`ifdef DUMP_BTB_ON
+   logic              exu_mp_valid; 
+   logic exu_mp_way; 
+   logic exu_mp_ataken; 
+   logic exu_mp_boffset; 
+   logic exu_mp_pc4; 
+   logic exu_mp_call; 
+   logic exu_mp_ret; 
+   logic exu_mp_ja; 
+   logic [1:0] exu_mp_hist; 
+   logic [11:0] exu_mp_tgt; 
+   logic [pt.BTB_ADDR_HI:pt.BTB_ADDR_LO] exu_mp_addr; 
+
+   assign exu_mp_valid = exu_mp_pkt.misp; 
+   assign exu_mp_ataken = exu_mp_pkt.ataken;  
+   assign exu_mp_boffset = exu_mp_pkt.boffset;  
+   assign exu_mp_pc4 = exu_mp_pkt.pc4;  
+   assign exu_mp_call = exu_mp_pkt.pcall;  
+   assign exu_mp_ret = exu_mp_pkt.pret;  
+   assign exu_mp_ja = exu_mp_pkt.pja;  
+   assign exu_mp_way = exu_mp_pkt.way;  
+   assign exu_mp_hist[1:0] = exu_mp_pkt.hist[1:0];  
+   assign exu_mp_tgt[11:0]  = exu_mp_pkt.toffset[11:0] ;  
+   assign exu_mp_addr[pt.BTB_ADDR_HI:pt.BTB_ADDR_LO]  = exu_mp_index[pt.BTB_ADDR_HI:pt.BTB_ADDR_LO] ;  
+
+   logic [pt.BTB_ADDR_HI:pt.BTB_ADDR_LO] btb_rd_addr_f;
+ `define DEC `CPU_TOP.dec
+ `define EXU `CPU_TOP.exu
+   el2_btb_addr_hash f2hash(.pc(ifc_fetch_addr_f[pt.BTB_INDEX3_HI:pt.BTB_INDEX1_LO]), .hash(btb_rd_addr_f[pt.BTB_ADDR_HI:pt.BTB_ADDR_LO]));
+   logic [31:0] mppc_ns, mppc;
+   logic        exu_flush_final_d1;
+   assign mppc_ns[31:1] = `EXU.i0_flush_upper_x ? `EXU.exu_i0_pc_x : `EXU.dec_i0_pc_d;
+   assign mppc_ns[0] = 1'b0;
+   rvdff #(33)  junk_ff (.*, .clk(active_clk), .din({mppc_ns[31:0], exu_flush_final}), .dout({mppc[31:0], exu_flush_final_d1}));
+   logic  tmp_bnk;
+   assign tmp_bnk = bpred.bp.btb_sel_f[1];
+
+   always @(negedge clk) begin
+      if(`DEC.tlu.mcyclel[31:0] == 32'h0000_0010) begin
+         $display("BTB_CONFIG: %d",pt.BTB_SIZE);
+         `ifndef BP_NOGSHARE
+         $display("BHT_CONFIG: %d gshare: 1",pt.BHT_SIZE);
+         `else
+         $display("BHT_CONFIG: %d gshare: 0",pt.BHT_SIZE);
+         `endif
+         $display("RS_CONFIG: %d", pt.RET_STACK_SIZE);
+      end
+       if(exu_flush_final_d1 & ~(dec_tlu_br0_r_pkt.br_error | dec_tlu_br0_r_pkt.br_start_error) & (exu_mp_pkt.misp | exu_mp_pkt.ataken))
+         $display("%7d BTB_MP  : index: %0h bank: %0h call: %b ret: %b ataken: %b hist: %h valid: %b tag: %h targ: %h eghr: %b pred: %b ghr_index: %h brpc: %h way: %h", `DEC.tlu.mcyclel[31:0]+32'ha, exu_mp_addr[pt.BTB_ADDR_HI:pt.BTB_ADDR_LO], 1'b0, exu_mp_call, exu_mp_ret, exu_mp_ataken, exu_mp_hist[1:0], exu_mp_valid, exu_mp_btag[pt.BTB_BTAG_SIZE-1:0], {exu_flush_path_final[31:1], 1'b0}, exu_mp_eghr[pt.BHT_GHR_SIZE-1:0], exu_mp_valid, bpred.bp.bht_wr_addr0, mppc[31:0], exu_mp_pkt.way);
+
+     for(int i = 0; i < 8; i++) begin
+      if(ifu_bp_valid_f[i] & ifc_fetch_req_f)
+        $display("%7d BTB_HIT : index: %0h bank: %0h call: %b ret: %b taken: %b strength: %b tag: %h targ: %0h ghr: %4b ghr_index: %h way: %h", `DEC.tlu.mcyclel[31:0]+32'ha,btb_rd_addr_f[pt.BTB_ADDR_HI:pt.BTB_ADDR_LO],bpred.bp.btb_sel_f[1], bpred.bp.btb_rd_call_f, bpred.bp.btb_rd_ret_f, ifu_bp_hist1_f[tmp_bnk], ifu_bp_hist0_f[tmp_bnk], bpred.bp.fetch_rd_tag_f[pt.BTB_BTAG_SIZE-1:0], {ifu_bp_btb_target_f[31:1], 1'b0}, bpred.bp.fghr[pt.BHT_GHR_SIZE-1:0], bpred.bp.bht_rd_addr_f, ifu_bp_way_f[tmp_bnk]);
+     end
+      if(dec_tlu_br0_r_pkt.valid & ~(dec_tlu_br0_r_pkt.br_error | dec_tlu_br0_r_pkt.br_start_error))
+        $display("%7d BTB_UPD0: ghr_index: %0h bank: %0h hist: %h  way: %h", `DEC.tlu.mcyclel[31:0]+32'ha,bpred.bp.br0_hashed_wb[pt.BHT_ADDR_HI:pt.BHT_ADDR_LO],{dec_tlu_br0_r_pkt.middle}, dec_tlu_br0_r_pkt.hist, dec_tlu_br0_r_pkt.way);
+
+      if(dec_tlu_br0_r_pkt.br_error | dec_tlu_br0_r_pkt.br_start_error)
+        $display("%7d BTB_ERR0: index: %0h bank: %0h start: %b rfpc: %h way: %h", `DEC.tlu.mcyclel[31:0]+32'ha,exu_i0_br_index_r[pt.BTB_ADDR_HI:pt.BTB_ADDR_LO],1'b0, dec_tlu_br0_r_pkt.br_start_error, {exu_flush_path_final[31:1], 1'b0}, dec_tlu_br0_r_pkt.way);
+   end 
+      function [1:0] encode4_2;
+      input [3:0] in;
+
+      encode4_2[1] = in[3] | in[2];
+      encode4_2[0] = in[3] | in[1];
+
+   endfunction
+`endif
+endmodule 

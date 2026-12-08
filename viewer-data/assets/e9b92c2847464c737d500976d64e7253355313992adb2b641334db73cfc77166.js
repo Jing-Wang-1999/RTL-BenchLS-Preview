@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e9b92c2847464c737d500976d64e7253355313992adb2b641334db73cfc77166.txt","{\n  \"top_module\": \"mdc_mdio\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

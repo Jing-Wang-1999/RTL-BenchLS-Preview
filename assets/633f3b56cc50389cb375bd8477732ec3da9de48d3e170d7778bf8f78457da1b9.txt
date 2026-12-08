@@ -1,0 +1,41 @@
+module origen_060292(
+    input [15:0] data_in,
+    input [3:0] AN,
+    output reg [7:0] Sseg_from_BCD
+);
+
+reg [3:0] digit;
+
+always @(*) begin
+    // Digit selection based on AN input
+    case(AN)
+        4'hE: digit = data_in[3:0];
+        4'hD: digit = data_in[7:4];
+        4'hB: digit = data_in[11:8];
+        4'h7: digit = data_in[15:12];
+        default: digit = 4'h0;
+    endcase
+
+    // 7-segment encoding
+    case(digit)
+        4'h0: Sseg_from_BCD = 8'b11000000;
+        4'h1: Sseg_from_BCD = 8'b11111001;
+        4'h2: Sseg_from_BCD = 8'b10100100;
+        4'h3: Sseg_from_BCD = 8'b10110000;
+        4'h4: Sseg_from_BCD = 8'b10011001;
+        4'h5: Sseg_from_BCD = 8'b10010010;
+        4'h6: Sseg_from_BCD = 8'b10000010;
+        4'h7: Sseg_from_BCD = 8'b11111000;
+        4'h8: Sseg_from_BCD = 8'b10000000;
+        4'h9: Sseg_from_BCD = 8'b10010000;
+        4'hA: Sseg_from_BCD = 8'b10001000;
+        4'hB: Sseg_from_BCD = 8'b10000011;
+        4'hC: Sseg_from_BCD = 8'b11000110;
+        4'hD: Sseg_from_BCD = 8'b10100001;
+        4'hE: Sseg_from_BCD = 8'b10000110;
+        4'hF: Sseg_from_BCD = 8'b10001110;
+        default: Sseg_from_BCD = 8'b11111111;
+    endcase
+end
+
+endmodule

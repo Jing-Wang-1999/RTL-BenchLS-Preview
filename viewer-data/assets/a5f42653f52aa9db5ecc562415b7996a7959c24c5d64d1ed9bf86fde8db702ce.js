@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/a5f42653f52aa9db5ecc562415b7996a7959c24c5d64d1ed9bf86fde8db702ce.txt","{\n  \"top_module\": \"lut4_mux_basis_input2_mem1\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

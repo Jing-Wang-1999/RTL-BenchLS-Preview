@@ -1,0 +1,24 @@
+`default_nettype none
+`timescale 1ns/1ns
+module fetcher #(
+    parameter PROGRAM_MEM_ADDR_BITS = 8,
+    parameter PROGRAM_MEM_DATA_BITS = 16
+) (
+    input wire clk,
+    input wire reset,
+    input reg [2:0] core_state,
+    input reg [7:0] current_pc,
+    output reg mem_read_valid,
+    output reg [PROGRAM_MEM_ADDR_BITS-1:0] mem_read_address,
+    input reg mem_read_ready,
+    input reg [PROGRAM_MEM_DATA_BITS-1:0] mem_read_data,
+    output reg [2:0] fetcher_state,
+    output reg [PROGRAM_MEM_DATA_BITS-1:0] instruction,
+);
+    localparam IDLE = 3'b000,
+        FETCHING = 3'b001,
+        FETCHED = 3'b010;
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+endmodule

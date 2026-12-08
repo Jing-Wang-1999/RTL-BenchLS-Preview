@@ -1,0 +1,45 @@
+module origen_156670 (
+    input [4:0] IDEX_src1, IDEX_src2, IDEX_dest,
+    input EXMEM_RegWrite,
+    input [4:0] EXMEM_dest,
+    input MEMWB_RegWrite,
+    input [4:0] MEMWB_dest,
+    output reg [1:0] fwdA, fwdB, fwdC
+);
+
+always @(*) begin
+    // Forwarding for first source operand (IDEX_src1)
+    if (EXMEM_RegWrite && EXMEM_dest != 0 && EXMEM_dest == IDEX_src1) begin
+        fwdA = 2'b01; // Forward from Memory stage
+    end
+    else if (MEMWB_RegWrite && MEMWB_dest != 0 && MEMWB_dest == IDEX_src1) begin
+        fwdA = 2'b10; // Forward from Writeback stage
+    end
+    else begin
+        fwdA = 2'b00; // No forwarding
+    end
+
+    // Forwarding for second source operand (IDEX_src2)
+    if (EXMEM_RegWrite && EXMEM_dest != 0 && EXMEM_dest == IDEX_src2) begin
+        fwdB = 2'b01; // Forward from Memory stage
+    end
+    else if (MEMWB_RegWrite && MEMWB_dest != 0 && MEMWB_dest == IDEX_src2) begin
+        fwdB = 2'b10; // Forward from Writeback stage
+    end
+    else begin
+        fwdB = 2'b00; // No forwarding
+    end
+
+    // Forwarding for destination operand (IDEX_dest)
+    if (EXMEM_RegWrite && EXMEM_dest != 0 && EXMEM_dest == IDEX_dest) begin
+        fwdC = 2'b01; // Forward from Memory stage
+    end
+    else if (MEMWB_RegWrite && MEMWB_dest != 0 && MEMWB_dest == IDEX_dest) begin
+        fwdC = 2'b10; // Forward from Writeback stage
+    end
+    else begin
+        fwdC = 2'b00; // No forwarding
+    end
+end
+
+endmodule

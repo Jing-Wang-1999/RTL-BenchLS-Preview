@@ -1,0 +1,96 @@
+module origen_075551(
+    input [15:0] Inst,
+    output reg [8:0] EX,
+    output reg [2:0] M,
+    output reg [2:0] WB
+);
+
+    // Instruction opcodes
+    parameter ADD  = 4'b0000;
+    parameter ADI  = 4'b0001;
+    parameter NAND = 4'b0010;
+    parameter LHI  = 4'b0011;
+    parameter LW   = 4'b0100;
+    parameter SW   = 4'b0101;
+    parameter LM   = 4'b0110;
+    parameter SM   = 4'b0111;
+    parameter BEQ  = 4'b1000;
+    parameter JAL  = 4'b1001;
+    parameter JLR  = 4'b1010;
+
+    wire [3:0] opcode;
+    assign opcode = Inst[15:12];
+
+    always @(*) begin
+        if (Inst != 16'd0) begin
+            case (opcode)
+                ADD: begin
+                    EX = 9'b100100000;
+                    M  = 3'b000;
+                    WB = 3'b110;
+                end
+                ADI: begin
+                    EX = 9'b100110000;
+                    M  = 3'b000;
+                    WB = 3'b110;
+                end
+                NAND: begin
+                    EX = 9'b101000000;
+                    M  = 3'b000;
+                    WB = 3'b110;
+                end
+                LHI: begin
+                    EX = 9'b000001000;
+                    M  = 3'b000;
+                    WB = 3'b110;
+                end
+                LW: begin
+                    EX = 9'b100110000;
+                    M  = 3'b010;
+                    WB = 3'b110;
+                end
+                SW: begin
+                    EX = 9'b100110000;
+                    M  = 3'b001;
+                    WB = 3'b000;
+                end
+                LM: begin
+                    EX = 9'b000000001;
+                    M  = 3'b110;
+                    WB = 3'b110;
+                end
+                SM: begin
+                    EX = 9'b000000001;
+                    M  = 3'b101;
+                    WB = 3'b000;
+                end
+                BEQ: begin
+                    EX = 9'b010100000;
+                    M  = 3'b000;
+                    WB = 3'b001;
+                end
+                JAL: begin
+                    EX = 9'b000000100;
+                    M  = 3'b000;
+                    WB = 3'b111;
+                end
+                JLR: begin
+                    EX = 9'b000000010;
+                    M  = 3'b000;
+                    WB = 3'b111;
+                end
+                default: begin
+                    EX = 9'b000000000;
+                    M  = 3'b000;
+                    WB = 3'b000;
+                end
+            endcase
+        end
+        else begin
+            EX = 9'b000000000;
+            M  = 3'b000;
+            WB = 3'b000;
+        end
+    end
+
+endmodule

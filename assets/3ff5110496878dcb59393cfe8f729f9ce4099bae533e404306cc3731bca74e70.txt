@@ -1,0 +1,29 @@
+module rtlpp_02630 (BCD, SSEG_A);
+
+    input  [3:0] BCD;
+    output       SSEG_A;
+    
+    wire XLXN_2, XLXN_3, XLXN_4, XLXN_6, XLXN_7, XLXN_8;
+
+    // Internal Logic from AND2B2
+    assign XLXN_6 = ~BCD[0] & BCD[2];
+
+    // Internal Logic from AND2
+    assign XLXN_4 = BCD[1] & BCD[2];
+
+    // Internal Logic replacing OR6_HXILINX_SSEG_A
+    assign SSEG_A = XLXN_8 | XLXN_7 | XLXN_4 | XLXN_3 | XLXN_2 | XLXN_6;
+
+    // Internal Logic from AND3B2
+    assign XLXN_7 = ~BCD[1] & BCD[2] & BCD[3];
+
+    // Internal Logic from AND2B1
+    assign XLXN_2 = ~BCD[3] & BCD[1];
+
+    // Internal Logic from AND3B1
+    assign XLXN_3 = ~BCD[3] & BCD[2] & BCD[0];
+
+    // Internal Logic from AND2B1
+    assign XLXN_8 = ~BCD[0] & BCD[3];
+
+endmodule

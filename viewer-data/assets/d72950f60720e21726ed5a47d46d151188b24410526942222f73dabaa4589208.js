@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d72950f60720e21726ed5a47d46d151188b24410526942222f73dabaa4589208.txt","{\n  \"top_module\": \"ct_lsu_rot_data\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

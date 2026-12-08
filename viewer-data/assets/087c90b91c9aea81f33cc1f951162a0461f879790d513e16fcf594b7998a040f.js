@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/087c90b91c9aea81f33cc1f951162a0461f879790d513e16fcf594b7998a040f.txt","{\n  \"top_module\": \"True2Comp\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

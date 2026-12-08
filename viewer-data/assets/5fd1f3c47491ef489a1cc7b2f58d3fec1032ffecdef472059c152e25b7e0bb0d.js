@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5fd1f3c47491ef489a1cc7b2f58d3fec1032ffecdef472059c152e25b7e0bb0d.txt","---\ntitle: \"FOO DV plan\"\n---\n\n# Testplan\n\n{{< testplan \"util/dvsim/testplanner/examples/foo_testplan.hjson\" >}}\n");

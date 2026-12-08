@@ -1,0 +1,50 @@
+module origen_061362(
+    input wire [7:0] Dato_hacia_VGA,
+    input wire [3:0] control_outputs_reg,
+    output reg [8:0] segundos,
+    output reg [8:0] minutos,
+    output reg [8:0] horas,
+    output reg [8:0] dia,
+    output reg [8:0] mes,
+    output reg [8:0] ano,
+    output reg [8:0] segundos_timer,
+    output reg [8:0] minutos_timer,
+    output reg [8:0] horas_timer
+);
+
+always @(*) begin
+    segundos = 9'b0;
+    minutos = 9'b0;
+    horas = 9'b0;
+    dia = 9'b0;
+    mes = 9'b0;
+    ano = 9'b0;
+    segundos_timer = 9'b0;
+    minutos_timer = 9'b0;
+    horas_timer = 9'b0;
+
+    case(control_outputs_reg)
+        4'b0010: segundos = {1'b1, Dato_hacia_VGA};
+        4'b0011: minutos = {1'b1, Dato_hacia_VGA};
+        4'b0100: horas = {1'b1, Dato_hacia_VGA};
+        4'b0101: dia = {1'b1, Dato_hacia_VGA};
+        4'b0110: mes = {1'b1, Dato_hacia_VGA};
+        4'b0111: ano = {1'b1, Dato_hacia_VGA};
+        4'b1000: segundos_timer = {1'b1, Dato_hacia_VGA};
+        4'b1001: minutos_timer = {1'b1, Dato_hacia_VGA};
+        4'b1010: horas_timer = {1'b1, Dato_hacia_VGA};
+        default: begin
+            segundos = 9'b0;
+            minutos = 9'b0;
+            horas = 9'b0;
+            dia = 9'b0;
+            mes = 9'b0;
+            ano = 9'b0;
+            segundos_timer = 9'b0;
+            minutos_timer = 9'b0;
+            horas_timer = 9'b0;
+        end
+    endcase
+end
+
+endmodule

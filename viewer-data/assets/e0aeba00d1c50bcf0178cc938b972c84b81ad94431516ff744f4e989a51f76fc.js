@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e0aeba00d1c50bcf0178cc938b972c84b81ad94431516ff744f4e989a51f76fc.txt","# Flash Phy Primitive UVM Agent\n\nFLASH_PHY_PRIM UVM Agent is extended from DV library agent classes.\n");

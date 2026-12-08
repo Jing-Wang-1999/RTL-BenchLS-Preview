@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ccb3acd9988fa10cff2dfaa4ff82d2af81d1d8cce3d34cc49527fb922993b139.txt","{\n  \"top_module\": \"write_pointer\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/84c8851b29f96620d9083caa725d0385d66f0b3a3a8ac1fc36061c5001ab4fa0.txt","module mg_03226(input[9:0] hcount,input[9:0] vcount,output[16:0] addr);\nassign addr = (vcount[9:1] << 8) + (vcount[9:1] << 6) + (hcount >> 1); \n endmodule");

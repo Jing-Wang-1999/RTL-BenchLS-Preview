@@ -1,0 +1,17 @@
+# Seven-segment Boolean decoder
+
+Implement the combinational module `part4` in `solution.v`.
+
+The first port SW is a three-bit input. The second port HEX0 is a
+seven-bit output. Let a, b and c be the bits of SW from most to least
+significant. Evaluate the following expressions with four-state bitwise
+operations, where ~ is complement, & is AND and | is OR.
+
+| Output bit | Expression |
+| --- | --- |
+| 0 | `~a & ~b` |
+| 1 | `(~a & b & ~c) | (a & ~b & c)` |
+| 2 | `a & ~b` |
+| 3 | `~b & (~a | ~c)` |
+| 4 and 5 | `~a | (~b & ~c)` |
+| 6 | `(a & ~b & ~c) | (~a & b) | (~a & c)` |

@@ -1,0 +1,53 @@
+module origen_015759 (
+    input RegWrite_EM, RegWrite_MW, RegWrite_EX,
+    input Branch_ID,
+    input [4:0] WriteReg_EM, WriteReg_MW, WriteReg_EX,
+    input [4:0] RT_DE, RS_DE, RT_ID, RS_ID,
+    output reg [1:0] ForwardA, ForwardB,
+    output reg [1:0] ForwardA_ID, ForwardB_ID
+);
+
+    always @(*) begin
+        // Default: No forwarding
+        ForwardA = 2'b00;
+        ForwardB = 2'b00;
+        ForwardA_ID = 2'b00;
+        ForwardB_ID = 2'b00;
+
+        // EX-to-EX Forwarding
+        if (RegWrite_EM && (WriteReg_EM != 5'b0)) begin
+            if (WriteReg_EM == RS_DE)
+                ForwardA = 2'b10;
+            if (WriteReg_EM == RT_DE)
+                ForwardB = 2'b10;
+        end
+
+        // MEM-to-EX Forwarding
+        if (RegWrite_MW && (WriteReg_MW != 5'b0)) begin
+            if ((WriteReg_MW == RS_DE) && (WriteReg_EM != RS_DE))
+                ForwardA = 2'b01;
+            if ((WriteReg_MW == RT_DE) && (WriteReg_EM != RT_DE))
+                ForwardB = 2'b01;
+        end
+
+        // Forwarding to ID stage for branch resolution
+        if (Branch_ID) begin
+            // EM-to-ID Forwarding
+            if (RegWrite_EM && (WriteReg_EM != 5'b0)) begin
+                if (WriteReg_EM == RS_ID)
+                    ForwardA_ID = 2'b01;
+                if (WriteReg_EM == RT_ID)
+                    ForwardB_ID = 2'b01;
+            end
+
+            // EX-to-ID Forwarding
+            if (RegWrite_EX && (WriteReg_EX != 5'b0)) begin
+                if ((WriteReg_EX == RS_ID) && (WriteReg_EM != RS_ID))
+                    ForwardA_ID = 2'b10;
+                if ((WriteReg_EX == RT_ID) && (WriteReg_EM != RT_ID))
+                    ForwardB_ID = 2'b10;
+            end
+        end
+    end
+
+endmodule

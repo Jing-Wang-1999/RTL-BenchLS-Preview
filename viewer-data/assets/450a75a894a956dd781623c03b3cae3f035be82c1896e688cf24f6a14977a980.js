@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/450a75a894a956dd781623c03b3cae3f035be82c1896e688cf24f6a14977a980.txt","assign buffer_full = (state_full == WRITE_2 && !last_byte) ||\n                     (state_full == BYPASS  && !last_byte);");

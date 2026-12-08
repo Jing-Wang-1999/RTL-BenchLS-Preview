@@ -1,0 +1,43 @@
+module origen_199394(
+    input alu_lf,
+    input alu_of,
+    input alu_zf,
+    input trap,
+    input overflow_detect,
+    input [31:0] excepttype_in,
+    input [2:0] condition,
+    output reg [31:0] excepttype_out
+);
+
+    always @(*) begin
+        excepttype_out = excepttype_in;
+
+        if (overflow_detect & alu_of) begin
+            excepttype_out = excepttype_in | 32'h00000400;
+        end
+
+        if (trap) begin
+            case (condition)
+                3'b000: // Equal
+                    if (alu_zf) begin
+                        excepttype_out = excepttype_out | 32'h00000800;
+                    end
+                3'b001: // NotEqual
+                    if (~alu_zf) begin
+                        excepttype_out = excepttype_out | 32'h00000800;
+                    end
+                3'b010: // GreaterEqual
+                    if (~alu_lf) begin
+                        excepttype_out = excepttype_out | 32'h00000800;
+                    end
+                3'b011: // Less
+                    if (alu_lf) begin
+                        excepttype_out = excepttype_out | 32'h00000800;
+                    end
+                default:
+                    excepttype_out = excepttype_out;
+            endcase
+        end
+    end
+
+endmodule

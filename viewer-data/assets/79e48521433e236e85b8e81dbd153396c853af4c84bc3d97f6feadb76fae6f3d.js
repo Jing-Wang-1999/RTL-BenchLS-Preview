@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/79e48521433e236e85b8e81dbd153396c853af4c84bc3d97f6feadb76fae6f3d.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n#define UJSON_SERDE_IMPL 1\n#include \"sw/device/lib/testing/json/chip_specific_startup.h\"\n");

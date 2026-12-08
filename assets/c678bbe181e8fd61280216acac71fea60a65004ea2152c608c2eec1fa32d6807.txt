@@ -1,0 +1,42 @@
+module origen_045494 #(
+    parameter REG_FILE_ADDR_LEN = 5,
+    parameter FORW_SEL_LEN = 2
+)(
+    input [REG_FILE_ADDR_LEN-1:0] src1_EXE,
+    input [REG_FILE_ADDR_LEN-1:0] src2_EXE,
+    input [REG_FILE_ADDR_LEN-1:0] ST_src_EXE,
+    input [REG_FILE_ADDR_LEN-1:0] dest_MEM,
+    input [REG_FILE_ADDR_LEN-1:0] dest_WB,
+    input WB_EN_MEM,
+    input WB_EN_WB,
+    output reg [FORW_SEL_LEN-1:0] val1_sel,
+    output reg [FORW_SEL_LEN-1:0] val2_sel,
+    output reg [FORW_SEL_LEN-1:0] ST_val_sel
+);
+
+    always @(*) begin
+        // Default: No forwarding
+        val1_sel = 2'd0;
+        val2_sel = 2'd0;
+        ST_val_sel = 2'd0;
+
+        // Forwarding for val1
+        if (src1_EXE == dest_MEM && WB_EN_MEM)
+            val1_sel = 2'd1;
+        else if (src1_EXE == dest_WB && WB_EN_WB)
+            val1_sel = 2'd2;
+
+        // Forwarding for val2
+        if (src2_EXE == dest_MEM && WB_EN_MEM)
+            val2_sel = 2'd1;
+        else if (src2_EXE == dest_WB && WB_EN_WB)
+            val2_sel = 2'd2;
+
+        // Forwarding for store value
+        if (ST_src_EXE == dest_MEM && WB_EN_MEM)
+            ST_val_sel = 2'd1;
+        else if (ST_src_EXE == dest_WB && WB_EN_WB)
+            ST_val_sel = 2'd2;
+    end
+
+endmodule

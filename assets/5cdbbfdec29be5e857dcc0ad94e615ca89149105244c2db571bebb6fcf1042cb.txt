@@ -1,0 +1,12 @@
+# Booth partial product selection
+
+Implement the combinational module `autovcoder_080919` in `solution.v`.
+
+Parameter width defaults to 8. The ports are the three-bit recoding
+input B, the width-bit input A, the (width+1)-bit output gen and one-bit
+output sign. Let N be the bitwise complement of A. Recodings 1 and 2
+sign-extend A to gen. Recoding 3 also sign-extends with A's high bit, but
+shifts A's low width-1 bits left and inserts zero. Recoding 4 uses N's
+high bit, shifts its low width-1 bits left and inserts one. Recodings 5
+and 6 sign-extend N. All other values, including unknown recodings,
+produce gen zero. sign is one only for recodings 4, 5 and 6.

@@ -1,0 +1,47 @@
+module origen_197392(
+    input [1:0] x,
+    input [1:0] y,
+    input GTi,
+    input EQi,
+    input LTi,
+    output reg GTo,
+    output reg EQo,
+    output reg LTo
+);
+
+    always @(*) begin
+        GTo = GTi;
+        if (EQi) begin
+            if ((x[1] & ~y[1]) | ((x[0] & ~y[0]) & ~y[1]) | ((x[1] & x[0]) & ~y[0])) begin
+                GTo = 1'b1;
+            end else begin
+                GTo = 1'b0;
+            end
+        end
+    end
+
+    always @(*) begin
+        EQo = EQi;
+        if (EQi) begin
+            if ((x[1] == 0 && x[0] == 0 && y[1] == 0 && y[0] == 0) ||
+                (x[1] == 0 && x[0] == 1 && y[1] == 0 && y[0] == 1) ||
+                (x[1] == 1 && x[0] == 0 && y[1] == 1 && y[0] == 0) ||
+                (x[1] == 1 && x[0] == 1 && y[1] == 1 && y[0] == 1)) begin
+                EQo = 1'b1;
+            end else begin
+                EQo = 1'b0;
+            end
+        end
+    end
+
+    always @(*) begin
+        LTo = LTi;
+        if (EQi) begin
+            if ((~x[1] & y[1]) | ((~x[1] & ~x[0]) & y[0]) | ((~x[0]) & (y[1] | y[0]))) begin
+                LTo = 1'b1;
+            end else begin
+                LTo = 1'b0;
+            end
+        end
+    end
+endmodule

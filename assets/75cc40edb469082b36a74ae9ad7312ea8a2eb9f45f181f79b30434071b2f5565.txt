@@ -1,0 +1,32 @@
+{
+  "repository": "lowRISC/ibex",
+  "base_commit": "3dca68286933eed7c4332ce58b3c0013413f8f37",
+  "head_commit": "d899348fe9825975a03f9cbaba81feeb7408f6f6",
+  "task_id": "lowRISC_ibex_fetch_fifo_d899348fe982",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "zeroriscy_fetch_fifo.sv"
+  ],
+  "additions": 4,
+  "deletions": 4,
+  "issue_info": {
+    "title": "Fetch FIFO drops the queued successor after consuming an instruction",
+    "body": "Queue two aligned full-width instructions and consume the first. The next\nqueued instruction must remain available without waiting for another fetch.\nPreserve the valid and data ordering of aligned and unaligned fetches."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/lowRISC/ibex/commit/d899348fe9825975a03f9cbaba81feeb7408f6f6"
+  },
+  "patches": [
+    {
+      "filename": "zeroriscy_fetch_fifo.sv",
+      "additions": 4,
+      "deletions": 4,
+      "changes": 8,
+      "patch": "@@ -176,8 +176,8 @@ module zeroriscy_fetch_fifo\n             addr_n[0] = {addr_next[31:2], 2'b10};\n           end\n \n-          rdata_n  = {rdata_int[DEPTH-1:1], 32'b0};\n-          valid_n  = {valid_int[DEPTH-1:1], 1'b0};\n+          rdata_n  = {32'b0, rdata_int[DEPTH-1:1]};\n+          valid_n  = {1'b0,  valid_int[DEPTH-1:1]};\n         end else begin\n \n           if (aligned_is_compressed) begin\n@@ -186,8 +186,8 @@ module zeroriscy_fetch_fifo\n           end else begin\n             // move to next entry in FIFO\n             addr_n[0] = {addr_next[31:2], 2'b00};\n-            rdata_n   = {rdata_int[DEPTH-1:1], 32'b0};\n-            valid_n   = {valid_int[DEPTH-1:1], 1'b0};\n+            rdata_n   = {32'b0, rdata_int[DEPTH-1:1]};\n+            valid_n   = {1'b0,  valid_int[DEPTH-1:1]};\n           end\n         end\n       end"
+    }
+  ]
+}

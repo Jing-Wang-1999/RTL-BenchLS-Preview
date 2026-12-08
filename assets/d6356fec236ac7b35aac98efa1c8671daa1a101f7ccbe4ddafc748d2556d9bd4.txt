@@ -1,0 +1,7 @@
+# SPI reads lose receive pulses after a bus-width change
+
+Issue consecutive read segments with the chip select held active. If the
+second segment switches from Standard to Dual or Quad, the read timing can
+continue using the previous width, so the expected receive-byte pulse is
+missing. Apply the new segment's width when calculating the read timing.
+Preserve the existing handshake and behavior for equal-width segments.

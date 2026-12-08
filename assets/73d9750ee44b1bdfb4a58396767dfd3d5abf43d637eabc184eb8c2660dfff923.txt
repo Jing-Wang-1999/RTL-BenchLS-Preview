@@ -1,0 +1,9 @@
+always @(posedge clk) begin
+      if (ilas_config_rd == 1'b1) begin
+        if(DATA_PATH_WIDTH == 4) begin
+          ilas_config_data[i*32+31:i*32] <= ilas_lane_mem[i][ilas_config_addr];
+        end else begin
+          ilas_config_data[i*64+63:i*64] <= {ilas_lane_mem[i][{ilas_config_addr[0], 1'b1}], ilas_lane_mem[i][{ilas_config_addr[0], 1'b0}]};
+        end
+      end
+    end

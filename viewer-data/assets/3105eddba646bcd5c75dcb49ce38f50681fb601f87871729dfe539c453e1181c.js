@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3105eddba646bcd5c75dcb49ce38f50681fb601f87871729dfe539c453e1181c.txt","{\n  \"top_module\": \"asic_xnor2\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

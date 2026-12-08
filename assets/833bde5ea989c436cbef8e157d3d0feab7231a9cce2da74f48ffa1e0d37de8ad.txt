@@ -1,0 +1,49 @@
+module origen_011269(
+    input [2:0] op,
+    input [7:0] left, right,
+    output reg [7:0] result,
+    input cf_in,
+    input not_left, not_right, not_result,
+    output reg zf_out, cf_out, of_out, sf_out, pf_out
+);
+
+    // Operation parameters
+    parameter ALU_LEFT  = 3'd0;
+    parameter ALU_RIGHT = 3'd1;
+    parameter ALU_ADD   = 3'd2;
+    parameter ALU_AND   = 3'd3;
+    parameter ALU_XOR   = 3'd4;
+    parameter ALU_SHRL  = 3'd5;
+    parameter ALU_ADDL  = 3'd6;
+
+    reg [8:0] lx, rx, rsx;
+
+    always @(*) begin
+        // Extend operands to 9 bits and apply inversion if needed
+        lx = {1'b0, not_left ? ~left : left};
+        rx = {1'b0, not_right ? ~right : right};
+
+        // Perform operation
+        case (op)
+            ALU_LEFT:  rsx = lx;
+            ALU_RIGHT: rsx = rx;
+            ALU_ADD:   rsx = lx + rx + cf_in;
+            ALU_AND:   rsx = lx & rx;
+            ALU_XOR:   rsx = lx ^ rx;
+            ALU_SHRL:  rsx = lx; // Not implemented
+            ALU_ADDL:  rsx = lx; // Not implemented
+            default:   rsx = 9'b0;
+        endcase
+
+        // Apply result inversion if needed
+        result = not_result ? ~rsx[7:0] : rsx[7:0];
+
+        // Calculate flags
+        cf_out = rsx[8];
+        zf_out = (result == 8'b0);
+        of_out = (op == ALU_ADD) ? ((lx[7] == rx[7]) && (lx[7] != result[7])) : 1'b0;
+        sf_out = result[7];
+        pf_out = ^result;
+    end
+
+endmodule

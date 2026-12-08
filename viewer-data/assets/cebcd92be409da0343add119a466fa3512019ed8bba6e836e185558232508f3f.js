@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/cebcd92be409da0343add119a466fa3512019ed8bba6e836e185558232508f3f.txt","# ADC sequencer can count a held conversion twice\n\nIn a one-shot two-channel conversion, wait for the ADC to release its valid\nsignal before requesting the next channel.\n");

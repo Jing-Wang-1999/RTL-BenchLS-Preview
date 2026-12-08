@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/77f8e2f304decc68a76455d666e56709b0d512b581da5a7dc5ac1f00c14761d3.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\npackage usbdev_pkg;\n\nendpackage : usbdev_pkg\n");

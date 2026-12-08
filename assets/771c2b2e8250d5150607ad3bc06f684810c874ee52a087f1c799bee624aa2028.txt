@@ -1,0 +1,38 @@
+module autovcoder_127440 (
+    input [31:0] a,
+    input [31:0] b,
+    output reg [31:0] sum
+);
+    wire [7:0] exponent_a, exponent_b;
+    wire [22:0] fraction_a, fraction_b;
+    wire sign_a, sign_b;
+    wire [7:0] exponent_diff;
+    wire [23:0] fraction_a_shifted, fraction_b_shifted;
+    wire [23:0] fraction_sum;
+
+    assign sign_a = a[31];
+    assign exponent_a = a[30:23];
+    assign fraction_a = {1'b1, a[22:0]}; // Implicit leading 1 for normalized values
+
+    assign sign_b = b[31];
+    assign exponent_b = b[30:23];
+    assign fraction_b = {1'b1, b[22:0]}; // Implicit leading 1 for normalized values
+
+    // Align the fractions based on the exponents
+    assign exponent_diff = exponent_a - exponent_b;
+    assign fraction_a_shifted = fraction_a >> exponent_diff;
+    assign fraction_b_shifted = fraction_b >> (-exponent_diff);
+
+    // Perform the addition based on the signs
+    assign fraction_sum = (sign_a == sign_b) ? (fraction_a_shifted + fraction_b_shifted) : (fraction_a_shifted - fraction_b_shifted);
+
+    always @(*) begin
+        if (fraction_sum[23]) begin
+            // Result is normalized
+            sum = {sign_a, exponent_a + 1'b1, fraction_sum[22:1]};
+        end else begin
+            // Result might be denormalized or zero
+            sum = {sign_a, exponent_a, fraction_sum[22:1]};
+        end
+    end
+endmodule

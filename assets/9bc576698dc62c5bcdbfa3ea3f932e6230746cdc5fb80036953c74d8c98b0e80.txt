@@ -1,0 +1,51 @@
+module origen_192137 (
+    input rst,
+    input [5:0] i_opcode,
+    output reg o_branch,
+    output reg o_jump
+);
+
+    always @(*) begin
+        if (rst) begin
+            o_branch = 0;
+            o_jump = 0;
+        end
+        else begin
+            case (i_opcode)
+                6'b100000: begin
+                    o_branch = 1;
+                    o_jump = 0;
+                end
+                6'b101000: begin
+                    o_branch = 1;
+                    o_jump = 1;
+                end
+                6'b101100: begin
+                    o_branch = 1;
+                    o_jump = 1;
+                end
+                6'b001010: begin
+                    o_branch = 1;
+                    o_jump = 0;
+                end
+                6'b000010: begin
+                    o_branch = 1;
+                    o_jump = 1;
+                end
+                6'b100110: begin
+                    o_branch = 0;
+                    o_jump = 1;
+                end
+                6'b100100: begin
+                    o_branch = 0;
+                    o_jump = 1;
+                end
+                default: begin
+                    o_branch = 0;
+                    o_jump = 0;
+                end
+            endcase
+        end
+    end
+
+endmodule

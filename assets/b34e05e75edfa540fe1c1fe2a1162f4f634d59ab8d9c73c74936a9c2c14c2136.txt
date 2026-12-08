@@ -1,0 +1,48 @@
+module origen_168563(
+    input [3:0] rn_id,
+    input [3:0] src_2_id,
+    input [3:0] dst_exe,
+    input [3:0] dst_mem,
+    input two_src_id,
+    input wb_en_mem,
+    input wb_en_exe,
+    input mem_read_en_exe,
+    input forwarding_en,
+    output reg freeze
+);
+
+always @(*) begin
+    freeze = 0;
+
+    // Check for memory read hazards
+    if (mem_read_en_exe) begin
+        if (dst_exe == rn_id || (two_src_id && dst_exe == src_2_id)) begin
+            freeze = 1;
+        end
+    end
+
+    // Check for write-back hazards when forwarding is disabled
+    if (!forwarding_en) begin
+        // EXE stage write-back hazard
+        if (wb_en_exe && rn_id == dst_exe) begin
+            freeze = 1;
+        end
+
+        // MEM stage write-back hazard
+        if (wb_en_mem && rn_id == dst_mem) begin
+            freeze = 1;
+        end
+
+        // EXE stage write-back hazard with two source operands
+        if (two_src_id && wb_en_exe && src_2_id == dst_exe) begin
+            freeze = 1;
+        end
+
+        // MEM stage write-back hazard with two source operands
+        if (two_src_id && wb_en_mem && src_2_id == dst_mem) begin
+            freeze = 1;
+        end
+    end
+end
+
+endmodule

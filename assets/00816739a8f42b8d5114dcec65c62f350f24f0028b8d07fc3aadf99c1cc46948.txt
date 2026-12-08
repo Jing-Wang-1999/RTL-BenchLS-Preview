@@ -1,0 +1,49 @@
+module autovcoder_010589 (  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27262.2]
+    input auto_out_a_ready,  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27265.4]
+    output auto_out_a_valid,  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27265.4]
+    output [2:0] auto_out_a_bits_opcode,  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27265.4]
+    output [8:0]  auto_out_a_bits_address, // @[:boom.system.TestHarness.SmallBoomConfig.fir@27265.4]
+    output [3:0] auto_out_a_bits_mask,  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27265.4]
+    output [31:0] auto_out_a_bits_data,  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27265.4]
+    output auto_out_d_ready,  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27265.4]
+    input auto_out_d_valid,  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27265.4]
+    input [31:0] auto_out_d_bits_data,  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27265.4]
+    input auto_out_d_bits_error,  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27265.4]
+    output io_dmi_req_ready,  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27266.4]
+    input io_dmi_req_valid,  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27266.4]
+    input [6:0] io_dmi_req_bits_addr,  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27266.4]
+    input [31:0] io_dmi_req_bits_data,  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27266.4]
+    input [1:0] io_dmi_req_bits_op,  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27266.4]
+    input io_dmi_resp_ready,  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27266.4]
+    output io_dmi_resp_valid,  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27266.4]
+    output [31:0] io_dmi_resp_bits_data,  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27266.4]
+    output [1:0] io_dmi_resp_bits_resp  // @[:boom.system.TestHarness.SmallBoomConfig.fir@27266.4]
+);
+  wire [8:0] _GEN_14;  // @[Debug.scala 1144:50:boom.system.TestHarness.SmallBoomConfig.fir@27278.4]
+  wire [8:0] addr;  // @[Debug.scala 1144:50:boom.system.TestHarness.SmallBoomConfig.fir@27278.4]
+  wire _T_277;  // @[Debug.scala 1158:30:boom.system.TestHarness.SmallBoomConfig.fir@27404.4]
+  wire _T_279;  // @[Debug.scala 1159:37:boom.system.TestHarness.SmallBoomConfig.fir@27409.6]
+  wire [2:0] _GEN_0;  // @[Debug.scala 1159:64:boom.system.TestHarness.SmallBoomConfig.fir@27410.6]
+  wire [8:0] _GEN_4;  // @[Debug.scala 1159:64:boom.system.TestHarness.SmallBoomConfig.fir@27410.6]
+  wire [3:0] _GEN_5;  // @[Debug.scala 1159:64:boom.system.TestHarness.SmallBoomConfig.fir@27410.6]
+  assign _GEN_14 = {
+    {2'd0}, io_dmi_req_bits_addr
+  };  // @[Debug.scala 1144:50:boom.system.TestHarness.SmallBoomConfig.fir@27278.4]
+  assign addr = _GEN_14 << 2; // @[Debug.scala 1144:50:boom.system.TestHarness.SmallBoomConfig.fir@27278.4]
+  assign _T_277 = io_dmi_req_bits_op == 2'h2; // @[Debug.scala 1158:30:boom.system.TestHarness.SmallBoomConfig.fir@27404.4]
+  assign _T_279 = io_dmi_req_bits_op == 2'h1; // @[Debug.scala 1159:37:boom.system.TestHarness.SmallBoomConfig.fir@27409.6]
+  assign _GEN_0 = _T_279 ? 3'h4 : 3'h1; // @[Debug.scala 1159:64:boom.system.TestHarness.SmallBoomConfig.fir@27410.6]
+  assign _GEN_4 = _T_279 ? addr : 9'h40; // @[Debug.scala 1159:64:boom.system.TestHarness.SmallBoomConfig.fir@27410.6]
+  assign _GEN_5 = _T_279 ? 4'hf : 4'h0; // @[Debug.scala 1159:64:boom.system.TestHarness.SmallBoomConfig.fir@27410.6]
+  assign auto_out_a_valid = io_dmi_req_valid;
+  assign auto_out_a_bits_opcode = _T_277 ? 3'h0 : _GEN_0;
+  assign auto_out_a_bits_address = _T_277 ? addr : _GEN_4;
+  assign auto_out_a_bits_mask = _T_277 ? 4'hf : _GEN_5;
+  assign auto_out_a_bits_data = _T_277 ? io_dmi_req_bits_data : 32'h0;
+  assign auto_out_d_ready = io_dmi_resp_ready;
+  assign io_dmi_req_ready = auto_out_a_ready;
+  assign io_dmi_resp_valid = auto_out_d_valid;
+  assign io_dmi_resp_bits_data = auto_out_d_bits_data;
+  assign io_dmi_resp_bits_resp = {{1'd0}, auto_out_d_bits_error};
+endmodule
+

@@ -1,0 +1,48 @@
+module origen_004633 (
+    input [2:0] letter,
+    output reg [2:0] letterSize,
+    output reg [3:0] letterPattern
+);
+
+always @(*) begin
+    case (letter)
+        3'b000: begin
+            letterSize = 3'd1;
+            letterPattern = 4'b0001;  // E (.)
+        end
+        3'b001: begin
+            letterSize = 3'd2;
+            letterPattern = 4'b0010;  // I (..)
+        end
+        3'b010: begin
+            letterSize = 3'd2;
+            letterPattern = 4'b0011;  // A (.-)
+        end
+        3'b011: begin
+            letterSize = 3'd3;
+            letterPattern = 4'b0100;  // S (...)
+        end
+        3'b100: begin
+            letterSize = 3'd3;
+            letterPattern = 4'b0101;  // U (..-) 
+        end
+        3'b101: begin
+            letterSize = 3'd3;
+            letterPattern = 4'b0111;  // W (.--) 
+        end
+        3'b110: begin
+            letterSize = 3'd4;
+            letterPattern = 4'b1000;  // H (....)
+        end
+        3'b111: begin
+            letterSize = 3'd4;
+            letterPattern = 4'b1111;  // O (----)
+        end
+        default: begin
+            letterSize = 3'd0;
+            letterPattern = 4'b0000;
+        end
+    endcase
+end
+
+endmodule

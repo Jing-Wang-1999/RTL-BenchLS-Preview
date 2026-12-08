@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/cfcca84dee4c712787227bb282069455a339f70bfaf9626bf6e95ccef2bec9f5.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n//\n// comportable IP waiver rules for verilator\n\n");

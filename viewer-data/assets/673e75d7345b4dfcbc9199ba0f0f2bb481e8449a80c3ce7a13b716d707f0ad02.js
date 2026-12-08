@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/673e75d7345b4dfcbc9199ba0f0f2bb481e8449a80c3ce7a13b716d707f0ad02.txt","# See LICENSE for license details.\n\n#include \"riscv_test.h\"\n#undef RVTEST_RV64U\n#define RVTEST_RV64U RVTEST_RV32U\n\n#include \"../rv64ui/auipc.S\"\n");

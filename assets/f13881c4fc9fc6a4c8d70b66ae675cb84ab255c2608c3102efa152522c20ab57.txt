@@ -1,0 +1,32 @@
+{
+  "repository": "lowRISC/opentitan",
+  "base_commit": "b50baf99ef5921a3b135cc70f7e1f8094fee80b0",
+  "head_commit": "8d04edbdea1971b08ff6c329ff0c7cabfd42f167",
+  "task_id": "lowRISC_opentitan_spi_read_width_8d04edbdea19",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "hw/ip/spi_host/rtl/spi_host_fsm.sv"
+  ],
+  "additions": 1,
+  "deletions": 1,
+  "issue_info": {
+    "title": "SPI reads lose receive pulses after a bus-width change",
+    "body": "Issue consecutive read segments with the chip select held active. If the\nsecond segment switches from Standard to Dual or Quad, the read timing can\ncontinue using the previous width, so the expected receive-byte pulse is\nmissing. Apply the new segment's width when calculating the read timing.\nPreserve the existing handshake and behavior for equal-width segments."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/lowRISC/opentitan/commit/8d04edbdea1971b08ff6c329ff0c7cabfd42f167"
+  },
+  "patches": [
+    {
+      "filename": "hw/ip/spi_host/rtl/spi_host_fsm.sv",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "patch": "@@ -367,7 +367,7 @@ module spi_host_fsm\n       shift_size = 0;\n       start_bit = 3'h0;\n     end else begin\n-      unique case (cmd_speed_q)\n+      unique case (cmd_speed_d)\n         Standard: begin\n           shift_size = 3'h1;\n           start_bit  = 3'h7;"
+    }
+  ]
+}

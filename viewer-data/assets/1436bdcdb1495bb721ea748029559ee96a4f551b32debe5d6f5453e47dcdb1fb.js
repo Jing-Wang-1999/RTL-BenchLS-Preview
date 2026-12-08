@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1436bdcdb1495bb721ea748029559ee96a4f551b32debe5d6f5453e47dcdb1fb.txt","{\n  \"top_module\": \"jk_flip_flop_pulse_triggered_behavioral\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

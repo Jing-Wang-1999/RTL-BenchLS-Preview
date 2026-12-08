@@ -1,0 +1,45 @@
+module origen_170232(
+    input [3:0] hex,
+    output reg [6:0] seg
+);
+
+parameter ZERO   = 7'b1000000;
+parameter ONE    = 7'b1111001;
+parameter TWO    = 7'b0100100;
+parameter THREE  = 7'b0110000;
+parameter FOUR   = 7'b0011001;
+parameter FIVE   = 7'b0010010;
+parameter SIX    = 7'b0000010;
+parameter SEVEN  = 7'b1111000;
+parameter EIGHT  = 7'b0000000;
+parameter NINE   = 7'b0010000;
+parameter A      = 7'b0001000;
+parameter B      = 7'b0000011;
+parameter C      = 7'b1000110;
+parameter D      = 7'b0100001;
+parameter E      = 7'b0000110;
+parameter F      = 7'b0001110;
+
+always @(*) begin
+    case (hex)
+        4'h0: seg = ZERO;
+        4'h1: seg = ONE;
+        4'h2: seg = TWO;
+        4'h3: seg = THREE;
+        4'h4: seg = FOUR;
+        4'h5: seg = FIVE;
+        4'h6: seg = SIX;
+        4'h7: seg = SEVEN;
+        4'h8: seg = EIGHT;
+        4'h9: seg = NINE;
+        4'hA: seg = A;
+        4'hB: seg = B;
+        4'hC: seg = C;
+        4'hD: seg = D;
+        4'hE: seg = E;
+        4'hF: seg = F;
+        default: seg = 7'b1111111;
+    endcase
+end
+
+endmodule

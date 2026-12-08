@@ -1,0 +1,47 @@
+module origen_218111(
+    input [4:0] ID_RS1, ID_RS2, RS1, RS2,
+    input [4:0] EX_MEM_regRd, MEM_WB_regRd,
+    input ID_EX_RegWrite, EX_MEM_RegWrite, MEM_WB_RegWrite,
+    output reg [1:0] EX_ForwardingA, EX_ForwardingB,
+    output reg ID_ForwardingA, ID_ForwardingB
+);
+
+    always @(*) begin
+        // Forwarding for EX stage
+        if (EX_MEM_RegWrite && (EX_MEM_regRd != 0) && (EX_MEM_regRd == RS1)) begin
+            EX_ForwardingA = 2'b10;
+        end
+        else if (MEM_WB_RegWrite && (MEM_WB_regRd != 0) && (MEM_WB_regRd == RS1)) begin
+            EX_ForwardingA = 2'b01;
+        end
+        else begin
+            EX_ForwardingA = 2'b00;
+        end
+
+        if (EX_MEM_RegWrite && (EX_MEM_regRd != 0) && (EX_MEM_regRd == RS2)) begin
+            EX_ForwardingB = 2'b10;
+        end
+        else if (MEM_WB_RegWrite && (MEM_WB_regRd != 0) && (MEM_WB_regRd == RS2)) begin
+            EX_ForwardingB = 2'b01;
+        end
+        else begin
+            EX_ForwardingB = 2'b00;
+        end
+
+        // Forwarding for ID stage
+        if (MEM_WB_RegWrite && (MEM_WB_regRd != 0) && (MEM_WB_regRd == ID_RS1)) begin
+            ID_ForwardingA = 1'b1;
+        end
+        else begin
+            ID_ForwardingA = 1'b0;
+        end
+
+        if (MEM_WB_RegWrite && (MEM_WB_regRd != 0) && (MEM_WB_regRd == ID_RS2)) begin
+            ID_ForwardingB = 1'b1;
+        end
+        else begin
+            ID_ForwardingB = 1'b0;
+        end
+    end
+
+endmodule

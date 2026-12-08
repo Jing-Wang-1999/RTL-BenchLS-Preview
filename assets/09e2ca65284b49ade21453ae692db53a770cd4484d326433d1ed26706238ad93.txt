@@ -1,0 +1,47 @@
+module origen_112637(
+    input [4:0] rsD, rtD, rsE, rtE, writeregE, writeregM, writeregW,
+    input wregE, wregM, wregW, m2regE, m2regM, branchD, jrD,
+    output reg ForwardAD, ForwardBD,
+    output reg [1:0] ForwardAE, ForwardBE,
+    output stallF, stallD, flushE,
+    output reg branchstallD, jrstallD
+);
+
+    // Forwarding logic for Decode stage
+    always @(*) begin
+        ForwardAD = (rsD != 0) && (rsD == writeregM) && wregM;
+        ForwardBD = (rtD != 0) && (rtD == writeregM) && wregM;
+    end
+
+    // Forwarding logic for Execute stage
+    always @(*) begin
+        if (rsE != 0) begin
+            if ((rsE == writeregM) && wregM) ForwardAE = 2'b10;
+            else if ((rsE == writeregW) && wregW) ForwardAE = 2'b01;
+            else ForwardAE = 2'b00;
+        end else ForwardAE = 2'b00;
+
+        if (rtE != 0) begin
+            if ((rtE == writeregM) && wregM) ForwardBE = 2'b10;
+            else if ((rtE == writeregW) && wregW) ForwardBE = 2'b01;
+            else ForwardBE = 2'b00;
+        end else ForwardBE = 2'b00;
+    end
+
+    // Stall detection logic
+    wire lwstallD;
+    assign lwstallD = ((rsD == rtE) || (rtD == rtE)) && m2regE;
+
+    always @(*) begin
+        branchstallD = (branchD && wregE && (writeregE == rsD || writeregE == rtD)) ||
+                       (branchD && m2regM && (writeregM == rsD || writeregM == rtD));
+        jrstallD = jrD && ((wregE && (writeregE == rsD)) ||
+                           (m2regM && (writeregM == rsD)));
+    end
+
+    // Stall and flush control
+    assign stallD = lwstallD || branchstallD || jrstallD;
+    assign stallF = stallD;
+    assign flushE = stallD;
+
+endmodule

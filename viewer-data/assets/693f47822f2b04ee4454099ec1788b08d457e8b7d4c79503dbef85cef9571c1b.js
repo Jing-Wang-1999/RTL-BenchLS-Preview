@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/693f47822f2b04ee4454099ec1788b08d457e8b7d4c79503dbef85cef9571c1b.txt","set_false_path -from [get_cells -hier -filter {name =~ *up_*clk_enb*      && IS_SEQUENTIAL}] -to [get_pins -hier -filter {name =~ *bufgctrl*/S0}]\n");

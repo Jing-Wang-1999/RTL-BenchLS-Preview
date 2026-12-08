@@ -1,0 +1,46 @@
+module origen_156530(
+    input [5:0] Opcode,
+    input [5:0] Function_opcode,
+    input [21:0] Alu_resultHigh,
+    output Jrn,
+    output RegDST,
+    output ALUSrc,
+    output RegWrite,
+    output MemWrite,
+    output Branch,
+    output nBranch,
+    output Jmp,
+    output Jal,
+    output I_format,
+    output Sftmd,
+    output [1:0] ALUOp,
+    output MemorIOtoReg,
+    output MemRead,
+    output IORead,
+    output IOWrite
+);
+
+    wire R_format;
+    assign R_format = (~Opcode[0]) & (~Opcode[1]) & (~Opcode[2]) & (~Opcode[3]) & (~Opcode[4]) & (~Opcode[5]);
+
+    assign Jrn = R_format & Function_opcode[5];
+    assign RegDST = R_format;
+    assign ALUSrc = ~R_format;
+    assign RegWrite = (R_format & ~Jrn) | (~R_format & ~(Opcode[5] & Opcode[4] & Opcode[3] & ~Opcode[2] & ~Opcode[1] & Opcode[0]));
+    assign MemWrite = (~R_format) & Opcode[5] & Opcode[3] & ~Opcode[2] & Opcode[1] & Opcode[0];
+    assign Branch = (~R_format) & Opcode[5] & ~Opcode[4] & Opcode[3] & ~Opcode[2] & Opcode[1] & ~Opcode[0];
+    assign nBranch = (~R_format) & Opcode[5] & ~Opcode[4] & Opcode[3] & ~Opcode[2] & Opcode[1] & Opcode[0];
+    assign Jmp = (~R_format) & Opcode[5] & Opcode[4] & ~Opcode[3] & ~Opcode[2] & ~Opcode[1] & ~Opcode[0];
+    assign Jal = (~R_format) & Opcode[5] & Opcode[4] & ~Opcode[3] & ~Opcode[2] & Opcode[1] & ~Opcode[0];
+    assign I_format = ~R_format;
+    assign Sftmd = R_format & (Function_opcode[0] | Function_opcode[1] | Function_opcode[2]);
+
+    assign ALUOp[1] = R_format;
+    assign ALUOp[0] = (~R_format) & Branch;
+
+    assign MemorIOtoReg = ~(Alu_resultHigh[21] & Alu_resultHigh[20] & Alu_resultHigh[19] & Alu_resultHigh[18] & Alu_resultHigh[17] & Alu_resultHigh[16] & Alu_resultHigh[15] & Alu_resultHigh[14] & Alu_resultHigh[13] & Alu_resultHigh[12] & Alu_resultHigh[11] & Alu_resultHigh[10] & Alu_resultHigh[9] & Alu_resultHigh[8] & Alu_resultHigh[7] & Alu_resultHigh[6] & Alu_resultHigh[5] & Alu_resultHigh[4] & Alu_resultHigh[3] & Alu_resultHigh[2] & Alu_resultHigh[1] & Alu_resultHigh[0]);
+    assign MemRead = (~R_format) & Opcode[5] & ~Opcode[4] & ~Opcode[3] & ~Opcode[2] & Opcode[1] & ~Opcode[0];
+    assign IORead = (~R_format) & Alu_resultHigh[21] & Alu_resultHigh[20] & Alu_resultHigh[19] & Alu_resultHigh[18] & Alu_resultHigh[17] & Alu_resultHigh[16] & Alu_resultHigh[15] & Alu_resultHigh[14] & Alu_resultHigh[13] & Alu_resultHigh[12] & Alu_resultHigh[11] & Alu_resultHigh[10] & Alu_resultHigh[9] & Alu_resultHigh[8] & Alu_resultHigh[7] & Alu_resultHigh[6] & Alu_resultHigh[5] & Alu_resultHigh[4] & Alu_resultHigh[3] & Alu_resultHigh[2] & Alu_resultHigh[1] & Alu_resultHigh[0];
+    assign IOWrite = (~R_format) & Opcode[5] & Opcode[3] & ~Opcode[2] & Opcode[1] & Opcode[0] & Alu_resultHigh[21] & Alu_resultHigh[20] & Alu_resultHigh[19] & Alu_resultHigh[18] & Alu_resultHigh[17] & Alu_resultHigh[16] & Alu_resultHigh[15] & Alu_resultHigh[14] & Alu_resultHigh[13] & Alu_resultHigh[12] & Alu_resultHigh[11] & Alu_resultHigh[10] & Alu_resultHigh[9] & Alu_resultHigh[8] & Alu_resultHigh[7] & Alu_resultHigh[6] & Alu_resultHigh[5] & Alu_resultHigh[4] & Alu_resultHigh[3] & Alu_resultHigh[2] & Alu_resultHigh[1] & Alu_resultHigh[0];
+
+endmodule

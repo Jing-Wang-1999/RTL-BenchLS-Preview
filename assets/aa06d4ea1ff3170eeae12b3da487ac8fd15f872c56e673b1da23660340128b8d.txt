@@ -1,0 +1,51 @@
+module origen_014395 (
+    input wire clkdr_in,
+    input wire iclkin_dist_in0,
+    input wire iclkin_dist_in1,
+    input wire ilaunch_clk_in0,
+    input wire ilaunch_clk_in1,
+    input wire istrbclk_in0,
+    input wire istrbclk_in1,
+    input wire jtag_clksel,
+    input wire oclk_aib,
+    input wire oclk_in1,
+    input wire oclkb_aib,
+    input wire oclkb_in1,
+    input wire shift_en,
+    output wire iclkin_dist_aib,
+    output wire ilaunch_clk_aib,
+    output wire istrbclk_aib,
+    output wire oclk_out,
+    output wire oclkb_out
+);
+
+    wire shift_en_buf, shift_en_buf_inv;
+    wire jtag_clksel_buf, jtag_clksel_buf_inv;
+    wire oclk_mux, oclkb_mux, istrbclk_mux, iclkin_dist_mux;
+    wire ilaunch_clk_mux;
+
+    // Buffering and inverting control signals
+    assign shift_en_buf = shift_en;
+    assign shift_en_buf_inv = ~shift_en;
+    assign jtag_clksel_buf = jtag_clksel;
+    assign jtag_clksel_buf_inv = ~jtag_clksel;
+
+    // Clock multiplexers
+    assign oclk_mux = shift_en_buf ? oclk_in1 : oclk_aib;
+    assign oclkb_mux = shift_en_buf ? oclkb_in1 : oclkb_aib;
+    assign istrbclk_mux = shift_en_buf ? istrbclk_in1 : istrbclk_in0;
+    assign iclkin_dist_mux = shift_en_buf ? iclkin_dist_in1 : iclkin_dist_in0;
+
+    // JTAG clock selection logic
+    assign ilaunch_clk_mux = (shift_en_buf & jtag_clksel_buf) ? clkdr_in :
+                             (shift_en_buf & jtag_clksel_buf_inv) ? ilaunch_clk_in1 :
+                             (shift_en_buf_inv & jtag_clksel_buf) ? clkdr_in : ilaunch_clk_in0;
+
+    // Assigning outputs
+    assign oclk_out = oclk_mux;
+    assign oclkb_out = oclkb_mux;
+    assign istrbclk_aib = istrbclk_mux;
+    assign iclkin_dist_aib = iclkin_dist_mux;
+    assign ilaunch_clk_aib = ilaunch_clk_mux;
+
+endmodule

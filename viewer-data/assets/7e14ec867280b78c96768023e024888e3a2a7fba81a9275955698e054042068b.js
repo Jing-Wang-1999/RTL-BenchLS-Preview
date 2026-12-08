@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7e14ec867280b78c96768023e024888e3a2a7fba81a9275955698e054042068b.txt","module mg_04921(output out, input [1:0] vin, output out1, input [3:0] vin1);\nassign out = &vin; \n assign out1 = &vin1; \n endmodule");

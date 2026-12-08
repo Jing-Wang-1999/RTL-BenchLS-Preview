@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7edf5b93eaa0883ada27880c7f4c3123aae1a0604016d0f6a439ce01fef207a3.txt","{\n  \"top_module\": \"eight_input_rom\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

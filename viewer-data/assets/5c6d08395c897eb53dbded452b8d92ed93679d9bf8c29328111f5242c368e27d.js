@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5c6d08395c897eb53dbded452b8d92ed93679d9bf8c29328111f5242c368e27d.txt","{\n  \"top_module\": \"vga_palette_regs\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

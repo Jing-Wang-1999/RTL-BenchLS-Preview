@@ -1,0 +1,46 @@
+module origen_162632(
+    input RegWrite_mem, RegWrite_wb, RegWrite_ex,
+    input [4:0] RegWriteAddr_mem, RegWriteAddr_wb, RegWriteAddr_ex,
+    input [4:0] RsAddr_ex, RtAddr_ex,
+    input [4:0] RsAddr_id, RtAddr_id,
+    output reg [1:0] ForwardA, ForwardB,
+    output reg [1:0] ForwardC, ForwardD
+);
+
+always @(*) begin
+    // Forwarding logic for execute stage
+    if (RegWrite_mem && (RegWriteAddr_mem == RsAddr_ex)) begin
+        ForwardA = 2'b10;
+    end else if (RegWrite_wb && (RegWriteAddr_wb == RsAddr_ex)) begin
+        ForwardA = 2'b01;
+    end else begin
+        ForwardA = 2'b00;
+    end
+
+    if (RegWrite_mem && (RegWriteAddr_mem == RtAddr_ex)) begin
+        ForwardB = 2'b10;
+    end else if (RegWrite_wb && (RegWriteAddr_wb == RtAddr_ex)) begin
+        ForwardB = 2'b01;
+    end else begin
+        ForwardB = 2'b00;
+    end
+
+    // Forwarding logic for instruction decode stage
+    if (RegWrite_ex && (RegWriteAddr_ex == RsAddr_id)) begin
+        ForwardC = 2'b10;
+    end else if (RegWrite_wb && (RegWriteAddr_wb == RsAddr_id)) begin
+        ForwardC = 2'b01;
+    end else begin
+        ForwardC = 2'b00;
+    end
+
+    if (RegWrite_ex && (RegWriteAddr_ex == RtAddr_id)) begin
+        ForwardD = 2'b10;
+    end else if (RegWrite_wb && (RegWriteAddr_wb == RtAddr_id)) begin
+        ForwardD = 2'b01;
+    end else begin
+        ForwardD = 2'b00;
+    end
+end
+
+endmodule

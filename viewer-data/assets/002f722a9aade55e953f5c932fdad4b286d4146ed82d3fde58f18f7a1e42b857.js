@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/002f722a9aade55e953f5c932fdad4b286d4146ed82d3fde58f18f7a1e42b857.txt","# Common Design Verification Collateral\n\nThe documentation is split into SystemVerilog reference and tools.\n");

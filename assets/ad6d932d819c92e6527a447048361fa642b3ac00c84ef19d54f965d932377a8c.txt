@@ -1,0 +1,49 @@
+module origen_101853 #(
+    parameter Size = 8
+) (
+    input [Size-1:0] result1, result2, result3, result4,
+    input empty1, empty2, empty3, empty4,
+    output reg [Size-1:0] result_send,
+    output reg [Size-1:0] result_trash1, result_trash2, result_trash3,
+    output reg send
+);
+
+always @* begin
+    if (empty1 && !empty2 && !empty3 && !empty4) begin
+        result_send = result1;
+        result_trash1 = result2;
+        result_trash2 = result3;
+        result_trash3 = result4;
+        send = 1'b1;
+    end
+    else if (empty1 && empty2 && !empty3 && !empty4) begin
+        result_send = result2;
+        result_trash1 = result1;
+        result_trash2 = result3;
+        result_trash3 = result4;
+        send = 1'b1;
+    end
+    else if (empty1 && empty2 && empty3 && !empty4) begin
+        result_send = result3;
+        result_trash1 = result1;
+        result_trash2 = result2;
+        result_trash3 = result4;
+        send = 1'b1;
+    end
+    else if (empty1 && empty2 && empty3 && empty4) begin
+        result_send = result4;
+        result_trash1 = result1;
+        result_trash2 = result2;
+        result_trash3 = result3;
+        send = 1'b1;
+    end
+    else begin
+        result_send = {Size{1'b0}};
+        result_trash1 = {Size{1'b0}};
+        result_trash2 = {Size{1'b0}};
+        result_trash3 = {Size{1'b0}};
+        send = 1'b0;
+    end
+end
+
+endmodule

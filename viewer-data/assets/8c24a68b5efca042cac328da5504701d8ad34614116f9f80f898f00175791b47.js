@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/8c24a68b5efca042cac328da5504701d8ad34614116f9f80f898f00175791b47.txt","module mg_04816(a, b);\ninput wire [3:0] a; \n  output wire [3:0] b; \n  assign b = a; \n endmodule");

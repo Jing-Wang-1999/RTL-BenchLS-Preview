@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/61d488d162bee6973ef3e283cad116fe29187529db1a6ecc9ecaae226426b943.txt","{\n  \"repository\": \"openhwgroup/cv32e40p\",\n  \"revision\": \"25907a07dc1e4557141e2bca957f35ce28cf6dad\",\n  \"required_files\": [\n    \"rtl/cv32e40p_controller.sv\",\n    \"rtl/cv32e40p_cs_registers.sv\",\n    \"rtl/cv32e40p_id_stage.sv\"\n  ]\n}\n");

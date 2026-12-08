@@ -1,0 +1,44 @@
+module origen_022298 (
+    input [1:0] a,
+    output reg d0,
+    output reg d1,
+    output reg d2,
+    output reg d3
+);
+
+always @(*) begin
+    case(a)
+        2'b00: begin
+            d0 = 1'b1;
+            d1 = 1'b0;
+            d2 = 1'b0;
+            d3 = 1'b0;
+        end
+        2'b01: begin
+            d0 = 1'b0;
+            d1 = 1'b1;
+            d2 = 1'b0;
+            d3 = 1'b0;
+        end
+        2'b10: begin
+            d0 = 1'b0;
+            d1 = 1'b0;
+            d2 = 1'b1;
+            d3 = 1'b0;
+        end
+        2'b11: begin
+            d0 = 1'b0;
+            d1 = 1'b0;
+            d2 = 1'b0;
+            d3 = 1'b1;
+        end
+        default: begin
+            d0 = 1'b0;
+            d1 = 1'b0;
+            d2 = 1'b0;
+            d3 = 1'b0;
+        end
+    endcase
+end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c83f06e7afc785ce6c69091761fdc5332491443af1e05018934052b124222651.txt","module not_module(in1, com);\n    input   [31:0] in1;\n    output  [31:0] com;\n\n    assign com = ~in1;\nendmodule");

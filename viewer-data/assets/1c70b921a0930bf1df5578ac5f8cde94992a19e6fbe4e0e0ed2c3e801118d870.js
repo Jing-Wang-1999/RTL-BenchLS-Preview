@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1c70b921a0930bf1df5578ac5f8cde94992a19e6fbe4e0e0ed2c3e801118d870.txt","dummy_test_to_trigger_pulpino_ci:\n  stage: test\n  script:\n    - ci/dummy.csh\n\ntrigger_build:\n  stage: deploy\n  script:\n    - \"curl -X POST -F token=d80b010cbbb5f0143e0aed386e3202 -F ref=master https://iis-git.ee.ethz.ch/api/v4/projects/72/trigger/pipeline\"\n");

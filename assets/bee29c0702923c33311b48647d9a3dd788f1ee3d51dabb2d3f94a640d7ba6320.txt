@@ -1,0 +1,44 @@
+module origen_181322(
+    input [31:0] instruction,
+    output reg MemWrite,
+    output reg [1:0] DMin_Src,
+    output reg [2:0] DMout_Src
+);
+
+    wire lw, sw, sh, sb, lh, lhu, lb, lbu;
+
+    // Decode instruction opcode
+    assign lw = (instruction[6:0] == 7'b0000011 && instruction[14:12] == 3'b010);
+    assign sw = (instruction[6:0] == 7'b0100011 && instruction[14:12] == 3'b010);
+    assign sh = (instruction[6:0] == 7'b0100011 && instruction[14:12] == 3'b001);
+    assign sb = (instruction[6:0] == 7'b0100011 && instruction[14:12] == 3'b000);
+    assign lh = (instruction[6:0] == 7'b0000011 && instruction[14:12] == 3'b001);
+    assign lhu = (instruction[6:0] == 7'b0000011 && instruction[14:12] == 3'b101);
+    assign lb = (instruction[6:0] == 7'b0000011 && instruction[14:12] == 3'b000);
+    assign lbu = (instruction[6:0] == 7'b0000011 && instruction[14:12] == 3'b100);
+
+    // Generate output signals
+    always @(*) begin
+        // MemWrite signal
+        MemWrite = sw | sh | sb;
+
+        // DMin_Src signal
+        DMin_Src = 0;
+        if (sh)
+            DMin_Src = 1;
+        else if (sb)
+            DMin_Src = 2;
+
+        // DMout_Src signal
+        DMout_Src = 0;
+        if (lh)
+            DMout_Src = 1;
+        else if (lhu)
+            DMout_Src = 2;
+        else if (lb)
+            DMout_Src = 3;
+        else if (lbu)
+            DMout_Src = 4;
+    end
+
+endmodule

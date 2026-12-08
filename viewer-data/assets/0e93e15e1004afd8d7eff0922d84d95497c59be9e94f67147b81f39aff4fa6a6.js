@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/0e93e15e1004afd8d7eff0922d84d95497c59be9e94f67147b81f39aff4fa6a6.txt","{\n  \"top_module\": \"CDMA_chn_alu_in_rsci_unreg\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

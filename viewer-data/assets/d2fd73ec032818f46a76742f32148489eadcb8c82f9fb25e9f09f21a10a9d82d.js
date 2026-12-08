@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d2fd73ec032818f46a76742f32148489eadcb8c82f9fb25e9f09f21a10a9d82d.txt","module rtlpp_00954 (\n    output X,\n    input  A,\n    input  B,\n    input  C_N\n);\n    assign X = A | B | ~C_N;\nendmodule");

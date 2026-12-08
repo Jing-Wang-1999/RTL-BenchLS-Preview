@@ -1,0 +1,51 @@
+module origen_211820(
+    input [2:0] ID_PCSrc,
+    input [4:0] ID_rs,
+    input EX_ALUSrc1, EX_ALUSrc2,
+    input [4:0] EX_rs, EX_rt, EX_WriteAddress,
+    input EX_RegWrite,
+    input [4:0] MEM_WriteAddress, WB_WriteAddress,
+    input MEM_RegWrite, WB_RegWrite,
+    output reg [1:0] ForwardA, ForwardB, ForwardM, ForwardJr
+);
+
+always @(*) begin
+    // ForwardA logic
+    if ((EX_RegWrite) && (EX_WriteAddress != 0) && (EX_WriteAddress == EX_rs)) begin
+        ForwardA = 2'b10; // Forward from EX stage
+    end else if ((MEM_RegWrite) && (MEM_WriteAddress != 0) && (MEM_WriteAddress == EX_rs)) begin
+        ForwardA = 2'b01; // Forward from MEM stage
+    end else if ((WB_RegWrite) && (WB_WriteAddress != 0) && (WB_WriteAddress == EX_rs)) begin
+        ForwardA = 2'b00; // Forward from WB stage
+    end else begin
+        ForwardA = 2'b11; // No forwarding, use source operand
+    end
+
+    // ForwardB and ForwardM logic
+    if ((EX_RegWrite) && (EX_WriteAddress != 0) && (EX_WriteAddress == EX_rt) && EX_ALUSrc2) begin
+        ForwardB = 2'b10; // Forward from EX stage
+        ForwardM = 2'b10; // Forward from EX stage
+    end else if ((MEM_RegWrite) && (MEM_WriteAddress != 0) && (MEM_WriteAddress == EX_rt) && EX_ALUSrc2) begin
+        ForwardB = 2'b01; // Forward from MEM stage
+        ForwardM = 2'b01; // Forward from MEM stage
+    end else if ((WB_RegWrite) && (WB_WriteAddress != 0) && (WB_WriteAddress == EX_rt) && EX_ALUSrc2) begin
+        ForwardB = 2'b00; // Forward from WB stage
+        ForwardM = 2'b00; // Forward from WB stage
+    end else begin
+        ForwardB = 2'b11; // No forwarding, use source operand
+        ForwardM = 2'b11; // No forwarding, use source operand
+    end
+
+    // ForwardJr logic
+    if ((EX_RegWrite) && (EX_WriteAddress != 0) && (EX_WriteAddress == ID_rs)) begin
+        ForwardJr = 2'b10; // Forward from EX stage
+    end else if ((MEM_RegWrite) && (MEM_WriteAddress != 0) && (MEM_WriteAddress == ID_rs)) begin
+        ForwardJr = 2'b01; // Forward from MEM stage
+    end else if ((WB_RegWrite) && (WB_WriteAddress != 0) && (WB_WriteAddress == ID_rs)) begin
+        ForwardJr = 2'b00; // Forward from WB stage
+    end else begin
+        ForwardJr = 2'b11; // No forwarding, use source operand
+    end
+end
+
+endmodule

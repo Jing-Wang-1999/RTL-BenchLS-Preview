@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/66ed0639b352b23212a84db3e17439e0a8bdaedf3eb6d3e44790b317aabaa3a6.txt","/* Copyright lowRISC contributors. */\n/* Licensed under the Apache License, Version 2.0, see LICENSE for details. */\n/* SPDX-License-Identifier: Apache-2.0 */\n/*\n  Double increment and bad address\n*/\n  addi   x2, x0, 1\n  bn.sid x0++, 0(x2++)\n");

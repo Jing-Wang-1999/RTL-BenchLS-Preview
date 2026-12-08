@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c345ea65166c42c8bbb36eb20f56d44a0e6d26661f659e760c8a38ca2ad9a699.txt","{\n  \"top_module\": \"memory\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

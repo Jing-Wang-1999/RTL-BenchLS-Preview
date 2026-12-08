@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ca8b9439499bb3007125493d7d71ae03efb556e091532dd97825d4ad70c920db.txt","{\n  \"top_module\": \"asc_hex_to_nybble\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

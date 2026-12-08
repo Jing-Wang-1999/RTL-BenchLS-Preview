@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4c564802b8b33805eb4273d0e78612655df035e15917a0470c264a52f842d17d.txt","always @(posedge clk or negedge reset_n)\n    begin\n      if (!reset_n)\n          upstream_readdatavalid <= 0;\n      else\n          upstream_readdatavalid <= downstream_readdatavalid;\n    end");

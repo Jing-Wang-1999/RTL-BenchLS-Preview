@@ -1,0 +1,43 @@
+module autovcoder_061142 (
+    input [4:0] IDReg_Rs,
+    IDReg_Rt,
+    EXReg_Rd,
+    MEMReg_Rd,
+    input EX_RegWrite,
+    MEM_RegWrite,
+    output reg [1:0] ForwardA,
+    ForwardB
+);
+  always @(*) begin
+    if (EX_RegWrite && (EXReg_Rd != 0) && (EXReg_Rd == IDReg_Rs)) ForwardA = 2'b10;  //1a 
+    else if (MEM_RegWrite
+                   &&(MEMReg_Rd != 0)
+                   &&  !(EX_RegWrite && (EXReg_Rd != 0)
+                      && (EXReg_Rd == IDReg_Rs))
+                   && (MEMReg_Rd == IDReg_Rs))
+      ForwardA = 2'b01;  //2a
+    else ForwardA = 2'b00;
+    if (EX_RegWrite && (EXReg_Rd != 0) && (EXReg_Rd == IDReg_Rt)) ForwardB = 2'b10;  //1b 
+    else  if  (MEM_RegWrite
+                   &&(MEMReg_Rd != 0)
+                   &&  !(EX_RegWrite && (EXReg_Rd != 0)
+                      && (EXReg_Rd == IDReg_Rt))
+                    && (MEMReg_Rd == IDReg_Rt))
+      ForwardB = 2'b01;  //2b
+    else ForwardB = 2'b00;
+
+    //    if  (MEM_RegWrite
+    //        &&(MEMReg_Rd != 0)
+    //         &&  !(EX_RegWrite && (EXReg_Rd != 0)
+    //          && (EXReg_Rd != IDReg_Rs))
+    //        && (MEMReg_Rd == IDReg_Rs)) ForwardA <= 2'b01;       //2a
+    //    if  (MEM_RegWrite
+    //       &&(MEMReg_Rd != 0)
+    //      &&  ~(EX_RegWrite && (EXReg_Rd != 0)
+    //         && (EXReg_Rd != IDReg_Rt))
+    //      && (MEMReg_Rd == IDReg_Rt)) ForwardA <= 2'b01;     //2b
+    //      
+    //      else  ForwardA <= 2'b00 && ForwardB <= 2'b00;
+  end
+endmodule
+

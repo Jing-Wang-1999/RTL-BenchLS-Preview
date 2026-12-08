@@ -1,0 +1,48 @@
+module origen_184612(
+    input [5:0] OP,
+    input [5:0] Func,
+    input [4:0] SHAMT,
+    output R_Type, I_Type, B_Type, L_Type, S_Type, J_Type,
+    output ADDU, SUBU, ADD, SUB, AND, OR, XOR, SLL, SRL,
+    output ORI, LW, SW, LUI, ADDI, ADDIU,
+    output BEQ, BNE,
+    output J, JAL, JR
+);
+
+    // R-Type Instructions
+    assign R_Type = (OP == 6'b000000) ? 1'b1 : 1'b0;
+    assign ADDU   = (R_Type & (Func == 6'b100001)) ? 1'b1 : 1'b0;
+    assign SUBU   = (R_Type & (Func == 6'b100011)) ? 1'b1 : 1'b0;
+    assign ADD    = (R_Type & (Func == 6'b100000)) ? 1'b1 : 1'b0;
+    assign SUB    = (R_Type & (Func == 6'b100010)) ? 1'b1 : 1'b0;
+    assign AND    = (R_Type & (Func == 6'b100100)) ? 1'b1 : 1'b0;
+    assign OR     = (R_Type & (Func == 6'b100101)) ? 1'b1 : 1'b0;
+    assign XOR    = (R_Type & (Func == 6'b100110)) ? 1'b1 : 1'b0;
+    assign SLL    = (R_Type & (Func == 6'b000000) & (SHAMT != 5'b00000)) ? 1'b1 : 1'b0;
+    assign SRL    = (R_Type & (Func == 6'b000010) & (SHAMT != 5'b00000)) ? 1'b1 : 1'b0;
+
+    // I-Type Instructions
+    assign I_Type = (OP != 6'b000000) ? 1'b1 : 1'b0;
+    assign ORI    = (I_Type & (OP == 6'b001101)) ? 1'b1 : 1'b0;
+    assign LW     = (I_Type & (OP == 6'b100011)) ? 1'b1 : 1'b0;
+    assign SW     = (I_Type & (OP == 6'b101011)) ? 1'b1 : 1'b0;
+    assign LUI    = (I_Type & (OP == 6'b001111)) ? 1'b1 : 1'b0;
+    assign ADDI   = (I_Type & (OP == 6'b001000)) ? 1'b1 : 1'b0;
+    assign ADDIU  = (I_Type & (OP == 6'b001001)) ? 1'b1 : 1'b0;
+
+    // B-Type Instructions
+    assign B_Type = (OP == 6'b000100) | (OP == 6'b000101) ? 1'b1 : 1'b0;
+    assign BEQ    = (B_Type & (OP == 6'b000100)) ? 1'b1 : 1'b0;
+    assign BNE    = (B_Type & (OP == 6'b000101)) ? 1'b1 : 1'b0;
+
+    // J-Type Instructions
+    assign J_Type = (OP == 6'b000010) | (OP == 6'b000011) | (OP == 6'b000000 & Func == 6'b001000) ? 1'b1 : 1'b0;
+    assign J      = (J_Type & (OP == 6'b000010)) ? 1'b1 : 1'b0;
+    assign JAL    = (J_Type & (OP == 6'b000011)) ? 1'b1 : 1'b0;
+    assign JR     = (J_Type & (OP == 6'b000000) & (Func == 6'b001000)) ? 1'b1 : 1'b0;
+
+    // Load/Store Instructions
+    assign L_Type = (I_Type & (OP == 6'b100011)) ? 1'b1 : 1'b0;
+    assign S_Type = (I_Type & (OP == 6'b101011)) ? 1'b1 : 1'b0;
+
+endmodule

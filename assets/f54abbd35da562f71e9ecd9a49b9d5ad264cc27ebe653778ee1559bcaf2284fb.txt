@@ -1,0 +1,46 @@
+module origen_088123(
+    input [5:0] opcode,
+    input IDEX_MemRead,
+    input [4:0] IDEX_RegRt,
+    input [4:0] IFID_RegRs,
+    input [4:0] IFID_RegRt,
+    output reg PCWrite,
+    output reg IFIDWrite,
+    output reg stall
+);
+
+always @(*) begin
+    case(opcode)
+        6'b000000: begin // R-type instructions
+            if (IDEX_MemRead && ((IDEX_RegRt == IFID_RegRs) || (IDEX_RegRt == IFID_RegRt))) begin
+                PCWrite = 1'b0;
+                IFIDWrite = 1'b0;
+                stall = 1'b1;
+            end else begin
+                PCWrite = 1'b1;
+                IFIDWrite = 1'b1;
+                stall = 1'b0;
+            end
+        end
+        
+        6'b000010, 6'b000011: begin // Jump instructions
+            PCWrite = 1'b1;
+            IFIDWrite = 1'b1;
+            stall = 1'b0;
+        end
+        
+        default: begin // Other instructions
+            if (IDEX_MemRead && (IDEX_RegRt == IFID_RegRs)) begin
+                PCWrite = 1'b0;
+                IFIDWrite = 1'b0;
+                stall = 1'b1;
+            end else begin
+                PCWrite = 1'b1;
+                IFIDWrite = 1'b1;
+                stall = 1'b0;
+            end
+        end
+    endcase
+end
+
+endmodule

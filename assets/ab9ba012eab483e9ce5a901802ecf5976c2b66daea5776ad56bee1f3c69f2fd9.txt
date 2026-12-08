@@ -1,0 +1,10 @@
+# 32-word register file with two independent reads
+
+Implement the sequential module `Regfile` in `solution.v`.
+
+The ports in order are clk, rst, Rs1_addr, Rs2_addr, Wt_addr,
+Wt_data, RegWrite, Rs1_data, and Rs2_data. Address ports are five bits.
+The data ports are 32 bits. Both reads continuously expose their addressed
+words, including word zero. High rst asynchronously clears all 32 words.
+Otherwise, a rising clk edge with RegWrite high writes Wt_data into Wt_addr.
+An unknown read address returns an unknown vector.

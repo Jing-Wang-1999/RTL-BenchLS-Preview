@@ -1,0 +1,19 @@
+module two_mux (
+    X,
+    Y,
+    Z,
+    CTRL
+);
+
+  //parameter definitions
+  parameter N = 32;
+  input wire [N-1:0] X, Y;
+  output wire [N-1:0] Z;
+  input wire CTRL;
+
+  //port definitions - customize for different bit widths
+
+  assign Z = CTRL ? Y : X;
+
+
+endmodule

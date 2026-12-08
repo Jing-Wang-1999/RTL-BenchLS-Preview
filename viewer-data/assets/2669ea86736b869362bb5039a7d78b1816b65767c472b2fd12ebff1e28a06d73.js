@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2669ea86736b869362bb5039a7d78b1816b65767c472b2fd12ebff1e28a06d73.txt","{\n  \"top_module\": \"sw_leds\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

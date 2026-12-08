@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4dbbbc54aada0212cc33b4cd7ad5cc7074367be724345db11ffd9a7ac0bae849.txt","\nset_property ASYNC_REG TRUE \\\n  [get_cells -hier *tx_reset_d1_reg*] \\\n  [get_cells -hier *tx_reset_sync*]\n\nset_false_path \\\n  -to [get_cells -hier tx_reset_d1_reg* -filter {primitive_subgroup == flop}]\n\n");

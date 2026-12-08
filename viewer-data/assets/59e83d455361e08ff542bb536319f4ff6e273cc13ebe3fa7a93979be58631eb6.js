@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/59e83d455361e08ff542bb536319f4ff6e273cc13ebe3fa7a93979be58631eb6.txt","always @(posedge clk or posedge reset) begin\n\tif (reset) begin\n\t\tnumber_o <= 0;\n\tend else begin\n\t\tnumber_o <= LFSR_reg[31:0] ^ CASR_reg[31:0];\n\tend\nend");

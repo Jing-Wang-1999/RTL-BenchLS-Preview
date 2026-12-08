@@ -1,0 +1,54 @@
+module origen_103082(
+    input [1:0] Op,
+    input [5:0] Funct,
+    input [3:0] Rd,
+    input [1:0] sh,
+    output reg [1:0] FlagW,
+    output reg PCS,
+    output reg RegWrite,
+    output reg MemWrite,
+    output reg MemToReg,
+    output reg ALUSrc,
+    output reg [1:0] ImmSrc,
+    output reg [1:0] RegSrc,
+    output reg [3:0] ALUControl
+);
+
+    reg [9:0] generalOut;
+    reg [1:0] ALUOp;
+    reg Branch;
+
+    always @(*) begin
+        case(Op)
+            2'b00: generalOut = 10'b0000101001;
+            2'b01: generalOut = 10'b0001111000;
+            2'b10: generalOut = 10'b1001110100;
+            2'b11: generalOut = 10'b0110100010;
+            default: generalOut = 10'b0000000000;
+        endcase
+
+        {RegSrc, ImmSrc, ALUSrc, MemToReg, RegWrite, MemWrite, Branch, ALUOp} = generalOut;
+
+        if (ALUOp) begin
+            case(Funct[4:1])
+                4'b0100: ALUControl = 4'b0000; // ADD
+                4'b0010: ALUControl = 4'b0001; // SUB
+                4'b0000: ALUControl = 4'b0010; // AND
+                4'b1100: ALUControl = 4'b0011; // ORR
+                4'b1101: ALUControl = 4'b0100; // LSL
+                4'b1110: ALUControl = 4'b0101; // LSR
+                4'b1111: ALUControl = 4'b0110; // ASR
+                default: ALUControl = 4'b1111; // Undefined
+            endcase
+
+            FlagW[1] = Funct[0];
+            FlagW[0] = Funct[0] & (ALUControl == 4'b0000 | ALUControl == 4'b0001);
+        end else begin
+            ALUControl = 4'b0000;
+            FlagW = 2'b00;
+        end
+
+        PCS = ((Rd == 4'b1111) & RegWrite) | Branch;
+    end
+
+endmodule

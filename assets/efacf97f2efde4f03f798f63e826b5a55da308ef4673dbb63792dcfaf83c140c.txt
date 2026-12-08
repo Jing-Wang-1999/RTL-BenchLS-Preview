@@ -1,0 +1,38 @@
+module origen_199310(
+    input [6:0] Opcode,
+    output reg [2:0] EX,
+    output reg [2:0] M,
+    output reg [1:0] WB
+);
+
+always @(*) begin
+    case (Opcode[6:4])
+        3'b000: begin // Load/Store Instructions
+            EX = {1'b0, Opcode[5:4]};
+            M = {Opcode[3], 1'b0, Opcode[3]};
+            WB = {Opcode[5], 1'b1};
+        end
+        3'b001: begin // Branch Instructions
+            EX = {1'b0, 2'b00};
+            M = {1'b1, 1'b0, 1'b0};
+            WB = 2'b00;
+        end
+        3'b010: begin // Arithmetic/Logical Instructions
+            EX = {1'b1, Opcode[5:4]};
+            M = 3'b000;
+            WB = {Opcode[5], 1'b1};
+        end
+        3'b011: begin // Immediate Instructions
+            EX = {1'b1, 2'b10};
+            M = 3'b000;
+            WB = {Opcode[5], 1'b1};
+        end
+        default: begin
+            EX = 3'b000;
+            M = 3'b000;
+            WB = 2'b00;
+        end
+    endcase
+end
+
+endmodule

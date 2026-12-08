@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c170884e11cee646fe168243b29e254705fbfbb5f15bee32482feab4230c1885.txt","#!/bin/bash\n\nSOURCE=\"$0.v\"\nSOURCE+=\" ../axi_dmac_reset_manager.v\"\nSOURCE+=\" ../../util_cdc/sync_bits.v\"\n\ncd `dirname $0`\nsource run_tb.sh\n");

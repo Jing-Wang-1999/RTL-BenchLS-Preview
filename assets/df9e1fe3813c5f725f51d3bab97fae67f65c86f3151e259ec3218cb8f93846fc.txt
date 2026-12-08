@@ -1,0 +1,46 @@
+module origen_090194(
+    input [4:0] rsD, rtD, rsE, rtE, writeregE, writeregM, writeregW,
+    input regwriteE, regwriteM, regwriteW, memtoregE, memtoregM,
+    input branchD,
+    input [1:0] jumpD,
+    output reg forwardaD, forwardbD,
+    output reg [1:0] forwardaE, forwardbE,
+    output stallF, stallD, flushE
+);
+
+    // Forwarding logic for Decode stage
+    always @(*) begin
+        forwardaD = (rsD != 0) && (rsD == writeregM) && regwriteM;
+        forwardbD = (rtD != 0) && (rtD == writeregM) && regwriteM;
+    end
+
+    // Forwarding logic for Execute stage
+    always @(*) begin
+        if (rsE != 0) begin
+            if ((rsE == writeregM) && regwriteM) forwardaE = 2'b10;
+            else if ((rsE == writeregW) && regwriteW) forwardaE = 2'b01;
+            else forwardaE = 2'b00;
+        end else forwardaE = 2'b00;
+
+        if (rtE != 0) begin
+            if ((rtE == writeregM) && regwriteM) forwardbE = 2'b10;
+            else if ((rtE == writeregW) && regwriteW) forwardbE = 2'b01;
+            else forwardbE = 2'b00;
+        end else forwardbE = 2'b00;
+    end
+
+    // Hazard detection logic
+    wire lwstallD, branchstallD, jalrstallD;
+
+    assign lwstallD = memtoregE && ((rtE == rsD) || (rtE == rtD));
+    assign branchstallD = (branchD && regwriteE && (writeregE == rsD || writeregE == rtD)) ||
+                          (branchD && memtoregM && (writeregM == rsD || writeregM == rtD));
+    assign jalrstallD = (jumpD == 2'b11) && ((regwriteE && (writeregE == rsD)) ||
+                        (memtoregM && (writeregM == rsD)));
+
+    // Pipeline control signals
+    assign stallD = lwstallD || branchstallD || jalrstallD;
+    assign stallF = stallD;
+    assign flushE = stallD;
+
+endmodule

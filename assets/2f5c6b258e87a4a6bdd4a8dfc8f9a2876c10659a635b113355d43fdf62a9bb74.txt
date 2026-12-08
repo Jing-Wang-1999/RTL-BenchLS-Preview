@@ -1,0 +1,6 @@
+# A late USB OUT data packet is accepted after the response window
+
+When an OUT token is accepted but the host does not start the data packet
+within the programmed timeout, the transaction should return to idle. The
+controller currently remains ready for data indefinitely. Restore the
+timeout while allowing packets that start within the response window.

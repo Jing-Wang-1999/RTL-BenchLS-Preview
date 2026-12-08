@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d1e7e81e77af0b51557a7ca9659ed3f7e0b4cd267805baa3c56be5b9e41a1bd9.txt","// Copyright lowRISC contributors (OpenTitan project).\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n#define UJSON_SERDE_IMPL 1\n#include \"sw/device/lib/testing/json/pinmux.h\"\n");

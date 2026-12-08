@@ -1,0 +1,26 @@
+module mj_p_mux2l (
+    mx_out,
+    in1,
+    in0,
+    sel,
+    sel_l
+);
+
+  output mx_out;
+  input in1;
+  input in0;
+  input sel;
+  input sel_l;
+
+
+  reg mx_out;
+
+  always @(sel or in1 or in0) begin
+    case (sel)
+      1'b1: mx_out = ~in1;
+      1'b0: mx_out = ~in0;
+      default: mx_out = 1'bx;
+    endcase
+  end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d869e4e36189eefcbb6b6a16bbf18f1d1bc88f2725e62a7bad4e9aba6f874e77.txt","{\n  \"mode\": \"hard\",\n  \"required_files\": [\n    \"rtl/axil_reg_if.v\",\n    \"rtl/axil_reg_if_rd.v\",\n    \"rtl/axil_reg_if_wr.v\"\n  ],\n  \"protocol\": \"round_trip\",\n  \"max_target_paths\": 1,\n  \"localization_read_only\": true\n}\n");

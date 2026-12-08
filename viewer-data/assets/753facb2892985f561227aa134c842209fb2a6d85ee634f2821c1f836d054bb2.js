@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/753facb2892985f561227aa134c842209fb2a6d85ee634f2821c1f836d054bb2.txt","This folder contains the original, unaltered documents from the CoreMark V1.0 release.\n");

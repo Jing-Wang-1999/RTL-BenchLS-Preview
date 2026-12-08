@@ -1,0 +1,39 @@
+module origen_211908(
+    input [26:0] instrucao,
+    input [1:0] controle,
+    output reg [8:0] RA,
+    output reg [8:0] RB,
+    output reg [8:0] RC
+);
+
+always @(*) begin
+    case (controle)
+        2'b00: begin
+            RA = instrucao[26:18];
+            RB = instrucao[17:9];
+            RC = 9'b0;
+        end
+        2'b01: begin
+            RA = 9'b0;
+            RB = instrucao[17:9];
+            RC = 9'b0;
+        end
+        2'b10: begin
+            RA = instrucao[26:18];
+            RB = instrucao[17:9];
+            RC = instrucao[8:0];
+        end
+        2'b11: begin
+            RA = 9'b0;
+            RB = instrucao[17:9];
+            RC = instrucao[8:0];
+        end
+        default: begin
+            RA = 9'b0;
+            RB = 9'b0;
+            RC = 9'b0;
+        end
+    endcase
+end
+
+endmodule

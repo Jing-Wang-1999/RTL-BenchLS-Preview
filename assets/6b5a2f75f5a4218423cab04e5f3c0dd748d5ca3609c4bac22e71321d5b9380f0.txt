@@ -1,0 +1,20 @@
+`timescale 1 ns / 1 ps
+`default_nettype none
+module rptr_empty
+    #(
+    parameter ADDRSIZE = 4
+    )(
+    input  wire                rclk,
+    input  wire                rrst_n,
+    input  wire                rinc,
+    input  wire [ADDRSIZE  :0] rq2_wptr,
+    output reg                 rempty,
+    output reg                 arempty,
+    output wire [ADDRSIZE-1:0] raddr,
+    output reg  [ADDRSIZE  :0] rptr
+    );
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+endmodule
+`resetall

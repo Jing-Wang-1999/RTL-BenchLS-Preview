@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/48c67498c095e0e32a80e5bb229901cece114985c6e8251937ca02940caecebc.txt","# libruntime: The OpenTitan Runtime Library\n\nThis directory contains machine-aware base libraries for OpenTitan, being more\naware and able to control the execution environment than the \"pure algorithm\"\nfunctions in `libbase`.\n");

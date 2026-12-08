@@ -1,0 +1,47 @@
+module origen_172464(
+    input zero,
+    input Branch,
+    input reset,
+    input [5:0] opcode,
+    input [1:0] predictionbufferin,
+    input predict,
+    output reg [1:0] predictionbufferout,
+    output reg flush
+);
+
+always @(*) begin
+    if (reset) begin
+        predictionbufferout = 2'b11;
+        flush = 1'b0;
+    end
+    else if (opcode == 6'b000100) begin // Branch instruction
+        if (zero & Branch) begin // Branch taken
+            if (predictionbufferin == 2'b00) begin
+                predictionbufferout = 2'b01;
+            end
+            else begin
+                predictionbufferout = 2'b11;
+            end
+        end
+        else begin // Branch not taken
+            if (predictionbufferin == 2'b11) begin
+                predictionbufferout = 2'b10;
+            end
+            else begin
+                predictionbufferout = 2'b00;
+            end
+        end
+        if (predict != (zero & Branch)) begin
+            flush = 1'b1;
+        end
+        else begin
+            flush = 1'b0;
+        end
+    end
+    else begin
+        predictionbufferout = predictionbufferin;
+        flush = 1'b0;
+    end
+end
+
+endmodule

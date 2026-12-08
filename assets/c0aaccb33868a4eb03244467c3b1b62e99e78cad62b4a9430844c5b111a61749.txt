@@ -1,0 +1,11 @@
+always @(posedge clk) begin
+	red <= sum_red[17] ? 8'h0 : 
+			(sum_red[15] | sum_red[16]) ? 8'hff :
+			sum_red [14:7];
+	green <= sum_green[17] ? 8'h0 : 
+			(sum_green[15] | sum_green[16]) ? 8'hff :
+			sum_green [14:7];
+	blue <= sum_blue[17] ? 8'h0 : 
+			(sum_blue[15] | sum_blue[16]) ? 8'hff :
+			sum_blue [14:7];
+end

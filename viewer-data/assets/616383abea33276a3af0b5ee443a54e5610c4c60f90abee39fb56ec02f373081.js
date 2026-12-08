@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/616383abea33276a3af0b5ee443a54e5610c4c60f90abee39fb56ec02f373081.txt","// Copyright lowRISC contributors (OpenTitan project).\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n.section .rom_ext_immutable, \"ax\"\n.globl _imm_rom_ext_start\n_imm_rom_ext_start:\n    ret\n");

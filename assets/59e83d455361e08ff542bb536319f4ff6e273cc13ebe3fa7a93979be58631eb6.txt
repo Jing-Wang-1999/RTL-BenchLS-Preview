@@ -1,0 +1,7 @@
+always @(posedge clk or posedge reset) begin
+	if (reset) begin
+		number_o <= 0;
+	end else begin
+		number_o <= LFSR_reg[31:0] ^ CASR_reg[31:0];
+	end
+end

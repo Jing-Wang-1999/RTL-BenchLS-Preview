@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b8f43fd75af571f8e6c666c9f14f69191704191b0cb939dd0337eade919b4b95.txt","# Data Independent Timing Assertions\n\nWe currently do not have a way to run these SystemVerilog assertions.\nHowever, we keep these files because they will be useful for future work.\n");

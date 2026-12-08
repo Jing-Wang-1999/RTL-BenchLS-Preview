@@ -1,0 +1,39 @@
+module origen_173312(
+    input [5:0] opcode,
+    input [5:0] func,
+    output reg addu, subu, ori, lw, sw, beq, lui, jal, jr, nop,
+    output reg [1:0] NPCOp,
+    output reg GRFWE,
+    output reg [2:0] ALUOp,
+    output reg [2:0] EXTOp,
+    output reg DMWE,
+    output reg [1:0] GRFA3_MUXOp,
+    output reg [1:0] GRFWD_MUXOp,
+    output reg [0:0] ALUB_MUXOp,
+    output reg [1:0] NPCIMM_MUXOp
+);
+
+always @(*) begin
+    addu = 0; subu = 0; ori = 0; lw = 0; sw = 0; beq = 0; lui = 0; jal = 0; jr = 0; nop = 0;
+    NPCOp = 2'b00; GRFWE = 0; ALUOp = 3'b000; EXTOp = 3'b000; DMWE = 0;
+    GRFA3_MUXOp = 2'b00; GRFWD_MUXOp = 2'b00; ALUB_MUXOp = 1'b0; NPCIMM_MUXOp = 2'b00;
+
+    case (opcode)
+        6'b000000: begin
+            case (func)
+                6'b100001: begin addu = 1; GRFWE = 1; GRFA3_MUXOp[0] = 1; ALUOp[0] = 1; end // addu
+                6'b100011: begin subu = 1; GRFWE = 1; GRFA3_MUXOp[0] = 1; ALUOp[1] = 1; end // subu
+                6'b001000: begin jr = 1; NPCOp = 2'b10; NPCIMM_MUXOp[1] = 1; end // jr
+                default: nop = 1;
+            endcase
+        end
+        6'b001101: begin ori = 1; GRFWE = 1; GRFA3_MUXOp[0] = 1; ALUOp[0] = 1; EXTOp[0] = 1; end // ori
+        6'b100011: begin lw = 1; GRFWE = 1; GRFWD_MUXOp[0] = 1; ALUOp[0] = 1; EXTOp[1] = 1; EXTOp[0] = 1; end // lw
+        6'b101011: begin sw = 1; DMWE = 1; ALUOp[0] = 1; EXTOp[1] = 1; EXTOp[0] = 1; end // sw
+        6'b000100: begin beq = 1; NPCOp = 2'b01; ALUOp[1] = 1; EXTOp[1] = 1; EXTOp[0] = 1; end // beq
+        6'b001111: begin lui = 1; GRFWE = 1; GRFWD_MUXOp[1] = 1; EXTOp[2] = 1; end // lui
+        6'b000011: begin jal = 1; GRFWE = 1; GRFA3_MUXOp[1] = 1; GRFWD_MUXOp[0] = 1; GRFWD_MUXOp[1] = 1; NPCOp = 2'b10; NPCIMM_MUXOp[0] = 1; end // jal
+        default: nop = 1;
+    endcase
+end
+endmodule

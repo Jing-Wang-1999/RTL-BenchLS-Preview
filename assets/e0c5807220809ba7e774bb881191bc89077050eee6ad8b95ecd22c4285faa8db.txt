@@ -1,0 +1,45 @@
+module origen_207617 (
+    input  [3:0] ALU_Operation_i,
+    input  [31:0] A_i,
+    input  [31:0] B_i,
+    output        Zero_o,
+    output [31:0] ALU_Result_o
+);
+
+localparam ADD  = 4'b0000;
+localparam SUB  = 4'b0001;
+localparam LUI  = 4'b0010;
+localparam ORI  = 4'b0011;
+localparam SLLI = 4'b0100;
+localparam SRLI = 4'b0101;
+localparam AND  = 4'b0110;
+localparam XOR  = 4'b0111;
+localparam BEQ  = 4'b1000;
+localparam BNE  = 4'b1001;
+localparam BLT  = 4'b1010;
+localparam SW   = 4'b1011;
+localparam LW   = 4'b1100;
+localparam JAL  = 4'b1101;
+localparam JALR = 4'b1110;
+
+assign Zero_o = (ALU_Result_o == 32'b0) ? 1'b1 : 1'b0;
+
+assign ALU_Result_o =
+    (ALU_Operation_i == ADD)  ? A_i + B_i :
+    (ALU_Operation_i == SUB)  ? A_i - B_i :
+    (ALU_Operation_i == LUI)  ? {B_i[19:0], 12'b0} :
+    (ALU_Operation_i == ORI)  ? A_i | B_i :
+    (ALU_Operation_i == SLLI) ? A_i << B_i[4:0] :
+    (ALU_Operation_i == SRLI) ? A_i >> B_i[4:0] :
+    (ALU_Operation_i == AND)  ? A_i & B_i :
+    (ALU_Operation_i == XOR)  ? A_i ^ B_i :
+    (ALU_Operation_i == BEQ)  ? (A_i == B_i) ? 32'b0 : 32'b1 :
+    (ALU_Operation_i == BNE)  ? (A_i != B_i) ? 32'b0 : 32'b1 :
+    (ALU_Operation_i == BLT)  ? (A_i < B_i) ? 32'b0 : 32'b1 :
+    (ALU_Operation_i == SW)   ? A_i + B_i :
+    (ALU_Operation_i == LW)   ? A_i + B_i :
+    (ALU_Operation_i == JAL)  ? A_i :
+    (ALU_Operation_i == JALR) ? A_i + B_i :
+    32'b0;
+
+endmodule

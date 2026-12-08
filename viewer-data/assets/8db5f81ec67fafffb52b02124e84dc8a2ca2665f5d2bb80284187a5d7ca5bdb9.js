@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/8db5f81ec67fafffb52b02124e84dc8a2ca2665f5d2bb80284187a5d7ca5bdb9.txt","{\n  \"top_module\": \"zet_bitlog\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

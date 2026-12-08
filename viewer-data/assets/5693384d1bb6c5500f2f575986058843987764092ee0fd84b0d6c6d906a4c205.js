@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5693384d1bb6c5500f2f575986058843987764092ee0fd84b0d6c6d906a4c205.txt","// Copyright lowRISC contributors (OpenTitan project).\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n#define UJSON_SERDE_IMPL 1\n#include \"rom_fi_commands.h\"\n");

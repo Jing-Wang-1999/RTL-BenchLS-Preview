@@ -1,0 +1,44 @@
+module origen_183456(
+    input [4:0] IDRegRs, IDRegRt,
+    input [4:0] EXRegRd, EXRegRs, EXRegRt,
+    input [4:0] MEMRegRd, WBRegRd,
+    input [1:0] EXWB,
+    input MEM_RegWrite, WB_RegWrite,
+    input immE,
+    output reg [1:0] ForwardA, ForwardB,
+    output reg [1:0] ForwardBranchA, ForwardBranchB
+);
+
+    always @(*) begin
+        // Forwarding for EX stage operands
+        if (MEM_RegWrite && (MEMRegRd != 5'b0) && (MEMRegRd == EXRegRs))
+            ForwardA = 2'b10;
+        else if (WB_RegWrite && (WBRegRd != 5'b0) && (WBRegRd == EXRegRs) && !(MEM_RegWrite && (MEMRegRd == EXRegRs)))
+            ForwardA = 2'b01;
+        else
+            ForwardA = 2'b00;
+
+        if (WB_RegWrite && (WBRegRd != 5'b0) && (WBRegRd == EXRegRt) && !(MEM_RegWrite && (MEMRegRd == EXRegRt)))
+            ForwardB = 2'b01;
+        else if (MEM_RegWrite && (MEMRegRd != 5'b0) && (MEMRegRd == EXRegRt))
+            ForwardB = 2'b10;
+        else
+            ForwardB = 2'b00;
+
+        // Forwarding for branch condition evaluation
+        if (EXWB[1] && (EXRegRd != 5'b0) && ((EXRegRd == IDRegRs) || (EXRegRt == IDRegRs && immE)))
+            ForwardBranchA = 2'b01;
+        else if (MEM_RegWrite && (MEMRegRd != 5'b0) && (MEMRegRd == IDRegRs))
+            ForwardBranchA = 2'b10;
+        else
+            ForwardBranchA = 2'b00;
+
+        if (EXWB[1] && (EXRegRd != 5'b0) && ((EXRegRd == IDRegRt) || (EXRegRt == IDRegRt && immE)))
+            ForwardBranchB = 2'b01;
+        else if (MEM_RegWrite && (MEMRegRd != 5'b0) && (MEMRegRd == IDRegRt))
+            ForwardBranchB = 2'b10;
+        else
+            ForwardBranchB = 2'b00;
+    end
+
+endmodule

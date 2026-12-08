@@ -1,0 +1,49 @@
+module origen_016575 (
+    input wire ic,
+    input wire is1,
+    input wire is0,
+    output reg oz0,
+    output reg oz1,
+    output reg oz2,
+    output reg oz3
+);
+
+    wire [1:0] select;
+    assign select = {is1, is0};
+
+    always @(*) begin
+        case(select)
+            2'b00: begin
+                oz0 = ic;
+                oz1 = 1'b0;
+                oz2 = 1'b0;
+                oz3 = 1'b0;
+            end
+            2'b01: begin
+                oz0 = 1'b0;
+                oz1 = ic;
+                oz2 = 1'b0;
+                oz3 = 1'b0;
+            end
+            2'b10: begin
+                oz0 = 1'b0;
+                oz1 = 1'b0;
+                oz2 = ic;
+                oz3 = 1'b0;
+            end
+            2'b11: begin
+                oz0 = 1'b0;
+                oz1 = 1'b0;
+                oz2 = 1'b0;
+                oz3 = ic;
+            end
+            default: begin
+                oz0 = 1'b0;
+                oz1 = 1'b0;
+                oz2 = 1'b0;
+                oz3 = 1'b0;
+            end
+        endcase
+    end
+
+endmodule

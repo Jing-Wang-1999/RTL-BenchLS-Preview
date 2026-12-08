@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3c30f2a4e1d809bddc5635e21702f160d9a77a23dcd52dc5430570a08ed97bb3.txt","module AL_MUX (\n    input  i0,\n    input  i1,\n    input  sel,\n    output o\n);\n\n  wire not_sel, sel_i0, sel_i1;\n  not u0 (not_sel, sel);\n  and u1 (sel_i1, sel, i1);\n  and u2 (sel_i0, not_sel, i0);\n  or u3 (o, sel_i1, sel_i0);\n\nendmodule");

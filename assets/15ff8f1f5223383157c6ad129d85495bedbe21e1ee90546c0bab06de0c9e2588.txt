@@ -1,0 +1,45 @@
+module origen_165410(
+    input [9:0] data_inter,
+    input [1:0] destino,
+    output reg [9:0] fifo4,
+    output reg [9:0] fifo5,
+    output reg [9:0] fifo6,
+    output reg [9:0] fifo7
+);
+
+always @(*) begin
+    case (destino)
+        2'b00: begin
+            fifo4 = data_inter;
+            fifo5 = 10'b0;
+            fifo6 = 10'b0;
+            fifo7 = 10'b0;
+        end
+        2'b01: begin
+            fifo4 = 10'b0;
+            fifo5 = data_inter;
+            fifo6 = 10'b0;
+            fifo7 = 10'b0;
+        end
+        2'b10: begin
+            fifo4 = 10'b0;
+            fifo5 = 10'b0;
+            fifo6 = data_inter;
+            fifo7 = 10'b0;
+        end
+        2'b11: begin
+            fifo4 = 10'b0;
+            fifo5 = 10'b0;
+            fifo6 = 10'b0;
+            fifo7 = data_inter;
+        end
+        default: begin
+            fifo4 = 10'b0;
+            fifo5 = 10'b0;
+            fifo6 = 10'b0;
+            fifo7 = 10'b0;
+        end
+    endcase
+end
+
+endmodule

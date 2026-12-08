@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/016e9104869167ef5198f2942f7c901d2534f5dc7ae2a139f8430b8eaa991352.txt","{\n  \"top_module\": \"four_adder\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

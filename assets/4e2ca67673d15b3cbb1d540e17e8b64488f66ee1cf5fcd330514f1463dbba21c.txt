@@ -1,0 +1,46 @@
+module autovcoder_034459 (
+    output s1,
+    output s2,
+    output s3,
+    output s4,
+    output s5,
+    output s6,
+    output s7,
+    output s8,
+    output [7:0] sFim,
+    input a,
+    input b
+);
+
+
+  // Parte And/Or
+  assign s1 = a & b;
+  assign s2 = a | b;
+
+  // Parte Nand/Nor
+  assign s3 = ~(a & b);
+  assign s4 = ~(a | b);
+
+  // Parte Xor/Xnor
+  assign s5 = a ^ b;  //xor
+  assign s6 = ~(a ^ b);  //xnor
+
+  // Parte ~a e ~b
+  assign s7 = ~a;
+  assign s8 = ~b;
+
+  //Selecao da resposta
+  assign sFim[0] = s8;
+  assign sFim[1] = s7;
+  assign sFim[2] = s6;
+  assign sFim[3] = s5;
+  assign sFim[4] = s4;
+  assign sFim[5] = s3;
+  assign sFim[6] = s2;
+  assign sFim[7] = s1;
+
+
+
+
+endmodule
+

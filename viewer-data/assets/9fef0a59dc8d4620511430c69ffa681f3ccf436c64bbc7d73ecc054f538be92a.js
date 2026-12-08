@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/9fef0a59dc8d4620511430c69ffa681f3ccf436c64bbc7d73ecc054f538be92a.txt","# Byte accesses put an unaligned address on the data bus\n\nUse the containing word address on the external data bus. Preserve the byte\nenables and byte position of the requested access, including addresses in\nthe upper word of an eight-byte region.\n");

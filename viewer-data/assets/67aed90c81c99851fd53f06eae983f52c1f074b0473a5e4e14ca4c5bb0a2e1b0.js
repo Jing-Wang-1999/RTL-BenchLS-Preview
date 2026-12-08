@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/67aed90c81c99851fd53f06eae983f52c1f074b0473a5e4e14ca4c5bb0a2e1b0.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n`ifndef DATE_DPI_SVH\n`define DATE_DPI_SVH\n\nimport \"DPI-C\" function longint get_unix_timestamp();\n\n`endif\n");

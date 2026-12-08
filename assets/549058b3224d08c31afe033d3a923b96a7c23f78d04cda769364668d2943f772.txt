@@ -1,0 +1,27 @@
+# Hexadecimal seven-segment decoder
+
+Implement the combinational module `bcd_to_7seg` in `solution.v`.
+
+The four-bit input bcd_in precedes the seven-bit output seg_out.
+Take the first logical equality match in the table below, from top
+to bottom, using the four-state conditional merge when a match test
+is unknown. Start the final default at binary 0110110.
+
+| Input in hexadecimal | Output in binary |
+| --- | --- |
+| 0 | 0111111 |
+| 1 | 0000110 |
+| 2 | 1011011 |
+| 3 | 1001111 |
+| 4 | 1100110 |
+| 5 | 1101101 |
+| 6 | 1111101 |
+| 7 | 0000111 |
+| 8 | 1111111 |
+| 9 | 1101111 |
+| A | 1110111 |
+| B | 1111100 |
+| C | 0111001 |
+| D | 1011110 |
+| E | 1111001 |
+| F | 1110001 |

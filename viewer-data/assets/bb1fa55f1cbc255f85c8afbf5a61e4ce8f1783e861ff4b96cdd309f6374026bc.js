@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/bb1fa55f1cbc255f85c8afbf5a61e4ce8f1783e861ff4b96cdd309f6374026bc.txt","{\n  \"top_module\": \"fiftyfivenm_io_ibuf\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

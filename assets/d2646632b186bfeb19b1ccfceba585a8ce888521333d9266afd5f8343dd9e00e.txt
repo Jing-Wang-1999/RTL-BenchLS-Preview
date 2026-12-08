@@ -1,0 +1,39 @@
+module origen_011221 (
+    input [3:0] opIn,
+    output reg [3:0] opOut,
+    output reg unConditional,
+    output reg stop,
+    output reg wrAcc,
+    output reg wrDataM
+);
+
+always @(*) begin
+    opOut = opIn;
+    unConditional = 1'b0;
+    stop = 1'b0;
+    wrAcc = 1'b0;
+    wrDataM = 1'b0;
+
+    case (opIn)
+        4'b0000, 4'b0001, 4'b0010, 4'b0011, 4'b0101, 4'b0111: begin
+            wrAcc = 1'b1;
+            wrDataM = 1'b0;
+        end
+        4'b0100: begin
+            stop = 1'b1;
+        end
+        4'b0110: begin
+            wrAcc = 1'b0;
+            wrDataM = 1'b1;
+        end
+        4'b1000: begin
+            unConditional = 1'b1;
+        end
+        default: begin
+            wrAcc = 1'b0;
+            wrDataM = 1'b0;
+        end
+    endcase
+end
+
+endmodule

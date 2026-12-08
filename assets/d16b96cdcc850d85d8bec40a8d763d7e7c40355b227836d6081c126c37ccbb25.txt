@@ -1,0 +1,45 @@
+module origen_092668(
+    input [2:0] Select,
+    input [2:0] ButtonVector,
+    output reg [2:0] ButtonVector1,
+    output reg [2:0] ButtonVector2,
+    output reg [2:0] ButtonVector3,
+    output reg [2:0] ButtonVector4
+);
+
+always @(*) begin
+    case(Select)
+        3'd1: begin
+            ButtonVector1 = ButtonVector;
+            ButtonVector2 = 3'b000;
+            ButtonVector3 = 3'b000;
+            ButtonVector4 = 3'b000;
+        end
+        3'd2: begin
+            ButtonVector1 = 3'b000;
+            ButtonVector2 = ButtonVector;
+            ButtonVector3 = 3'b000;
+            ButtonVector4 = 3'b000;
+        end
+        3'd3: begin
+            ButtonVector1 = 3'b000;
+            ButtonVector2 = 3'b000;
+            ButtonVector3 = ButtonVector;
+            ButtonVector4 = 3'b000;
+        end
+        3'd4: begin
+            ButtonVector1 = 3'b000;
+            ButtonVector2 = 3'b000;
+            ButtonVector3 = 3'b000;
+            ButtonVector4 = ButtonVector;
+        end
+        default: begin
+            ButtonVector1 = 3'b000;
+            ButtonVector2 = 3'b000;
+            ButtonVector3 = 3'b000;
+            ButtonVector4 = 3'b000;
+        end
+    endcase
+end
+
+endmodule

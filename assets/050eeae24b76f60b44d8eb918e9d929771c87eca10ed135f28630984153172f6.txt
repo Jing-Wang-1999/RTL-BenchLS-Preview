@@ -1,0 +1,7 @@
+# A zero-depth FIFO reports an available storage slot
+
+In the zero-depth pass-through configuration, the synchronous FIFO has no
+storage. Its full flag changes with downstream ready even though the FIFO
+can never buffer an entry. Keep the valid, ready, and data paths transparent
+and report the absence of storage consistently. Preserve the behavior of
+the ordinary buffered configuration.

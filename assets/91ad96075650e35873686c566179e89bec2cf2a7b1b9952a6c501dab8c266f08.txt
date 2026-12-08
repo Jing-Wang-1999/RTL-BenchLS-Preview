@@ -1,0 +1,33 @@
+module autovcoder_079431 (
+    dstport_one_hot,
+    dstport_encoded
+);
+
+  output  reg [2 : 0] dstport_one_hot;
+  input [1 : 0] dstport_encoded;
+
+  /************************   
+      localparam  FORWARD =  2'd1,
+                 BACKWARD=  2'd2;
+        destination-port_in
+            2'b11 : FORWARD or BACKWARD // can be sey to any of them
+            2'b10 : BACKWARD
+            2'b01 : FORWARD
+            2'b00 : LOCAL
+    *******************/
+  // code the destination port
+  //assign dstport_encoded = {dstport_one_hot[BACKWARD], dstport_one_hot[FORWARD]};
+
+
+
+  always @(*) begin
+    dstport_one_hot = 3'b000;
+    case (dstport_encoded)
+      2'b10: dstport_one_hot = 3'b100;
+      2'b01: dstport_one_hot = 3'b010;
+      2'b00: dstport_one_hot = 3'b001;
+      2'b11: dstport_one_hot = 3'b110;  //invalid condition in determinstic routing
+    endcase
+  end  //always
+endmodule
+

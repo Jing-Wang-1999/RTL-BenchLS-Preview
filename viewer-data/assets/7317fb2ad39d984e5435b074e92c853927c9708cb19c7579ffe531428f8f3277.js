@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7317fb2ad39d984e5435b074e92c853927c9708cb19c7579ffe531428f8f3277.txt","[mypy]\n# Add OTBN and OpenTitan util dirs to MYPYPATH\nmypy_path = $MYPY_CONFIG_FILE_DIR/../../util, $MYPY_CONFIG_FILE_DIR/../../../../../util\n[mypy-semantic_version]\nignore_missing_imports = True\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2e0fcdab78a1cbd90367d3503eb8f4dd775999fd3e41a9afd3906524cf78f61c.txt","{\n  \"top_module\": \"speaker_i2c_controller\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

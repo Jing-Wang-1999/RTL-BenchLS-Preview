@@ -1,0 +1,38 @@
+module origen_006011(
+    input [7:0] data,
+    output reg [5:0] cipher
+);
+
+always @(*) begin
+    case(data)
+        8'b01000001: cipher = 6'b000000; // A
+        8'b01000010: cipher = 6'b000001; // B
+        8'b01000011: cipher = 6'b000010; // C
+        8'b01000100: cipher = 6'b000011; // D
+        8'b01000101: cipher = 6'b000100; // E
+        8'b01000110: cipher = 6'b000101; // F
+        8'b01000111: cipher = 6'b000110; // G
+        8'b01001000: cipher = 6'b000111; // H
+        8'b01001001: cipher = 6'b001000; // I
+        8'b01001010: cipher = 6'b001001; // J
+        8'b01001011: cipher = 6'b001010; // K
+        8'b01001100: cipher = 6'b001011; // L
+        8'b01001101: cipher = 6'b001100; // M
+        8'b01001110: cipher = 6'b001101; // N
+        8'b01001111: cipher = 6'b001110; // O
+        8'b01010000: cipher = 6'b001111; // P
+        8'b01010001: cipher = 6'b010000; // Q
+        8'b01010010: cipher = 6'b010001; // R
+        8'b01010011: cipher = 6'b010010; // S
+        8'b01010100: cipher = 6'b010011; // T
+        8'b01010101: cipher = 6'b010100; // U
+        8'b01010110: cipher = 6'b010101; // V
+        8'b01010111: cipher = 6'b010110; // W
+        8'b01011000: cipher = 6'b010111; // X
+        8'b01011001: cipher = 6'b011000; // Y
+        8'b01011010: cipher = 6'b011001; // Z
+        default: cipher = 6'b100010;
+    endcase
+end
+
+endmodule

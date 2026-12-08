@@ -1,0 +1,45 @@
+module origen_033187(
+    input [7:0] a,
+    output [2:0] y,
+    output z_b
+);
+
+    wire [7:0] a0;
+    wire [3:0] a1;
+    wire [1:0] a2;
+
+    // First level: Detect pairs of adjacent zeros
+    assign a0[0] = ~a[0];
+    assign a0[1] = ~a[0] & ~a[1];
+    assign a0[2] = ~a[2];
+    assign a0[3] = ~a[2] & ~a[3];
+    assign a0[4] = ~a[4];
+    assign a0[5] = ~a[4] & ~a[5];
+    assign a0[6] = ~a[6];
+    assign a0[7] = ~a[6] & ~a[7];
+
+    // Second level: Detect groups of four adjacent zeros
+    assign a1[0] = a0[1];
+    assign a1[1] = a0[1] & a0[3];
+    assign a1[2] = a0[5];
+    assign a1[3] = a0[5] & a0[7];
+
+    // Third level: Detect groups of eight adjacent zeros
+    assign a2[0] = a1[1];
+    assign a2[1] = a1[1] & a1[3];
+
+    // Generate output y
+    assign y[0] = ~a[0] & (a[1] | a[2] | a[3] | a[4] | a[5] | a[6] | a[7]) |
+                  ~a[2] & (a[3] | a[4] | a[5] | a[6] | a[7]) |
+                  ~a[4] & (a[5] | a[6] | a[7]) |
+                  ~a[6] & a[7];
+
+    assign y[1] = a1[0] & ~a1[1] |
+                  a1[2] & ~a1[3];
+
+    assign y[2] = a2[0] & ~a2[1];
+
+    // Generate z_b output (active low)
+    assign z_b = ~a2[1];
+
+endmodule

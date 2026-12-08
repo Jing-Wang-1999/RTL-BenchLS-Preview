@@ -1,0 +1,46 @@
+module origen_113843(
+    input [7:0] attribute,
+    output reg [23:0] fgrgb,
+    output reg [23:0] bgrgb,
+    output blink
+);
+
+    assign blink = attribute[7];
+
+    always @(*) begin
+        case(attribute[6:4])
+            3'b000: bgrgb = 24'h000000; // Black
+            3'b001: bgrgb = 24'h0000FF; // Blue
+            3'b010: bgrgb = 24'h00FF00; // Green
+            3'b011: bgrgb = 24'h00FFFF; // Cyan
+            3'b100: bgrgb = 24'hFF0000; // Red
+            3'b101: bgrgb = 24'hFF00FF; // Magenta
+            3'b110: bgrgb = 24'hFFFF00; // Yellow
+            3'b111: bgrgb = 24'hFFFFFF; // White
+            default: bgrgb = 24'h000000; // Default to Black
+        endcase
+    end
+
+    always @(*) begin
+        case(attribute[3:0])
+            4'b0000: fgrgb = 24'h000000; // Black
+            4'b0001: fgrgb = 24'h0000FF; // Blue
+            4'b0010: fgrgb = 24'h00FF00; // Green
+            4'b0011: fgrgb = 24'h00FFFF; // Cyan
+            4'b0100: fgrgb = 24'hFF0000; // Red
+            4'b0101: fgrgb = 24'hFF00FF; // Magenta
+            4'b0110: fgrgb = 24'hFFFF00; // Yellow
+            4'b0111: fgrgb = 24'hFFFFFF; // White
+            4'b1000: fgrgb = 24'h808080; // Gray
+            4'b1001: fgrgb = 24'h8080FF; // Light Blue
+            4'b1010: fgrgb = 24'h80FF80; // Light Green
+            4'b1011: fgrgb = 24'h80FFFF; // Light Cyan
+            4'b1100: fgrgb = 24'hFF8080; // Light Red
+            4'b1101: fgrgb = 24'hFF80FF; // Light Magenta
+            4'b1110: fgrgb = 24'hFFFF80; // Light Yellow
+            4'b1111: fgrgb = 24'hFFFFFF; // Bright White
+            default: fgrgb = 24'h000000; // Default to Black
+        endcase
+    end
+
+endmodule

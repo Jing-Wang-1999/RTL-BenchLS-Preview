@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/fc9a20959ba418e076beaa6cce8b7116987a1df569d6dcd2a89d614e138d057a.txt","{\n  \"top_module\": \"synchronizer\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

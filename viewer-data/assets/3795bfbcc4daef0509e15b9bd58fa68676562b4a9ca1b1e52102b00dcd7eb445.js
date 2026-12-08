@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3795bfbcc4daef0509e15b9bd58fa68676562b4a9ca1b1e52102b00dcd7eb445.txt","diff --git a/config.h b/config.h\nnew file mode 100644\nindex 0000000..d5adbae\n--- /dev/null\n+++ b/config.h\n@@ -0,0 +1,4 @@\n+#define XKCP_has_FIPS202\n+#define XKCP_has_SP800_185\n+#define XKCP_has_Sponge_Keccak\n+#define XKCP_has_KeccakP1600\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/0a88bca8e0c0a31aa72b7d3b559fec8619a703dd32726503bba9ede3d3f10f4d.txt","{\n  \"top_module\": \"Mux2Way\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

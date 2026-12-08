@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d3e940fbdd8c8b9f067762ac252011452950d3f0834810d13b54359359a3b4bd.txt","# SPDX-License-Identifier: Apache-2.0\n\nVERILATOR ?= verilator\n\nall: ecc_encode ecc_decode\n\necc_%: test/ecc/ecc_%.cpp test/ecc/ecc.cpp src/ecc_pkg.sv src/ecc_%.sv\n\t$(VERILATOR) --cc $^ --top-module $@ --trace --exe\n\tcd obj_dir && make -f V$@.mk > /dev/zero\n");

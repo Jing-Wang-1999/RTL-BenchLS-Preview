@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/bb9842a1569f939b7a7adca7ac929fa5e313a2a68aba05be50a55b27ef11ecbf.txt","always @(posedge nvdla_core_clk or negedge nvdla_core_rstn) begin\n    if ( ~ nvdla_core_rstn ) begin\n      core_wten <= 1'b0;\n    end\n    else begin\n      core_wten <= ~ core_wen;\n    end\n  end");

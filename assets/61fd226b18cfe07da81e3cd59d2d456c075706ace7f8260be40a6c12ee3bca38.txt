@@ -1,0 +1,42 @@
+module fifo16x24s (
+    input wire [23:0] pdi,
+    input wire iv,
+    output reg [23:0] pdo,
+    input wire ov,
+    input wire oe,
+    input wire clk,
+    input wire rst,
+    output wire empty,
+    output wire full
+);
+
+reg [23:0] fifo [15:0];
+reg [3:0] rd_ptr, wr_ptr;
+reg fifo_empty, fifo_full;
+
+assign empty = fifo_empty;
+assign full = fifo_full;
+
+always @(posedge clk or posedge rst) begin
+    if (rst) begin
+        rd_ptr <= 0;
+        wr_ptr <= 0;
+        fifo_empty <= 1;
+        fifo_full <= 0;
+    end else begin
+        if (iv && !fifo_full) begin
+            fifo[wr_ptr] <= pdi;
+            wr_ptr <= wr_ptr + 1;
+        end
+
+        if (oe && !fifo_empty) begin
+            pdo <= fifo[rd_ptr];
+            rd_ptr <= rd_ptr + 1;
+        end
+
+        fifo_empty <= (rd_ptr == wr_ptr);
+        fifo_full <= ((wr_ptr + 1) == rd_ptr);
+    end
+end
+
+endmodule

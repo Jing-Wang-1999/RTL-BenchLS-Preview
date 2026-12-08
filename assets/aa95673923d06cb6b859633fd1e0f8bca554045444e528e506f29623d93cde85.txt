@@ -1,0 +1,43 @@
+module origen_031615 (
+    input [5:0] op,
+    input Iguales,
+    input [2:0] ExceptionCause,
+    output RegWrite,
+    output ALUSrc,
+    output RegDst,
+    output MemtoReg,
+    output MemWrite,
+    output Branch,
+    output MemRead,
+    output IF_Flush,
+    output ID_Flush,
+    output EX_Flush,
+    output [1:0] ALUop
+);
+
+    wire R_type, lw, sw, beq;
+    
+    assign R_type = (op == 6'b000000);
+    assign lw = (op == 6'b100011);
+    assign sw = (op == 6'b101011);
+    assign beq = (op == 6'b000100);
+
+    assign RegWrite = R_type | lw;
+    assign ALUSrc = lw | sw;
+    assign RegDst = R_type;
+    assign MemtoReg = lw;
+    assign MemWrite = sw;
+    assign Branch = beq;
+    assign MemRead = lw;
+
+    assign ALUop[1] = R_type;
+    assign ALUop[0] = beq;
+
+    wire exception;
+    assign exception = |ExceptionCause;
+
+    assign IF_Flush = (beq & ~Iguales) | exception;
+    assign ID_Flush = exception;
+    assign EX_Flush = exception;
+
+endmodule

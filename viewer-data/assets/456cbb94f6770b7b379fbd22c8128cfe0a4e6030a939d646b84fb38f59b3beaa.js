@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/456cbb94f6770b7b379fbd22c8128cfe0a4e6030a939d646b84fb38f59b3beaa.txt","module mg_03140(out, in1, in2, vin1, vin2, vout1);\noutput out; \n input in1, in2; \n input [1:0] vin1; \n input [2:0] vin2; \n output [3:0] vout1; \n assign out = in1 + in2; \n assign vout1 = vin1 + vin2; \n endmodule");

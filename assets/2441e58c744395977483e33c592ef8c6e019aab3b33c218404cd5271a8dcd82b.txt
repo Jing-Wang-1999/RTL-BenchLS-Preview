@@ -1,0 +1,5 @@
+# Fetch FIFO drops the queued successor after consuming an instruction
+
+Queue two aligned full-width instructions and consume the first. The next
+queued instruction must remain available without waiting for another fetch.
+Preserve the valid and data ordering of aligned and unaligned fetches.

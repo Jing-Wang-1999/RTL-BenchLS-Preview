@@ -1,0 +1,40 @@
+module origen_190955(
+    input [2:0] opcodeA,
+    input [2:0] opcodeB,
+    input rst,
+    output reg [1:0] AccSelE,
+    output reg MemSelE
+);
+
+always @(*) begin
+    if (rst) begin
+        AccSelE = 2'b11;
+        MemSelE = 1'b0;
+    end
+    else begin
+        case ({opcodeA[2], opcodeB[2]})
+            2'b00: begin
+                AccSelE = 2'b00;
+                MemSelE = 1'b0;
+            end
+            2'b01: begin
+                AccSelE = 2'b00;
+                MemSelE = 1'b1;
+            end
+            2'b10: begin
+                AccSelE = 2'b01;
+                MemSelE = 1'b0;
+            end
+            2'b11: begin
+                AccSelE = 2'b01;
+                MemSelE = 1'b1;
+            end
+            default: begin
+                AccSelE = 2'b11;
+                MemSelE = 1'b0;
+            end
+        endcase
+    end
+end
+
+endmodule

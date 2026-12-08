@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1d25a20ef55139f63ce889a18f81815176eaab4b0344fa859d13aaa7fa839a87.txt","module cass (\n    pout,\n    cout,\n    a,\n    pin,\n    cin\n);\n  output pout, cout;\n  input a, pin, cin;\n  assign pout = a ^ pin ^ cin;\n  assign cout = (a & pin) | (a & cin) | (pin & cin);\nendmodule");

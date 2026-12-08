@@ -1,0 +1,46 @@
+module origen_194147(
+    input      [5:0] instr_op_i,
+    output reg       RegWrite_o,
+    output reg [2:0] ALUOp_o,
+    output reg       ALUSrc_o,
+    output reg       RegDst_o
+);
+
+    parameter OP_RTYPE = 6'b000000;
+    parameter OP_ADDI  = 6'b001000;
+    parameter OP_LUI   = 6'b001111;
+
+    parameter ALUOP_RTYPE = 3'b010;
+    parameter ALUOP_ADDI  = 3'b110;
+    parameter ALUOP_LUI   = 3'b100;
+
+    always @(*) begin
+        case (instr_op_i)
+            OP_RTYPE: begin
+                RegWrite_o = 1'b1;
+                ALUOp_o    = ALUOP_RTYPE;
+                ALUSrc_o   = 1'b0;
+                RegDst_o   = 1'b1;
+            end
+            OP_ADDI: begin
+                RegWrite_o = 1'b1;
+                ALUOp_o    = ALUOP_ADDI;
+                ALUSrc_o   = 1'b1;
+                RegDst_o   = 1'b0;
+            end
+            OP_LUI: begin
+                RegWrite_o = 1'b1;
+                ALUOp_o    = ALUOP_LUI;
+                ALUSrc_o   = 1'b1;
+                RegDst_o   = 1'b0;
+            end
+            default: begin
+                RegWrite_o = 1'b0;
+                ALUOp_o    = 3'b000;
+                ALUSrc_o   = 1'b0;
+                RegDst_o   = 1'b0;
+            end
+        endcase
+    end
+
+endmodule

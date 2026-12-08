@@ -1,0 +1,37 @@
+module origen_106175 (
+    input [4:0] Addr,
+    output reg [9:0] Target
+);
+
+always @* begin
+    case (Addr)
+        5'h00: Target = 10'h001;
+        5'h01: Target = 10'h002;
+        5'h02: Target = 10'h004;
+        5'h03: Target = 10'h008;
+        5'h04: Target = 10'h010;
+        5'h05: Target = 10'h020;
+        5'h06: Target = 10'h040;
+        5'h07: Target = 10'h080;
+        5'h08: Target = 10'h100;
+        5'h09: Target = 10'h0FF;
+        5'h0A: Target = 10'h1FF;
+        5'h0B: Target = 10'h2FF;
+        5'h0C: Target = 10'h3FF;
+        5'h0D: Target = 10'h003;
+        5'h0E: Target = 10'h007;
+        5'h0F: Target = 10'h00F;
+        5'h10: Target = 10'h01F;
+        5'h11: Target = 10'h03F;
+        5'h12: Target = 10'h07F;
+        5'h13: Target = 10'h0FF;
+        5'h14: Target = 10'h1FF;
+        5'h15: Target = 10'h2FF;
+        5'h16: Target = 10'h3FF;
+        5'h17: Target = 10'h2AA;
+        5'h18: Target = 10'h355;
+        default: Target = 10'h001;
+    endcase
+end
+
+endmodule

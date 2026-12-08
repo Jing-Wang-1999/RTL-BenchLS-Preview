@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/a6ea8971491be5ad37a3036caf2cbf1ba177ec3f239220eb5782cf39dc7a5f02.txt","module mg_10576 ( ONEPOS, ONENEG, TWONEG, INA, INB, PPBIT );\ninput ONEPOS; \n input ONENEG; \n input TWONEG; \n input INA; \n input INB; \n output PPBIT; \n  assign PPBIT = (ONEPOS & INA) | (ONENEG & INB) | TWONEG; \n endmodule");

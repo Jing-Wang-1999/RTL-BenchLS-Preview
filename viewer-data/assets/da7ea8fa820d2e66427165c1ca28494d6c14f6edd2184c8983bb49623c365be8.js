@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/da7ea8fa820d2e66427165c1ca28494d6c14f6edd2184c8983bb49623c365be8.txt","{\n  \"top_module\": \"twenty_to_eight\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

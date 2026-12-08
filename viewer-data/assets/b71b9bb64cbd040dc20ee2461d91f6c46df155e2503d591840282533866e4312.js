@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b71b9bb64cbd040dc20ee2461d91f6c46df155e2503d591840282533866e4312.txt","\nset_property ASYNC_REG TRUE \\\n  [get_cells -hier *sync_mode_d*]\n\nset_false_path -to [get_cells -hier -filter {name =~ *sync_mode_d1*   && IS_SEQUENTIAL}]\n\n");

@@ -1,0 +1,50 @@
+module origen_054110 #(
+    parameter OPSIZE = 4,
+    parameter DSIZE = 16
+)(
+    input [OPSIZE-1:0] op,
+    input [DSIZE-1:0] data_a,
+    input [DSIZE-1:0] data_b,
+    output reg [DSIZE-1:0] f,
+    output reg n,
+    output reg c,
+    output reg v
+);
+
+    reg [DSIZE+1:0] result;
+    reg co, vo;
+
+    always @(*) begin
+        if (op[OPSIZE-1] == 0) begin // Arithmetic operations
+            case (op[2:0])
+                3'b000: result = {2'b00, data_a} + {2'b00, data_b};
+                3'b001: result = {2'b00, data_a} - {2'b00, data_b};
+                3'b010: result = {2'b00, data_a} + {2'b00, data_b} + 1;
+                3'b011: result = {2'b00, data_a} - {2'b00, data_b} - 1;
+                3'b100: result = {2'b00, data_a} + 1;
+                3'b101: result = {2'b00, data_a} - 1;
+                3'b110: result = {2'b00, -data_a};
+                3'b111: result = {2'b00, data_a};
+                default: result = {(DSIZE+2){1'bx}};
+            endcase
+            co = result[DSIZE];
+            vo = (result[DSIZE] ^ result[DSIZE-1]);
+        end else begin // Logical operations
+            case (op[1:0])
+                2'b00: result = {2'b00, data_a & data_b};
+                2'b01: result = {2'b00, data_a | data_b};
+                2'b10: result = {2'b00, data_a ^ data_b};
+                2'b11: result = {2'b00, ~data_a};
+                default: result = {(DSIZE+2){1'bx}};
+            endcase
+            co = 1'b0;
+            vo = 1'b0;
+        end
+
+        f = result[DSIZE-1:0];
+        n = f[DSIZE-1];
+        c = co;
+        v = vo;
+    end
+
+endmodule

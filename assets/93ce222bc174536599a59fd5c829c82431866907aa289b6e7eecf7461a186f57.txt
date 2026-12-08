@@ -1,0 +1,33 @@
+always @ (posedge reset or posedge clk)
+		begin
+		 if (reset == 1'b1)
+			begin
+				altpcs_dataout              <= 8'h0;
+				altpcs_disperr              <= 1'b1;
+				altpcs_ctrldetect           <= 1'b0;
+				altpcs_errdetect            <= 1'b1;
+				altpcs_rmfifodatadeleted    <= 1'b0;
+				altpcs_rmfifodatainserted   <= 1'b0;
+			end
+		 else
+			begin
+			   if (alt_sync == 1'b1)
+				 begin
+					altpcs_dataout              <= alt_dataout_reg1;
+					altpcs_disperr              <= alt_disperr_reg1;
+					altpcs_ctrldetect           <= alt_ctrldetect_reg1;
+					altpcs_errdetect            <= alt_errdetect_reg1;
+					altpcs_rmfifodatadeleted    <= alt_rmfifodatadeleted_reg1;
+					altpcs_rmfifodatainserted   <= alt_rmfifodatainserted_reg1;
+				 end
+			   else
+				 begin
+					altpcs_dataout              <= 8'h0;
+					altpcs_disperr              <= 1'b1;
+					altpcs_ctrldetect           <= 1'b0;
+					altpcs_errdetect            <= 1'b1;
+					altpcs_rmfifodatadeleted    <= 1'b0;
+					altpcs_rmfifodatainserted   <= 1'b0;
+				 end
+			end
+		end

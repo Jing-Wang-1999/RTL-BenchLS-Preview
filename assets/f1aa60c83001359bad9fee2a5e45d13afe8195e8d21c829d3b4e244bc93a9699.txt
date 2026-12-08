@@ -1,0 +1,41 @@
+module origen_169159(
+    input [3:0] counter,
+    output reg an3, an2, an1, an0
+);
+
+always @(*) begin
+    case (counter)
+        4'b0001: begin
+            an3 = 0;
+            an2 = 1;
+            an1 = 1;
+            an0 = 1;
+        end
+        4'b0101: begin
+            an3 = 1;
+            an2 = 0;
+            an1 = 1;
+            an0 = 1;
+        end
+        4'b1001: begin
+            an3 = 1;
+            an2 = 1;
+            an1 = 0;
+            an0 = 1;
+        end
+        4'b1101: begin
+            an3 = 1;
+            an2 = 1;
+            an1 = 1;
+            an0 = 0;
+        end
+        default: begin
+            an3 = 1;
+            an2 = 1;
+            an1 = 1;
+            an0 = 1;
+        end
+    endcase
+end
+
+endmodule

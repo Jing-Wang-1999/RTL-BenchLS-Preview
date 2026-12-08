@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5d6fb73fb160e764fdb57c26554d0d4e22490045d15e29b8ac6e6a1b354a4492.txt","{\n  \"top_module\": \"InvLatchPS\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/bdfb46d695c1fbe367b551b897df2af28fddddc6d4f3815d28a53b73bc614aab.txt","{\n  \"top_module\": \"IOBUFDS\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

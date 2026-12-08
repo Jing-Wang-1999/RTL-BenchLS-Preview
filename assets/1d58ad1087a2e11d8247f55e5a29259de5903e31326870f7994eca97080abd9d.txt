@@ -1,0 +1,35 @@
+`timescale 1ns / 1ps
+module hazard(
+	output wire stallF,
+	input wire[4:0] rsD,rtD,
+	input wire branchD,
+	output wire forwardaD,forwardbD,
+	output wire stallD,
+	input wire[4:0] rsE,rtE,
+	input wire[4:0] writeregE,
+	input wire regwriteE,
+	input wire memtoregE,
+	output reg[1:0] forwardaE,forwardbE,
+	output wire flushE,
+	input wire[4:0] writeregM,
+	input wire regwriteM,
+	input wire memtoregM,
+	input wire[4:0] writeregW,
+	input wire regwriteW
+    );
+	wire lwstallD,branchstallD;
+	assign forwardaD = (rsD != 0 & rsD == writeregM & regwriteM);
+	assign forwardbD = (rtD != 0 & rtD == writeregM & regwriteM);
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+	assign #1 lwstallD = memtoregE & (rtE == rsD | rtE == rtD);
+	assign #1 branchstallD = branchD &
+				(regwriteE &
+				(writeregE == rsD | writeregE == rtD) |
+				memtoregM &
+				(writeregM == rsD | writeregM == rtD));
+	assign #1 stallD = lwstallD | branchstallD;
+	assign #1 stallF = stallD;
+	assign #1 flushE = stallD;
+endmodule

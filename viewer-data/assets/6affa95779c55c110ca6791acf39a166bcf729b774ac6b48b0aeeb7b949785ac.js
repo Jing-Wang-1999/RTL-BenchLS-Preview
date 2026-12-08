@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/6affa95779c55c110ca6791acf39a166bcf729b774ac6b48b0aeeb7b949785ac.txt","{\n  \"top_module\": \"wb_abrg_reg\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

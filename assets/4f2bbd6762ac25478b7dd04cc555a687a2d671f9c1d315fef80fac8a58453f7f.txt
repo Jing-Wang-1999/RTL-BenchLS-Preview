@@ -1,0 +1,41 @@
+module origen_206306(
+    input [3:0] a,
+    input [3:0] b,
+    input [3:0] s,
+    input m,
+    input ci_n,
+    output [3:0] f,
+    output aeqb,
+    output x,
+    output y,
+    output co_n
+);
+
+    wire [3:0] p_n, g_n;
+    wire y_int, z;
+    wire [3:0] f_int;
+
+    assign p_n[0] = a[0] ^ b[0];
+    assign g_n[0] = a[0] & b[0];
+    assign p_n[1] = a[1] ^ b[1];
+    assign g_n[1] = a[1] & b[1];
+    assign p_n[2] = a[2] ^ b[2];
+    assign g_n[2] = a[2] & b[2];
+    assign p_n[3] = a[3] ^ b[3];
+    assign g_n[3] = a[3] & b[3];
+
+    assign y_int = ~(p_n[0] & p_n[1] & p_n[2] & p_n[3]);
+    assign z = g_n[0] | (p_n[0] & g_n[1]) | (p_n[0] & p_n[1] & g_n[2]) | (p_n[0] & p_n[1] & p_n[2] & g_n[3]);
+
+    assign x = ~(g_n[0] & g_n[1] & g_n[2] & g_n[3]);
+
+    assign f_int[0] = (s[0] & a[0]) | (s[1] & b[0]) | (s[2] & (a[0] ^ b[0])) | (s[3] & (a[0] & ~b[0]));
+    assign f_int[1] = (s[0] & a[1]) | (s[1] & b[1]) | (s[2] & (a[1] ^ b[1])) | (s[3] & (a[1] & ~b[1]));
+    assign f_int[2] = (s[0] & a[2]) | (s[1] & b[2]) | (s[2] & (a[2] ^ b[2])) | (s[3] & (a[2] & ~b[2]));
+    assign f_int[3] = (s[0] & a[3]) | (s[1] & b[3]) | (s[2] & (a[3] ^ b[3])) | (s[3] & (a[3] & ~b[3]));
+
+    assign f = f_int;
+    assign y = y_int;
+    assign co_n = ~z;
+    assign aeqb = &f_int;
+endmodule

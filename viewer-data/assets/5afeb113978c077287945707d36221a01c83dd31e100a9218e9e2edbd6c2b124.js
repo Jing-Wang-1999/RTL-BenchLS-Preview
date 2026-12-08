@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5afeb113978c077287945707d36221a01c83dd31e100a9218e9e2edbd6c2b124.txt","{\n  \"repository\": \"pulp-platform/common_cells\",\n  \"revision\": \"0c00f2881a0116b987d8d56e86835f7f16515fa2\",\n  \"required_files\": [\n    \"src/fifo_v3.sv\"\n  ]\n}\n");

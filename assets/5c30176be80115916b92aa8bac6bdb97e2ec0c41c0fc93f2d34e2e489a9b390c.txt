@@ -1,0 +1,130 @@
+module origen_179059(
+    input [5:0] op,
+    input [5:0] fuc,
+    output reg [1:0] WDctrl,
+    output reg [1:0] ALUctrl,
+    output reg RegWrite,
+    output reg MemWrite,
+    output reg [1:0] Regdst,
+    output reg [2:0] ALUOp,
+    output reg [1:0] PCctrl
+);
+
+always @(*) begin
+    case (op)
+        6'b000000: begin // R-type instructions
+            case (fuc)
+                6'b100001: begin // addu
+                    WDctrl = 2'b00;
+                    ALUctrl = 2'b00;
+                    RegWrite = 1'b1;
+                    MemWrite = 1'b0;
+                    Regdst = 2'b01;
+                    ALUOp = 3'b000;
+                    PCctrl = 2'b00;
+                end
+                6'b100011: begin // subu
+                    WDctrl = 2'b00;
+                    ALUctrl = 2'b01;
+                    RegWrite = 1'b1;
+                    MemWrite = 1'b0;
+                    Regdst = 2'b01;
+                    ALUOp = 3'b001;
+                    PCctrl = 2'b00;
+                end
+                default: begin
+                    WDctrl = 2'b00;
+                    ALUctrl = 2'b00;
+                    RegWrite = 1'b0;
+                    MemWrite = 1'b0;
+                    Regdst = 2'b00;
+                    ALUOp = 3'b000;
+                    PCctrl = 2'b00;
+                end
+            endcase
+        end
+        6'b001101: begin // ori
+            WDctrl = 2'b00;
+            ALUctrl = 2'b10;
+            RegWrite = 1'b1;
+            MemWrite = 1'b0;
+            Regdst = 2'b00;
+            ALUOp = 3'b010;
+            PCctrl = 2'b00;
+        end
+        6'b001111: begin // lui
+            WDctrl = 2'b01;
+            ALUctrl = 2'b00;
+            RegWrite = 1'b1;
+            MemWrite = 1'b0;
+            Regdst = 2'b00;
+            ALUOp = 3'b000;
+            PCctrl = 2'b00;
+        end
+        6'b000100: begin // beq
+            WDctrl = 2'b00;
+            ALUctrl = 2'b01;
+            RegWrite = 1'b0;
+            MemWrite = 1'b0;
+            Regdst = 2'b00;
+            ALUOp = 3'b001;
+            PCctrl = 2'b01;
+        end
+        6'b000010: begin // j
+            WDctrl = 2'b00;
+            ALUctrl = 2'b00;
+            RegWrite = 1'b0;
+            MemWrite = 1'b0;
+            Regdst = 2'b00;
+            ALUOp = 3'b000;
+            PCctrl = 2'b10;
+        end
+        6'b000011: begin // jal
+            WDctrl = 2'b10;
+            ALUctrl = 2'b00;
+            RegWrite = 1'b1;
+            MemWrite = 1'b0;
+            Regdst = 2'b10;
+            ALUOp = 3'b000;
+            PCctrl = 2'b10;
+        end
+        6'b100011: begin // lw
+            WDctrl = 2'b11;
+            ALUctrl = 2'b00;
+            RegWrite = 1'b1;
+            MemWrite = 1'b0;
+            Regdst = 2'b00;
+            ALUOp = 3'b000;
+            PCctrl = 2'b00;
+        end
+        6'b101011: begin // sw
+            WDctrl = 2'b00;
+            ALUctrl = 2'b00;
+            RegWrite = 1'b0;
+            MemWrite = 1'b1;
+            Regdst = 2'b00;
+            ALUOp = 3'b000;
+            PCctrl = 2'b00;
+        end
+        6'b001000: begin // jr
+            WDctrl = 2'b00;
+            ALUctrl = 2'b00;
+            RegWrite = 1'b0;
+            MemWrite = 1'b0;
+            Regdst = 2'b00;
+            ALUOp = 3'b000;
+            PCctrl = 2'b11;
+        end
+        default: begin
+            WDctrl = 2'b00;
+            ALUctrl = 2'b00;
+            RegWrite = 1'b0;
+            MemWrite = 1'b0;
+            Regdst = 2'b00;
+            ALUOp = 3'b000;
+            PCctrl = 2'b00;
+        end
+    endcase
+end
+
+endmodule

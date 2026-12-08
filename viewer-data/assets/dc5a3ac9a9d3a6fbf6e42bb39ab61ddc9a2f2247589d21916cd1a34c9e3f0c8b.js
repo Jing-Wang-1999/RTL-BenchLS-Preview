@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/dc5a3ac9a9d3a6fbf6e42bb39ab61ddc9a2f2247589d21916cd1a34c9e3f0c8b.txt","{\n  \"top_module\": \"SDP_Y_CORE_Y_alu_core_staller\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

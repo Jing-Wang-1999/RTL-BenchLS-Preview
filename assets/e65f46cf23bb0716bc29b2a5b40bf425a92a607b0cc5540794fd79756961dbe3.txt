@@ -1,0 +1,43 @@
+module origen_038098 (
+    input [3:0] OpCode,
+    input [3:0] FuncCode,
+    output reg IFIDImmd,
+    output reg IFIDMemWrite,
+    output reg IFIDMemRead,
+    output reg [1:0] IFIDRegWrite
+);
+
+always @(*) begin
+    // Default values
+    IFIDImmd = 1'b0;
+    IFIDMemWrite = 1'b0;
+    IFIDMemRead = 1'b0;
+    IFIDRegWrite = 2'b00;
+
+    // Memory Operations
+    if (OpCode == 4'b1011) begin
+        IFIDMemWrite = 1'b1;
+    end else if (OpCode == 4'b1000) begin
+        IFIDMemRead = 1'b1;
+    end
+
+    // Immediate Value Usage
+    if (OpCode == 4'b0100 || OpCode == 4'b0101 || OpCode == 4'b0110) begin
+        IFIDImmd = 1'b1;
+    end else if (OpCode == 4'b0000 && FuncCode >= 4'b1000 && FuncCode <= 4'b1011) begin
+        IFIDImmd = 1'b1;
+    end
+
+    // Register Write Operations
+    if (OpCode == 4'b0000) begin
+        if (FuncCode == 4'b0100 || FuncCode == 4'b0101) begin
+            IFIDRegWrite = 2'b10;
+        end else begin
+            IFIDRegWrite = 2'b01;
+        end
+    end else if (OpCode == 4'b1000) begin
+        IFIDRegWrite = 2'b01;
+    end
+end
+
+endmodule

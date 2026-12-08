@@ -1,0 +1,40 @@
+module origen_071987 (
+    input wire src_10,
+    input wire src_3,
+    input wire src_5,
+    input wire [3:0] addr_in,
+    output reg [10:0] sel
+);
+
+    reg [2:0] sel_reg;
+    wire [2:0] bus;
+
+    assign bus = {src_10, src_3, src_5};
+
+    always @(*) begin
+        case (bus)
+            3'b001: begin
+                if (addr_in == 4'b0011)
+                    sel_reg = 3'b010;
+                else
+                    sel_reg = 3'b001;
+            end
+            3'b010: begin
+                if (addr_in == 4'b0101)
+                    sel_reg = 3'b100;
+                else
+                    sel_reg = 3'b001;
+            end
+            3'b100: begin
+                if (addr_in == 4'b0011)
+                    sel_reg = 3'b010;
+                else
+                    sel_reg = 3'b100;
+            end
+            default: sel_reg = 3'b111;
+        endcase
+
+        sel = {8'b0, sel_reg};
+    end
+
+endmodule

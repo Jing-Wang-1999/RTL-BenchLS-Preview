@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/745d8e7f063454972a6f770c619548fc298694842fe0b81826b2cadec7912bc7.txt","{\n  \"top_module\": \"alu_control\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

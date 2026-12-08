@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/35aa190c91c17d440ba7bbd08bb407e4fd2dce3b40c2f1d7226558a9efc776e1.txt","module mg_02838 (input op_bf_i,input op_bnf_i,input [9:0] immjbr_upper_i,output predicted_flag_o);\nassign predicted_flag_o = op_bf_i & immjbr_upper_i[9] | \n  op_bnf_i & !immjbr_upper_i[9]; \n endmodule");

@@ -1,0 +1,42 @@
+module origen_186318(
+    input [5:0] opcode,
+    input [5:0] func,
+    input [31:0] C,
+    output [1:0] PCsel,
+    output GRFEn,
+    output [1:0] A3sel,
+    output [1:0] WDsel,
+    output [1:0] EXTsel,
+    output Bsel,
+    output [2:0] ALUop,
+    output DMEn,
+    output [1:0] DMsel
+);
+
+    wire R_type, lw, sw, beq, addu, subu, ori, lui, And, jr, jal, sb, lb;
+
+    assign R_type = (opcode == 6'b000000);
+    assign lw = (opcode == 6'b100011);
+    assign sw = (opcode == 6'b101011);
+    assign beq = (opcode == 6'b000100);
+    assign addu = (R_type & (func == 6'b100001));
+    assign subu = (R_type & (func == 6'b100011));
+    assign ori = (opcode == 6'b001101);
+    assign lui = (opcode == 6'b001111);
+    assign And = (R_type & (func == 6'b100100));
+    assign jr = (R_type & (func == 6'b001000));
+    assign jal = (opcode == 6'b000011);
+    assign sb = (opcode == 6'b101000);
+    assign lb = (opcode == 6'b100000);
+
+    assign PCsel = (jr) ? 2'b10 : (jal) ? 2'b11 : (beq & C[0]) ? 2'b01 : 2'b00;
+    assign GRFEn = (lw | sw | R_type | ori | lui | jal);
+    assign A3sel = (jal) ? 2'b11 : (R_type) ? 2'b01 : (lw) ? 2'b10 : 2'b00;
+    assign WDsel = (jal) ? 2'b10 : (lw) ? 2'b01 : 2'b00;
+    assign EXTsel = (sb | lb) ? 2'b01 : (ori) ? 2'b10 : 2'b00;
+    assign Bsel = (lw | sw | beq | sb | lb) ? 1'b1 : 1'b0;
+    assign ALUop = (addu) ? 3'b000 : (subu) ? 3'b001 : (ori) ? 3'b010 : (And) ? 3'b011 : 3'b100;
+    assign DMEn = (lw | sw | sb | lb);
+    assign DMsel = (lw) ? 2'b00 : (sw) ? 2'b01 : (sb) ? 2'b10 : (lb) ? 2'b11 : 2'b00;
+
+endmodule

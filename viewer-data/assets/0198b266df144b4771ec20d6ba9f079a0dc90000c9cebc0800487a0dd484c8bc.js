@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/0198b266df144b4771ec20d6ba9f079a0dc90000c9cebc0800487a0dd484c8bc.txt","module MUX4P( output[3:0] o, input[3:0] o0, input[3:0] o1, input s);\n    assign o = (s == 1'b1) ? o0 : o1;\nendmodule");

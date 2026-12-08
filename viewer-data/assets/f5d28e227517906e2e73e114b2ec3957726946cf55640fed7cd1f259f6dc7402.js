@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f5d28e227517906e2e73e114b2ec3957726946cf55640fed7cd1f259f6dc7402.txt","# Clean up parameters and pinout\n\nMake non-supported parameters localparam and remove associated pins as agreed in https://github.com/openhwgroup/core-v-docs/blob/master/cores/cv32e40p/CV32E40P_and%20CV32E40_Features_Parameters.pdf\n");

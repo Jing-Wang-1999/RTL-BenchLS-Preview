@@ -1,0 +1,32 @@
+{
+  "repository": "openhwgroup/cv32e40p",
+  "base_commit": "5b3ba2d1d64503223237bd4f52adb14656158f6b",
+  "head_commit": "302747b9e47e8a9b9ad46ccf8a982ad98d0a5bf6",
+  "task_id": "openhwgroup_cv32_compressed_reverse_shift_302747b9e47e",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "compressed_decoder.sv"
+  ],
+  "additions": 2,
+  "deletions": 2,
+  "issue_info": {
+    "title": "Reverse shift uses the wrong operand register",
+    "body": "In this historical RI5CY encoding, C.SLLR and C.SRLR shift the first source register by the value in the destination register. Preserve both operation codes and write the result to the destination."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/openhwgroup/cv32e40p/commit/302747b9e47e8a9b9ad46ccf8a982ad98d0a5bf6"
+  },
+  "patches": [
+    {
+      "filename": "compressed_decoder.sv",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "patch": "@@ -88,9 +88,9 @@ module compressed_decoder\n               5'b00111: instr_o = {7'b0, 2'b01, instr_i[4:2], 2'b01, instr_i[9:7], 3'b011, 2'b01, instr_i[9:7], `OPCODE_OP};\n \n               // c.sllr -> sll rd', rs1', rd'\n-              5'b01100: instr_o = {7'b0, 2'b01, instr_i[4:2], 2'b01, instr_i[4:2], 3'b001, 2'b01, instr_i[4:2], `OPCODE_OP};\n+              5'b01100: instr_o = {7'b0, 2'b01, instr_i[4:2], 2'b01, instr_i[9:7], 3'b001, 2'b01, instr_i[4:2], `OPCODE_OP};\n               // c.srlr -> srl rd', rs1', rd'\n-              5'b01101: instr_o = {7'b0, 2'b01, instr_i[4:2], 2'b01, instr_i[4:2], 3'b101, 2'b01, instr_i[4:2], `OPCODE_OP};\n+              5'b01101: instr_o = {7'b0, 2'b01, instr_i[4:2], 2'b01, instr_i[9:7], 3'b101, 2'b01, instr_i[4:2], `OPCODE_OP};\n               // c.sltur -> sltu rd', rs1', rd'\n               5'b01111: instr_o = {7'b0, 2'b01, instr_i[4:2], 2'b01, instr_i[9:7], 3'b011, 2'b01, instr_i[4:2], `OPCODE_OP};\n "
+    }
+  ]
+}

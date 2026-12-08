@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/eeb893d728426f9fcb3935eb36fae138e5b913098ba222379371bd667e11d9f6.txt","{\n  \"top_module\": \"vga_linear\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

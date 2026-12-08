@@ -1,0 +1,41 @@
+module origen_019576(
+    input dealerwin,
+    input playerwin,
+    input [1:0] currentbettype,
+    input [7:0] currentbetamount,
+    input [7:0] currentbalance,
+    output reg [7:0] updatebalance,
+    output reg moneyerr
+);
+
+always @(*) begin
+    moneyerr = 1'b0;
+    
+    if ((dealerwin && playerwin) && (currentbettype == 2'b11 || currentbettype == 2'b00)) begin
+        // Tie or Special Win: 8x bet amount
+        if (currentbalance + (currentbetamount << 3) > 8'd255) begin
+            updatebalance = currentbalance;
+            moneyerr = 1'b1;
+        end else begin
+            updatebalance = currentbalance + (currentbetamount << 3);
+        end
+    end else if ((playerwin && currentbettype == 2'b01) || (dealerwin && currentbettype == 2'b10)) begin
+        // Standard Win: 1x bet amount
+        if (currentbalance + currentbetamount > 8'd255) begin
+            updatebalance = currentbalance;
+            moneyerr = 1'b1;
+        end else begin
+            updatebalance = currentbalance + currentbetamount;
+        end
+    end else begin
+        // Loss: subtract bet amount
+        if (currentbalance < currentbetamount) begin
+            updatebalance = currentbalance;
+            moneyerr = 1'b1;
+        end else begin
+            updatebalance = currentbalance - currentbetamount;
+        end
+    end
+end
+
+endmodule

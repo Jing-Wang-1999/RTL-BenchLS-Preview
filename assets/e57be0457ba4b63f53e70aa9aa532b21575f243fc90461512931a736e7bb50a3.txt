@@ -1,0 +1,51 @@
+module origen_064311(
+    input [15:0] A,
+    input [15:0] B,
+    input [3:0] ALUop,
+    output reg [15:0] S,
+    output IsZero,
+    output reg OFL
+);
+
+    reg canOverflow, isSubtraction;
+    wire [15:0] sum, diff, left_shift, right_shift;
+    wire [16:0] sum_17bit, diff_17bit;
+
+    assign sum = A + B;
+    assign diff = A - B;
+    assign left_shift = A << B[3:0];
+    assign right_shift = A >> B[3:0];
+    assign sum_17bit = {A[15], A} + {B[15], B};
+    assign diff_17bit = {A[15], A} - {B[15], B};
+
+    always @(*) begin
+        canOverflow = 0;
+        isSubtraction = 0;
+        case(ALUop)
+            4'b0000: begin S = sum; canOverflow = 1; end
+            4'b0001: begin S = diff; canOverflow = 1; isSubtraction = 1; end
+            4'b0010: S = left_shift;
+            4'b0011: S = right_shift;
+            4'b0100: S = A & B;
+            4'b0101: S = A | B;
+            4'b0110: S = A ^ B;
+            4'b0111: S = ~A;
+            4'b1001: S = -A;
+            default: S = 16'hFFFF;
+        endcase
+    end
+
+    assign IsZero = (S == 16'b0);
+
+    always @(*) begin
+        if (canOverflow) begin
+            if (isSubtraction)
+                OFL = (A[15] != B[15]) && (S[15] == B[15]);
+            else
+                OFL = (A[15] == B[15]) && (S[15] != A[15]);
+        end
+        else
+            OFL = 0;
+    end
+
+endmodule

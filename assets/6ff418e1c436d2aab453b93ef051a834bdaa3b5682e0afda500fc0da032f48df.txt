@@ -1,0 +1,11 @@
+# Address-zero 32-bit output register
+
+Implement the sequential module `rtlpp_11469` in `solution.v`.
+
+The ports are address, chipselect, clk, reset_n, write_n, writedata,
+out_port, and readdata. Address is two bits. Writedata and both outputs
+are 32 bits. Low reset_n asynchronously clears the register. At a rising
+clk edge, write only if chipselect is high, write_n is low, and address
+equals zero. Out_port continuously exposes the register. Readdata uses
+the Verilog conditional operator to return the register at address zero
+and zero elsewhere.

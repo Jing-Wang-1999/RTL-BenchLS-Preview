@@ -1,0 +1,49 @@
+module origen_168668(
+    input [31:0] a,
+    input [31:0] b,
+    input [2:0] aluctr,
+    output reg [31:0] res,
+    output reg zero,
+    output reg wrctr
+);
+
+always @(*) begin
+    case (aluctr)
+        3'b000: begin // Addition
+            res = a + b;
+            wrctr = 1'b1;
+        end
+        3'b001: begin // Subtraction
+            res = a - b;
+            wrctr = 1'b1;
+        end
+        3'b010: begin // Shift Left
+            res = b << a;
+            wrctr = 1'b1;
+        end
+        3'b011: begin // OR
+            res = a | b;
+            wrctr = 1'b1;
+        end
+        3'b100: begin // AND
+            res = a & b;
+            wrctr = 1'b1;
+        end
+        3'b110: begin // Comparison
+            res = (a < b) || (a[31] && !b[31]) ? 32'b1 : 32'b0;
+            wrctr = 1'b1;
+        end
+        3'b111: begin // Pass-through
+            res = a;
+            wrctr = (b == 32'b0) ? 1'b0 : 1'b1;
+        end
+        default: begin
+            res = 32'b0;
+            wrctr = 1'b0;
+        end
+    endcase
+
+    zero = (res == 32'b0) ? 1'b1 : 1'b0;
+end
+
+endmodule

@@ -1,0 +1,48 @@
+module origen_098341 #(
+    parameter WIDTH = 16
+)(
+    input [WIDTH-1:0] a, b,
+    input [2:0] f,
+    output reg [WIDTH-1:0] y,
+    output zero,
+    output reg carry_out,
+    output reg overflow
+);
+
+    reg [WIDTH:0] sum;
+
+    always @(*) begin
+        carry_out = 1'b0;
+        overflow = 1'b0;
+        sum = {(WIDTH+1){1'b0}};
+
+        case(f)
+            3'b000: y = a & b;
+            3'b001: y = a | b;
+            3'b010: begin
+                sum = a + b;
+                y = sum[WIDTH-1:0];
+                carry_out = sum[WIDTH];
+                overflow = (a[WIDTH-1] == b[WIDTH-1]) && (y[WIDTH-1] != a[WIDTH-1]);
+            end
+            3'b011: y = {WIDTH{1'b0}};
+            3'b100: y = a ^ b;
+            3'b101: y = ~(a | b);
+            3'b110: begin
+                sum = {1'b1, a} + {1'b0, ~b} + 1'b1;
+                y = sum[WIDTH-1:0];
+                carry_out = ~sum[WIDTH];
+                overflow = (a[WIDTH-1] != b[WIDTH-1]) && (y[WIDTH-1] != a[WIDTH-1]);
+            end
+            3'b111: y = {{WIDTH-1{1'b0}}, (a < b) ? 1'b1 : 1'b0};
+            default: begin
+                y = {WIDTH{1'b0}};
+                carry_out = 1'b0;
+                overflow = 1'b0;
+            end
+        endcase
+    end
+
+    assign zero = (y == {WIDTH{1'b0}});
+
+endmodule

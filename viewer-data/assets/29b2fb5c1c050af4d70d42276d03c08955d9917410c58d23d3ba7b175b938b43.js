@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/29b2fb5c1c050af4d70d42276d03c08955d9917410c58d23d3ba7b175b938b43.txt","\nset_false_path  -to [get_registers *axi_ad9684_if:i_ad9684_if|adc_status_m1*]\nset_false_path  -to [get_registers *up_delay_cntrl:i_delay_cntrl|up_dlocked_m1*]\n\n");

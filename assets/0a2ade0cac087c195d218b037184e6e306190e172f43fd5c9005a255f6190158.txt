@@ -1,0 +1,23 @@
+module Full_1bit_Adder (
+    sum,
+    c_out,
+    a,
+    b,
+    c_in
+);
+
+  //Defining i/p and o/p variables
+  input a, b, c_in;
+  output sum, c_out;
+
+  //Defining wires for internal signal transfers
+  wire w1, w2, w3;
+
+  //Defining logic
+  xor (w1, a, b);
+  and (w2, a, b);
+  xor (sum, w1, c_in);
+  and (w3, w1, c_in);
+  or (c_out, w3, w2);
+
+endmodule

@@ -1,0 +1,41 @@
+module origen_196547(
+    input [15:0] value,
+    output [15:0] mask,
+    output [3:0] index
+);
+
+    assign index = (value[15]) ? 4'd15 :
+                   (value[14]) ? 4'd14 :
+                   (value[13]) ? 4'd13 :
+                   (value[12]) ? 4'd12 :
+                   (value[11]) ? 4'd11 :
+                   (value[10]) ? 4'd10 :
+                   (value[9])  ? 4'd9  :
+                   (value[8])  ? 4'd8  :
+                   (value[7])  ? 4'd7  :
+                   (value[6])  ? 4'd6  :
+                   (value[5])  ? 4'd5  :
+                   (value[4])  ? 4'd4  :
+                   (value[3])  ? 4'd3  :
+                   (value[2])  ? 4'd2  :
+                   (value[1])  ? 4'd1  :
+                   (value[0])  ? 4'd0  : 4'd0;
+
+    assign mask = (value[15]) ? 16'h8000 :
+                  (value[14]) ? 16'h4000 :
+                  (value[13]) ? 16'h2000 :
+                  (value[12]) ? 16'h1000 :
+                  (value[11]) ? 16'h0800 :
+                  (value[10]) ? 16'h0400 :
+                  (value[ 9]) ? 16'h0200 :
+                  (value[ 8]) ? 16'h0100 :
+                  (value[ 7]) ? 16'h0080 :
+                  (value[ 6]) ? 16'h0040 :
+                  (value[ 5]) ? 16'h0020 :
+                  (value[ 4]) ? 16'h0010 :
+                  (value[ 3]) ? 16'h0008 :
+                  (value[ 2]) ? 16'h0004 :
+                  (value[ 1]) ? 16'h0002 :
+                  (value[ 0]) ? 16'h0001 : 16'h0000;
+
+endmodule

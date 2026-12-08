@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c83217138b791c0e37ab1ab7bde216ed0392fc0c17bc2078f7454217bd4e1ea5.txt","#ifndef ASCON_H_\n#define ASCON_H_\n\n#include <stdint.h>\n\ntypedef struct {\n  uint64_t x[5];\n} ascon_state_t;\n\n#endif /* ASCON_H_ */\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/490ad3933bd07d51cd68645667db3b90c5e30932375cf2abf3436727afff92c0.txt","TAGS\n*.swp\n*~\n*.o\n*.log\n*.vcd\n*.xml\n*.dbg\n*.wlf\n*.elf\n*.hex\n*.map\n*.out\n*.json\n.build-rtl\n.lib-rtl\n.opt-rtl\n/build\n/Bender.lock\n/Bender.local\n");

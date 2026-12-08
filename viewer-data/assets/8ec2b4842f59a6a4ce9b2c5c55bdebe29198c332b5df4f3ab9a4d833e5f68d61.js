@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/8ec2b4842f59a6a4ce9b2c5c55bdebe29198c332b5df4f3ab9a4d833e5f68d61.txt","\nset_false_path -from [get_registers *adc_waddr*] -to [get_registers *dma_waddr*]\nset_false_path -to [get_registers *adc_xfer_req_m[0]*]\n\n");

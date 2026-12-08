@@ -1,0 +1,47 @@
+module origen_070022 (
+    input wire rst,
+    input wire Branch,
+    input wire Whether_jump,
+    input wire [4:0] RsAddr_id,
+    input wire [4:0] RtAddr_id,
+    input wire [4:0] RtAddr_ex,
+    input wire MEM_MemRead_ex,
+    input wire [4:0] RegWriteAddr_ex,
+    output reg Keep_current_PC,
+    output reg IFIDWrite,
+    output reg stall,
+    output reg flush
+);
+
+    always @(*) begin
+        if (rst) begin
+            Keep_current_PC = 1'b1;
+            IFIDWrite = 1'b1;
+            stall = 1'b0;
+            flush = 1'b0;
+        end
+        else if (MEM_MemRead_ex && (RegWriteAddr_ex != 5'b0) && 
+                 ((RegWriteAddr_ex == RsAddr_id) || (RegWriteAddr_ex == RtAddr_id))) begin
+            // Load-use hazard
+            Keep_current_PC = 1'b0;
+            IFIDWrite = 1'b0;
+            stall = 1'b1;
+            flush = 1'b0;
+        end
+        else if (Branch || Whether_jump) begin
+            // Branch/Jump hazard
+            Keep_current_PC = 1'b1;
+            IFIDWrite = 1'b1;
+            stall = 1'b0;
+            flush = 1'b1;
+        end
+        else begin
+            // No hazard
+            Keep_current_PC = 1'b1;
+            IFIDWrite = 1'b1;
+            stall = 1'b0;
+            flush = 1'b0;
+        end
+    end
+
+endmodule

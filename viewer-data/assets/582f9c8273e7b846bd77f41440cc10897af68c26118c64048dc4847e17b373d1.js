@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/582f9c8273e7b846bd77f41440cc10897af68c26118c64048dc4847e17b373d1.txt","---\ntitle: \"FOO DV document\"\ndraft: true\n---\n\n<!-- TODO: Remove \"draft: true\" from header before submitting -->\n\n# testplan\n\n{{< incGenFromIpDesc \"foo_testplan.hjson\" \"testplan\" >}}\n");

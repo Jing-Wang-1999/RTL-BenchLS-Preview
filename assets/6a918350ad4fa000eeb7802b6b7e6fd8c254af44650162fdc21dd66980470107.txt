@@ -1,0 +1,10 @@
+# Parallel CRC state update
+
+Implement the combinational module `usbf_crc16` in `solution.v`.
+
+The ports in order are the 16-bit CRC state crc_in_i, the 8-bit data din_i
+and the 16-bit successor crc_out_o. Consume data bits from 0 through 7.
+For each bit, XOR it with state bit 0, shift the state right by one and
+XOR the feedback into bits 15, 13, and 0. Interpret this as a parallel
+GF(2) transform. Cancel repeated terms algebraically, then evaluate the
+resulting XORs with four-state inputs. Preserve directly copied bits.

@@ -1,0 +1,40 @@
+module origen_181167 #(
+    parameter D_WIDTH = 8
+)(
+    input  wire [D_WIDTH-1:0] key_code,
+    input  wire              en,
+    output wire              e_we,
+    output wire              w_we,
+    output wire              a_we,
+    output wire              s_we,
+    output wire              d_we,
+    output wire              kp7_we,
+    output wire              kp8_we,
+    output wire              kp4_we,
+    output wire              kp5_we,
+    output wire              kp6_we
+);
+
+    localparam PS2_E   = 8'h12;
+    localparam PS2_W   = 8'h1a;
+    localparam PS2_A   = 8'h1c;
+    localparam PS2_S   = 8'h1b;
+    localparam PS2_D   = 8'h23;
+    localparam PS2_KP7 = 8'h47;
+    localparam PS2_KP8 = 8'h48;
+    localparam PS2_KP4 = 8'h4b;
+    localparam PS2_KP5 = 8'h4c;
+    localparam PS2_KP6 = 8'h4d;
+
+    assign e_we  = (key_code == PS2_E)   && en;
+    assign w_we  = (key_code == PS2_W)   && en;
+    assign a_we  = (key_code == PS2_A)   && en;
+    assign s_we  = (key_code == PS2_S)   && en;
+    assign d_we  = (key_code == PS2_D)   && en;
+    assign kp7_we = (key_code == PS2_KP7) && en;
+    assign kp8_we = (key_code == PS2_KP8) && en;
+    assign kp4_we = (key_code == PS2_KP4) && en;
+    assign kp5_we = (key_code == PS2_KP5) && en;
+    assign kp6_we = (key_code == PS2_KP6) && en;
+
+endmodule

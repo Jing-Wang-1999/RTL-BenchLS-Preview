@@ -1,0 +1,47 @@
+module origen_202360(
+    input [3:0] in1,
+    input [3:0] in2,
+    input greater,
+    input equal,
+    input smaller,
+    output reg greaterout,
+    output reg equalout,
+    output reg smallerout
+);
+
+always @(*) begin
+    if (in1 > in2) begin
+        greaterout = 1;
+        equalout = 0;
+        smallerout = 0;
+    end
+    else if (in1 < in2) begin
+        greaterout = 0;
+        equalout = 0;
+        smallerout = 1;
+    end
+    else begin // in1 == in2
+        if (greater) begin
+            greaterout = 1;
+            equalout = 0;
+            smallerout = 0;
+        end
+        else if (smaller) begin
+            greaterout = 0;
+            equalout = 0;
+            smallerout = 1;
+        end
+        else if (equal) begin
+            greaterout = 0;
+            equalout = 1;
+            smallerout = 0;
+        end
+        else begin
+            greaterout = 0;
+            equalout = 0;
+            smallerout = 0;
+        end
+    end
+end
+
+endmodule

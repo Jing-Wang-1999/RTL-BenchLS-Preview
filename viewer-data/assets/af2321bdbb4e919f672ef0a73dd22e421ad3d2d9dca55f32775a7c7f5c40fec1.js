@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/af2321bdbb4e919f672ef0a73dd22e421ad3d2d9dca55f32775a7c7f5c40fec1.txt","/* Copyright lowRISC contributors. */\n/* Licensed under the Apache License, Version 2.0, see LICENSE for details. */\n/* SPDX-License-Identifier: Apache-2.0 */\n/*\n  Bad instruction address and branch at end of loop\n*/\n  loopi 1, 1\n   beq x0, x0, .+2\n");

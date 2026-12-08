@@ -1,0 +1,7 @@
+# A split load reports the wrong address when the second bus access faults
+
+An unaligned load can span two aligned bus accesses. If the first access
+succeeds and the second faults, the load-store unit reports the raw
+incremented address as the fault address. Report the aligned bus address for
+the second part while preserving the calculated address for failures on
+the first or only access.

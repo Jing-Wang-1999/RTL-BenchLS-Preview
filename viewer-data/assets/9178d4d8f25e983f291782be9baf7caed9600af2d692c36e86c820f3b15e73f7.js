@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/9178d4d8f25e983f291782be9baf7caed9600af2d692c36e86c820f3b15e73f7.txt","always @(posedge hpcp_clk or negedge cpurst_b)\nbegin\n  if(!cpurst_b)\n      cntinten_x <= 1'b0;\n  else if(cntinten_wen_x) \n      cntinten_x <= hpcp_wdata_x;\n  else\n      cntinten_x <= cntinten_x;\nend");

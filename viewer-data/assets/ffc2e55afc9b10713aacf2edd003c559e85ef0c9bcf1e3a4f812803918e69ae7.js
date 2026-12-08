@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ffc2e55afc9b10713aacf2edd003c559e85ef0c9bcf1e3a4f812803918e69ae7.txt","{\n  \"top_module\": \"asic_isohi\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/44d614dec85be8e789c0a388a1a9080f12ae749a29e66ecea7aaa4bc1ecbdb7d.txt","`timescale 1ns / 1ps\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nmodule mux2 #(parameter WIDTH = 8)(\n\tinput wire[WIDTH-1:0] d0,d1,\n\tinput wire s,\n\toutput wire[WIDTH-1:0] y\n    );\n\n\tassign y = s ? d1 : d0;\nendmodule\n");

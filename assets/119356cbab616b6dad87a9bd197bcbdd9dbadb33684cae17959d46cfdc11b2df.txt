@@ -1,0 +1,50 @@
+module origen_059385 (
+    input wire [4:0] ID_RS, ID_RT,
+    input wire ID_UseRT, ID_memWrite, ID_isBranch, ID_isJR,
+    input wire [4:0] EX_Dest,
+    input wire EX_regWrite, EX_memToReg,
+    input wire [4:0] MEM_Dest,
+    input wire MEM_memToReg,
+    output reg HazardDetected
+);
+
+    reg RSHazardDetected, RTHazardDetected;
+
+    always @(*) begin
+        RSHazardDetected = 1'b0;
+        RTHazardDetected = 1'b0;
+
+        if (ID_isBranch || ID_isJR) begin
+            if (ID_RS != 5'b0 && (
+                (ID_RS == EX_Dest && (EX_regWrite || EX_memToReg)) ||
+                (ID_RS == MEM_Dest && MEM_memToReg)
+            )) begin
+                RSHazardDetected = 1'b1;
+            end
+
+            if (ID_RT != 5'b0 && (
+                (ID_RT == EX_Dest && (EX_regWrite || EX_memToReg)) ||
+                (ID_RT == MEM_Dest && MEM_memToReg)
+            )) begin
+                RTHazardDetected = 1'b1;
+            end
+        end
+        else if (ID_memWrite) begin
+            if (ID_RT != 5'b0 && ID_RT == EX_Dest && EX_memToReg) begin
+                RTHazardDetected = 1'b1;
+            end
+        end
+        else begin
+            if (ID_RS != 5'b0 && ID_RS == EX_Dest && EX_memToReg) begin
+                RSHazardDetected = 1'b1;
+            end
+
+            if (ID_UseRT && ID_RT != 5'b0 && ID_RT == EX_Dest && EX_memToReg) begin
+                RTHazardDetected = 1'b1;
+            end
+        end
+
+        HazardDetected = RSHazardDetected || RTHazardDetected;
+    end
+
+endmodule

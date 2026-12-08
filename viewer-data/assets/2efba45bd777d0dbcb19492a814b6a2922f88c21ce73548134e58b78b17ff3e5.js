@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2efba45bd777d0dbcb19492a814b6a2922f88c21ce73548134e58b78b17ff3e5.txt","module addResWithCarry (Res_out, Res_in, carry_in);\n\n    input [63:0] Res_in, carry_in;\n    output [63:0] Res_out;\n\n    assign Res_out = Res_in + carry_in;\n\nendmodule");

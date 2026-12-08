@@ -1,0 +1,47 @@
+module origen_102758 (
+    input wire [3:0] RA1E, RA2E, RA1D, RA2D, WA3E, WA3M, WA3W,
+    input wire RegWriteM, RegWriteW, MemtoRegE, PCSrcE, PCSrcM, PCSrcW,
+    output reg [1:0] ForwardAE, ForwardBE,
+    output reg StallF, StallD, FlushD, FlushE,
+    output reg PCWrPendingF,
+    output reg LDRstall
+);
+
+    // Data Forwarding
+    always @(*) begin
+        // Forward A
+        if ((RA1E == WA3M) && RegWriteM && (WA3M != 4'b0000))
+            ForwardAE = 2'b10;
+        else if ((RA1E == WA3W) && RegWriteW && (WA3W != 4'b0000))
+            ForwardAE = 2'b01;
+        else
+            ForwardAE = 2'b00;
+
+        // Forward B
+        if ((RA2E == WA3M) && RegWriteM && (WA3M != 4'b0000))
+            ForwardBE = 2'b10;
+        else if ((RA2E == WA3W) && RegWriteW && (WA3W != 4'b0000))
+            ForwardBE = 2'b01;
+        else
+            ForwardBE = 2'b00;
+    end
+
+    // Load-Use Hazard Detection and Stalling
+    always @(*) begin
+        LDRstall = MemtoRegE && ((RA1D == WA3E) || (RA2D == WA3E));
+        StallF = LDRstall;
+        StallD = LDRstall;
+    end
+
+    // Pipeline Flushing
+    always @(*) begin
+        FlushE = LDRstall || PCSrcE;
+        FlushD = PCSrcE || PCSrcM || PCSrcW;
+    end
+
+    // Branch Prediction
+    always @(*) begin
+        PCWrPendingF = PCSrcE || PCSrcM || PCSrcW;
+    end
+
+endmodule

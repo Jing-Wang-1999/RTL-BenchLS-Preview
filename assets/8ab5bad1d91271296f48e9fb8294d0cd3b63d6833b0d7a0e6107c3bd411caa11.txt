@@ -1,0 +1,8 @@
+# Empty fall-through FIFO presents stale data while stalled
+
+With fall-through enabled, an empty FIFO that accepts a valid input presents
+valid output immediately. When the consumer deasserts ready in that cycle, the
+output data can still reflect the previous contents of the storage element.
+Make the output data agree with the newly arriving value when valid first
+asserts. Preserve the FIFO's occupancy, backpressure, and simultaneous
+push/pop behavior.

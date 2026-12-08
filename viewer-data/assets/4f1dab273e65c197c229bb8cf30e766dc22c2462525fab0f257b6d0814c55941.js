@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4f1dab273e65c197c229bb8cf30e766dc22c2462525fab0f257b6d0814c55941.txt","module extender(in, ext, out);\n\tinput [15:0] in;\n\tinput ext;\n\toutput [31:0] out;\n\tassign out = ext ? { {16{in[15]}}, in } : { 16'b0, in };\nendmodule");

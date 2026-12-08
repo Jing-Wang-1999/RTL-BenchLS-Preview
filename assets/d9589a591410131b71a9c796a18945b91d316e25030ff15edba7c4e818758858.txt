@@ -1,0 +1,98 @@
+module origen_061526(
+    input [5:0] OpCode,
+    input [5:0] Funct,
+    input IRQ,
+    output reg [2:0] PCSrc,
+    output reg RegWrite,
+    output reg [1:0] RegDst,
+    output reg MemRead,
+    output reg MemWrite,
+    output reg [1:0] MemToReg,
+    output reg ALUSrc1,
+    output reg ALUSrc2,
+    output reg ExtOp,
+    output reg LuOp,
+    output reg [1:0] ALUOp
+);
+
+    wire UndefinedInst;
+    
+    assign UndefinedInst = (OpCode == 6'b000000 && Funct != 6'b100000 && Funct != 6'b100010 &&
+                            Funct != 6'b100100 && Funct != 6'b100101 && Funct != 6'b101010 &&
+                            Funct != 6'b001000) ||
+                           (OpCode != 6'b000000 && OpCode != 6'b001000 && OpCode != 6'b001001 &&
+                            OpCode != 6'b001100 && OpCode != 6'b001101 && OpCode != 6'b001110 &&
+                            OpCode != 6'b001111 && OpCode != 6'b100011 && OpCode != 6'b101011 &&
+                            OpCode != 6'b000100 && OpCode != 6'b000101 && OpCode != 6'b000010 &&
+                            OpCode != 6'b000011);
+
+    always @(*) begin
+        // Default values
+        PCSrc = 3'b000;
+        RegWrite = 1'b0;
+        RegDst = 2'b00;
+        MemRead = 1'b0;
+        MemWrite = 1'b0;
+        MemToReg = 2'b00;
+        ALUSrc1 = 1'b0;
+        ALUSrc2 = 1'b0;
+        ExtOp = 1'b0;
+        LuOp = 1'b0;
+        ALUOp = 2'b00;
+
+        if (IRQ) begin
+            PCSrc = 3'b100;
+        end else if (UndefinedInst) begin
+            PCSrc = 3'b011;
+        end else begin
+            case (OpCode)
+                6'b000000: begin // R-type
+                    RegWrite = 1'b1;
+                    RegDst = 2'b01;
+                    ALUOp = 2'b10;
+                    if (Funct == 6'b001000) // jr
+                        PCSrc = 3'b010;
+                end
+                6'b100011: begin // lw
+                    RegWrite = 1'b1;
+                    MemRead = 1'b1;
+                    ALUSrc2 = 1'b1;
+                    ExtOp = 1'b1;
+                    MemToReg = 2'b01;
+                end
+                6'b101011: begin // sw
+                    MemWrite = 1'b1;
+                    ALUSrc2 = 1'b1;
+                    ExtOp = 1'b1;
+                end
+                6'b000100, 6'b000101: begin // beq, bne
+                    PCSrc = 3'b001;
+                    ALUOp = 2'b01;
+                end
+                6'b001000, 6'b001001: begin // addi, addiu
+                    RegWrite = 1'b1;
+                    ALUSrc2 = 1'b1;
+                    ExtOp = 1'b1;
+                end
+                6'b001100, 6'b001101, 6'b001110: begin // andi, ori, xori
+                    RegWrite = 1'b1;
+                    ALUSrc2 = 1'b1;
+                end
+                6'b001111: begin // lui
+                    RegWrite = 1'b1;
+                    ALUSrc2 = 1'b1;
+                    LuOp = 1'b1;
+                end
+                6'b000010: begin // j
+                    PCSrc = 3'b010;
+                end
+                6'b000011: begin // jal
+                    PCSrc = 3'b010;
+                    RegWrite = 1'b1;
+                    RegDst = 2'b10;
+                    MemToReg = 2'b10;
+                end
+            endcase
+        end
+    end
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ec2b6388e9af10bc795b514ba60c6e4e56dab3cb1b185182d623631b63e51533.txt","{\n  \"top_module\": \"CKLNQD12\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

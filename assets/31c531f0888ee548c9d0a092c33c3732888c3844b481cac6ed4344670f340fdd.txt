@@ -1,0 +1,45 @@
+module origen_033254(
+    input [3:0] a, b, s,
+    input m, ci_n,
+    output [3:0] f,
+    output aeqb, x, y,
+    output co_n
+);
+
+    wire [3:0] g_n, p_n;
+    wire [3:0] c_int;
+    wire y_int, z;
+
+    // Generate and propagate signals
+    assign g_n[0] = (~s[3] & ~s[2] & ~s[1] &  s[0] & a[0]) | (~s[3] & ~s[2] &  s[1] & ~s[0] & b[0]) | (~s[3] &  s[2] & ~s[1] & ~s[0] & a[0] & b[0]);
+    assign g_n[1] = (~s[3] & ~s[2] & ~s[1] &  s[0] & a[1]) | (~s[3] & ~s[2] &  s[1] & ~s[0] & b[1]) | (~s[3] &  s[2] & ~s[1] & ~s[0] & a[1] & b[1]);
+    assign g_n[2] = (~s[3] & ~s[2] & ~s[1] &  s[0] & a[2]) | (~s[3] & ~s[2] &  s[1] & ~s[0] & b[2]) | (~s[3] &  s[2] & ~s[1] & ~s[0] & a[2] & b[2]);
+    assign g_n[3] = (~s[3] & ~s[2] & ~s[1] &  s[0] & a[3]) | (~s[3] & ~s[2] &  s[1] & ~s[0] & b[3]) | (~s[3] &  s[2] & ~s[1] & ~s[0] & a[3] & b[3]);
+
+    assign p_n[0] = (~s[3] & ~s[2] & ~s[1] &  s[0]) | (~s[3] & ~s[2] &  s[1] & ~s[0]) | (~s[3] &  s[2] & ~s[1] & ~s[0] & (a[0] | b[0]));
+    assign p_n[1] = (~s[3] & ~s[2] & ~s[1] &  s[0]) | (~s[3] & ~s[2] &  s[1] & ~s[0]) | (~s[3] &  s[2] & ~s[1] & ~s[0] & (a[1] | b[1]));
+    assign p_n[2] = (~s[3] & ~s[2] & ~s[1] &  s[0]) | (~s[3] & ~s[2] &  s[1] & ~s[0]) | (~s[3] &  s[2] & ~s[1] & ~s[0] & (a[2] | b[2]));
+    assign p_n[3] = (~s[3] & ~s[2] & ~s[1] &  s[0]) | (~s[3] & ~s[2] &  s[1] & ~s[0]) | (~s[3] &  s[2] & ~s[1] & ~s[0] & (a[3] | b[3]));
+
+    // Carry look-ahead logic
+    assign y_int = p_n[3] & p_n[2] & p_n[1] & p_n[0];
+    assign z = g_n[3] | (p_n[3] & g_n[2]) | (p_n[3] & p_n[2] & g_n[1]) | (p_n[3] & p_n[2] & p_n[1] & g_n[0]);
+
+    assign c_int[0] = ~ci_n;
+    assign c_int[1] = g_n[0] | (p_n[0] & c_int[0]);
+    assign c_int[2] = g_n[1] | (p_n[1] & g_n[0]) | (p_n[1] & p_n[0] & c_int[0]);
+    assign c_int[3] = g_n[2] | (p_n[2] & g_n[1]) | (p_n[2] & p_n[1] & g_n[0]) | (p_n[2] & p_n[1] & p_n[0] & c_int[0]);
+
+    // Result calculation
+    assign f[0] = p_n[0] ^ g_n[0] ^ (m ? 1'b0 : c_int[0]);
+    assign f[1] = p_n[1] ^ g_n[1] ^ (m ? 1'b0 : c_int[1]);
+    assign f[2] = p_n[2] ^ g_n[2] ^ (m ? 1'b0 : c_int[2]);
+    assign f[3] = p_n[3] ^ g_n[3] ^ (m ? 1'b0 : c_int[3]);
+
+    // Output signals
+    assign aeqb = &f;
+    assign x = ~(g_n[3] & g_n[2] & g_n[1] & g_n[0]);
+    assign y = y_int;
+    assign co_n = ~(z | (y_int & ~ci_n));
+
+endmodule

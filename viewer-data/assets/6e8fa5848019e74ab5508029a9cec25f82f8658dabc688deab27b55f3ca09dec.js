@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/6e8fa5848019e74ab5508029a9cec25f82f8658dabc688deab27b55f3ca09dec.txt","{\n  \"top_module\": \"asic_csa32\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,47 @@
+module origen_082766 (
+    input wire serial_clock_i,
+    input wire serial_reset_i_b,
+    input wire serial_br_i,
+    input wire serial_br_trans_i,
+    input wire serial_scon0_ri_i,
+    input wire serial_scon0_ti_i,
+    input wire serial_scon1_ri_i,
+    input wire serial_scon1_ti_i,
+    input wire serial_scon7_sm0_i,
+    input wire serial_serial_tx_i,
+    input wire [7:0] serial_data_sbuf_i,
+    input wire serial_p3_0_i,
+
+    output wire serial_clock_internal_o,
+    output wire serial_reset_internal_o_b,
+    output wire serial_br_internal_o,
+    output wire serial_br_trans_internal_o,
+    output wire serial_scon0_ri_internal_o,
+    output wire serial_scon0_ti_internal_o,
+    output wire serial_scon1_ri_internal_o,
+    output wire serial_scon1_ti_internal_o,
+    output wire serial_scon7_sm0_internal_o,
+    output wire serial_serial_tx_internal_o,
+    output wire [7:0] serial_data_sbuf_internal_o,
+    output wire serial_rxd_data_internal_o,
+    output wire serial_data_mode0_internal_o
+);
+
+    // Direct pass-through assignments
+    assign serial_clock_internal_o = serial_clock_i;
+    assign serial_reset_internal_o_b = serial_reset_i_b;
+    assign serial_br_internal_o = serial_br_i;
+    assign serial_br_trans_internal_o = serial_br_trans_i;
+    assign serial_scon0_ri_internal_o = serial_scon0_ri_i;
+    assign serial_scon0_ti_internal_o = serial_scon0_ti_i;
+    assign serial_scon1_ri_internal_o = serial_scon1_ri_i;
+    assign serial_scon1_ti_internal_o = serial_scon1_ti_i;
+    assign serial_scon7_sm0_internal_o = serial_scon7_sm0_i;
+    assign serial_serial_tx_internal_o = serial_serial_tx_i;
+    assign serial_data_sbuf_internal_o = serial_data_sbuf_i;
+
+    // Special assignments for serial_p3_0_i
+    assign serial_rxd_data_internal_o = serial_p3_0_i;
+    assign serial_data_mode0_internal_o = serial_p3_0_i;
+
+endmodule

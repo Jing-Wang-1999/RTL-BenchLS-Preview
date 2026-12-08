@@ -1,0 +1,43 @@
+module origen_015596 (
+    input [4:0] RSReg_ID, RTReg_ID, RSReg_EX, RTReg_EX, RTReg_M, RDReg_M, RDReg_WB,
+    input M_RegWrite, WB_RegWrite, MemRead_WB, MemWrite_M, MemWrite_EX,
+    output reg RS_ID, RT_ID, RS_M, RT_M, RS_WB, RT_WB, RS_ID_M, RT_ID_M, LwSwSel
+);
+
+    always @(*) begin
+        // Initialize all outputs to 0
+        {RS_ID, RT_ID, RS_M, RT_M, RS_WB, RT_WB, RS_ID_M, RT_ID_M, LwSwSel} = 9'b0;
+
+        // Load-Store forwarding
+        if (MemRead_WB && MemWrite_M && (RDReg_WB == RTReg_M) && (RDReg_WB != 5'b0))
+            LwSwSel = 1'b1;
+
+        // Store instruction forwarding
+        if (MemRead_WB && MemWrite_EX && (RDReg_WB == RTReg_EX) && (RDReg_WB != 5'b0))
+            RT_WB = 1'b1;
+
+        // ID stage forwarding
+        if (WB_RegWrite && (RDReg_WB == RSReg_ID) && (RDReg_WB != 5'b0))
+            RS_ID = 1'b1;
+        if (WB_RegWrite && (RDReg_WB == RTReg_ID) && (RDReg_WB != 5'b0))
+            RT_ID = 1'b1;
+
+        // EX stage forwarding
+        if (M_RegWrite && (RDReg_M == RSReg_EX) && (RDReg_M != 5'b0))
+            RS_M = 1'b1;
+        else if (WB_RegWrite && (RDReg_WB == RSReg_EX) && (RDReg_WB != 5'b0))
+            RS_WB = 1'b1;
+
+        if (M_RegWrite && (RDReg_M == RTReg_EX) && (RDReg_M != 5'b0))
+            RT_M = 1'b1;
+        else if (WB_RegWrite && (RDReg_WB == RTReg_EX) && (RDReg_WB != 5'b0))
+            RT_WB = 1'b1;
+
+        // MEM to ID forwarding
+        if (M_RegWrite && (RDReg_M == RSReg_ID) && (RDReg_M != 5'b0))
+            RS_ID_M = 1'b1;
+        if (M_RegWrite && (RDReg_M == RTReg_ID) && (RDReg_M != 5'b0))
+            RT_ID_M = 1'b1;
+    end
+
+endmodule

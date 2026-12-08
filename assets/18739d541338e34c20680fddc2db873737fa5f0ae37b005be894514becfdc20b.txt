@@ -1,0 +1,32 @@
+module autovcoder_067128 (
+    one,
+    two,
+    four,
+    sign,
+    x_enc
+);
+  input [3:0] x_enc;
+  output one, two, four, sign;
+
+  assign sign = x_enc[3];
+
+  wire [1:0] tmp_four;
+  assign tmp_four[0] = ~x_enc[3] & x_enc[2] & x_enc[1];
+  assign tmp_four[1] = x_enc[3] & ~x_enc[2] & ~x_enc[1];
+  assign four = tmp_four[0] | tmp_four[1];
+
+  wire [3:0] tmp_two;
+  assign tmp_two[0] = ~x_enc[2] & x_enc[1] & x_enc[0];
+  assign tmp_two[1] = x_enc[2] & ~x_enc[1] & ~x_enc[0];
+  assign tmp_two[2] = x_enc[3] & ~x_enc[2] & x_enc[1];
+  assign tmp_two[3] = ~x_enc[3] & x_enc[2] & ~x_enc[1];
+  assign two = |(tmp_two);
+
+  wire [3:0] tmp_one;
+  assign tmp_one[0] = ~x_enc[3] & ~x_enc[2] & ~x_enc[1] & x_enc[0];
+  assign tmp_one[1] = ~x_enc[3] & ~x_enc[2] & x_enc[1] & ~x_enc[0];
+  assign tmp_one[2] = x_enc[3] & x_enc[2] & ~x_enc[1] & x_enc[0];
+  assign tmp_one[3] = x_enc[3] & x_enc[2] & x_enc[1] & ~x_enc[0];
+  assign one = |{tmp_one};
+endmodule
+

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b1436f5c51d8cf2567eb8165ee575b01aac92854be3bb9f84f080355bad35232.txt","module NAND2_X1(A1, A2, ZN);\n  input A1;\n  wire A1;\n  input A2;\n  wire A2;\n  output ZN;\n  wire ZN;\n  wire _0_;\n  assign _0_ = A1 & A2;\n  assign ZN = ~_0_;\nendmodule");

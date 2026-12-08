@@ -80,7 +80,8 @@ function previewNotice() {
   return `<p class="warn">Public inventory preview. Actual input files, golden RTL, and private verification assets are not published here. Case identifiers are preview identifiers; report them when describing a UI bug.</p>`;
 }
 
-const REPOSITORY = "https://anonymous.4open.science/r/RTL-BenchLS-A0AB/";
+const REPOSITORY = "https://github.com/hkust-zhiyao/RTL-BenchLS/blob/main/";
+const DATASET_REPO = "https://huggingface.co/datasets/sebsastianWJ007/RTL-BenchLS";
 function verificationBadge(item) {
   const status = evaluationStatus.cases[item.id];
   const label = status.family === "formal" ? "Formal verification" : "Testbench";
@@ -94,7 +95,7 @@ function verificationPanel(task, item) {
     const caseId = item.original_id || item.id;
     const quotedCase = "'" + caseId.replaceAll("'", "'\"'\"'") + "'";
     const command = `python3 benchmark/evaluation/artifacts.py stage --task ${task.id} --case ${quotedCase} --backend open_source --control positive --output /tmp/rtlbenchls-control`;
-    body += `<p>Stage the packaged verification files from a local benchmark checkout:</p><pre>${escapeHtml(command)}</pre><p>The workspace includes <code>evaluation.json</code> with execution commands. Use <code>--backend commercial</code> for the commercial route; use <code>--control submission --submission solution.v</code> to evaluate a candidate.</p>`;
+    body += `<p>After restoring the dataset (<code>python3 benchmark/dataset.py restore</code>), stage the packaged verification files from your local benchmark checkout:</p><pre>${escapeHtml(command)}</pre><p>The workspace includes <code>evaluation.json</code> with execution commands. Use <code>--backend commercial</code> for the commercial route; use <code>--control submission --submission solution.v</code> to evaluate a candidate.</p>`;
   } else if (status.family === "formal") {
     body += '<p>Use the file browser below to inspect the case reference and verification files.</p>';
   } else {
@@ -116,8 +117,26 @@ function verificationPanel(task, item) {
     const command = `python3 benchmark/evaluation/simulation_suites.py evaluate --task ${task.id} --case ${quotedCase} --submission PROJECT_ROOT --output /tmp/rtlbenchls-behavior-points`;
     body += `<h3>Additional behavior testpoints</h3><p>${status.additional_behavior_points.length} independently scored behavior checks use Icarus Verilog and a separate versioned score.</p><pre>${escapeHtml(command)}</pre><p><a href="${REPOSITORY}benchmark/evaluation/project-generation/simulation-suites.jsonl" target="_blank" rel="noopener">View behavior testpoint definitions ↗</a></p>`;
   }
+  if (status.fixed_formal_points?.length || status.fixed_simulation_suites?.length) {
+    const shellQuote = value => "'" + value.replaceAll("'", "'\"'\"'") + "'";
+    const projectArgs = `--task ${task.id} --case ${shellQuote(item.original_id || item.id)} --submission PROJECT_ROOT`;
+    if (status.fixed_formal_points?.length) {
+      const modules = status.fixed_formal_points.map(point => escapeHtml(point.module)).join(", ");
+      const command = `python3 benchmark/evaluation/project_points.py --fixed evaluate ${projectArgs} --output /tmp/rtlbenchls-fixed-formal`;
+      body += `<h3>Fixed formal testpoints</h3><p>${modules}</p><pre>${escapeHtml(command)}</pre>`;
+    }
+    if (status.fixed_simulation_suites?.length) {
+      body += "<h3>Fixed simulation testpoints</h3>";
+      for (const suite of status.fixed_simulation_suites) {
+        const names = suite.ids.map(id => escapeHtml(id.split("/bench/").pop())).join(", ");
+        const toolchain = suite.requires_toolchain_prefix ? ' --toolchain-prefix TOOLCHAIN_ROOT' : '';
+        const command = `python3 benchmark/evaluation/simulation_suites.py --${suite.scope} evaluate ${projectArgs} --version ${shellQuote(suite.version)}${toolchain} --output /tmp/rtlbenchls-${suite.version}`;
+        body += `<p>${names}</p><pre>${escapeHtml(command)}</pre>`;
+      }
+    }
+  }
   if (status.manifest && status.package) {
-    body += `<p><a href="${REPOSITORY}${escapeHtml(status.manifest)}" target="_blank" rel="noopener">View released evaluation manifest ↗</a></p>`;
+    body += `<p>Restored manifest path: <code>${escapeHtml(status.manifest)}</code> · <a href="${REPOSITORY}benchmark/evaluation/formal/cases.jsonl" target="_blank" rel="noopener">View formal evaluation index ↗</a> · <a href="${DATASET_REPO}" target="_blank" rel="noopener">Dataset on Hugging Face ↗</a></p>`;
   }
   return body + "</div>";
 }

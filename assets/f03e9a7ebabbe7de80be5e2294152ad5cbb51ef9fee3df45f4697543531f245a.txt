@@ -1,0 +1,27 @@
+module autovcoder_137899 (
+    input wire R0,
+    input wire R1,
+    input wire R2,
+    input wire R3,
+    output reg [1:0] G,
+    output reg V
+);
+    always @(*) begin
+        if (R0) begin
+            G = 2'b00; // Grant R0
+            V = 1'b1;
+        end else if (R1) begin
+            G = 2'b01; // Grant R1
+            V = 1'b1;
+        end else if (R2) begin
+            G = 2'b10; // Grant R2
+            V = 1'b1;
+        end else if (R3) begin
+            G = 2'b11; // Grant R3
+            V = 1'b1;
+        end else begin
+            G = 2'b00; // No request, default
+            V = 1'b0;
+        end
+    end
+endmodule

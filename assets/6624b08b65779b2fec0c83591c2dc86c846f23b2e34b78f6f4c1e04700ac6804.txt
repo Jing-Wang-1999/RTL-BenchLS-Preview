@@ -1,0 +1,6 @@
+# Reduced PWM resolution changes the programmed duty cycle
+
+With a reduced phase-counter resolution, a large programmed duty cycle can
+wrap in the scaled calculation and produce the wrong pulse width. Use the
+representable value at the selected resolution for the PWM on and off
+boundaries. Preserve the existing behavior for values that already fit.

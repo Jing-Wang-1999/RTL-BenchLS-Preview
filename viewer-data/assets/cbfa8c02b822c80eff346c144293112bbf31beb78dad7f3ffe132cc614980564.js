@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/cbfa8c02b822c80eff346c144293112bbf31beb78dad7f3ffe132cc614980564.txt","{\n  \"top_module\": \"gpio_slave\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

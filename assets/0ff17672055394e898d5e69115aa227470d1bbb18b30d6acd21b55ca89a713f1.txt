@@ -1,0 +1,38 @@
+module origen_062601(
+    input I0, I1, I2, I3, I4, I5, I6, I7,
+    input S0, S1, S2,
+    output reg Y
+);
+
+always @(*) begin
+    if (S2 == 0) begin
+        if (S1 == 0) begin
+            if (S0 == 0)
+                Y = I0;
+            else
+                Y = I1;
+        end
+        else begin
+            if (S0 == 0)
+                Y = I2;
+            else
+                Y = I3;
+        end
+    end
+    else begin
+        if (S1 == 0) begin
+            if (S0 == 0)
+                Y = I4;
+            else
+                Y = I5;
+        end
+        else begin
+            if (S0 == 0)
+                Y = I6;
+            else
+                Y = I7;
+        end
+    end
+end
+
+endmodule

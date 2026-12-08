@@ -1,0 +1,41 @@
+module origen_026336 (
+    input wire [5:0] funct_i,
+    input wire [1:0] ALUOp_i,
+    output reg [2:0] ALUCtrl_o
+);
+
+    // ALU Control Signal Definitions
+    localparam ALUAdd = 3'b010;
+    localparam ALUSub = 3'b110;
+    localparam ALUAnd = 3'b000;
+    localparam ALUOr  = 3'b001;
+    localparam ALUMul = 3'b011;
+    localparam ALUSlt = 3'b111;
+
+    // Function Code Definitions
+    localparam Add = 6'b100000;
+    localparam Sub = 6'b100010;
+    localparam And = 6'b100100;
+    localparam Or  = 6'b100101;
+    localparam Mul = 6'b011000;
+    localparam Slt = 6'b101010;
+
+    always @(*) begin
+        case (ALUOp_i)
+            2'b01:   ALUCtrl_o = ALUSub;
+            2'b00:   ALUCtrl_o = ALUAdd;
+            default: begin
+                case (funct_i)
+                    Add: ALUCtrl_o = ALUAdd;
+                    Sub: ALUCtrl_o = ALUSub;
+                    And: ALUCtrl_o = ALUAnd;
+                    Or:  ALUCtrl_o = ALUOr;
+                    Mul: ALUCtrl_o = ALUMul;
+                    Slt: ALUCtrl_o = ALUSlt;
+                    default: ALUCtrl_o = 3'b000;
+                endcase
+            end
+        endcase
+    end
+
+endmodule

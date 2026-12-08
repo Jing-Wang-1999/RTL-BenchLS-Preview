@@ -1,0 +1,39 @@
+module origen_028963 (
+    input a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u,
+    output v
+);
+
+assign v = (a & ~b & ~c & ~d & s & t & u) |
+           (~a & b & ~c & ~d & s & t & u) |
+           (a & b & c & ~d & s & t & u) |
+           (~a & ~b & ~c & d & s & t & u) |
+           (a & ~b & c & d & s & t & u) |
+           (~a & b & c & d & s & t & u) |
+           (e & ~f & ~g & ~h & s & t & u) |
+           (~e & f & ~g & ~h & s & t & u) |
+           (e & f & g & ~h & s & t & u) |
+           (~e & ~f & ~g & h & s & t & u) |
+           (e & ~f & g & h & s & t & u) |
+           (~e & f & g & h & s & t & u) |
+           (i & ~j & ~k & ~l & s & t & u) |
+           (~i & j & ~k & ~l & s & t & u) |
+           (i & j & k & ~l & s & t & u) |
+           (~i & ~j & ~k & l & s & t & u) |
+           (i & ~j & k & l & s & t & u) |
+           (~i & j & k & l & s & t & u) |
+           (m & ~n & ~o & ~p & s & t & u) |
+           (~m & n & ~o & ~p & s & t & u) |
+           (m & n & o & ~p & s & t & u) |
+           (~m & ~n & ~o & p & s & t & u) |
+           (m & ~n & o & p & s & t & u) |
+           (~m & n & o & p & s & t & u) |
+           (q & ~r & ~s & ~t & s & t & u) |
+           (~q & r & ~s & ~t & s & t & u) |
+           (q & r & s & ~t & s & t & u) |
+           (~q & ~r & ~s & t & s & t & u) |
+           (q & ~r & s & t & s & t & u) |
+           (~q & r & s & t & s & t & u) |
+           (~q & ~r & s & t & u) |
+           (q & r & s & t & u);
+
+endmodule

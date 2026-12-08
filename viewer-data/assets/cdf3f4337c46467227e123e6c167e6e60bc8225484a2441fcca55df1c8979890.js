@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/cdf3f4337c46467227e123e6c167e6e60bc8225484a2441fcca55df1c8979890.txt","module AND2X1(A, B, Y);\n  input A;\n  wire A;\n  input B;\n  wire B;\n  output Y;\n  wire Y;\n  assign Y = A & B;\nendmodule");

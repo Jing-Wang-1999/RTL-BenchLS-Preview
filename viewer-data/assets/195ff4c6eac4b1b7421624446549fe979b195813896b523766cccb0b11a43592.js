@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/195ff4c6eac4b1b7421624446549fe979b195813896b523766cccb0b11a43592.txt","*~\n*.riscv\n*.host\n*.o\n*.dump\n*.out\n*.hex\n.*.swp\n*.pyc\n/autom4te.cache\n/Makefile\n/config.log\n/config.status\n/build\n");

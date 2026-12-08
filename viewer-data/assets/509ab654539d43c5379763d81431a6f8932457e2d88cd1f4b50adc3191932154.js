@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/509ab654539d43c5379763d81431a6f8932457e2d88cd1f4b50adc3191932154.txt","module mux41h (\n    Z,\n    A,\n    B,\n    C,\n    D,\n    S\n);\n\n  input [3:0] S;\n  input A, B, C, D;\n\n  output Z;\n\n  and a1 (w1, A, S[3]);\n  and a2 (w2, B, S[2]);\n  and a3 (w3, C, S[1]);\n  and a4 (w4, D, S[0]);\n  or o1 (Z, w1, w2, w3, w4);\n\nendmodule");

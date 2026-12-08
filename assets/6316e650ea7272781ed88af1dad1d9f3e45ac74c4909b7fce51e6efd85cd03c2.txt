@@ -1,0 +1,126 @@
+module origen_013245(
+    input [5:0] opcode,
+    input [3:0] state,
+    output reg PCWrite, PCWriteCond, IorD, MemRead, MemWrite, IRWrite, MemToReg, PCSource1, PCSource0,
+    output reg ALUOp1, ALUOp0, ALUSrcB1, ALUSrcB0, ALUSrcA, RegWrite, RegDst,
+    output reg [3:0] NS
+);
+
+    wire [16:0] ands;
+
+    assign ands[0] = (state == 4'b0000);
+    assign ands[1] = (state == 4'b0001);
+    assign ands[2] = (state == 4'b0010);
+    assign ands[3] = (state == 4'b0011);
+    assign ands[4] = (state == 4'b0100);
+    assign ands[5] = (state == 4'b0101);
+    assign ands[6] = (state == 4'b0110);
+    assign ands[7] = (state == 4'b0111);
+    assign ands[8] = (state == 4'b1000);
+    assign ands[9] = (state == 4'b1001);
+    assign ands[10] = (opcode == 6'b100011); // lw
+    assign ands[11] = (opcode == 6'b101011); // sw
+    assign ands[12] = (opcode == 6'b000000); // R-type
+    assign ands[13] = (opcode == 6'b000100); // beq
+    assign ands[14] = (opcode == 6'b001000); // addi
+    assign ands[15] = (opcode == 6'b000010); // j
+    assign ands[16] = (opcode == 6'b000011); // jal
+
+    always @(*) begin
+        // Default values
+        {PCWrite, PCWriteCond, IorD, MemRead, MemWrite, IRWrite, MemToReg, PCSource1, PCSource0,
+         ALUOp1, ALUOp0, ALUSrcB1, ALUSrcB0, ALUSrcA, RegWrite, RegDst} = 16'b0;
+        NS = 4'b0000;
+
+        // State machine logic
+        case(1'b1)
+            ands[0]: begin // Fetch
+                MemRead = 1'b1;
+                ALUSrcB1 = 1'b1;
+                IorD = 1'b0;
+                IRWrite = 1'b1;
+                ALUSrcA = 1'b0;
+                ALUSrcB0 = 1'b0;
+                ALUOp1 = 1'b0;
+                ALUOp0 = 1'b0;
+                PCWrite = 1'b1;
+                PCSource1 = 1'b0;
+                PCSource0 = 1'b0;
+                NS = 4'b0001;
+            end
+            ands[1]: begin // Decode
+                ALUSrcA = 1'b0;
+                ALUSrcB1 = 1'b1;
+                ALUSrcB0 = 1'b1;
+                ALUOp1 = 1'b0;
+                ALUOp0 = 1'b0;
+                NS = ands[10] ? 4'b0010 : 
+                     ands[11] ? 4'b0010 :
+                     ands[12] ? 4'b0110 :
+                     ands[13] ? 4'b1000 :
+                     ands[14] ? 4'b1001 :
+                     ands[15] ? 4'b1001 :
+                     ands[16] ? 4'b1001 : 4'b0000;
+            end
+            ands[2]: begin // MemAdr
+                ALUSrcA = 1'b1;
+                ALUSrcB1 = 1'b1;
+                ALUSrcB0 = 1'b0;
+                ALUOp1 = 1'b0;
+                ALUOp0 = 1'b0;
+                NS = ands[10] ? 4'b0011 : 4'b0101;
+            end
+            ands[3]: begin // MemRead
+                MemRead = 1'b1;
+                IorD = 1'b1;
+                NS = 4'b0100;
+            end
+            ands[4]: begin // MemWriteback
+                RegDst = 1'b0;
+                RegWrite = 1'b1;
+                MemToReg = 1'b1;
+                NS = 4'b0000;
+            end
+            ands[5]: begin // MemWrite
+                MemWrite = 1'b1;
+                IorD = 1'b1;
+                NS = 4'b0000;
+            end
+            ands[6]: begin // Execute
+                ALUSrcA = 1'b1;
+                ALUSrcB1 = 1'b0;
+                ALUSrcB0 = 1'b0;
+                ALUOp1 = 1'b1;
+                ALUOp0 = 1'b0;
+                NS = 4'b0111;
+            end
+            ands[7]: begin // ALUWriteback
+                RegDst = 1'b1;
+                RegWrite = 1'b1;
+                MemToReg = 1'b0;
+                NS = 4'b0000;
+            end
+            ands[8]: begin // Branch
+                ALUSrcA = 1'b1;
+                ALUSrcB1 = 1'b0;
+                ALUSrcB0 = 1'b0;
+                ALUOp1 = 1'b0;
+                ALUOp0 = 1'b1;
+                PCWriteCond = 1'b1;
+                PCSource1 = 1'b0;
+                PCSource0 = 1'b1;
+                NS = 4'b0000;
+            end
+            ands[9]: begin // ADDI Execute
+                ALUSrcA = 1'b1;
+                ALUSrcB1 = 1'b1;
+                ALUSrcB0 = 1'b0;
+                ALUOp1 = 1'b0;
+                ALUOp0 = 1'b0;
+                NS = 4'b0100;
+            end
+            default: NS = 4'b0000;
+        endcase
+    end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3d60dfc350508ac2501ad85da3bd68fabd9ff897c933a7747175c3625cdd5871.txt","{\n  \"top_module\": \"DataCombin3\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f8b65af728c36c5adc8470ba9d93a233214244174c2a17fdd5181249f9a6ccd4.txt","#Menu {\n    padding: 48px 0 0 0;\n\tbackground: url(file:../../coremark_logo.jpg) no-repeat;\n\tbackground-position: 30px 10px;\n    }\n\n");

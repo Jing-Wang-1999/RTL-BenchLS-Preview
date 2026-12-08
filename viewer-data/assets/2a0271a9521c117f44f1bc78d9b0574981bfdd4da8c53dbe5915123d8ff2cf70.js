@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2a0271a9521c117f44f1bc78d9b0574981bfdd4da8c53dbe5915123d8ff2cf70.txt","module rtlpp_02371(in1, in2, cin, sum);\n    input   [31:0] in1, in2;\n    input   cin;\n    output  [31:0] sum;\n    \n    assign sum = in1 + in2 + cin;\nendmodule");

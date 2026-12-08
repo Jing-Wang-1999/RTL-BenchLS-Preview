@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c3b7e361fa00cfee27ab97ad554a58bc03ca5c01dfd24cf35b3e2f7bba182749.txt","module mg_04050(carry,sum,in2,in1);\ninput in1, in2; \n  output sum, carry; \n  assign sum=in1^in2; \n  assign carry=in1&in2; \n endmodule");

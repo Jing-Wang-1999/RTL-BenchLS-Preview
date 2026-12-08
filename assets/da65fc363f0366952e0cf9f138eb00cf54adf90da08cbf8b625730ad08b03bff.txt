@@ -1,0 +1,37 @@
+module autovcoder_026410 (
+    C1,
+    C2,
+    C3,
+    C4,
+    HEX0,
+    HEX1,
+    HEX2,
+    HEX3,
+    HEX4,
+    HEX5,
+    HEX6
+);
+  input C1;
+  input C2;
+  input C3;
+  input C4;
+  output HEX0;
+  output HEX1;
+  output HEX2;
+  output HEX3;
+  output HEX4;
+  output HEX5;
+  output HEX6;
+
+
+  assign HEX0 = (~C1&~C2&~C3&C4)|(~C1&C2&~C3&~C4)|(C1&~C2&C3&C4)|(C1&C2&~C3&C4);
+  assign HEX1 = (~C1&C2&~C3&C4)|(~C1&C2&C3&~C4)|(C1&~C2&C3&C4)|(C1&C2&~C3&~C4)|(C1&C2&C3&~C4)|(C1&C2&C3&C4);
+  assign HEX2 = (~C1&~C2&C3&~C4)|(C1&C2&~C3&~C4)|(C1&C2&C3&~C4)|(C1&C2&C3&C4);
+  assign HEX3 = (~C1&~C2&~C3&C4)|(~C1&C2&~C3&~C4)|(~C1&C2&C3&C4)|(C1&~C2&C3&~C4)|(C1&C2&C3&C4);
+  assign HEX4 = (~C1&~C2&~C3&C4)|(~C1&~C2&C3&C4)|(~C1&C2&~C3&~C4)|(~C1&C2&~C3&C4)|(~C1&C2&C3&C4)|(C1&~C2&~C3&C4);
+  assign HEX5 = (~C1&~C2&~C3&C4)|(~C1&~C2&C3&~C4)|(~C1&~C2&C3&C4)|(~C1&C2&C3&C4)|(C1&C2&~C3&C4);
+  assign HEX6 = (~C1&~C2&~C3&~C4)|(~C1&~C2&~C3&C4)|(~C1&C2&C3&C4)|(C1&C2&~C3&~C4);
+
+
+endmodule
+

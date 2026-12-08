@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1172c7387cbf321f0f347836e28394abbb05a17645bd384178f6246b93ac0c80.txt","{\n  \"top_module\": \"big_sigma_0_512\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1b1e43725131e046cc4db7eb6fe270c07882212774b367b323fc350978e610b4.txt","module  or_module(in1, in2, res);\n    input   [31:0] in1, in2;\n    output  [31:0] res;\n\n    assign  res = in1 | in2;\nendmodule");

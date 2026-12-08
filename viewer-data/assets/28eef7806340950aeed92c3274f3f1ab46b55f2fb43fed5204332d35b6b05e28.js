@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/28eef7806340950aeed92c3274f3f1ab46b55f2fb43fed5204332d35b6b05e28.txt","{\n  \"top_module\": \"oks8_sra\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

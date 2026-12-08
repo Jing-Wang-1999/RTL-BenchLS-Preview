@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/03c54e21efa7f19791acdba2f1a34922168a825160fb2daa5988369f13e6c417.txt","module mg_05970 (ldin, vdin, ldout, vdout);\ninput ldin; \n  output vdin; \n  input ldout; \n  output vdout; \n  wire vdin; \n  wire vdout; \n  assign vdin = ldout; \n  assign vdout = ldin; \n endmodule");

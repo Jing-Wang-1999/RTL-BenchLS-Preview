@@ -1,0 +1,34 @@
+`timescale 1 ns/1 ps
+module aes_rcon(clk, kld,out,out2);
+input		clk;
+input		kld;
+output reg  [7:0] out,out2;
+reg	[3:0]	rcnt_reg;
+wire	[3:0]	rcnt_next;
+assign rcnt_next = (kld) ? 0 : rcnt_reg+2;
+always @*
+begin
+		out  = kld ? 8'h01:frcon(rcnt_next-1);
+		out2 = kld ? 8'h01:frcon(rcnt_next);
+end
+always @(posedge clk)
+begin
+		rcnt_reg <= rcnt_next;
+end
+function [7:0]	frcon;
+input	[3:0]	i;
+case(i)
+   4'h0: frcon=8'h01;
+   4'h1: frcon=8'h02;
+   4'h2: frcon=8'h04;
+   4'h3: frcon=8'h08;
+   4'h4: frcon=8'h10;
+   4'h5: frcon=8'h20;
+   4'h6: frcon=8'h40;
+   4'h7: frcon=8'h80;
+   4'h8: frcon=8'h1b;
+   4'h9: frcon=8'h36;
+   default: frcon=8'h00;
+endcase
+endfunction
+endmodule

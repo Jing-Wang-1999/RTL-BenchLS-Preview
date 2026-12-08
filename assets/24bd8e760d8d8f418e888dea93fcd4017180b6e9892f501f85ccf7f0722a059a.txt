@@ -1,0 +1,40 @@
+module origen_104113 (
+    input [31:0] CLASS_DIFF,
+    input blank,
+    output logic [7:0] Red,
+    output logic [7:0] Green,
+    output logic [7:0] Blue
+);
+
+    logic greater_1_25, greater_0_25;
+
+    assign greater_1_25 = (CLASS_DIFF[30:23] > 8'b01111111) || 
+                          ((CLASS_DIFF[30:23] == 8'b01111111) && (CLASS_DIFF[22:0] > 23'b00100000000000000000000));
+
+    assign greater_0_25 = (CLASS_DIFF[30:23] > 8'b01111110) || 
+                          ((CLASS_DIFF[30:23] == 8'b01111110) && (CLASS_DIFF[22:0] > 23'b00000000000000000000000));
+
+    always_comb begin
+        if (blank) begin
+            Red = 8'h00;
+            Green = 8'h00;
+            Blue = 8'h00;
+        end
+        else if (greater_1_25) begin
+            Red = 8'h00;
+            Green = 8'h7F;
+            Blue = 8'h00;
+        end
+        else if (greater_0_25) begin
+            Red = 8'h7F;
+            Green = 8'h7F;
+            Blue = 8'h00;
+        end
+        else begin
+            Red = 8'h7F;
+            Green = 8'h00;
+            Blue = 8'h00;
+        end
+    end
+
+endmodule

@@ -1,0 +1,10 @@
+# Serial output bit and timing registers
+
+Implement the sequential module `P2S_Module` in `solution.v`.
+
+The ports are clk, P_Data, rst, Serial, EN, sout, s_clk, and
+s_clrn in that order. P_Data is a 64-bit input. The other ports are
+one bit. High asynchronous rst clears all four outputs. At a rising
+clk edge with Serial high, set EN and s_clrn, capture P_Data bit zero
+into sout, and invert s_clk. Otherwise retain all four registers.
+Bits 63 through 1 of P_Data do not affect the outputs.

@@ -1,0 +1,11 @@
+# Registered data, valid, and measurement flags
+
+Implement the sequential module `rtlpp_10492` in `solution.v`.
+
+The ports are aclk, aresetn, S_AXIS_dds_in_tdata,
+S_AXIS_dds_in_tvalid, measure, M_AXIS_dds_out_tdata,
+M_AXIS_dds_out_tvalid, and is_measure. Both tdata ports are 32 bits.
+On a rising aclk edge, low aresetn clears all three outputs. Otherwise
+assert output tvalid and capture input tdata when input tvalid is high.
+When input tvalid is zero or unknown, clear output tvalid and hold data.
+Sample measure into is_measure on every nonreset edge.

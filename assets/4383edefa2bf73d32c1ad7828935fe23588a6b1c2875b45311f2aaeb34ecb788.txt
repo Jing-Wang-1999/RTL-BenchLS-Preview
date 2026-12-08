@@ -1,0 +1,29 @@
+module rtlpp_03958 (
+    Q       ,
+    Q_N     ,
+    RESET_B ,
+    D       ,
+    GATE_N  ,
+    VPWR    ,
+    VGND    ,
+    VPB     ,
+    VNB
+);
+
+    output Q       ;
+    output Q_N     ;
+    input  RESET_B ;
+    input  D       ;
+    input  GATE_N  ;
+    input  VPWR    ;
+    input  VGND    ;
+    input  VPB     ;
+    input  VNB     ;
+
+    // Internal logic of the sky130_fd_sc_hd__dlrbn module
+    // (Implementation goes here)
+
+    assign Q = (RESET_B & ~GATE_N) ? D : 1'b0; // Example logic
+    assign Q_N = ~Q;
+
+endmodule

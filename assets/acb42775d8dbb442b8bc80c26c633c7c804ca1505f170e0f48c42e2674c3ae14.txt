@@ -1,0 +1,43 @@
+module autovcoder_099443 #(
+    parameter W = 16
+) (
+    A,
+    B,
+    s,
+    out
+);
+
+  input [W-1:0] A;
+  input [W-1:0] B;
+  input [2:0] s;
+
+  output reg [W-1:0] out;
+
+  localparam ADD = 3'b000;
+  localparam SUB = 3'b001;
+  localparam AND = 3'b010;
+  localparam OR = 3'b011;
+  localparam XOR = 3'b100;
+  localparam NOT = 3'b101;
+  localparam SLA = 3'b110;
+  localparam SRA = 3'b111;
+
+  always @(*) begin
+    case (s)
+      ADD: out = A + B;
+      SUB: out = A - B;
+      AND: out = A & B;
+      OR:  out = A | B;
+      XOR: out = A ^ B;
+      NOT: out = ~A;
+      SLA: out = A << 1;
+      SRA: out = A >> 1;
+
+      default: out = A + B;
+
+    endcase
+  end
+
+
+endmodule
+

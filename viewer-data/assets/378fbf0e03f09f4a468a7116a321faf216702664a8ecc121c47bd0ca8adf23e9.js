@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/378fbf0e03f09f4a468a7116a321faf216702664a8ecc121c47bd0ca8adf23e9.txt","# Reverse shift uses the wrong operand register\n\nIn this historical RI5CY encoding, C.SLLR and C.SRLR shift the first source register by the value in the destination register. Preserve both operation codes and write the result to the destination.\n");

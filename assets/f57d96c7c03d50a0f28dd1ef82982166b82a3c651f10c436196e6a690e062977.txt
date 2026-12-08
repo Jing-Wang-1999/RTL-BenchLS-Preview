@@ -1,0 +1,39 @@
+module origen_073716(
+    input EXMEMRFWr, MEMWBRFWr,
+    input [4:0] IDEXRs, IDEXRt, EXMEMRtd, MEMWBRtd,
+    input sw, rsR, rtR,
+    output reg [1:0] ALUSrcA, ALUSrcB, MemDataSrc
+);
+
+    always @(*) begin
+        // Default: No forwarding
+        ALUSrcA = 2'b00;
+        ALUSrcB = 2'b00;
+        MemDataSrc = 2'b00;
+
+        // Forwarding for ALUSrcA (rs operand)
+        if (rsR && EXMEMRFWr && (EXMEMRtd != 5'b0) && (EXMEMRtd == IDEXRs)) begin
+            ALUSrcA = 2'b01; // Forward from EX/MEM stage
+        end
+        else if (rsR && MEMWBRFWr && (MEMWBRtd != 5'b0) && (MEMWBRtd == IDEXRs)) begin
+            ALUSrcA = 2'b10; // Forward from MEM/WB stage
+        end
+
+        // Forwarding for ALUSrcB (rt operand) or MemDataSrc (store word data)
+        if (rtR && EXMEMRFWr && (EXMEMRtd != 5'b0) && (EXMEMRtd == IDEXRt)) begin
+            if (sw) begin
+                MemDataSrc = 2'b01; // Forward from EX/MEM stage for store word
+            end else begin
+                ALUSrcB = 2'b01; // Forward from EX/MEM stage for ALU operation
+            end
+        end
+        else if (rtR && MEMWBRFWr && (MEMWBRtd != 5'b0) && (MEMWBRtd == IDEXRt)) begin
+            if (sw) begin
+                MemDataSrc = 2'b10; // Forward from MEM/WB stage for store word
+            end else begin
+                ALUSrcB = 2'b10; // Forward from MEM/WB stage for ALU operation
+            end
+        end
+    end
+
+endmodule

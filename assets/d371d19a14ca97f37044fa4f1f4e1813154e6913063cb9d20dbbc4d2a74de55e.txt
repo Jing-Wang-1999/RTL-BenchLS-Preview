@@ -1,0 +1,37 @@
+module autovcoder_024478 (
+    g1,
+    g2,
+    g3,
+    g4,
+    p0,
+    p1,
+    p2,
+    p3,
+    p4,
+    sum1a,
+    sum2a,
+    sum3a,
+    sum4a,
+    sum1b,
+    sum2b,
+    sum3b,
+    sum4b
+);
+
+  output sum1a, sum2a, sum3a, sum4a, sum1b, sum2b, sum3b, sum4b;  // sum outputs.
+  input g1, g2, g3, g4;  // individual generate inputs.
+  input p0, p1, p2, p3, p4;  // individual propagate inputs.
+  //input  G;    		        	// global carry input. (pseudo-generate)
+  wire sum1a, sum2a, sum3a, sum4a, sum1b, sum2b, sum3b, sum4b;
+
+  assign sum1a = (p1 & (~g1)) ^ p0;
+  assign sum2a = (p2 & (~g2)) ^ (g1 | (p1 & p0));
+  assign sum3a = (p3 & (~g3)) ^ (g2 | ((g1 | (p1 & p0)) & p2));
+  assign sum4a = (p4 & (~g4)) ^ (g3 | ((g2 | ((g1 | (p1 & p0)) & p2)) & p3));
+  assign sum1b = p1 & (~g1);
+  assign sum2b = (p2 & (~g2)) ^ g1;
+  assign sum3b = (p3 & (~g3)) ^ (g2 | (g1 & p2));
+  assign sum4b = (p4 & (~g4)) ^ (g3 | (g2 | (g1 & p2)) & p3);
+
+endmodule
+

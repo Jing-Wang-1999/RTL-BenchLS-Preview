@@ -1,0 +1,49 @@
+module origen_004468 (
+    input wire reset_a,
+    input wire reset_b,
+    output wire a_resetb,
+    output wire b_resetb,
+    
+    input wire spi_sck,
+    input wire spi_mosi,
+    input wire spi_cs_a,
+    input wire spi_cs_b,
+    output wire spi_miso,
+    
+    output wire a_spi_sck,
+    output wire a_spi_di,
+    output wire a_spi_cs,
+    input wire a_spi_do,
+    
+    output wire b_spi_sck,
+    output wire b_spi_di,
+    output wire b_spi_cs,
+    input wire b_spi_do,
+    
+    input wire sync_in,
+    output wire sync_out
+);
+
+    // Reset control
+    assign a_resetb = reset_a;
+    assign b_resetb = reset_b;
+
+    // SPI clock and data routing
+    assign a_spi_sck = spi_sck;
+    assign b_spi_sck = spi_sck;
+    assign a_spi_di = spi_mosi;
+    assign b_spi_di = spi_mosi;
+
+    // Chip select routing
+    assign a_spi_cs = spi_cs_a;
+    assign b_spi_cs = spi_cs_b;
+
+    // MISO multiplexing
+    assign spi_miso = (!spi_cs_a) ? a_spi_do :
+                      (!spi_cs_b) ? b_spi_do :
+                      1'b0;
+
+    // Sync signal passthrough
+    assign sync_out = sync_in;
+
+endmodule

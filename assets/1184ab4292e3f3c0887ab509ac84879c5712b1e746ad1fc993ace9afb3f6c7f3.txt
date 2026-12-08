@@ -1,0 +1,13 @@
+module FreqDiv20Bit(CLOCK, RESET, MSB);
+input CLOCK, RESET;
+output MSB;
+reg [19:0] counter;
+assign MSB = counter[19];
+
+always @(posedge CLOCK or posedge RESET) begin
+    if (RESET)
+        counter <= 20'b0;
+    else
+        counter <= counter + 1'b1;
+end
+endmodule

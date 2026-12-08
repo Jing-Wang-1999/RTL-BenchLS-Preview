@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/cf4281e0dbccfb3655b8d2a98b46e8933059fe52183ad0e78de981979d962c38.txt","{\n  \"top_module\": \"NV_NVDLA_CSC_pra_cell_core_chn_data_in_rsci_chn_data_in_wait_dp\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

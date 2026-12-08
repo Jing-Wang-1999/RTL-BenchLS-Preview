@@ -1,0 +1,45 @@
+module origen_087345(
+    input [31:0] register,
+    input [31:0] data,
+    output out
+);
+
+    // Parameters for object dimensions
+    parameter h1 = 20;
+    parameter w1 = 20;
+    parameter h2 = 20;
+    parameter w2 = 20;
+
+    // Extract coordinates from input signals
+    wire [9:0] x1, y1, x2, y2;
+    assign x1 = data[28:19];
+    assign y1 = data[18:9];
+    assign x2 = register[28:19];
+    assign y2 = register[18:9];
+
+    // Calculate opposite faces
+    wire [9:0] y_face_1, y_face_2, x_face_1, x_face_2;
+    assign y_face_1 = y1 + h1;
+    assign y_face_2 = y2 + h2;
+    assign x_face_1 = x1 + w1;
+    assign x_face_2 = x2 + w2;
+
+    // Collision detection flags
+    wire left_collision, right_collision, up_collision, down_collision;
+
+    // Left collision
+    assign left_collision = (y_face_1 > y2) && (y1 < y_face_2) && (x_face_1 > x2);
+
+    // Right collision
+    assign right_collision = (y_face_1 > y2) && (y1 < y_face_2) && (x_face_2 > x1);
+
+    // Up collision
+    assign up_collision = (x_face_1 > x2) && (x1 < x_face_2) && (y1 > y2);
+
+    // Down collision
+    assign down_collision = (x_face_1 > x2) && (x1 < x_face_2) && (y1 < y_face_2);
+
+    // Output: collision detected if any type of collision occurs
+    assign out = left_collision || right_collision || up_collision || down_collision;
+
+endmodule

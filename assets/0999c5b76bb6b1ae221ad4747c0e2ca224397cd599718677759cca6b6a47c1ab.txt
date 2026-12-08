@@ -1,0 +1,33 @@
+module pit_prescale #(parameter COUNT_SIZE = 15,
+                      parameter DECADE_CNTR = 1,
+		      parameter NO_PRESCALE = 0)
+  (
+  output                      prescale_out,
+  output                      counter_sync,
+  input                       async_rst_b,
+  input                       sync_reset,
+  input                       bus_clk,
+  input                       cnt_sync_o,
+  input                       ext_sync_i,
+  input                       pit_slave,
+  input                 [3:0] divisor
+  );
+reg    [COUNT_SIZE-1:0] cnt_n;
+reg    [COUNT_SIZE-1:0] end_count;
+wire                    div_1;
+wire                    rollover;
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+assign counter_sync = pit_slave ? ext_sync_i : cnt_sync_o;
+assign div_1 = (end_count == 1);
+assign rollover = NO_PRESCALE || (cnt_n == end_count);
+assign prescale_out = (pit_slave && div_1 && ext_sync_i) || rollover;
+always @(posedge bus_clk or negedge async_rst_b)
+  if ( !async_rst_b )
+    cnt_n  <= 1;
+  else if ( !counter_sync || rollover)
+    cnt_n  <= 1;
+  else
+    cnt_n  <= cnt_n + 1;
+endmodule

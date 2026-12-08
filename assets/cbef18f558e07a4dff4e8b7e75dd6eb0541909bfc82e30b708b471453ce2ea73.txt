@@ -1,0 +1,10 @@
+# [clkmgr] Double check transactional clock enable logic
+
+The transactional clock enable logic below may need a second look:
+https://github.com/lowRISC/opentitan/blob/a7b30e63694cdf92ca70ba61f15492d6039a8e95/hw/ip/clkmgr/rtl/clkmgr_trans.sv#L31-L38
+
+Specifically, the recent MUBI value change in #12153 leads to a lint error in this block now:
+```
+E   EQ_OP_BITLEN:   clkmgr_trans.sv:37   Bitlength mismatch between 'idle_cnt' length 3 and 'MuBi4True' length 4, instance 'clkmgr.u_clk_main_aes_trans' of module 'clkmgr_trans' (IdleCntWidth=3 ('$clog2(TransIdleCnt + 1)'),MuBi4Width=4,TransIdleCnt=6 ('int '(MuBi4True)'))                 New              
+```
+This is because the new TRUE value does not need 4bits, but only 3bits to be represented correctly, and the code above sizes the counter accordingly.

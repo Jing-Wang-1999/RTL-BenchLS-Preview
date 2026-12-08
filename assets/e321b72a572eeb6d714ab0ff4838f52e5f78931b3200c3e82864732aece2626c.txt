@@ -1,0 +1,48 @@
+module origen_065147 (
+    input [5:0] funct,
+    output reg [3:0] operation,
+    output reg muu_write_enable
+);
+
+    always @(*) begin
+        // Default values
+        muu_write_enable = 1'b0;
+        operation = 4'b1111;
+
+        case (funct)
+            6'b000010: begin
+                operation = 4'b0000;
+                muu_write_enable = 1'b1;
+            end
+            6'b000000: begin
+                operation = 4'b0010;
+            end
+            6'b000101: begin
+                operation = 4'b0011;
+            end
+            6'b010000: begin
+                operation = 4'b0101;
+                muu_write_enable = 1'b1;
+            end
+            6'b010001: begin
+                operation = 4'b0001;
+            end
+            6'b010010: begin
+                operation = 4'b0100;
+            end
+            6'b010011: begin
+                operation = 4'b0110;
+                muu_write_enable = 1'b1;
+            end
+            6'b010100: begin
+                operation = 4'b0111;
+                muu_write_enable = 1'b1;
+            end
+            default: begin
+                operation = 4'b1111;
+                muu_write_enable = 1'b0;
+            end
+        endcase
+    end
+
+endmodule

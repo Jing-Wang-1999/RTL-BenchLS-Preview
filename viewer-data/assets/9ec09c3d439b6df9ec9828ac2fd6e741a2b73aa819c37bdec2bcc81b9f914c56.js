@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/9ec09c3d439b6df9ec9828ac2fd6e741a2b73aa819c37bdec2bcc81b9f914c56.txt","{\n  \"top_module\": \"salt_to_bin\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

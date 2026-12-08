@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f4d800c41a16923674d4248b7e5f17371aa32daf9ed4947e60ac8f4663930ac4.txt","{\n  \"repository\": \"lowRISC/opentitan\",\n  \"revision\": \"569feb9b692c4e25d1448588b664ab061b04eb83\",\n  \"required_files\": [\n    \"hw/ip/adc_ctrl/rtl/adc_ctrl_fsm.sv\"\n  ]\n}\n");

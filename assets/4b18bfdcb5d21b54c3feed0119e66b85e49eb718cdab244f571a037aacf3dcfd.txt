@@ -1,0 +1,37 @@
+`timescale 1ns/100ps
+module response_handler #(
+  parameter ID_WIDTH = 3
+) (
+  input clk,
+  input resetn,
+  input bvalid,
+  output bready,
+  input [1:0] bresp,
+  output reg [ID_WIDTH-1:0] id,
+  input [ID_WIDTH-1:0] request_id,
+  input enable,
+  output reg enabled,
+  input eot,
+  output resp_valid,
+  input resp_ready,
+  output resp_eot,
+  output [1:0] resp_resp
+);
+  `include "resp.vh"
+  `include "inc_id.vh"
+  assign resp_resp = bresp;
+  assign resp_eot = eot;
+  wire active = id != request_id;
+  assign bready = active && resp_ready;
+  assign resp_valid = active && bvalid;
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+  always @(posedge clk) begin
+    if (resetn == 1'b0) begin
+      id <= 'h0;
+    end else if (bready == 1'b1 && bvalid == 1'b1) begin
+      id <= inc_id(id);
+    end
+  end
+endmodule

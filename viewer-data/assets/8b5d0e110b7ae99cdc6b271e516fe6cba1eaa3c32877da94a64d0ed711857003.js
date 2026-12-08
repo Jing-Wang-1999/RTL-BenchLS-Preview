@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/8b5d0e110b7ae99cdc6b271e516fe6cba1eaa3c32877da94a64d0ed711857003.txt","{\n  \"top_module\": \"gray_to_bin\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

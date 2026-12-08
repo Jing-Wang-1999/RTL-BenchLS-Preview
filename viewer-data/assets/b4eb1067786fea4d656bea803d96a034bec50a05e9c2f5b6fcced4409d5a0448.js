@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b4eb1067786fea4d656bea803d96a034bec50a05e9c2f5b6fcced4409d5a0448.txt","{\n  \"top_module\": \"SDP_X_mgc_in_wire_v1\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

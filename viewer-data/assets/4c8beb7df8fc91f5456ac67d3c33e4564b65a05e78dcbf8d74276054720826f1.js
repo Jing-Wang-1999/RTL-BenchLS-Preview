@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4c8beb7df8fc91f5456ac67d3c33e4564b65a05e78dcbf8d74276054720826f1.txt","module mg_01864(sig_buf,sig);\ninput [15:0] sig; \n output [15:0] sig_buf; \n assign sig_buf = sig ; \n endmodule");

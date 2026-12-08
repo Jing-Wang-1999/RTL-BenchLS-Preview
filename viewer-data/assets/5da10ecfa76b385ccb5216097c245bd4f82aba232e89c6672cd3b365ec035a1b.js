@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5da10ecfa76b385ccb5216097c245bd4f82aba232e89c6672cd3b365ec035a1b.txt","/* Copyright lowRISC contributors (OpenTitan project). */\n/* Licensed under the Apache License, Version 2.0, see LICENSE for details. */\n/* SPDX-License-Identifier: Apache-2.0 */\n/*\n  Underflow call stack and double increment\n*/\n  bn.sid x0++, 0(x1++)\n");

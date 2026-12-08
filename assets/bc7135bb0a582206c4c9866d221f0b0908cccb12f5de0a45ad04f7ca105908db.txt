@@ -1,0 +1,48 @@
+module origen_059489(
+    input wire BranchD,
+    input wire [4:0] RsD, RtD, RsE, RtE,
+    input wire [4:0] WriteRegE, WriteRegM, WriteRegW,
+    input wire MemtoRegE, MemtoRegM,
+    input wire RegWriteE, RegWriteM, RegWriteW,
+    output wire StallF, StallD,
+    output wire ForwardAD, ForwardBD,
+    output wire FlushE,
+    output reg [1:0] ForwardAE, ForwardBE
+);
+
+    // Forwarding logic for Execute stage
+    always @(*) begin
+        // ForwardAE
+        if ((RsE != 0) && (RsE == WriteRegM) && RegWriteM)
+            ForwardAE = 2'b10;
+        else if ((RsE != 0) && (RsE == WriteRegW) && RegWriteW)
+            ForwardAE = 2'b01;
+        else
+            ForwardAE = 2'b00;
+
+        // ForwardBE
+        if ((RtE != 0) && (RtE == WriteRegM) && RegWriteM)
+            ForwardBE = 2'b10;
+        else if ((RtE != 0) && (RtE == WriteRegW) && RegWriteW)
+            ForwardBE = 2'b01;
+        else
+            ForwardBE = 2'b00;
+    end
+
+    // Forwarding logic for Decode stage
+    assign ForwardAD = (RsD != 0) && (RsD == WriteRegM) && RegWriteM;
+    assign ForwardBD = (RtD != 0) && (RtD == WriteRegM) && RegWriteM;
+
+    // Stall detection
+    wire lwstall, branchstall;
+
+    assign lwstall = ((RsD == RtE) || (RtD == RtE)) && MemtoRegE;
+    assign branchstall = (BranchD && RegWriteE && (WriteRegE == RsD || WriteRegE == RtD)) ||
+                         (BranchD && MemtoRegM && (WriteRegM == RsD || WriteRegM == RtD));
+
+    // Pipeline control
+    assign StallF = lwstall || branchstall;
+    assign StallD = lwstall || branchstall;
+    assign FlushE = lwstall || branchstall;
+
+endmodule

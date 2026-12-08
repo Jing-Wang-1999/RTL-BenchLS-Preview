@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/37cd244cdd27a386a8ba2a91cea9d018c4926d56eb884b864f3c15265c2602ab.txt","module mg_02006(O_, A,B, S);\noutput O_; \n input A, B, S; \n  assign O_ = ((~A && ~S) || (~B && S)); \n endmodule");

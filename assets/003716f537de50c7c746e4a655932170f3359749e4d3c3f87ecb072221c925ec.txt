@@ -1,0 +1,32 @@
+{
+  "repository": "openhwgroup/cv32e40p",
+  "base_commit": "7e81d605101252e09b69900e833deefcb91d43b8",
+  "head_commit": "68a9171fb35a7c8dc32376d8318cc8a436641ae8",
+  "task_id": "openhwgroup_cv32_compressed_bgez_68a9171fb35a",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "compressed_decoder.sv"
+  ],
+  "additions": 5,
+  "deletions": 0,
+  "issue_info": {
+    "title": "Missing compressed branch on nonnegative register",
+    "body": "The archived RI5CY encoding includes C.BGEZ. Expand it to a signed BGE against x0 with the encoded displacement and source register. Keep the existing compressed branch encodings."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/openhwgroup/cv32e40p/commit/68a9171fb35a7c8dc32376d8318cc8a436641ae8"
+  },
+  "patches": [
+    {
+      "filename": "compressed_decoder.sv",
+      "additions": 5,
+      "deletions": 0,
+      "changes": 5,
+      "patch": "@@ -194,6 +194,11 @@ module compressed_decoder\n             if (instr_i[11:7] == 5'b0)  illegal_instr_o = 1'b1;\n           end\n \n+          3'b111: begin\n+            // c.bgez -> bge rs1', x0, imm\n+            instr_o = {{3 {instr_i[12]}}, instr_i[12:10], instr_i[2], 5'b0, 2'b01, instr_i[9:7], 3'b101, instr_i[6:3], instr_i[12], `OPCODE_BRANCH};\n+          end\n+\n           default: begin\n             illegal_instr_o = 1'b1;\n           end"
+    }
+  ]
+}

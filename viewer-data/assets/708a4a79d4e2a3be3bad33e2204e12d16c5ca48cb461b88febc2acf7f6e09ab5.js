@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/708a4a79d4e2a3be3bad33e2204e12d16c5ca48cb461b88febc2acf7f6e09ab5.txt","{\n  \"top_module\": \"nand_cell\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

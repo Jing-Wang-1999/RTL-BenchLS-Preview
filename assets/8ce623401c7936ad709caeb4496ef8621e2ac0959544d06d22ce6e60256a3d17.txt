@@ -1,0 +1,18 @@
+module carry_look_ahead_2bit (
+    p,
+    g,
+    cin,
+    sum,
+    cout
+);
+  input [1:0] p, g;
+  input cin;
+  output [1:0] sum;
+  output cout;
+  wire [1:0] c;
+
+  assign c[0] = cin;
+  assign c[1] = g[0] | (p[0] & c[0]);
+  assign cout = g[1] | (p[1] & g[0]) | p[1] & p[0] & c[0];
+  assign sum  = p ^ c;
+endmodule

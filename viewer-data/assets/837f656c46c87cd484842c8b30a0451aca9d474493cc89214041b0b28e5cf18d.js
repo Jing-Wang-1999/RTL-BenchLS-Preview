@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/837f656c46c87cd484842c8b30a0451aca9d474493cc89214041b0b28e5cf18d.txt","{\n  \"repository\": \"lowRISC/opentitan\",\n  \"revision\": \"8b517f2b759fb613b136742f887d2de627197f8e\",\n  \"required_files\": [\n    \"hw/ip/prim/rtl/prim_clock_meas.sv\"\n  ]\n}\n");

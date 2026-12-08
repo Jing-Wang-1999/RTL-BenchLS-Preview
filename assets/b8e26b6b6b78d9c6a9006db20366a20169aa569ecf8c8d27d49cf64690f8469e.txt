@@ -1,0 +1,41 @@
+module origen_136315 (
+    input wire arbpc0_pcxdp_grant_bufp1_pa_l,
+    input wire arbpc0_pcxdp_q0_hold_bufp1_pa,
+    input wire arbpc0_pcxdp_qsel0_bufp1_pa_l,
+    input wire arbpc0_pcxdp_qsel1_bufp1_pa,
+    input wire arbpc0_pcxdp_shift_bufp1_px_l,
+    input wire arbpc2_pcxdp_grant_bufp1_pa_l,
+    input wire arbpc2_pcxdp_q0_hold_bufp1_pa,
+    input wire arbpc2_pcxdp_qsel0_bufp1_pa_l,
+    input wire arbpc2_pcxdp_qsel1_bufp1_pa,
+    input wire arbpc2_pcxdp_shift_bufp1_px_l,
+    input wire scache0_pcx_stall_pq,
+
+    output wire arbpc0_pcxdp_grant_pa,
+    output wire arbpc0_pcxdp_q0_hold_pa_l,
+    output wire arbpc0_pcxdp_qsel0_pa,
+    output wire arbpc0_pcxdp_qsel1_pa_l,
+    output wire arbpc0_pcxdp_shift_px,
+    output wire arbpc2_pcxdp_grant_pa,
+    output wire arbpc2_pcxdp_q0_hold_pa_l,
+    output wire arbpc2_pcxdp_qsel0_pa,
+    output wire arbpc2_pcxdp_qsel1_pa_l,
+    output wire arbpc2_pcxdp_shift_px,
+    output wire scache0_pcx_stall_bufp0even_pq
+);
+
+    assign arbpc0_pcxdp_grant_pa = ~arbpc0_pcxdp_grant_bufp1_pa_l;
+    assign arbpc0_pcxdp_q0_hold_pa_l = ~arbpc0_pcxdp_q0_hold_bufp1_pa;
+    assign arbpc0_pcxdp_qsel0_pa = ~arbpc0_pcxdp_qsel0_bufp1_pa_l;
+    assign arbpc0_pcxdp_qsel1_pa_l = ~arbpc0_pcxdp_qsel1_bufp1_pa;
+    assign arbpc0_pcxdp_shift_px = ~arbpc0_pcxdp_shift_bufp1_px_l;
+
+    assign arbpc2_pcxdp_grant_pa = ~arbpc2_pcxdp_grant_bufp1_pa_l;
+    assign arbpc2_pcxdp_q0_hold_pa_l = ~arbpc2_pcxdp_q0_hold_bufp1_pa;
+    assign arbpc2_pcxdp_qsel0_pa = ~arbpc2_pcxdp_qsel0_bufp1_pa_l;
+    assign arbpc2_pcxdp_qsel1_pa_l = ~arbpc2_pcxdp_qsel1_bufp1_pa;
+    assign arbpc2_pcxdp_shift_px = ~arbpc2_pcxdp_shift_bufp1_px_l;
+
+    assign scache0_pcx_stall_bufp0even_pq = scache0_pcx_stall_pq;
+
+endmodule

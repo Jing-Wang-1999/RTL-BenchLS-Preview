@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2bf66a0a83e819c0751d416142fbe534fb449baef7d1c185b0459a2b9325e8f6.txt","{\n  \"top_module\": \"simple_dual_port_ram_dual_clock\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

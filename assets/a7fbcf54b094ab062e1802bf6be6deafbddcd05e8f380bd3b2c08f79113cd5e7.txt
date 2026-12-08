@@ -1,0 +1,32 @@
+{
+  "repository": "openhwgroup/cv32e40p",
+  "base_commit": "b53236d1a79c51e7a71f69c1c2a9c9296b5314ce",
+  "head_commit": "175976869e65e34352da826aea8819863ec4e500",
+  "task_id": "openhwgroup_cv32e40p_subrotate_175976869e65",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "rtl/riscv_alu.sv"
+  ],
+  "additions": 3,
+  "deletions": 3,
+  "issue_info": {
+    "title": "Packed complex subtraction rotates the wrong halfwords",
+    "body": "The packed subtract-and-rotate operation mixes halves of its source operands\nand returns incorrect lane differences. For 16-bit operands (7, 4) and\n(2, 9), the unshifted packed result should contain 5 in each halfword.\nPreserve the other ALU operations and the existing result timing."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/openhwgroup/cv32e40p/commit/175976869e65e34352da826aea8819863ec4e500"
+  },
+  "patches": [
+    {
+      "filename": "rtl/riscv_alu.sv",
+      "additions": 3,
+      "deletions": 3,
+      "changes": 6,
+      "patch": "@@ -107,13 +107,13 @@ module riscv_alu\n   logic [36:0] adder_result_expanded;\n \n   assign adder_op_b_negate = (operator_i == ALU_SUB) || (operator_i == ALU_SUBR) ||\n-                             (operator_i == ALU_SUBU) || (operator_i == ALU_SUBUR);\n+                             (operator_i == ALU_SUBU) || (operator_i == ALU_SUBUR) || is_subrot_i;\n \n   // prepare operand a\n-  assign adder_op_a = (operator_i == ALU_ABS) ? operand_a_neg : ( is_subrot_i ? {operand_a_i[31:16], operand_b_i[15:0]} : operand_a_i );\n+  assign adder_op_a = (operator_i == ALU_ABS) ? operand_a_neg : ( is_subrot_i ? {operand_b_i[15:0], operand_a_i[31:16]} : operand_a_i );\n \n   // prepare operand b\n-  assign adder_op_b = adder_op_b_negate ? operand_b_neg : ( is_subrot_i ? {operand_b_i[31:16], operand_a_i[15:0]} : operand_b_i);\n+  assign adder_op_b = adder_op_b_negate ? ( is_subrot_i ? ~{operand_a_i[15:0], operand_b_i[31:16]} : operand_b_neg ) : operand_b_i;\n \n   // prepare carry\n   always_comb"
+    }
+  ]
+}

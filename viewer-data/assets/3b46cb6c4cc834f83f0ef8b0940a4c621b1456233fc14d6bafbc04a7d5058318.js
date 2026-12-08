@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3b46cb6c4cc834f83f0ef8b0940a4c621b1456233fc14d6bafbc04a7d5058318.txt","{\n  \"top_module\": \"LOGIC0_3V\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

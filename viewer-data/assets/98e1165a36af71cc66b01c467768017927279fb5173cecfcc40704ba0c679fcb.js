@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/98e1165a36af71cc66b01c467768017927279fb5173cecfcc40704ba0c679fcb.txt","module mg_06155(input CO, input O, input S, input DI, output OUT);\nassign OUT = CO; \n endmodule");

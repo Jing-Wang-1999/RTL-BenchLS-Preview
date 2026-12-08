@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e6e660e5b29163ff1e9de3d506aecf5c65b95a7fff7380344faf5d3d7c81f694.txt","module  sla_module(in1, res);\n    input   [31:0] in1;\n    output  [31:0] res;  \n\n    assign  res = in1 << 1;\nendmodule");

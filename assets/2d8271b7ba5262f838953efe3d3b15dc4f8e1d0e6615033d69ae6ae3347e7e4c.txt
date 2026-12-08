@@ -1,0 +1,6 @@
+# Taken branches can report an odd target address
+
+The control pipeline can expose an odd branch target when the selected base
+address and immediate sum to an odd value. Correct the taken target alignment
+for the processor's 39-bit virtual address configuration. Preserve the
+fall-through address, branch decision and link value.

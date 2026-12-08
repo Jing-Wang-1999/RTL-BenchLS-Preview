@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4f270e4b1f0b3f3017608f9845bc13a2fe8a06ef6dd5ccf3e026d2f11b309f0e.txt","module mg_04308(input [31:0] io_ins_0,output [31:0] io_out);\nwire [31:0] _GEN_0; \n  assign io_out = _GEN_0; \n  assign _GEN_0 = io_ins_0; \n endmodule");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/498acbe655882958870b80823b452c00fb75761bf89a87a80157e11aebe2afde.txt","# Pattern output changes between clock edges\n\nThe pattern data and clock outputs must update on the rising clock edge.\nEnabling a previously configured channel must preserve the idle output until\nthat edge and then present the selected data bit.\n");

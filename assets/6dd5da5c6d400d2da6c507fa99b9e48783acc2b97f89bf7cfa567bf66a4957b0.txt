@@ -1,0 +1,39 @@
+module origen_145870 (
+    input wire arbpc0_pcxdp_grant_bufp3_pa_l,
+    input wire arbpc0_pcxdp_q0_hold_bufp3_pa,
+    input wire arbpc0_pcxdp_qsel0_bufp3_pa_l,
+    input wire arbpc0_pcxdp_qsel1_bufp3_pa,
+    input wire arbpc0_pcxdp_shift_bufp3_px_l,
+    input wire arbpc2_pcxdp_grant_bufp3_pa_l,
+    input wire arbpc2_pcxdp_q0_hold_bufp3_pa,
+    input wire arbpc2_pcxdp_qsel0_bufp3_pa_l,
+    input wire arbpc2_pcxdp_qsel1_bufp3_pa,
+    input wire arbpc2_pcxdp_shift_bufp3_px_l,
+
+    output wire arbpc0_pcxdp_grant_pa,
+    output wire arbpc0_pcxdp_q0_hold_pa_l,
+    output wire arbpc0_pcxdp_qsel0_pa,
+    output wire arbpc0_pcxdp_qsel1_pa_l,
+    output wire arbpc0_pcxdp_shift_px,
+    output wire arbpc2_pcxdp_grant_pa,
+    output wire arbpc2_pcxdp_q0_hold_pa_l,
+    output wire arbpc2_pcxdp_qsel0_pa,
+    output wire arbpc2_pcxdp_qsel1_pa_l,
+    output wire arbpc2_pcxdp_shift_px
+);
+
+    // Buffer 0 logic
+    assign arbpc0_pcxdp_grant_pa = ~arbpc0_pcxdp_grant_bufp3_pa_l;
+    assign arbpc0_pcxdp_q0_hold_pa_l = ~arbpc0_pcxdp_q0_hold_bufp3_pa;
+    assign arbpc0_pcxdp_qsel0_pa = ~arbpc0_pcxdp_qsel0_bufp3_pa_l;
+    assign arbpc0_pcxdp_qsel1_pa_l = ~arbpc0_pcxdp_qsel1_bufp3_pa;
+    assign arbpc0_pcxdp_shift_px = ~arbpc0_pcxdp_shift_bufp3_px_l;
+
+    // Buffer 2 logic
+    assign arbpc2_pcxdp_grant_pa = ~arbpc2_pcxdp_grant_bufp3_pa_l;
+    assign arbpc2_pcxdp_q0_hold_pa_l = ~arbpc2_pcxdp_q0_hold_bufp3_pa;
+    assign arbpc2_pcxdp_qsel0_pa = ~arbpc2_pcxdp_qsel0_bufp3_pa_l;
+    assign arbpc2_pcxdp_qsel1_pa_l = ~arbpc2_pcxdp_qsel1_bufp3_pa;
+    assign arbpc2_pcxdp_shift_px = ~arbpc2_pcxdp_shift_bufp3_px_l;
+
+endmodule

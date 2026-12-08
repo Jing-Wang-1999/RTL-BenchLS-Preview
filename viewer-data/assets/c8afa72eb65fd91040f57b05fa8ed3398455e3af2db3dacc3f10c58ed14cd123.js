@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c8afa72eb65fd91040f57b05fa8ed3398455e3af2db3dacc3f10c58ed14cd123.txt","{\n  \"top_module\": \"thirtysix_six_comp\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/8bf6503891efbe785d66254c023c86bc32569057f3e9666e39bd4c85ea521690.txt","{\n  \"top_module\": \"CDMA_mgc_out_stdreg_wait_v1\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

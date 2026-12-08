@@ -1,0 +1,32 @@
+module autovcoder_021066 (
+    input z,
+    input n,
+    input v,
+    input [1:0] alufn,
+    output reg out
+);
+
+
+
+  reg i;
+  reg j;
+
+  always @* begin
+    i   = n ^ v;
+    j   = i | z;
+    out = 1'h0;
+
+    case (alufn)
+      2'h2: begin
+        out = i;
+      end
+      2'h1: begin
+        out = z;
+      end
+      2'h3: begin
+        out = j;
+      end
+    endcase
+  end
+endmodule
+

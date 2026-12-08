@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f99609ef7a2cc3c06ab133226d2795df038e8d3e6c362b341ebfead71f017654.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n+module prim_present\nbegin tgl(portsonly)\n  -tree prim_present_tb\n  +module prim_present\nend\n");

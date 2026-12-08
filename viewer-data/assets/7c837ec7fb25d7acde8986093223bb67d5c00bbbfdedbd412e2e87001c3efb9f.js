@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7c837ec7fb25d7acde8986093223bb67d5c00bbbfdedbd412e2e87001c3efb9f.txt","module oh_nand4 #(parameter DW = 1 ) // array width\n   (\n    input [DW-1:0]  a,\n    input [DW-1:0]  b,\n    input [DW-1:0]  c,\n    input [DW-1:0]  d, \n    output [DW-1:0] z\n    );\n   \n   /* RTL_BENCHLS_MASK: restore missing functional block */\n   \nendmodule");

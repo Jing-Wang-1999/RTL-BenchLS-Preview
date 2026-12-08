@@ -1,0 +1,43 @@
+module origen_165159(
+    ap_start,
+    ap_done,
+    ap_idle,
+    ap_ready,
+    sig_a,
+    sig_b,
+    sig_c,
+    sig_d,
+    select_r,
+    ap_return
+);
+
+    input ap_start;
+    output reg ap_done;
+    output reg ap_idle;
+    output reg ap_ready;
+    input sig_a;
+    input sig_b;
+    input sig_c;
+    input sig_d;
+    input select_r;
+    output reg ap_return;
+
+    always @(*) begin
+        if (ap_start) begin
+            ap_done = 1'b1;
+            ap_idle = 1'b0;
+            ap_ready = 1'b1;
+            case (select_r)
+                1'b0: ap_return = sig_a;
+                1'b1: ap_return = sig_b;
+                default: ap_return = sig_c;
+            endcase
+        end else begin
+            ap_done = 1'b0;
+            ap_idle = 1'b1;
+            ap_ready = 1'b0;
+            ap_return = 1'b0;
+        end
+    end
+
+endmodule

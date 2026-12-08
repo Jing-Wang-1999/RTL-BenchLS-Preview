@@ -1,0 +1,52 @@
+module origen_035682(
+    input [3:0] s,
+    input [5:0] op,
+    output [3:0] ns,
+    output PCwrite, PCwriteCond, IorD, MemRead, MemWrite, IRwrite,
+    output MemtoReg, RegDst, RegWrite, ALUSrcA, PCSrc, ALUOp1, ALUOp0,
+    output ALUSrcB1, ALUSrcB0, Branch
+);
+
+    wire [16:0] lines;
+
+    assign lines[0] = ~s[3] & ~s[2] & ~s[1] & ~s[0];
+    assign lines[1] = ~s[3] & ~s[2] & ~s[1] & s[0];
+    assign lines[2] = ~s[3] & ~s[2] & s[1] & ~s[0];
+    assign lines[3] = ~s[3] & ~s[2] & s[1] & s[0];
+    assign lines[4] = ~s[3] & s[2] & ~s[1] & ~s[0];
+    assign lines[5] = ~s[3] & s[2] & ~s[1] & s[0];
+    assign lines[6] = ~s[3] & s[2] & s[1] & ~s[0];
+    assign lines[7] = ~s[3] & s[2] & s[1] & s[0];
+    assign lines[8] = s[3] & ~s[2] & ~s[1] & ~s[0];
+    assign lines[9] = s[3] & ~s[2] & ~s[1] & s[0];
+    assign lines[10] = lines[3] & ~op[5] & ~op[4] & ~op[3] & ~op[2] & ~op[1] & ~op[0];
+    assign lines[11] = lines[3] & ~op[5] & ~op[4] & op[3] & ~op[2] & op[1] & op[0];
+    assign lines[12] = lines[3] & ~op[5] & ~op[4] & ~op[3] & ~op[2] & op[1] & op[0];
+    assign lines[13] = lines[3] & ~op[5] & op[4] & ~op[3] & ~op[2] & ~op[1] & ~op[0];
+    assign lines[14] = lines[3] & op[5] & ~op[4] & ~op[3] & ~op[2] & op[1] & op[0];
+    assign lines[15] = lines[3] & op[5] & ~op[4] & ~op[3] & ~op[2] & ~op[1] & op[0];
+    assign lines[16] = lines[3] & ~op[5] & ~op[4] & ~op[3] & op[2] & ~op[1] & ~op[0];
+
+    assign PCwrite = lines[0] | lines[9];
+    assign PCwriteCond = lines[8];
+    assign IorD = lines[3] | lines[5];
+    assign MemRead = lines[0] | lines[3];
+    assign MemWrite = lines[5];
+    assign IRwrite = lines[0];
+    assign MemtoReg = lines[4];
+    assign RegDst = lines[7];
+    assign RegWrite = lines[4] | lines[7];
+    assign ALUSrcA = lines[2] | lines[6] | lines[8];
+    assign PCSrc = lines[9];
+    assign ALUOp1 = lines[6];
+    assign ALUOp0 = lines[8];
+    assign ALUSrcB1 = lines[1] | lines[2];
+    assign ALUSrcB0 = lines[0] | lines[1];
+    assign Branch = lines[8];
+
+    assign ns[3] = lines[14] | lines[15] | lines[16];
+    assign ns[2] = lines[10] | lines[11] | lines[12] | lines[13];
+    assign ns[1] = lines[1] | lines[2] | lines[5] | lines[6] | lines[8];
+    assign ns[0] = lines[0] | lines[2] | lines[4] | lines[6] | lines[8];
+
+endmodule

@@ -1,0 +1,45 @@
+module origen_036950 (
+    input IDEX_memread,
+    input IFID_memwr,
+    input IDEX_jump,
+    input IRQ,
+    input IDEX_regwr,
+    input [4:0] IDEX_rt,
+    input [4:0] IFID_rs,
+    input [4:0] IFID_rt,
+    input [4:0] EXMEM_rd,
+    input [2:0] IFID_pcsrc,
+    output reg stall,
+    output reg PCWrite,
+    output reg IFFlush,
+    output reg EXFlush,
+    output reg special
+);
+
+    always @(*) begin
+        // Special case detection
+        special = IDEX_regwr && (IFID_pcsrc != 3'b000) && 
+                  ((IDEX_rt == IFID_rs) || (IDEX_rt == IFID_rt));
+
+        // Stall and EXFlush logic
+        if ((IDEX_memread && ((IDEX_rt == IFID_rs) || (IDEX_rt == IFID_rt))) || special) begin
+            stall = 1'b1;
+            EXFlush = 1'b1;
+        end else begin
+            stall = 1'b0;
+            EXFlush = 1'b0;
+        end
+
+        // PCWrite control
+        PCWrite = ~stall;
+
+        // IFFlush control
+        if (IRQ || IDEX_jump || (IFID_pcsrc != 3'b000) || 
+            (IDEX_memread && ((IDEX_rt == IFID_rs) || (IDEX_rt == IFID_rt))) || special) begin
+            IFFlush = 1'b1;
+        end else begin
+            IFFlush = 1'b0;
+        end
+    end
+
+endmodule

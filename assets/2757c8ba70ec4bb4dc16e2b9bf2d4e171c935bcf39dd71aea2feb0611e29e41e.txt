@@ -1,0 +1,44 @@
+module origen_108910 (
+    input [3:0] PCoper_i,
+    input zero_i,
+    input carry_i,
+    input [11:0] int_i,
+    input [11:0] stk_i,
+    input [7:0] offset_i,
+    input [11:0] jump_i,
+    input [11:0] PC_i,
+    output [11:0] PC_o
+);
+
+    wire taken;
+    wire [11:0] offsetExpand;
+    wire [11:0] adderMux;
+    wire [11:0] jumpStackMux;
+    wire [11:0] mux3wire;
+    wire [11:0] adderOutput;
+    
+    // Branch condition evaluation
+    assign taken = (PCoper_i[1:0] == 2'b00 & zero_i) |
+                   (PCoper_i[1:0] == 2'b01 & ~zero_i) |
+                   (PCoper_i[1:0] == 2'b10 & carry_i) |
+                   (PCoper_i[1:0] == 2'b11 & ~carry_i);
+    
+    // Offset calculation
+    assign offsetExpand = {{4{offset_i[7]}}, offset_i};
+    assign adderMux = taken ? offsetExpand : 12'd1;
+    
+    // Jump/Return address selection
+    assign jumpStackMux = PCoper_i[1] ? stk_i : jump_i;
+    
+    // Interrupt vector selection
+    assign mux3wire = PCoper_i[0] ? int_i : 12'd1;
+    
+    // Next PC calculation
+    assign adderOutput = PC_i + adderMux;
+    
+    // Final PC output selection
+    assign PC_o = (PCoper_i[3:2] == 2'b00 | PCoper_i[3:2] == 2'b01) ? adderOutput :
+                  (PCoper_i[3:2] == 2'b10) ? jumpStackMux :
+                  mux3wire;
+
+endmodule

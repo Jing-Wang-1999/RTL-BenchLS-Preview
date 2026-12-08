@@ -1,0 +1,97 @@
+module origen_167694(
+    input [3:0] min0, min1, sec0, sec1,
+    output reg [7:0] bcd1, bcd2, bcd3, bcd4
+);
+
+    // Define parameters for the 8-bit VGA display codes
+    parameter VGA_0 = 8'b00111111;
+    parameter VGA_1 = 8'b00000110;
+    parameter VGA_2 = 8'b01011011;
+    parameter VGA_3 = 8'b01001111;
+    parameter VGA_4 = 8'b01100110;
+    parameter VGA_5 = 8'b01101101;
+    parameter VGA_6 = 8'b01111101;
+    parameter VGA_7 = 8'b00000111;
+    parameter VGA_8 = 8'b01111111;
+    parameter VGA_9 = 8'b01101111;
+    parameter VGA_DASH = 8'b01000000;
+
+    reg [7:0] min0_vga, min1_vga, sec0_vga, sec1_vga;
+
+    // Process the least significant digit of the minutes value
+    always @(*) begin
+        case (min0)
+            4'd0: min0_vga = VGA_0;
+            4'd1: min0_vga = VGA_1;
+            4'd2: min0_vga = VGA_2;
+            4'd3: min0_vga = VGA_3;
+            4'd4: min0_vga = VGA_4;
+            4'd5: min0_vga = VGA_5;
+            4'd6: min0_vga = VGA_6;
+            4'd7: min0_vga = VGA_7;
+            4'd8: min0_vga = VGA_8;
+            4'd9: min0_vga = VGA_9;
+            default: min0_vga = VGA_0;
+        endcase
+    end
+
+    // Process the most significant digit of the minutes value
+    always @(*) begin
+        case (min1)
+            4'd0: min1_vga = VGA_0;
+            4'd1: min1_vga = VGA_1;
+            4'd2: min1_vga = VGA_2;
+            4'd3: min1_vga = VGA_3;
+            4'd4: min1_vga = VGA_4;
+            4'd5: min1_vga = VGA_5;
+            4'd6: min1_vga = VGA_6;
+            4'd7: min1_vga = VGA_7;
+            4'd8: min1_vga = VGA_8;
+            4'd9: min1_vga = VGA_9;
+            default: min1_vga = VGA_0;
+        endcase
+    end
+
+    // Process the least significant digit of the seconds value
+    always @(*) begin
+        case (sec0)
+            4'd0: sec0_vga = VGA_0;
+            4'd1: sec0_vga = VGA_1;
+            4'd2: sec0_vga = VGA_2;
+            4'd3: sec0_vga = VGA_3;
+            4'd4: sec0_vga = VGA_4;
+            4'd5: sec0_vga = VGA_5;
+            4'd6: sec0_vga = VGA_6;
+            4'd7: sec0_vga = VGA_7;
+            4'd8: sec0_vga = VGA_8;
+            4'd9: sec0_vga = VGA_9;
+            default: sec0_vga = VGA_0;
+        endcase
+    end
+
+    // Process the most significant digit of the seconds value
+    always @(*) begin
+        case (sec1)
+            4'd0: sec1_vga = VGA_0;
+            4'd1: sec1_vga = VGA_1;
+            4'd2: sec1_vga = VGA_2;
+            4'd3: sec1_vga = VGA_3;
+            4'd4: sec1_vga = VGA_4;
+            4'd5: sec1_vga = VGA_5;
+            4'd6: sec1_vga = VGA_6;
+            4'd7: sec1_vga = VGA_7;
+            4'd8: sec1_vga = VGA_8;
+            4'd9: sec1_vga = VGA_9;
+            default: sec1_vga = VGA_0;
+        endcase
+    end
+
+    // Assign the intermediate results to the output ports
+    always @(*) begin
+        bcd1 = min0_vga;
+        bcd2 = min1_vga;
+        bcd3 = sec0_vga;
+        bcd4 = sec1_vga;
+    end
+
+endmodule

@@ -1,0 +1,51 @@
+module origen_008641(
+    input [5:0] wen,
+    input [9:0] waddr,
+    input [5:0] ren,
+    input [9:0] raddr,
+    input [11:0] inpixel,
+    output reg [5:0] wren0, wren1, wren2, wren3, wren5, wren6, wren7,
+    output reg [6:0] wraddr,
+    output reg [11:0] outpixel
+);
+
+    always @* begin
+        // Initialize all outputs to 0
+        wren0 = 6'b0; wren1 = 6'b0; wren2 = 6'b0; wren3 = 6'b0;
+        wren5 = 6'b0; wren6 = 6'b0; wren7 = 6'b0;
+        wraddr = 7'b0;
+        outpixel = 12'b0;
+
+        if (wen !== 6'bxxxxxx) begin
+            // Write operation
+            case (waddr[9:7])
+                3'b001: wren0 = wen;
+                3'b010: wren1 = wen;
+                3'b011: wren2 = wen;
+                3'b100: wren3 = wen;
+                3'b101: wren5 = wen;
+                3'b110: wren6 = wen;
+                3'b111: wren7 = wen;
+                default: ; // Do nothing for other cases
+            endcase
+            wraddr = waddr[6:0];
+            outpixel = inpixel;
+        end
+        else if (ren !== 6'bxxxxxx) begin
+            // Read operation
+            case (raddr[9:7])
+                3'b001: wren0 = ren;
+                3'b010: wren1 = ren;
+                3'b011: wren2 = ren;
+                3'b100: wren3 = ren;
+                3'b101: wren5 = ren;
+                3'b110: wren6 = ren;
+                3'b111: wren7 = ren;
+                default: ; // Do nothing for other cases
+            endcase
+            wraddr = raddr[6:0];
+            outpixel = inpixel;
+        end
+    end
+
+endmodule

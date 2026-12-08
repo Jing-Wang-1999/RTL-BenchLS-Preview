@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5143f6e1867c91d634c3f620697b0bd99092689bbdb312f632b53af7942a2a6d.txt","#!/bin/bash\n\nSOURCE=\"tx_ctrl_phase_tb.v\"\nSOURCE+=\" ../jesd204_tx/jesd204_tx_ctrl.v\"\nSOURCE+=\" ../../util_cdc/sync_bits.v\"\n\ncd `dirname $0`\nsource run_tb.sh\n");

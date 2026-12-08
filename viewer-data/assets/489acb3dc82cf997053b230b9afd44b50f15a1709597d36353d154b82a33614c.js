@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/489acb3dc82cf997053b230b9afd44b50f15a1709597d36353d154b82a33614c.txt","{\n  \"top_module\": \"pll_logic\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

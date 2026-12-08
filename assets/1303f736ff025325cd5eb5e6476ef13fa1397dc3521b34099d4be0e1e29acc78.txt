@@ -1,0 +1,20 @@
+# Access rights - Illegal Write to Read Only Field - DCSR's cause
+
+####  RISC-V Specification
+
+> External Debug Support [4.8.1]
+
+####  Issue Description
+
+A read only field of `dcsr` is written. 
+
+#### Steps to Reproduce
+
+As shown below, while in debug mode, the instruction `csrrwi x17, dcsr, 0x4` updates the value of the `cause` field of `dcsr`, which has a read only access right.
+
+![dcsr_cause_write](https://user-images.githubusercontent.com/54367010/95985860-6ff77800-0e25-11eb-916e-ab3b01f116b6.PNG)
+
+---
+Product: OneSpin 360 DV-Verify
+App: Processor Verification App
+Tool's version: 2020.2.0

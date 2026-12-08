@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/8d302667ec9f3dfa114595abc6c067e2527a1712b89718273986076d240818eb.txt","module mg_02500(Sel,S0,S1,S2,S3,S4,S5,S6,S7,out);\ninput [2:0] Sel; \n input S0,S1,S2,S3,S4,S5,S6,S7; \n output out; \n assign out = (Sel[2])? (Sel[1]?(Sel[0]?S7:S6) : (Sel[0]?S5:S4)) : (Sel[1]?(Sel[0]?S3:S2) : (Sel[0]?S1:S0)); \n endmodule");

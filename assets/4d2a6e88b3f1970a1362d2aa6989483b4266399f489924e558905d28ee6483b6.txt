@@ -1,0 +1,10 @@
+# Registered 24-bit add or subtract
+
+Implement the sequential module `addsub24s` in `solution.v`.
+
+The ports are A, B, Q, SUB, CE, CLK, and RST in order.
+A, B, and Q are 24-bit vectors. Other ports are one bit. At a rising
+CLK edge, RST clears Q. Otherwise a high CE captures A minus B when
+SUB is one and A plus B when SUB is zero. Discard overflow above
+24 bits. Unknown SUB uses the Verilog conditional merge of both
+arithmetic results. A low CE holds Q.

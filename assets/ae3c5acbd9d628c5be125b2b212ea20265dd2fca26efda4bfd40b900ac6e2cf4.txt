@@ -1,0 +1,51 @@
+module origen_193138(
+    input [11:0] d_in,
+    output reg [2:0] exp,
+    output reg [3:0] sig,
+    output reg fifth
+);
+
+always @(*) begin
+    if (d_in[11]) begin
+        exp = 3'b111;
+        sig = d_in[10:7];
+        fifth = d_in[6];
+    end
+    else if (d_in[10]) begin
+        exp = 3'b110;
+        sig = d_in[9:6];
+        fifth = d_in[5];
+    end
+    else if (d_in[9]) begin
+        exp = 3'b101;
+        sig = d_in[8:5];
+        fifth = d_in[4];
+    end
+    else if (d_in[8]) begin
+        exp = 3'b100;
+        sig = d_in[7:4];
+        fifth = d_in[3];
+    end
+    else if (d_in[7]) begin
+        exp = 3'b011;
+        sig = d_in[6:3];
+        fifth = d_in[2];
+    end
+    else if (d_in[6]) begin
+        exp = 3'b010;
+        sig = d_in[5:2];
+        fifth = d_in[1];
+    end
+    else if (d_in[5]) begin
+        exp = 3'b001;
+        sig = d_in[4:1];
+        fifth = d_in[0];
+    end
+    else begin
+        exp = 3'b000;
+        sig = d_in[3:0];
+        fifth = 1'b0;
+    end
+end
+
+endmodule

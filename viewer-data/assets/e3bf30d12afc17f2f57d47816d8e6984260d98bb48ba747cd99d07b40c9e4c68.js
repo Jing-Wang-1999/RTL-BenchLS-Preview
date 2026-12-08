@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e3bf30d12afc17f2f57d47816d8e6984260d98bb48ba747cd99d07b40c9e4c68.txt","{\n  \"top_module\": \"right_shift_logical\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b97b23249624f39bf0bbc06f59242a2efab80cc42d744f3e06b229261029965f.txt","# create board design\n\nsource ../pluto/system_bd.tcl\n\nad_ip_parameter sys_ps7 CONFIG.PCW_GPIO_EMIO_GPIO_IO 19\n\nset_property LEFT 18 [get_bd_ports /gpio_i]\nset_property LEFT 18 [get_bd_ports /gpio_o]\nset_property LEFT 18 [get_bd_ports /gpio_t]\n\n");

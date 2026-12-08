@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/25b9a07821090799b2368f5a1ec504775aafff8866ba19264f512edc51fd0aba.txt","#vsim -sva -assertdebug -t ps tb\nvsim -voptargs=\"+acc\" -t ps tb\n\n#turn off disturbing warnings...\n#set NumericStdNoWarnings  1\n\ndo wave.do\nrun -all\n");

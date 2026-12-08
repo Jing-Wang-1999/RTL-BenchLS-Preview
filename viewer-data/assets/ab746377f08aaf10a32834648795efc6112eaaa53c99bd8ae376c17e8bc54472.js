@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ab746377f08aaf10a32834648795efc6112eaaa53c99bd8ae376c17e8bc54472.txt","{\n  \"repository\": \"lowRISC/opentitan\",\n  \"revision\": \"bc1d89f24ca3db46e2053d91fac9f398c24e1fa8\",\n  \"required_files\": [\n    \"hw/ip/pattgen/rtl/pattgen_chan.sv\"\n  ]\n}\n");

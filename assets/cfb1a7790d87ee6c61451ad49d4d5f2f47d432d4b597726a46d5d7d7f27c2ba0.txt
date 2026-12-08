@@ -1,0 +1,42 @@
+module origen_043323 (
+    input [15:0] In,
+    input [3:0] Cnt,
+    input [1:0] Op,
+    output [15:0] Out
+);
+
+    wire [15:0] s1, s2, s4;
+
+    // Stage 1: Shift by 0 or 1
+    assign s1 = Cnt[0] ? (
+        (Op == 2'b00) ? {In[14:0], In[15]} :
+        (Op == 2'b01) ? {In[14:0], 1'b0} :
+        (Op == 2'b10) ? {In[0], In[15:1]} :
+        {1'b0, In[15:1]}
+    ) : In;
+
+    // Stage 2: Shift by 0 or 2
+    assign s2 = Cnt[1] ? (
+        (Op == 2'b00) ? {s1[13:0], s1[15:14]} :
+        (Op == 2'b01) ? {s1[13:0], 2'b0} :
+        (Op == 2'b10) ? {s1[1:0], s1[15:2]} :
+        {2'b0, s1[15:2]}
+    ) : s1;
+
+    // Stage 3: Shift by 0 or 4
+    assign s4 = Cnt[2] ? (
+        (Op == 2'b00) ? {s2[11:0], s2[15:12]} :
+        (Op == 2'b01) ? {s2[11:0], 4'b0} :
+        (Op == 2'b10) ? {s2[3:0], s2[15:4]} :
+        {4'b0, s2[15:4]}
+    ) : s2;
+
+    // Stage 4: Shift by 0 or 8
+    assign Out = Cnt[3] ? (
+        (Op == 2'b00) ? {s4[7:0], s4[15:8]} :
+        (Op == 2'b01) ? {s4[7:0], 8'b0} :
+        (Op == 2'b10) ? {s4[7:0], s4[15:8]} :
+        {8'b0, s4[15:8]}
+    ) : s4;
+
+endmodule

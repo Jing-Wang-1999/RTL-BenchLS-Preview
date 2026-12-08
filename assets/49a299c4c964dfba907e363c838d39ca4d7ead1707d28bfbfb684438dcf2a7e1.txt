@@ -1,0 +1,116 @@
+module origen_028937(
+    input [5:0] opcode,
+    input [5:0] funct,
+    output reg RegDst,
+    output reg AluSrc,
+    output reg RegWrite,
+    output reg MemToReg,
+    output reg MemWrite,
+    output reg Jump,
+    output reg Link,
+    output reg Byte,
+    output reg Half,
+    output reg Word,
+    output reg Return,
+    output reg [3:0] AluCtrl,
+    output reg [3:0] Ext_Op,
+    output reg [2:0] Branch
+);
+
+    // Instruction opcodes
+    localparam R_TYPE = 6'b000000;
+    localparam ORI    = 6'b001101;
+    localparam LW     = 6'b100011;
+    localparam SW     = 6'b101011;
+    localparam BEQ    = 6'b000100;
+    localparam LUI    = 6'b001111;
+    localparam J      = 6'b000010;
+    localparam JAL    = 6'b000011;
+
+    // R-type function codes
+    localparam ADDU   = 6'b100001;
+    localparam SUBU   = 6'b100011;
+    localparam JR     = 6'b001000;
+
+    always @(*) begin
+        // Default values
+        RegDst = 0;
+        AluSrc = 0;
+        RegWrite = 0;
+        MemToReg = 0;
+        MemWrite = 0;
+        Jump = 0;
+        Link = 0;
+        Byte = 0;
+        Half = 0;
+        Word = 0;
+        Return = 0;
+        AluCtrl = 4'b0000;
+        Ext_Op = 4'b0000;
+        Branch = 3'b000;
+
+        case(opcode)
+            R_TYPE: begin
+                case(funct)
+                    ADDU: begin
+                        RegDst = 1;
+                        RegWrite = 1;
+                        AluCtrl = 4'b0001;
+                    end
+                    SUBU: begin
+                        RegDst = 1;
+                        RegWrite = 1;
+                        AluCtrl = 4'b0010;
+                    end
+                    JR: begin
+                        Jump = 1;
+                        Return = 1;
+                        Ext_Op = 4'b0101;
+                    end
+                endcase
+            end
+            ORI: begin
+                AluSrc = 1;
+                RegWrite = 1;
+                AluCtrl = 4'b0011;
+                Ext_Op = 4'b0100;
+            end
+            LW: begin
+                AluSrc = 1;
+                RegWrite = 1;
+                MemToReg = 1;
+                Word = 1;
+                AluCtrl = 4'b0001;
+                Ext_Op = 4'b1000;
+            end
+            SW: begin
+                AluSrc = 1;
+                MemWrite = 1;
+                Word = 1;
+                AluCtrl = 4'b0001;
+                Ext_Op = 4'b1000;
+            end
+            BEQ: begin
+                Branch = 3'b010;
+                Ext_Op = 4'b1000;
+            end
+            LUI: begin
+                AluSrc = 1;
+                RegWrite = 1;
+                AluCtrl = 4'b0001;
+                Ext_Op = 4'b0010;
+            end
+            J: begin
+                Jump = 1;
+                Ext_Op = 4'b0101;
+            end
+            JAL: begin
+                Jump = 1;
+                Link = 1;
+                RegWrite = 1;
+                Ext_Op = 4'b0101;
+            end
+        endcase
+    end
+
+endmodule

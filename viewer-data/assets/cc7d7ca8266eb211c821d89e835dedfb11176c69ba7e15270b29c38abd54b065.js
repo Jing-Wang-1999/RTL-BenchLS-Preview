@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/cc7d7ca8266eb211c821d89e835dedfb11176c69ba7e15270b29c38abd54b065.txt","# Copyright lowRISC contributors.\n# Licensed under the Apache License, Version 2.0, see LICENSE for details.\n# SPDX-License-Identifier: Apache-2.0\n\"\"\"Common module for mdbook pre-processors.\"\"\"\n");

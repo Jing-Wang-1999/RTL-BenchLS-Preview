@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1a1efb0baa9b68ee3e09cdd90d15a295a7175cbe40adeadc07cc8cb9456cc21c.txt","#!/bin/bash\n\n# Check the return code of run.py in order to give a pass/fail indication to Metrics\necho \"run.py return code:\" $1\n\nif [ $1 == 0 ]; then\n  echo \"Test passed\";\nelse\n  echo \"Test failed\";\nfi\n");

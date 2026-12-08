@@ -1,0 +1,32 @@
+{
+  "repository": "openhwgroup/cv32e40p",
+  "base_commit": "bb09eeeb25008701a4d388b6daadc32e97c43e5c",
+  "head_commit": "7d06e4ab62c1db6332b125e492c312fe2c33d079",
+  "task_id": "openhwgroup_cv32_compressed_branch_stack_7d06e4ab62c1",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "compressed_decoder.sv"
+  ],
+  "additions": 2,
+  "deletions": 2,
+  "issue_info": {
+    "title": "Incorrect branch offsets and stack adjustments",
+    "body": "Expand the signed displacements of C.BEQZ, C.BNEZ and C.ADDI16SP. Keep the original branch condition, registers and legality checks."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/openhwgroup/cv32e40p/commit/7d06e4ab62c1db6332b125e492c312fe2c33d079"
+  },
+  "patches": [
+    {
+      "filename": "compressed_decoder.sv",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "patch": "@@ -98,7 +98,7 @@ module compressed_decoder\n \n             if (instr_i[11:7] == 5'h02) begin\n               // c.addi16sp -> addi x2, x2, nzimm\n-              instr_o = {{3 {instr_i[12]}}, instr_i[4:2], instr_i[5], instr_i[6], 4'b0, 5'h02, 3'b000, 5'h02, `OPCODE_OPIMM};\n+              instr_o = {{3 {instr_i[12]}}, instr_i[4:3], instr_i[5], instr_i[2], instr_i[6], 4'b0, 5'h02, 3'b000, 5'h02, `OPCODE_OPIMM};\n             end\n \n             if ({instr_i[12], instr_i[6:2]} == 6'b0) illegal_instr_o = 1'b1;\n@@ -176,7 +176,7 @@ module compressed_decoder\n           3'b110, 3'b111: begin\n             // 0: c.beqz -> beq rs1', x0, imm\n             // 1: c.bnez -> bne rs1', x0, imm\n-            instr_o = {{3 {instr_i[12]}}, instr_i[12:10], instr_i[2], 5'b0, 2'b01, instr_i[9:7], 2'b00, instr_i[13], instr_i[6:3], instr_i[12], `OPCODE_BRANCH};\n+            instr_o = {{4 {instr_i[12]}}, instr_i[6:5], instr_i[2], 5'b0, 2'b01, instr_i[9:7], 2'b00, instr_i[13], instr_i[11:10], instr_i[4:3], instr_i[12], `OPCODE_BRANCH};\n           end\n \n           default: begin"
+    }
+  ]
+}

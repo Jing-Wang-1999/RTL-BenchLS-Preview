@@ -1,0 +1,43 @@
+module origen_084583(
+    input A2, A1, A0,
+    output D7, D6, D5, D4, D3, D2, D1, D0
+);
+
+    wire b0, b1, b2, b3, b4, b5, b6, b7;
+    wire b8, b9, b10, b11, b12, b13, b14, b15;
+
+    // Decode lower two bits
+    assign b0 = ~A1 & ~A0;
+    assign b2 = ~A1 & A0;
+    assign b4 = A1 & ~A0;
+    assign b6 = A1 & A0;
+
+    // Replicate for both A2 states
+    assign b8 = b0;
+    assign b10 = b2;
+    assign b12 = b4;
+    assign b14 = b6;
+
+    // Inverse of A2
+    assign b1 = ~A2;
+    assign b3 = ~A2;
+    assign b5 = ~A2;
+    assign b7 = ~A2;
+
+    // Direct A2
+    assign b9 = A2;
+    assign b11 = A2;
+    assign b13 = A2;
+    assign b15 = A2;
+
+    // Final outputs
+    assign D0 = b0 & b1;
+    assign D1 = b2 & b3;
+    assign D2 = b4 & b5;
+    assign D3 = b6 & b7;
+    assign D4 = b8 & b9;
+    assign D5 = b10 & b11;
+    assign D6 = b12 & b13;
+    assign D7 = b14 & b15;
+
+endmodule

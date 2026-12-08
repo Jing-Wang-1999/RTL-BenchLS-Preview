@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b089dcd3c04c7ff034fc4a39e3fe308d9e738cef977a6b6bf264c3553fac031a.txt","{\n  \"top_module\": \"oh_latnq\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

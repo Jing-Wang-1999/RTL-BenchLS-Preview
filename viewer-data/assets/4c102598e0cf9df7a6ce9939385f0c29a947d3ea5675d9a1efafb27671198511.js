@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4c102598e0cf9df7a6ce9939385f0c29a947d3ea5675d9a1efafb27671198511.txt","{\n  \"top_module\": \"comparator2bit\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

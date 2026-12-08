@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/a2ecec9901fb98c1463424a374c9858501b5cb6eef537c7141fd72f1a0e0daf9.txt","# See LICENSE for license details.\n\n#include \"riscv_test.h\"\n#undef RVTEST_RV64M\n#define RVTEST_RV64M RVTEST_RV32M\n#define __MACHINE_MODE\n\n#include \"../rv64mi/breakpoint.S\"\n");

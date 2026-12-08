@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/112682382b3347022901d60891586f0a38ed59eaab8c09db26b37ac567791406.txt","/* Copyright lowRISC contributors. */\n/* Licensed under the Apache License, Version 2.0, see LICENSE for details. */\n/* SPDX-License-Identifier: Apache-2.0 */\n/*\n  Zero count and loop at end of loop\n*/\n  loopi 1, 1\n    loopi 0, 1\n");

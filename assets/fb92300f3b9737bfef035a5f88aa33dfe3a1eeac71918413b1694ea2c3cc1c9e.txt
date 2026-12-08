@@ -1,0 +1,32 @@
+{
+  "repository": "lowRISC/ibex",
+  "base_commit": "cd15ce88beba8ed8496f414af361f664764f47e2",
+  "head_commit": "5319734180ac4844e43d31ad19dc108aac503037",
+  "task_id": "lowRISC_ibex_compressed_hint_5319734180ac",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "rtl/ibex_compressed_decoder.sv"
+  ],
+  "additions": 5,
+  "deletions": 6,
+  "issue_info": {
+    "title": "Compressed integer hints are reported as illegal instructions",
+    "body": "The compressed decoder rejects several valid no-effect encodings of integer\nloads of immediate values and shifts. Decode those hints as their ordinary\nRV32 expansions without an illegal-instruction flag. Keep the existing\nclassification for reserved shift amounts and invalid zero immediates."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/lowRISC/ibex/commit/5319734180ac4844e43d31ad19dc108aac503037"
+  },
+  "patches": [
+    {
+      "filename": "rtl/ibex_compressed_decoder.sv",
+      "additions": 5,
+      "deletions": 6,
+      "changes": 11,
+      "patch": "@@ -88,21 +88,20 @@ module ibex_compressed_decoder (\n \n           3'b010: begin\n             // c.li -> addi rd, x0, nzimm\n+            // (c.li hints are translated into an addi hint)\n             instr_o = {{6 {instr_i[12]}}, instr_i[12], instr_i[6:2], 5'b0,\n                        3'b0, instr_i[11:7], {OPCODE_OPIMM}};\n-            if (instr_i[11:7] == 5'b0)  illegal_instr_o = 1'b1;\n           end\n \n           3'b011: begin\n             // c.lui -> lui rd, imm\n+            // (c.lui hints are translated into a lui hint)\n             instr_o = {{15 {instr_i[12]}}, instr_i[6:2], instr_i[11:7], {OPCODE_LUI}};\n \n             if (instr_i[11:7] == 5'h02) begin\n               // c.addi16sp -> addi x2, x2, nzimm\n               instr_o = {{3 {instr_i[12]}}, instr_i[4:3], instr_i[5], instr_i[2],\n                          instr_i[6], 4'b0, 5'h02, 3'b000, 5'h02, {OPCODE_OPIMM}};\n-            end else if (instr_i[11:7] == 5'b0) begin\n-              illegal_instr_o = 1'b1;\n             end\n \n             if ({instr_i[12], instr_i[6:2]} == 6'b0) illegal_instr_o = 1'b1;\n@@ -114,10 +113,10 @@ module ibex_compressed_decoder (\n               2'b01: begin\n                 // 00: c.srli -> srli rd, rd, shamt\n                 // 01: c.srai -> srai rd, rd, shamt\n+                // (c.srli/c.srai hints are translated into a srli/srai hint)\n                 instr_o = {1'b0, instr_i[10], 5'b0, instr_i[6:2], 2'b01, instr_i[9:7],\n                            3'b101, 2'b01, instr_i[9:7], {OPCODE_OPIMM}};\n                 if (instr_i[12] == 1'b1)  illegal_instr_o = 1'b1;\n-                if (instr_i[6:2] == 5'b0) illegal_instr_o = 1'b1;\n               end\n \n               2'b10: begin\n@@ -192,9 +191,9 @@ module ibex_compressed_decoder (\n         unique case (instr_i[15:13])\n           3'b000: begin\n             // c.slli -> slli rd, rd, shamt\n+            // (c.ssli hints are translated into a slli hint)\n             instr_o = {7'b0, instr_i[6:2], instr_i[11:7], 3'b001, instr_i[11:7], {OPCODE_OPIMM}};\n-            if (instr_i[11:7] == 5'b0)  illegal_instr_o = 1'b1;\n-            if (instr_i[12] == 1'b1 || instr_i[6:2] == 5'b0)  illegal_instr_o = 1'b1;\n+            if (instr_i[12] == 1'b1)  illegal_instr_o = 1'b1; // reserved for custom extensions\n           end\n \n           3'b010: begin"
+    }
+  ]
+}

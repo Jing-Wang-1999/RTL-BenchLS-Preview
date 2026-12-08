@@ -1,0 +1,55 @@
+module origen_005945 (
+    input [4:0] IDA1, IDA2, DEA1, DEA2, DEA3, EMA1, EMA2, EMA3, MWA3,
+    input DERegWE, EMRegWE, MWRegWE,
+    input [1:0] DETnew, EMTnew, MWTnew,
+    output reg [1:0] D1FWSel, D2FWSel, E1FWSel, E2FWSel, M1FWSel, M2FWSel
+);
+
+    always @(*) begin
+        // ID stage forwarding
+        if (IDA1 != 5'b0 && DERegWE && IDA1 == DEA3 && DETnew == 2'b0)
+            D1FWSel = 2'b01;
+        else if (IDA1 != 5'b0 && EMRegWE && IDA1 == EMA3 && EMTnew == 2'b0)
+            D1FWSel = 2'b10;
+        else if (IDA1 != 5'b0 && MWRegWE && IDA1 == MWA3)
+            D1FWSel = 2'b11;
+        else
+            D1FWSel = 2'b00;
+
+        if (IDA2 != 5'b0 && DERegWE && IDA2 == DEA3 && DETnew == 2'b0)
+            D2FWSel = 2'b01;
+        else if (IDA2 != 5'b0 && EMRegWE && IDA2 == EMA3 && EMTnew == 2'b0)
+            D2FWSel = 2'b10;
+        else if (IDA2 != 5'b0 && MWRegWE && IDA2 == MWA3)
+            D2FWSel = 2'b11;
+        else
+            D2FWSel = 2'b00;
+
+        // DE stage forwarding
+        if (DEA1 != 5'b0 && EMRegWE && DEA1 == EMA3 && EMTnew == 2'b0)
+            E1FWSel = 2'b01;
+        else if (DEA1 != 5'b0 && MWRegWE && DEA1 == MWA3)
+            E1FWSel = 2'b10;
+        else
+            E1FWSel = 2'b00;
+
+        if (DEA2 != 5'b0 && EMRegWE && DEA2 == EMA3 && EMTnew == 2'b0)
+            E2FWSel = 2'b01;
+        else if (DEA2 != 5'b0 && MWRegWE && DEA2 == MWA3)
+            E2FWSel = 2'b10;
+        else
+            E2FWSel = 2'b00;
+
+        // EM stage forwarding
+        if (EMA1 != 5'b0 && MWRegWE && EMA1 == MWA3)
+            M1FWSel = 2'b01;
+        else
+            M1FWSel = 2'b00;
+
+        if (EMA2 != 5'b0 && MWRegWE && EMA2 == MWA3)
+            M2FWSel = 2'b01;
+        else
+            M2FWSel = 2'b00;
+    end
+
+endmodule

@@ -1,0 +1,47 @@
+module origen_194415(
+    input [5:0] op,
+    input [5:0] func,
+    output [1:0] aluop,
+    output ifbeq,
+    output memwrite,
+    output [1:0] extop,
+    output regwrite,
+    output memtoreg,
+    output alusrc,
+    output [1:0] regdst,
+    output ifj,
+    output ifjal,
+    output ifjr
+);
+
+    assign aluop = (op == 6'b000000 && func == 6'b100000) ? 2'b00 : // add
+                  (op == 6'b000000 && func == 6'b100010) ? 2'b01 : // sub
+                  (op == 6'b000000 && func == 6'b100100) ? 2'b10 : // and
+                  (op == 6'b000000 && func == 6'b100101) ? 2'b11 : // or
+                  2'b00; // default
+
+    assign ifbeq = (op == 6'b000100);
+    assign memwrite = (op == 6'b101011);
+    assign extop = (op == 6'b001000) ? 2'b01 : // addi
+                  (op == 6'b001100) ? 2'b10 : // andi
+                  (op == 6'b001101) ? 2'b11 : // ori
+                  2'b00; // default
+    assign regwrite = (op == 6'b000000 && func == 6'b100000) || // add
+                     (op == 6'b000000 && func == 6'b100010) || // sub
+                     (op == 6'b000000 && func == 6'b100100) || // and
+                     (op == 6'b000000 && func == 6'b100101) || // or
+                     (op == 6'b001000) || // addi
+                     (op == 6'b001100) || // andi
+                     (op == 6'b001101) || // ori
+                     (op == 6'b000011); // jal
+    assign memtoreg = (op == 6'b100011);
+    assign alusrc = (op == 6'b001000) || // addi
+                   (op == 6'b001100) || // andi
+                   (op == 6'b001101); // ori
+    assign regdst = (op == 6'b000000) ? 2'b01 : // R-type
+                   (op == 6'b000011) ? 2'b10 : // jal
+                   2'b00; // default
+    assign ifj = (op == 6'b000010);
+    assign ifjal = (op == 6'b000011);
+    assign ifjr = (op == 6'b000000 && func == 6'b001000);
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/a824111ab1a4acdefe0c31cee7e587d6453867b20c7a99e01c91ceb8241fed6d.txt","#!/bin/bash\n\nSOURCE=\"soft_pcs_8b10b_sequence_tb.v\"\nSOURCE+=\" ../jesd204_soft_pcs_tx/jesd204_8b10b_encoder.v\"\nSOURCE+=\" ../jesd204_soft_pcs_rx/jesd204_8b10b_decoder.v\"\n\ncd `dirname $0`\nsource run_tb.sh\n");

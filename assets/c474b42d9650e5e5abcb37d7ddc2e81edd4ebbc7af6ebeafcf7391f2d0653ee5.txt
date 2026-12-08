@@ -1,0 +1,42 @@
+module origen_185665(
+    input IOR,
+    input IOW,
+    input AEN,
+    input EOC,
+    input [9:0] A,
+    input D7IN,
+    output reg START,
+    output reg OE,
+    output reg ALE,
+    output reg IRQ2,
+    output reg D7OUT,
+    output reg EN
+);
+
+always @(*) begin
+    if (A == 10'b1100001100) begin
+        START = ~(IOW & AEN);
+        D7OUT = ~(IOR & AEN & EOC);
+        EN = 1'b1;
+    end else begin
+        START = 1'b0;
+        D7OUT = 1'b0;
+        EN = 1'b0;
+    end
+
+    if (A == 10'b1100001101) begin
+        IRQ2 = ~(IOW & AEN & EOC) & ~D7IN;
+    end else begin
+        IRQ2 = 1'b0;
+    end
+
+    if (A == 10'b1100001110) begin
+        ALE = ~(IOW & AEN);
+        OE = ~(IOR & AEN);
+    end else begin
+        ALE = 1'b0;
+        OE = 1'b0;
+    end
+end
+
+endmodule

@@ -1,0 +1,28 @@
+module P2S_Module (input clk,
+                   input [63:0] P_Data,
+                   input rst,
+                   input Serial,
+                   output reg EN,
+                   output reg sout,
+                   output reg s_clk,
+                   output reg s_clrn);
+
+    // Implementing the P2S logic here based on the assumed typical functionality of such a module.
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            // Reset logic, assumed typical reset sequence
+            EN <= 0;
+            sout <= 0;
+            s_clk <= 0;
+            s_clrn <= 0;
+        end else if (Serial) begin
+            // Serial logic processing
+            EN <= 1;
+            sout <= P_Data[0];
+            s_clk <= ~s_clk; // Assuming clock toggling mechanism
+            s_clrn <= 1;
+            // Typically P2S shifts bit by bit
+        end
+    end
+
+endmodule

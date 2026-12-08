@@ -1,0 +1,106 @@
+module origen_168307(
+    input [5:0] OpCode,
+    input zero,
+    output reg [1:0] PCSrc,
+    output reg RegWrite,
+    output reg ExtSel,
+    output reg [3:0] OpSel,
+    output reg [1:0] RegDst,
+    output reg BSrc,
+    output reg MemWrite,
+    output reg MemRead,
+    output reg WBSrc,
+    output reg [1:0] comFormat
+);
+
+    always @(*) begin
+        // Determine the format of the instruction
+        case (OpCode[5:3])
+            3'b000: comFormat = 2'b01; // R-type
+            3'b001: comFormat = 2'b10; // I-type
+            3'b010: comFormat = 2'b11; // J-type
+            default: comFormat = 2'b00; // Invalid
+        endcase
+
+        // Assign control signals
+        case (OpCode)
+            6'b000010: begin // Jump instruction
+                PCSrc = 2'b01;
+                RegWrite = 0;
+                ExtSel = 1'b0;
+                OpSel = 4'b0000;
+                RegDst = 2'b00;
+                BSrc = 1'b0;
+                MemWrite = 1'b0;
+                MemRead = 1'b0;
+                WBSrc = 1'b0;
+            end
+            6'b000100: begin // Branch on equal instruction
+                PCSrc = (zero) ? 2'b10 : 2'b00;
+                RegWrite = 0;
+                ExtSel = 1'b0;
+                OpSel = 4'b0100;
+                RegDst = 2'b00;
+                BSrc = 1'b0;
+                MemWrite = 1'b0;
+                MemRead = 1'b0;
+                WBSrc = 1'b0;
+            end
+            6'b101011: begin // Store word instruction
+                PCSrc = 2'b00;
+                RegWrite = 0;
+                ExtSel = 1'b0;
+                OpSel = 4'b1001;
+                RegDst = 2'b00;
+                BSrc = 1'b1;
+                MemWrite = 1'b1;
+                MemRead = 1'b0;
+                WBSrc = 1'b0;
+            end
+            6'b100011: begin // Load word instruction
+                PCSrc = 2'b00;
+                RegWrite = 1'b1;
+                ExtSel = 1'b0;
+                OpSel = 4'b1001;
+                RegDst = 2'b00;
+                BSrc = 1'b1;
+                MemWrite = 1'b0;
+                MemRead = 1'b1;
+                WBSrc = 1'b1;
+            end
+            6'b001000: begin // Add immediate instruction
+                PCSrc = 2'b00;
+                RegWrite = 1'b1;
+                ExtSel = 1'b1;
+                OpSel = 4'b0000;
+                RegDst = 2'b00;
+                BSrc = 1'b1;
+                MemWrite = 1'b0;
+                MemRead = 1'b0;
+                WBSrc = 1'b0;
+            end
+            6'b001010: begin // Add immediate unsigned instruction
+                PCSrc = 2'b00;
+                RegWrite = 1'b1;
+                ExtSel = 1'b1;
+                OpSel = 4'b0000;
+                RegDst = 2'b00;
+                BSrc = 1'b1;
+                MemWrite = 1'b0;
+                MemRead = 1'b0;
+                WBSrc = 1'b0;
+            end
+            default: begin // R-type instructions
+                PCSrc = 2'b00;
+                RegWrite = 1'b1;
+                ExtSel = 1'b0;
+                OpSel = OpCode[3:0];
+                RegDst = 2'b10;
+                BSrc = 1'b0;
+                MemWrite = 1'b0;
+                MemRead = 1'b0;
+                WBSrc = 1'b0;
+            end
+        endcase
+    end
+endmodule

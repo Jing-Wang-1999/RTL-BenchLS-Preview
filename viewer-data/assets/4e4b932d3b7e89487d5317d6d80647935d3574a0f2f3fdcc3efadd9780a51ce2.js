@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4e4b932d3b7e89487d5317d6d80647935d3574a0f2f3fdcc3efadd9780a51ce2.txt","{\n  \"top_module\": \"ct_piu_other_io_dummy\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/023673bf26a2339952ee2b329f3b9327d33a950b071664a436ad592759920775.txt","{\n  \"top_module\": \"fpga_ram\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

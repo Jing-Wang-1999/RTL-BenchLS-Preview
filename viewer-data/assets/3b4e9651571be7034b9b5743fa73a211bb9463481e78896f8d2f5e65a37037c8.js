@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3b4e9651571be7034b9b5743fa73a211bb9463481e78896f8d2f5e65a37037c8.txt","{\n  \"top_module\": \"SDP_C_mgc_out_stdreg_wait_v1\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

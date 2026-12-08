@@ -1,0 +1,45 @@
+module origen_196007(
+    input [5:0] Inst,
+    input Compare,
+    input [5:0] Fn,
+    output reg [1:0] RegDst,
+    output reg ALUSrc,
+    output reg [1:0] MemtoReg,
+    output reg RegWrite,
+    output reg MemRead,
+    output reg MemWrite,
+    output reg Branch,
+    output reg [1:0] ALUOp,
+    output reg Jump,
+    output reg Jr,
+    output reg FlushIF
+);
+
+    wire R_format, lw, sw, beq, j, addi, subi, jr;
+
+    // Decode instruction types
+    assign R_format = (Inst[5:0] == 6'b000000);
+    assign lw = (Inst[5:0] == 6'b100011);
+    assign sw = (Inst[5:0] == 6'b101011);
+    assign beq = (Inst[5:0] == 6'b000100);
+    assign j = (Inst[5:0] == 6'b000010);
+    assign addi = (Inst[5:0] == 6'b001000);
+    assign subi = (Inst[5:0] == 6'b001010);
+    assign jr = (Inst[5:0] == 6'b001000 && Fn[5:0] == 6'b001000);
+
+    // Generate control signals
+    always @(*) begin
+        RegDst = (R_format) ? 2'b01 : 2'b00;
+        ALUSrc = (lw || sw || addi || subi);
+        MemtoReg = (lw) ? 2'b01 : ((j) ? 2'b10 : 2'b00);
+        RegWrite = (R_format || lw || (j & Inst[0]) || addi || subi) && ~jr;
+        MemRead = lw;
+        MemWrite = sw;
+        Branch = beq;
+        ALUOp = (beq) ? 2'b01 : ((subi) ? 2'b10 : 2'b00);
+        Jump = j;
+        Jr = jr;
+        FlushIF = (beq & Compare) || j || jr;
+    end
+
+endmodule

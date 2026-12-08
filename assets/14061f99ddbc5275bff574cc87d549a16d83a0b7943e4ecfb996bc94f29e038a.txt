@@ -1,0 +1,18 @@
+module mux2v (
+    out,
+    A,
+    B,
+    sel
+);
+
+  parameter width = 32;
+
+  output [width-1:0] out;
+  input [width-1:0] A, B;
+  input sel;
+
+  wire [width-1:0] temp1 = ({width{(!sel)}} & A);
+  wire [width-1:0] temp2 = ({width{(sel)}} & B);
+  assign out = temp1 | temp2;
+
+endmodule

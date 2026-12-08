@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7473d2de9a01970f163a90059d65e8677e9e6fd8dc693f1a08a88b0326fc9ed7.txt","# See LICENSE for license details.\n\n#include \"riscv_test.h\"\n#undef RVTEST_RV64U\n#define RVTEST_RV64U RVTEST_RV32U\n\n#include \"../rv64ua/amoxor_w.S\"\n");

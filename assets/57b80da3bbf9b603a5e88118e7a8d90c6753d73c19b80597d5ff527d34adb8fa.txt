@@ -1,0 +1,59 @@
+module origen_006962(
+    input wire regwriteM, regwriteW, regwriteE,
+    input wire hilowriteM,
+    input wire memtoregE, memtoregM,
+    input wire branchD,
+    input wire [4:0] writeregE, writeregM, writeregW,
+    input wire [4:0] rsD, rtD,
+    input wire [4:0] rsE, rtE,
+    output reg [1:0] forwardAE, forwardBE,
+    output reg forwardAD, forwardBD,
+    output reg forwardhiloE,
+    output wire stallF, stallD,
+    output wire flushE
+);
+
+    wire lwstall, branchstall;
+
+    // Forwarding logic for Execute stage
+    always @(*) begin
+        // Forward A
+        if ((rsE != 0) && (rsE == writeregM) && regwriteM)
+            forwardAE = 2'b10;
+        else if ((rsE != 0) && (rsE == writeregW) && regwriteW)
+            forwardAE = 2'b01;
+        else
+            forwardAE = 2'b00;
+
+        // Forward B
+        if ((rtE != 0) && (rtE == writeregM) && regwriteM)
+            forwardBE = 2'b10;
+        else if ((rtE != 0) && (rtE == writeregW) && regwriteW)
+            forwardBE = 2'b01;
+        else
+            forwardBE = 2'b00;
+    end
+
+    // Forwarding logic for Decode stage
+    always @(*) begin
+        forwardAD = (rsD != 0) && (rsD == writeregM) && regwriteM;
+        forwardBD = (rtD != 0) && (rtD == writeregM) && regwriteM;
+    end
+
+    // HI/LO forwarding logic
+    always @(*) begin
+        forwardhiloE = hilowriteM;
+    end
+
+    // Load-use hazard detection
+    assign lwstall = ((rsD == rtE) || (rtD == rtE)) && memtoregE;
+
+    // Branch hazard (not implemented in this version)
+    assign branchstall = 1'b0;
+
+    // Stall and flush control
+    assign stallF = lwstall || branchstall;
+    assign stallD = lwstall || branchstall;
+    assign flushE = lwstall || branchstall;
+
+endmodule

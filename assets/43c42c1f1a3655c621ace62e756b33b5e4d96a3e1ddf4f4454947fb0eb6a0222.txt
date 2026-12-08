@@ -1,0 +1,55 @@
+module origen_008859 (
+    input [3:0] opcode,
+    input [1:0] mode,
+    input s,
+    output reg wb_en,
+    output reg mem_r_en,
+    output reg mem_w_en,
+    output reg branch,
+    output reg s_out,
+    output reg [3:0] exe_cmd
+);
+
+always @(*) begin
+    // Default values
+    wb_en = 1'b0;
+    mem_r_en = 1'b0;
+    mem_w_en = 1'b0;
+    branch = 1'b0;
+    s_out = s;
+    exe_cmd = 4'b0000;
+
+    case (mode)
+        2'b00: begin // ALU operations
+            case (opcode)
+                4'b1010, 4'b1000: begin // Compare operations
+                    wb_en = 1'b0;
+                    exe_cmd = opcode;
+                end
+                default: begin
+                    wb_en = 1'b1;
+                    exe_cmd = opcode;
+                end
+            endcase
+        end
+
+        2'b01: begin // Memory operations
+            if (s) begin // Load operation
+                mem_r_en = 1'b1;
+                wb_en = 1'b1;
+            end else begin // Store operation
+                mem_w_en = 1'b1;
+            end
+        end
+
+        2'b10: begin // Branch operation
+            branch = 1'b1;
+        end
+
+        default: begin
+            // All control signals are already set to 0
+        end
+    endcase
+end
+
+endmodule

@@ -1,0 +1,32 @@
+module rtlpp_00938 (
+    X   ,
+    A1  ,
+    A2  ,
+    A3  ,
+    B1  ,
+    B2  ,
+    VPWR,
+    VGND,
+    VPB ,
+    VNB
+);
+
+    output X   ;
+    input  A1  ;
+    input  A2  ;
+    input  A3  ;
+    input  B1  ;
+    input  B2  ;
+    input  VPWR;
+    input  VGND;
+    input  VPB ;
+    input  VNB ;
+
+    // Embed the functionality of sky130_fd_sc_hdll__a32o directly
+    wire and_out1, and_out2;
+
+    assign and_out1 = A1 & A2 & A3;
+    assign and_out2 = B1 & B2;
+    assign X = and_out1 | and_out2;
+
+endmodule

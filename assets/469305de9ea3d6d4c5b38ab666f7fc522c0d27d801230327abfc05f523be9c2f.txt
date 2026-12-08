@@ -1,0 +1,40 @@
+module origen_004055 (
+    input wire Hazard_i,
+    input wire [4:0] RegDst_i,
+    input wire [1:0] ALUOp_i,
+    input wire ALUSrc_i,
+    input wire RegWrite_i,
+    input wire MemToReg_i,
+    input wire MemRead_i,
+    input wire MemWrite_i,
+    
+    output reg [4:0] RegDst_o,
+    output reg [1:0] ALUOp_o,
+    output reg ALUSrc_o,
+    output reg RegWrite_o,
+    output reg MemToReg_o,
+    output reg MemRead_o,
+    output reg MemWrite_o
+);
+
+always @(*) begin
+    if (Hazard_i == 1'b1) begin
+        RegDst_o = 5'b00000;
+        ALUOp_o = 2'b00;
+        ALUSrc_o = 1'b0;
+        RegWrite_o = 1'b0;
+        MemToReg_o = 1'b0;
+        MemRead_o = 1'b0;
+        MemWrite_o = 1'b0;
+    end else begin
+        RegDst_o = RegDst_i;
+        ALUOp_o = ALUOp_i;
+        ALUSrc_o = ALUSrc_i;
+        RegWrite_o = RegWrite_i;
+        MemToReg_o = MemToReg_i;
+        MemRead_o = MemRead_i;
+        MemWrite_o = MemWrite_i;
+    end
+end
+
+endmodule

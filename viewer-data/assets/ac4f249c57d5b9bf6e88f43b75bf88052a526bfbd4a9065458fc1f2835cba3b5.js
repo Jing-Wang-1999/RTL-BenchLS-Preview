@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ac4f249c57d5b9bf6e88f43b75bf88052a526bfbd4a9065458fc1f2835cba3b5.txt","---\ntitle: \"USB20 UVM Agent\"\n---\n\nUSB20 UVM Agent is extended from DV library agent classes. This is just a\nskeleton implementation for now. There is no functionality available yet.\n");

@@ -1,0 +1,12 @@
+# Combinational writeback data selection
+
+Implement the combinational module `mg_01146` in `solution.v`.
+
+The ports in order are mem_c_rfw, mem_c_wbsource[1:0],
+mem_alu_r[31:0], mem_dmem_in[31:0], mem_rf_waddr[4:0], mem_jalra[31:0],
+rfw, wdata[31:0], and rf_waddr[4:0]. Connect the write enable and
+destination address directly from mem_c_rfw and mem_rf_waddr. Select
+the data using the priority chain of Verilog conditional operations
+for source values 00, 01, and 10, in that order. The matching data
+is respectively mem_alu_r, mem_dmem_in, or mem_jalra. Use zero in the
+fallback and preserve the normal bitwise merge for unknown comparisons.

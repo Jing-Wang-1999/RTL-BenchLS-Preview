@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f0e1e740049b987b2c8d6b3c970a2d1fc5f1d3b031d077f45e7d0f798bb3881c.txt","#!/bin/bash\nold_text=$1\nnew_text=$2\necho \"Old text: ${old_text}\"\necho \"New text: ${new_text}\"\ngrep -rl \"${old_text}\" . | xargs gsed -i -e '1h;2,$H;$!d;g' -e \"s/${old_text}/${new_text}/g\"\n\n");

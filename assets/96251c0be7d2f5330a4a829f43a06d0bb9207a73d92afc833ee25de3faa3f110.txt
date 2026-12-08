@@ -1,0 +1,32 @@
+module autovcoder_080855 (
+    IN1,
+    IN2,
+    IN3,
+    IN4,
+    S1,
+    S2,
+    O
+);
+  input IN1;
+  input IN2;
+  input IN3;
+  input IN4;
+  input S1;
+  input S2;
+  output O;
+  reg O;
+  wire [1:0] SEL;
+
+  assign SEL = {S2, S1};
+  always @(*) begin
+    case (SEL)
+      2'b00:   O = IN1;
+      2'b01:   O = IN2;
+      2'b10:   O = IN3;
+      2'b11:   O = IN4;
+      default: O = 1'b0;
+    endcase
+  end
+
+endmodule
+

@@ -1,0 +1,40 @@
+module origen_166978 #(
+    parameter input_format = "rgb",
+    parameter output_format = "rgb"
+)(
+    input  wire        hsync_in,
+    input  wire        vsync_in,
+    input  wire        vde_in,
+    input  wire [23:0] pixel_in,
+    output wire        hsync_out,
+    output wire        vsync_out,
+    output wire        vde_out,
+    output wire [23:0] pixel_out
+);
+
+    wire [23:0] pixel_rgb;
+
+    // Rearrange the order of the red, green, and blue components based on the input format
+    generate
+        if (input_format == "rbg") begin
+            assign pixel_rgb = {pixel_in[15:8], pixel_in[23:16], pixel_in[7:0]};
+        end else begin
+            assign pixel_rgb = pixel_in;
+        end
+    endgenerate
+
+    // Rearrange the order of the red, green, and blue components based on the output format
+    generate
+        if (output_format == "rbg") begin
+            assign pixel_out = {pixel_rgb[15:8], pixel_rgb[23:16], pixel_rgb[7:0]};
+        end else begin
+            assign pixel_out = pixel_rgb;
+        end
+    endgenerate
+
+    // Pass through the synchronization and video data enable signals
+    assign hsync_out = hsync_in;
+    assign vsync_out = vsync_in;
+    assign vde_out = vde_in;
+
+endmodule

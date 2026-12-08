@@ -1,0 +1,32 @@
+{
+  "repository": "lowRISC/opentitan",
+  "base_commit": "bc1d89f24ca3db46e2053d91fac9f398c24e1fa8",
+  "head_commit": "405b21e625e7481a0d94b0c8077a1c3f1d1373f1",
+  "task_id": "lowRISC_opentitan_pattern_pin_405b21e625e7",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "hw/ip/pattgen/rtl/pattgen_chan.sv"
+  ],
+  "additions": 11,
+  "deletions": 2,
+  "issue_info": {
+    "title": "Pattern output changes between clock edges",
+    "body": "The pattern data and clock outputs must update on the rising clock edge.\nEnabling a previously configured channel must preserve the idle output until\nthat edge and then present the selected data bit."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/lowRISC/opentitan/commit/405b21e625e7481a0d94b0c8077a1c3f1d1373f1"
+  },
+  "patches": [
+    {
+      "filename": "hw/ip/pattgen/rtl/pattgen_chan.sv",
+      "additions": 11,
+      "deletions": 2,
+      "changes": 13,
+      "patch": "@@ -58,11 +58,21 @@ module pattgen_chan\n     end\n   end\n \n+  // Drive pcl_o and pda_o directly from FF, so that they don't glitch.\n+  always_ff @(posedge clk_i or negedge rst_ni) begin\n+    if (!rst_ni) begin\n+      pcl_o <= 1'b0;\n+      pda_o <= 1'b0;\n+    end else begin\n+      pcl_o <= polarity_q ? ~pcl_int_q : pcl_int_q;\n+      pda_o <= (!enable) ? 1'b0 : data_q[bit_cnt_q];\n+    end\n+  end\n+\n   assign pcl_int_d = (!enable) ? 1'h0 :\n                      (clk_cnt_q == prediv_q) ? ~pcl_int_q : pcl_int_q;\n   assign clk_cnt_d = (!enable) ? 32'h0:\n                      (clk_cnt_q == prediv_q) ? 32'h0 : (clk_cnt_q + 32'h1);\n-  assign pcl_o     = polarity_q ? ~pcl_int_q : pcl_int_q;\n \n   // disable the clock if the previous pattern is complete\n   assign clk_en    = ~complete_q;\n@@ -82,7 +92,6 @@ module pattgen_chan\n   assign bit_cnt_en = (pcl_int_q & (clk_cnt_q == prediv_q) ) | (~enable);\n   assign bit_cnt_d  = (!enable) ? 6'h0:\n                       (bit_cnt_q == len_q) ? 6'h0 : bit_cnt_q + 6'h1;\n-  assign pda_o      = (!enable) ? 1'b0 : data_q[bit_cnt_q];\n \n   always_ff @(posedge clk_i or negedge rst_ni) begin\n     if (!rst_ni) begin"
+    }
+  ]
+}

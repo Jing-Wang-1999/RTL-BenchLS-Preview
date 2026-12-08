@@ -1,0 +1,6 @@
+# PWM heartbeat reloads the starting duty cycle mid-ramp
+
+In heartbeat mode, the duty cycle should advance at each programmed cycle
+boundary. After the first increment the channel reloads the starting value,
+interrupting the ramp. Load the starting value while heartbeat is disabled
+and retain the programmed ramp while it is enabled.

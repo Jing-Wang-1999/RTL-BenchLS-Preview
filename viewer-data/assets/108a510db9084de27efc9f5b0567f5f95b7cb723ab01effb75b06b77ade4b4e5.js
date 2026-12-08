@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/108a510db9084de27efc9f5b0567f5f95b7cb723ab01effb75b06b77ade4b4e5.txt","module INV_X2(A, ZN);\n  input A;\n  wire A;\n  output ZN;\n  wire ZN;\n  assign ZN = ~A;\nendmodule");

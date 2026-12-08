@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/52414a003f6220612c0862a92ab970b0d763cba7b3472a363c9485d8029f6862.txt","module one_hex(c3, c2, c1, c0, m);\n  input c3, c2, c1, c0;\n  output m;\n\n  assign m = ((c3 & c1 & c0) | (c2 & c1 & ~c0) | (c3 & c2 & ~c0) | (~c3 & c2 & ~c1 & c0));\nendmodule");

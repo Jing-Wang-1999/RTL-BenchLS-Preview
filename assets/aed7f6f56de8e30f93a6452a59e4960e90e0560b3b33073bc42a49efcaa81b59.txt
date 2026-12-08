@@ -1,0 +1,43 @@
+module origen_112804 (
+    input [7:0] i_hex,
+    output reg [6:0] o_seven_ten,
+    output reg [6:0] o_seven_one
+);
+
+    // Seven-segment display patterns (active low)
+    parameter D0 = 7'b1000000;
+    parameter D1 = 7'b1111001;
+    parameter D2 = 7'b0100100;
+    parameter D3 = 7'b0110000;
+    parameter D4 = 7'b0011001;
+    parameter D5 = 7'b0010010;
+    parameter D6 = 7'b0000010;
+    parameter D7 = 7'b1111000;
+    parameter D8 = 7'b0000000;
+    parameter D9 = 7'b0010000;
+    parameter D10 = 7'b1111111; // Blank display
+
+    always @* begin
+        case (i_hex)
+            8'h00: begin o_seven_ten = D0; o_seven_one = D0; end
+            8'h01: begin o_seven_ten = D0; o_seven_one = D1; end
+            8'h02: begin o_seven_ten = D0; o_seven_one = D2; end
+            8'h03: begin o_seven_ten = D0; o_seven_one = D3; end
+            8'h04: begin o_seven_ten = D0; o_seven_one = D4; end
+            8'h05: begin o_seven_ten = D0; o_seven_one = D5; end
+            8'h06: begin o_seven_ten = D0; o_seven_one = D6; end
+            8'h07: begin o_seven_ten = D0; o_seven_one = D7; end
+            8'h08: begin o_seven_ten = D0; o_seven_one = D8; end
+            8'h09: begin o_seven_ten = D0; o_seven_one = D9; end
+            8'h0a: begin o_seven_ten = D1; o_seven_one = D0; end
+            8'h0b: begin o_seven_ten = D1; o_seven_one = D1; end
+            8'h0c: begin o_seven_ten = D1; o_seven_one = D2; end
+            8'h0d: begin o_seven_ten = D1; o_seven_one = D3; end
+            8'h0e: begin o_seven_ten = D1; o_seven_one = D4; end
+            8'h0f: begin o_seven_ten = D1; o_seven_one = D5; end
+            8'h10: begin o_seven_ten = D10; o_seven_one = D10; end
+            default: begin o_seven_ten = D10; o_seven_one = D10; end
+        endcase
+    end
+
+endmodule

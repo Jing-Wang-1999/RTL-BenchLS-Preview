@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/08745416347d5f96cc962fcb534e3b820c462f341249dadf4b61b9de199af68e.txt","module mg_03100 (input wire x, y, z,input wire a, b, c, d,output reg o);\nalways @* begin \n  o = a; \n  if (x) o = b; \n  if (y) o = c; \n  if (z) o = d; \n  end \n endmodule");

@@ -1,0 +1,54 @@
+module origen_062150(
+    input [21:0] sig,
+    input [4:0] exp,
+    input sign,
+    output reg [15:0] fp_result,
+    output reg under,
+    output reg over
+);
+
+    reg [21:0] tempsig;
+    reg [4:0] tempexp;
+    reg [1:0] count;
+
+    always @(*) begin
+        tempsig = sig;
+        tempexp = exp;
+        count = 2'b00;
+        under = 1'b0;
+        over = 1'b0;
+
+        // Normalization process
+        if (tempsig[20] == 1'b0) begin
+            if (tempsig[19] == 1'b1) begin
+                tempsig = tempsig << 1;
+                tempexp = tempexp + 1;
+                count = 2'b01;
+            end
+            else if (tempsig[18] == 1'b1) begin
+                tempsig = tempsig << 2;
+                tempexp = tempexp + 2;
+                count = 2'b10;
+            end
+            else begin
+                tempsig = tempsig << 3;
+                tempexp = tempexp + 3;
+                count = 2'b11;
+            end
+        end
+
+        // Underflow detection
+        if (count == 2'b11) begin
+            under = 1'b1;
+        end
+
+        // Overflow detection
+        if (tempexp[4] == 1'b1) begin
+            over = 1'b1;
+        end
+
+        // Result formation
+        fp_result = {sign, tempexp[3:0], tempsig[19:9]};
+    end
+
+endmodule

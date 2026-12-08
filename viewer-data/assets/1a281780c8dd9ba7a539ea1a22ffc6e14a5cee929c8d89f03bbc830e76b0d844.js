@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1a281780c8dd9ba7a539ea1a22ffc6e14a5cee929c8d89f03bbc830e76b0d844.txt","{\n  \"required_files\": [\n    \"rtl/i2c_slave_wbm.v\",\n    \"rtl/i2c_slave.v\"\n  ],\n  \"masked_file\": \"rtl/i2c_slave.v\",\n  \"masked_module\": \"i2c_slave\",\n  \"mask_kind\": \"process\",\n  \"collected_output\": \"project/completion.v\"\n}\n");

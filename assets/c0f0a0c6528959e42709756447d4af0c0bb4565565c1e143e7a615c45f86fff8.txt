@@ -1,0 +1,5 @@
+# Improve interrupt latency
+
+Interrupt latency on CV32E40P seems longer than needed. Specifically the following transition seems to add an unneeded cycle: DECODE -> IRQ_FLUSH -> IRQ_TAKEN_ID.
+
+On a next core consider if a cycle can be saved here.

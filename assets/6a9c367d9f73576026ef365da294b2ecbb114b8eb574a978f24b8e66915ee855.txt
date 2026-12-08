@@ -1,0 +1,53 @@
+module origen_069312 (
+    input wire ro_needed, rm_needed, v,
+    input wire v_ag_we, v_mr_we, v_ex_we, v_mw_we,
+    input wire [2:0] ag_rmsel, mr_rmsel, ex_rmsel, mw_rmsel,
+    input wire [7:0] modrm, ag_modrm, mr_modrm, ex_modrm, mw_modrm,
+    output wire dep
+);
+
+    wire [2:0] ag_reg, mr_reg, ex_reg, mw_reg;
+    wire [2:0] ro, rm;
+    wire v_ag_ldreg, v_mr_ldreg, v_ex_ldreg, v_mw_ldreg;
+    wire rm_isreg;
+    wire ro_dep, rm_dep;
+
+    // Extract register operands
+    assign ro = modrm[5:3];
+    assign rm = modrm[2:0];
+
+    // Determine if R/M field refers to a register
+    assign rm_isreg = (modrm[7:6] == 2'b11);
+
+    // Extract register selections for each stage
+    assign ag_reg = ag_modrm[5:3];
+    assign mr_reg = mr_modrm[5:3];
+    assign ex_reg = ex_modrm[5:3];
+    assign mw_reg = mw_modrm[5:3];
+
+    // Determine if registers are being loaded in each stage
+    assign v_ag_ldreg = v_ag_we & (ag_rmsel == 3'b000);
+    assign v_mr_ldreg = v_mr_we & (mr_rmsel == 3'b000);
+    assign v_ex_ldreg = v_ex_we & (ex_rmsel == 3'b000);
+    assign v_mw_ldreg = v_mw_we & (mw_rmsel == 3'b000);
+
+    // Check for RO dependencies
+    assign ro_dep = ro_needed & v & (
+        (v_ag_ldreg & (ro == ag_reg)) |
+        (v_mr_ldreg & (ro == mr_reg)) |
+        (v_ex_ldreg & (ro == ex_reg)) |
+        (v_mw_ldreg & (ro == mw_reg))
+    );
+
+    // Check for R/M dependencies
+    assign rm_dep = rm_needed & rm_isreg & v & (
+        (v_ag_ldreg & (rm == ag_reg)) |
+        (v_mr_ldreg & (rm == mr_reg)) |
+        (v_ex_ldreg & (rm == ex_reg)) |
+        (v_mw_ldreg & (rm == mw_reg))
+    );
+
+    // Generate final dependency signal
+    assign dep = ro_dep | rm_dep;
+
+endmodule

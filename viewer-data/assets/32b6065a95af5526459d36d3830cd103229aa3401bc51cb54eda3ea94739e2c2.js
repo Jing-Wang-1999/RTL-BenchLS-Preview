@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/32b6065a95af5526459d36d3830cd103229aa3401bc51cb54eda3ea94739e2c2.txt","{\n  \"top_module\": \"LNQD1PO4\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

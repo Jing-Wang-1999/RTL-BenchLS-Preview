@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5916a9f51a1af645d6e9e6660d705600abf35017e07e5fa16a075275121a2184.txt","{\n  \"top_module\": \"rx_buffer_fifo_2\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

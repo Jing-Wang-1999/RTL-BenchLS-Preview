@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/200fb029b1117950afb66465086fa822e59819c29e1f693cc7f3da8a93af4721.txt","module servant_gpio\n  (input wire i_wb_clk,\n   input wire i_wb_dat,\n   input wire i_wb_we,\n   input wire i_wb_cyc,\n   output reg o_wb_rdt,\n   output reg o_gpio);\n\n   /* RTL_BENCHLS_MASK: restore missing process */\nendmodule");

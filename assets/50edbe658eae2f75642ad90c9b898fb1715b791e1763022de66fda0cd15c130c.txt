@@ -1,0 +1,48 @@
+module origen_086966(
+    input [5:0] op_code,
+    input [10:6] shift_amount,
+    input [5:0] funct,
+    output reg [3:0] op,
+    output reg [4:0] alu_shamt,
+    output reg [0:0] enhilo,
+    output reg [1:0] regsel,
+    output reg [0:0] regwrite
+);
+
+always @* begin
+    // Default values
+    alu_shamt = shift_amount;
+    enhilo = 1'b0;
+    regsel = 2'b00;
+    regwrite = 1'b1;
+
+    // Decode funct and set op
+    case(funct)
+        6'b100000, 6'b100001: op = 4'b0100; // ADD, ADDU
+        6'b100010, 6'b100011: op = 4'b0101; // SUB, SUBU
+        6'b100100: op = 4'b0000; // AND
+        6'b100101: op = 4'b0001; // OR
+        6'b100111: op = 4'b0010; // NOR
+        6'b100110: op = 4'b0011; // XOR
+        6'b000000: op = 4'b1000; // SLL
+        6'b000010: op = 4'b1001; // SRL
+        6'b000011: op = 4'b1010; // SRA
+        6'b101010: op = 4'b1100; // SLT
+        6'b101001: op = 4'b1101; // SLTU
+        6'b010000, 6'b010010: begin // MFHI, MFLO
+            op = 4'b0000;
+            enhilo = 1'b1;
+        end
+        6'b011000: begin // MULT
+            op = 4'b0110;
+            enhilo = 1'b1;
+        end
+        6'b011001: begin // MULTU
+            op = 4'b0111;
+            enhilo = 1'b1;
+        end
+        default: op = 4'b0000; // Default operation (AND)
+    endcase
+end
+
+endmodule

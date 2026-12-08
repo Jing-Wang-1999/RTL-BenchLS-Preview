@@ -1,0 +1,43 @@
+module origen_039709 (
+    input wire src1,
+    input wire src2,
+    input wire less,
+    input wire A_invert,
+    input wire B_invert,
+    input wire cin,
+    input wire [1:0] operation,
+    output wire result,
+    output wire overflow,
+    output wire set
+);
+
+    wire a, b;
+    wire and_result, or_result, xor_result;
+    wire sum, cout;
+
+    // Input processing
+    assign a = A_invert ? ~src1 : src1;
+    assign b = B_invert ? ~src2 : src2;
+
+    // Basic operations
+    assign and_result = a & b;
+    assign or_result = a | b;
+    assign xor_result = a ^ b ^ cin;
+
+    // Full adder
+    assign sum = xor_result;
+    assign cout = (a & b) | (a & cin) | (b & cin);
+
+    // Overflow detection
+    assign overflow = (a & b & ~sum) | (~a & ~b & sum);
+
+    // Set signal for comparison
+    assign set = ~cout;
+
+    // Result multiplexer
+    assign result = (operation == 2'b00) ? and_result :
+                    (operation == 2'b01) ? or_result :
+                    (operation == 2'b10) ? sum :
+                    less;
+
+endmodule

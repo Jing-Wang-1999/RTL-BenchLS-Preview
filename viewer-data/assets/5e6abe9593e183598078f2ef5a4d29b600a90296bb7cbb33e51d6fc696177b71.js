@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5e6abe9593e183598078f2ef5a4d29b600a90296bb7cbb33e51d6fc696177b71.txt","# ICache ECC Agent\n\nThis very simple agent can be used to inject single-bit and double-bit errors on the interface of a `prim_ram_1p`, used for checking ECC error detection.\n");

@@ -1,0 +1,44 @@
+module origen_220734 (
+    // Inputs
+    input wire rsE,
+    input wire rtE,
+    input wire reg_writeM,
+    input wire reg_writeW,
+    input wire div_stallE,
+    input wire flush_exceptionM,
+    input wire flush_pred_failedM,
+    input wire flush_jump_confilctE,
+    // Outputs
+    output wire forward_aE,
+    output wire forward_bE,
+    output wire stallF,
+    output wire stallD,
+    output wire stallE,
+    output wire stallM,
+    output wire stallW,
+    output wire flushF,
+    output wire flushD,
+    output wire flushE,
+    output wire flushM,
+    output wire flushW
+);
+
+    // Forwarding Logic
+    assign forward_aE = (rsE == reg_writeM) ? 1'b1 : 1'b0;
+    assign forward_bE = (rtE == reg_writeM) ? 1'b1 : 1'b0;
+
+    // Stall Signals
+    assign stallF = (div_stallE & ~flush_exceptionM) ? 1'b1 : 1'b0;
+    assign stallD = (div_stallE) ? 1'b1 : 1'b0;
+    assign stallE = (div_stallE) ? 1'b1 : 1'b0;
+    assign stallM = 1'b0;
+    assign stallW = 1'b0;
+
+    // Flush Signals
+    assign flushF = 1'b0;
+    assign flushD = (flush_exceptionM | flush_pred_failedM | flush_jump_confilctE) ? 1'b1 : 1'b0;
+    assign flushE = ((flush_exceptionM | flush_pred_failedM) & ~div_stallE) ? 1'b1 : 1'b0;
+    assign flushM = (flush_exceptionM | div_stallE) ? 1'b1 : 1'b0;
+    assign flushW = 1'b0;
+
+endmodule

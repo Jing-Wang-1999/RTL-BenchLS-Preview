@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/14462668d8c26a9bb8abfeafd61f0abfaf3d90f1639201fe9e952eacf3e6c297.txt","[flake8]\n\n# Maximum line length\nmax-line-length = 100\n\nignore =\n  # Ignore unexpected spaces around keyword / parameter equals\n  E251,\n  # Do not complain about line breaks after operators\n  W504\n");

@@ -1,0 +1,53 @@
+module origen_196450(
+    input en,
+    input [4:0] src1, src2,
+    input [4:0] Dest_EXE, Dest_MEM, Dest_WB,
+    input WB_EN_MEM, WB_EN_WB,
+    output reg [1:0] ALU_vONE_Mux,
+    output reg [1:0] ALU_vTWO_Mux,
+    output reg [1:0] SRC_vTWO_Mux
+);
+
+    always @(*) begin
+        if (en) begin
+            // Forward to ALU operand 1
+            if (src1 == Dest_MEM && WB_EN_MEM) begin
+                ALU_vONE_Mux = 2'b01;
+            end
+            else if (src1 == Dest_WB && WB_EN_WB) begin
+                ALU_vONE_Mux = 2'b10;
+            end
+            else begin
+                ALU_vONE_Mux = 2'b00;
+            end
+
+            // Forward to ALU operand 2
+            if (src2 == Dest_MEM && WB_EN_MEM) begin
+                ALU_vTWO_Mux = 2'b01;
+            end
+            else if (src2 == Dest_WB && WB_EN_WB) begin
+                ALU_vTWO_Mux = 2'b10;
+            end
+            else begin
+                ALU_vTWO_Mux = 2'b00;
+            end
+
+            // Forward to second source operand
+            if (Dest_EXE == Dest_MEM && WB_EN_MEM) begin
+                SRC_vTWO_Mux = 2'b01;
+            end
+            else if (Dest_EXE == Dest_WB && WB_EN_WB) begin
+                SRC_vTWO_Mux = 2'b10;
+            end
+            else begin
+                SRC_vTWO_Mux = 2'b00;
+            end
+        end
+        else begin
+            ALU_vONE_Mux = 2'b00;
+            ALU_vTWO_Mux = 2'b00;
+            SRC_vTWO_Mux = 2'b00;
+        end
+    end
+
+endmodule

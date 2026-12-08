@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/99ed93785a5507213ba4e20453611e248ffbfa9a5bff852c076fd2315246b919.txt","{\n  \"top_module\": \"MatchTemplateBin\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

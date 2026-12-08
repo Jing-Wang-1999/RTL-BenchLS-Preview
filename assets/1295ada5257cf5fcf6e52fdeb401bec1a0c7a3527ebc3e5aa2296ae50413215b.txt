@@ -1,0 +1,40 @@
+module origen_189174(
+    input ex_mem_RegWrite,
+    input [4:0] ex_mem_RegisterRd,
+    input mem_wb_RegWrite,
+    input [4:0] mem_wb_RegisterRd,
+    input [4:0] id_ex_RegisterRs,
+    input [4:0] id_ex_RegisterRt,
+    input [4:0] id_ex_RegisterRu,
+    output reg [1:0] ForwardA,
+    output reg [1:0] ForwardB,
+    output reg [1:0] ForwardC
+);
+
+always @(*) begin
+    // ForwardB logic
+    if (ex_mem_RegWrite && ex_mem_RegisterRd != 0 && ex_mem_RegisterRd == id_ex_RegisterRs)
+        ForwardB = 2'b01;
+    else if (mem_wb_RegWrite && mem_wb_RegisterRd != 0 && mem_wb_RegisterRd == id_ex_RegisterRs)
+        ForwardB = 2'b10;
+    else
+        ForwardB = 2'b00;
+
+    // ForwardA logic
+    if (ex_mem_RegWrite && ex_mem_RegisterRd != 0 && ex_mem_RegisterRd == id_ex_RegisterRt)
+        ForwardA = 2'b01;
+    else if (mem_wb_RegWrite && mem_wb_RegisterRd != 0 && mem_wb_RegisterRd == id_ex_RegisterRt)
+        ForwardA = 2'b10;
+    else
+        ForwardA = 2'b00;
+
+    // ForwardC logic
+    if (ex_mem_RegWrite && ex_mem_RegisterRd != 0 && ex_mem_RegisterRd == id_ex_RegisterRu)
+        ForwardC = 2'b01;
+    else if (mem_wb_RegWrite && mem_wb_RegisterRd != 0 && mem_wb_RegisterRd == id_ex_RegisterRu)
+        ForwardC = 2'b10;
+    else
+        ForwardC = 2'b00;
+end
+
+endmodule

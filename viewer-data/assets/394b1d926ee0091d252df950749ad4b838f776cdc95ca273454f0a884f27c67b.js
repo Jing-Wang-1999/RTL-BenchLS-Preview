@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/394b1d926ee0091d252df950749ad4b838f776cdc95ca273454f0a884f27c67b.txt","always @(posedge i_wb_clk) begin\n      o_wb_rdt <= o_gpio;\n      if (i_wb_cyc & i_wb_we)\n\to_gpio <= i_wb_dat;\n   end");

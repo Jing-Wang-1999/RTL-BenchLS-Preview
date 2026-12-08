@@ -1,0 +1,6 @@
+# SPI receive words contain nonzero padding after a short transfer
+
+The receive adapter packs up to four bytes into each output word. If the
+transfer ends after fewer bytes, the remaining positions should be zero.
+The adapter currently copies the byte input into those padding positions.
+Keep the received bytes, output valid timing and backpressure behavior.

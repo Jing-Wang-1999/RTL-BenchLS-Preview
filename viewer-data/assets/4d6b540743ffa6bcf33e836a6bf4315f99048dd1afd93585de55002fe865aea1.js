@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4d6b540743ffa6bcf33e836a6bf4315f99048dd1afd93585de55002fe865aea1.txt","module left_shift_arithmetic(\n    input [31:0] n1,\n    input [31:0] n2,\n    output [31:0] out\n);\n\n    assign out = n1 << n2;  \nendmodule");

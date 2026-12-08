@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5a189e3159f5baa53ec512557b460a88230c92e72795dd18b99f9109bbe2cc38.txt","{\n  \"top_module\": \"NOR2_X1\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

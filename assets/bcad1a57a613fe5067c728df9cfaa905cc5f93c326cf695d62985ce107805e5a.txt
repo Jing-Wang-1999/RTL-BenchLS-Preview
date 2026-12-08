@@ -1,0 +1,49 @@
+module origen_035504(
+    input [31:0] instruction,
+    output j,
+    output jal,
+    output jr,
+    output muxB,
+    output dmem,
+    output bne,
+    output blt,
+    output bex,
+    output setx,
+    output mult,
+    output div,
+    output should_add,
+    output should_subtract
+);
+
+    wire [4:0] opcode;
+    wire [4:0] alu_opcode;
+    
+    assign opcode = instruction[31:27];
+    assign alu_opcode = instruction[6:2];
+    
+    // Jump operations
+    assign j = (opcode == 5'b00001);
+    assign jal = (opcode == 5'b00011);
+    assign jr = (opcode == 5'b00100);
+    
+    // Memory and ALU operations
+    assign muxB = (opcode == 5'b00000) | (opcode == 5'b00101) | (opcode == 5'b00111);
+    assign dmem = (opcode == 5'b00101) | (opcode == 5'b00111);
+    
+    // Branch operations
+    assign bne = (opcode == 5'b00010);
+    assign blt = (opcode == 5'b00110);
+    assign bex = (opcode == 5'b10110);
+    
+    // Set exception
+    assign setx = (opcode == 5'b10101);
+    
+    // Arithmetic operations
+    assign mult = (opcode == 5'b00000) & (alu_opcode == 5'b00110);
+    assign div = (opcode == 5'b00000) & (alu_opcode == 5'b00111);
+    
+    // ALU control
+    assign should_add = (opcode == 5'b00101) | (opcode == 5'b00111) | (opcode == 5'b00000 & alu_opcode == 5'b00000);
+    assign should_subtract = bne | blt | bex;
+
+endmodule

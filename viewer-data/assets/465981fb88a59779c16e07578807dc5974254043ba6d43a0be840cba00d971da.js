@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/465981fb88a59779c16e07578807dc5974254043ba6d43a0be840cba00d971da.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\nmodule core_ibex_fcov_bind;\n  bind ibex_core core_ibex_fcov_if u_fcov_bind (\n    .*\n  );\nendmodule\n");

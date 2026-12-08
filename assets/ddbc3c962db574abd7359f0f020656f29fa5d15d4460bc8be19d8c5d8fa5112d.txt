@@ -1,0 +1,17 @@
+# The step operation is error when the SW bp is set in a J instruction.
+
+Hi Guys： 
+      I use the Ibex core running a simple test C code.  
+       I set a SW bp before a “jump” instruction,  when the cpu fetched the SW bp instruction, the cpu is halted. 
+       But after that, i use the “step" cmd in telnet,  the PC in CPU is wrong, it's not the correct PC which the JUMP instruction expected , the dpc has been changed. 
+      When I use the HW bp， the dpc has‘t been changed.
+       So, i think this is a bug
+       please see the following figure.
+      
+
+
+![image](https://user-images.githubusercontent.com/71075865/92725183-51254200-f39e-11ea-81fc-698ca50d9b6b.png)
+
+![image](https://user-images.githubusercontent.com/71075865/92725197-571b2300-f39e-11ea-8c1b-1e2a62d5aed7.png)
+
+![image](https://user-images.githubusercontent.com/71075865/92725252-70bc6a80-f39e-11ea-8581-3ed01bcebc3b.png)

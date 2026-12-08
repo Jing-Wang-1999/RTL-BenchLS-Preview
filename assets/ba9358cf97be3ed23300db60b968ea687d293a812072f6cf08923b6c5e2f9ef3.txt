@@ -1,0 +1,40 @@
+module origen_172408(
+    input  wire [4:0] EX_RegisterRs,
+    input  wire [4:0] EX_RegisterRt,
+    input  wire [4:0] MEM_RegisterRd,
+    input  wire [4:0] WB_RegisterRd,
+    input  wire       MEM_RegWrite,
+    input  wire       WB_RegWrite,
+    output reg  [1:0] ForwardA,
+    output reg  [1:0] ForwardB
+);
+
+parameter FORWARD_NO = 2'b00;
+parameter FORWARD_FROM_MEM = 2'b01;
+parameter FORWARD_FROM_WB = 2'b10;
+
+always @(*) begin
+    // Forwarding logic for operand A
+    if (MEM_RegWrite && MEM_RegisterRd != 5'b0 && MEM_RegisterRd == EX_RegisterRs) begin
+        ForwardA = FORWARD_FROM_MEM;
+    end
+    else if (WB_RegWrite && WB_RegisterRd != 5'b0 && !(MEM_RegWrite && MEM_RegisterRd == EX_RegisterRs) && WB_RegisterRd == EX_RegisterRs) begin
+        ForwardA = FORWARD_FROM_WB;
+    end
+    else begin
+        ForwardA = FORWARD_NO;
+    end
+
+    // Forwarding logic for operand B
+    if (MEM_RegWrite && MEM_RegisterRd != 5'b0 && MEM_RegisterRd == EX_RegisterRt) begin
+        ForwardB = FORWARD_FROM_MEM;
+    end
+    else if (WB_RegWrite && WB_RegisterRd != 5'b0 && !(MEM_RegWrite && MEM_RegisterRd == EX_RegisterRt) && WB_RegisterRd == EX_RegisterRt) begin
+        ForwardB = FORWARD_FROM_WB;
+    end
+    else begin
+        ForwardB = FORWARD_NO;
+    end
+end
+
+endmodule

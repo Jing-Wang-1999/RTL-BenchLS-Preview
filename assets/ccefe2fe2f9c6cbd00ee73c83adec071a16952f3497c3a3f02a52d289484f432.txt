@@ -1,0 +1,40 @@
+module origen_068869 (
+    input [7:0] X_I,
+    input C_I, Z_I, S_I, P_I,
+    input [1:0] OP_I,
+    output reg [7:0] E_O,
+    output reg C_O,
+    output Z_O, S_O, P_O
+);
+
+    always @(*) begin
+        case (OP_I)
+            2'b00: begin // Rotate Left
+                E_O = {X_I[6:0], X_I[7]};
+                C_O = X_I[7];
+            end
+            2'b01: begin // Rotate Right
+                E_O = {X_I[0], X_I[7:1]};
+                C_O = X_I[0];
+            end
+            2'b10: begin // Rotate Left through Carry
+                E_O = {X_I[6:0], C_I};
+                C_O = X_I[7];
+            end
+            2'b11: begin // Rotate Right through Carry
+                E_O = {C_I, X_I[7:1]};
+                C_O = X_I[0];
+            end
+            default: begin // Pass through
+                E_O = X_I;
+                C_O = C_I;
+            end
+        endcase
+    end
+
+    // Connect status flags directly
+    assign Z_O = Z_I;
+    assign S_O = S_I;
+    assign P_O = P_I;
+
+endmodule

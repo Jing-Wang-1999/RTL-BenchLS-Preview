@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4a7712f76dea31b10595bc98b75837aa03512153df4bd4d57753892584e2239e.txt","{\n  \"top_module\": \"sync_reset\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

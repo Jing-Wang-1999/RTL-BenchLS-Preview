@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/04bc8c09591f770ffc00c4cc1e7063b1f6dda414978694450c6b086bc4849b81.txt","{\n  \"top_module\": \"oh_mxi3\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

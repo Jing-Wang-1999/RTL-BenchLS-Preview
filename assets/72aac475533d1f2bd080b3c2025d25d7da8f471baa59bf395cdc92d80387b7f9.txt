@@ -1,0 +1,41 @@
+module origen_016164(
+    input [4:0] Rs, Rt, id_exRsOut, id_exRtOut, ex_memRdOut, mem_wbRdOut,
+    input ex_memRegWriteOut, mem_wbRegWriteOut,
+    output reg [1:0] ALUAS, ALUBS, EqCS1, EqCS2
+);
+
+    always @(*) begin
+        // ALU Input A Forwarding
+        if (ex_memRegWriteOut && (ex_memRdOut != 0) && (ex_memRdOut == id_exRsOut))
+            ALUAS = 2'b01;
+        else if (mem_wbRegWriteOut && (mem_wbRdOut != 0) && (mem_wbRdOut == id_exRsOut))
+            ALUAS = 2'b10;
+        else
+            ALUAS = 2'b00;
+
+        // ALU Input B Forwarding
+        if (ex_memRegWriteOut && (ex_memRdOut != 0) && (ex_memRdOut == id_exRtOut))
+            ALUBS = 2'b01;
+        else if (mem_wbRegWriteOut && (mem_wbRdOut != 0) && (mem_wbRdOut == id_exRtOut))
+            ALUBS = 2'b10;
+        else
+            ALUBS = 2'b00;
+
+        // Equality Comparator Input 1 Forwarding
+        if (ex_memRegWriteOut && (ex_memRdOut != 0) && (ex_memRdOut == Rs))
+            EqCS1 = 2'b01;
+        else if (mem_wbRegWriteOut && (mem_wbRdOut != 0) && (mem_wbRdOut == Rs))
+            EqCS1 = 2'b10;
+        else
+            EqCS1 = 2'b00;
+
+        // Equality Comparator Input 2 Forwarding
+        if (ex_memRegWriteOut && (ex_memRdOut != 0) && (ex_memRdOut == Rt))
+            EqCS2 = 2'b01;
+        else if (mem_wbRegWriteOut && (mem_wbRdOut != 0) && (mem_wbRdOut == Rt))
+            EqCS2 = 2'b10;
+        else
+            EqCS2 = 2'b00;
+    end
+
+endmodule

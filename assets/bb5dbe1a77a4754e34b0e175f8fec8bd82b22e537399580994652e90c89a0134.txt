@@ -1,0 +1,100 @@
+module origen_159855 #(
+    parameter OPLEN = 8
+)(
+    input  [OPLEN-1:0] i_opcode,
+    output reg o_wrPC,
+    output reg [1:0] o_selA,
+    output reg o_selB,
+    output reg o_wrAcc,
+    output reg o_op,
+    output reg o_wrRam,
+    output reg o_rdRam
+);
+
+always @(*) begin
+    case (i_opcode)
+        8'b00000000: begin // HLT
+            o_wrPC = 1'b0;
+            o_selA = 2'b00;
+            o_selB = 1'b0;
+            o_wrAcc = 1'b0;
+            o_op = 1'b0;
+            o_wrRam = 1'b0;
+            o_rdRam = 1'b0;
+        end
+        8'b00000001: begin // STO
+            o_wrPC = 1'b1;
+            o_selA = 2'b00;
+            o_selB = 1'b0;
+            o_wrAcc = 1'b0;
+            o_op = 1'b0;
+            o_wrRam = 1'b1;
+            o_rdRam = 1'b0;
+        end
+        8'b00000010: begin // LD
+            o_wrPC = 1'b1;
+            o_selA = 2'b00;
+            o_selB = 1'b0;
+            o_wrAcc = 1'b1;
+            o_op = 1'b0;
+            o_wrRam = 1'b0;
+            o_rdRam = 1'b1;
+        end
+        8'b00000011: begin // LDI
+            o_wrPC = 1'b1;
+            o_selA = 2'b01;
+            o_selB = 1'b0;
+            o_wrAcc = 1'b1;
+            o_op = 1'b0;
+            o_wrRam = 1'b0;
+            o_rdRam = 1'b0;
+        end
+        8'b00000100: begin // ADD
+            o_wrPC = 1'b1;
+            o_selA = 2'b00;
+            o_selB = 1'b0;
+            o_wrAcc = 1'b1;
+            o_op = 1'b1;
+            o_wrRam = 1'b0;
+            o_rdRam = 1'b1;
+        end
+        8'b00000101: begin // ADDI
+            o_wrPC = 1'b1;
+            o_selA = 2'b01;
+            o_selB = 1'b1;
+            o_wrAcc = 1'b1;
+            o_op = 1'b1;
+            o_wrRam = 1'b0;
+            o_rdRam = 1'b0;
+        end
+        8'b00000110: begin // SUB
+            o_wrPC = 1'b1;
+            o_selA = 2'b00;
+            o_selB = 1'b0;
+            o_wrAcc = 1'b1;
+            o_op = 1'b0;
+            o_wrRam = 1'b0;
+            o_rdRam = 1'b1;
+        end
+        8'b00000111: begin // SUBI
+            o_wrPC = 1'b1;
+            o_selA = 2'b01;
+            o_selB = 1'b1;
+            o_wrAcc = 1'b1;
+            o_op = 1'b0;
+            o_wrRam = 1'b0;
+            o_rdRam = 1'b0;
+        end
+        default: begin
+            o_wrPC = 1'b0;
+            o_selA = 2'b00;
+            o_selB = 1'b0;
+            o_wrAcc = 1'b0;
+            o_op = 1'b0;
+            o_wrRam = 1'b0;
+            o_rdRam = 1'b0;
+        end
+    endcase
+end
+
+endmodule

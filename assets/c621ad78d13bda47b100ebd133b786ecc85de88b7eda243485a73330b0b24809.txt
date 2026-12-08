@@ -1,0 +1,39 @@
+module autovcoder_010577 (  // @[:boom.system.TestHarness.BoomConfig.fir@115356.2]
+    output        io_in_0_ready,         // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    input         io_in_0_valid,         // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    input  [19:0] io_in_0_bits_tag,      // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    input  [ 5:0] io_in_0_bits_idx,      // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    input  [ 2:0] io_in_0_bits_source,   // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    input  [ 2:0] io_in_0_bits_param,    // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    input  [ 7:0] io_in_0_bits_way_en,   // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    output        io_in_1_ready,         // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    input         io_in_1_valid,         // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    input  [19:0] io_in_1_bits_tag,      // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    input  [ 5:0] io_in_1_bits_idx,      // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    input  [ 2:0] io_in_1_bits_source,   // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    input  [ 2:0] io_in_1_bits_param,    // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    input  [ 7:0] io_in_1_bits_way_en,   // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    input         io_out_ready,          // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    output        io_out_valid,          // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    output [19:0] io_out_bits_tag,       // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    output [ 5:0] io_out_bits_idx,       // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    output [ 2:0] io_out_bits_source,    // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    output [ 2:0] io_out_bits_param,     // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    output [ 7:0] io_out_bits_way_en,    // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+    output        io_out_bits_voluntary  // @[:boom.system.TestHarness.BoomConfig.fir@115359.4]
+);
+  wire _T_70;  // @[Arbiter.scala 31:78:boom.system.TestHarness.BoomConfig.fir@115377.4]
+  wire _T_74;  // @[Arbiter.scala 130:19:boom.system.TestHarness.BoomConfig.fir@115382.4]
+  assign _T_70 = io_in_0_valid == 1'h0; // @[Arbiter.scala 31:78:boom.system.TestHarness.BoomConfig.fir@115377.4]
+  assign _T_74 = _T_70 == 1'h0; // @[Arbiter.scala 130:19:boom.system.TestHarness.BoomConfig.fir@115382.4]
+  assign io_in_0_ready = io_out_ready;
+  assign io_in_1_ready = _T_70 & io_out_ready;
+  assign io_out_valid = _T_74 | io_in_1_valid;
+  assign io_out_bits_tag = io_in_0_valid ? io_in_0_bits_tag : io_in_1_bits_tag;
+  assign io_out_bits_idx = io_in_0_valid ? io_in_0_bits_idx : io_in_1_bits_idx;
+  assign io_out_bits_source = io_in_0_valid ? io_in_0_bits_source : io_in_1_bits_source;
+  assign io_out_bits_param = io_in_0_valid ? io_in_0_bits_param : io_in_1_bits_param;
+  assign io_out_bits_way_en = io_in_0_valid ? io_in_0_bits_way_en : io_in_1_bits_way_en;
+  assign io_out_bits_voluntary = io_in_0_valid ? 1'h0 : 1'h1;
+endmodule
+

@@ -1,0 +1,28 @@
+`timescale 1ns / 1ps
+module uart_tx #
+(
+    parameter DATA_WIDTH = 8
+)
+(
+    input  wire                   clk,
+    input  wire                   rst,
+    input  wire [DATA_WIDTH-1:0]  s_axis_tdata,
+    input  wire                   s_axis_tvalid,
+    output wire                   s_axis_tready,
+    output wire                   txd,
+    output wire                   busy,
+    input  wire [15:0]            prescale
+);
+reg s_axis_tready_reg = 0;
+reg txd_reg = 1;
+reg busy_reg = 0;
+reg [DATA_WIDTH:0] data_reg = 0;
+reg [18:0] prescale_reg = 0;
+reg [3:0] bit_cnt = 0;
+assign s_axis_tready = s_axis_tready_reg;
+assign txd = txd_reg;
+assign busy = busy_reg;
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+endmodule

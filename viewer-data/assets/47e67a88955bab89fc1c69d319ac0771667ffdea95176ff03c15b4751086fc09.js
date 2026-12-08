@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/47e67a88955bab89fc1c69d319ac0771667ffdea95176ff03c15b4751086fc09.txt","// Copyright lowRISC contributors (OpenTitan project).\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n`include \"usb20_base_seq.sv\"\n");

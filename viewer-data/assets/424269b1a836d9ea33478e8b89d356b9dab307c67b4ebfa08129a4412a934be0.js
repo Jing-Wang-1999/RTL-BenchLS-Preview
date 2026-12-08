@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/424269b1a836d9ea33478e8b89d356b9dab307c67b4ebfa08129a4412a934be0.txt","create_generated_clock -name adc_spi_clk -source [get_ports clk] -divide_by 16 [get_pins -hier *adc_spi_clk_reg/Q]\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1b3d4b93b7507fe7475b4454b163cd0de4e26cfddcfdb45d79db663161ed71a6.txt","#include \"encoding.h\"\n\n        .global         main\n\n        .section        .text\nmain:\n        # MISA is only readable from machine mode\n        csrr    t0, CSR_MISA\n        csrr    t0, CSR_MISA\n        csrr    t0, CSR_MISA\n        csrr    t0, CSR_MISA\n");

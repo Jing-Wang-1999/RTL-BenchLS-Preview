@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/613fcbae1c1fb2ac77a1f01757cdf5e132a7d6b1684347a096b0df05739c1308.txt","module mg_00763 ( A, B, POUT, GOUT );\ninput A; \n  input B; \n  output POUT; \n  output GOUT; \n  assign POUT = ~ (A | B); \n  assign GOUT = ~ (A & B); \n endmodule");

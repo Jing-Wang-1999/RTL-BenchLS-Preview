@@ -1,0 +1,28 @@
+# Directory control and row-panel selection
+
+Implement the combinational module `mg_04741` in `solution.v`.
+
+Declare the ports in the order below.
+
+| Port | Direction | Width |
+| --- | --- | ---: |
+| `lkup_en_c4_buf` | output | 8 |
+| `inval_mask_c4_buf` | output | 8 |
+| `rw_dec_c4_buf` | output | 8 |
+| `rd_en_c4_buf` | output | 1 |
+| `wr_en_c4_buf` | output | 1 |
+| `rw_entry_c4_buf` | output | 6 |
+| `lkup_wr_data_c4_buf` | output | 33 |
+| `dir_clear_c4_buf` | output | 1 |
+| `rd_en_c4` | input | 1 |
+| `wr_en_c4` | input | 1 |
+| `inval_mask_c4` | input | 8 |
+| `rw_row_en_c4` | input | 2 |
+| `rw_panel_en_c4` | input | 4 |
+| `rw_entry_c4` | input | 6 |
+| `lkup_row_en_c4` | input | 2 |
+| `lkup_panel_en_c4` | input | 4 |
+| `lkup_wr_data_c4` | input | 33 |
+| `dir_clear_c4` | input | 1 |
+
+Each buffered signal with a same-named input, after removing the suffix _buf, copies that input. For each row index r in 0 through 1 and panel index p in 0 through 3, output bit 4r+p of lkup_en_c4_buf is the AND of the lookup row and lookup panel enables. Use the read/write row and panel enables to form rw_dec_c4_buf the same way.

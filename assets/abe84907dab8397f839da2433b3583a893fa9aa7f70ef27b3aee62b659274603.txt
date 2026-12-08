@@ -1,0 +1,9 @@
+# Parameterized two-lane crossbar
+
+Implement the combinational module `mg_02266` in `solution.v`.
+
+Use width=16 by default and keep the port order ctrl, x0, x1, y0,
+and y1. Control ctrl is one bit. All four data ports are width bits.
+The outputs are combinational. With ctrl low, y0 is x0 and y1 is x1.
+With ctrl high, swap the lanes. When ctrl is unknown, use the Verilog
+conditional operator's bitwise merge of the two possible values.

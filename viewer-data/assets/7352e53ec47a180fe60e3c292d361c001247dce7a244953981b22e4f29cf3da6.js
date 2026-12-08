@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7352e53ec47a180fe60e3c292d361c001247dce7a244953981b22e4f29cf3da6.txt","{\n  \"top_module\": \"ascii_to_bin\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f53a8ccf65a530dffc080e1ba19958d4a547cf56beadd5133c700c70251d9032.txt","module mg_02405 (input D0, D1, D2, D3, S0, S1,output Y);\nassign Y = S1 ? (S0 ? D3 : D2) : (S0 ? D1 : D0); \n endmodule");

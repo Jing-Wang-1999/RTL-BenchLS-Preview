@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2b33cf09386d6cbfd0a6a470252707470fa94f3a6e81f9d5a6bce8dc7b74d241.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\nmodule prim_lfsr_bind;\n\n  // nothing to bind here yet\n\nendmodule : prim_lfsr_bind\n");

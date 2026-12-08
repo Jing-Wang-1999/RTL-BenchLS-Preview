@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/79ea449e838dff04394e8043baa68b46523a573ea786234aabdee76a0c7b22e5.txt","{\n  \"top_module\": \"asic_nor4\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

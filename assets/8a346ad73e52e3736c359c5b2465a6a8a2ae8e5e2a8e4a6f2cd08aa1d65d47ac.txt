@@ -1,0 +1,26 @@
+`timescale 1 ns/1 ps
+module ShiftRows
+#
+(
+parameter DATA_W = 128
+)
+(
+input clk,
+input reset,
+input valid_in,
+input [DATA_W-1:0] data_in,
+output reg valid_out,
+output reg [DATA_W-1:0] data_out
+)
+;
+wire [7:0] State [0:15];
+genvar i ;
+generate
+for(i=0;i<=15;i=i+1) begin :STATE
+ assign State[i]= data_in[(((15-i)*8)+7):((15-i)*8)];
+end
+endgenerate
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+endmodule

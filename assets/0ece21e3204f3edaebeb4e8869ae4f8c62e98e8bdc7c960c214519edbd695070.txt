@@ -1,0 +1,74 @@
+`default_nettype none
+module sha256_w_mem(
+                    input wire           clk,
+                    input wire           reset_n,
+                    input wire [511 : 0] block,
+                    input wire [5 : 0]   round,
+                    input wire           init,
+                    input wire           next,
+                    output wire [31 : 0] w
+                   );
+  reg [31 : 0] w_mem [0 : 15];
+  reg [31 : 0] w_mem00_new;
+  reg [31 : 0] w_mem01_new;
+  reg [31 : 0] w_mem02_new;
+  reg [31 : 0] w_mem03_new;
+  reg [31 : 0] w_mem04_new;
+  reg [31 : 0] w_mem05_new;
+  reg [31 : 0] w_mem06_new;
+  reg [31 : 0] w_mem07_new;
+  reg [31 : 0] w_mem08_new;
+  reg [31 : 0] w_mem09_new;
+  reg [31 : 0] w_mem10_new;
+  reg [31 : 0] w_mem11_new;
+  reg [31 : 0] w_mem12_new;
+  reg [31 : 0] w_mem13_new;
+  reg [31 : 0] w_mem14_new;
+  reg [31 : 0] w_mem15_new;
+  reg          w_mem_we;
+  reg [31 : 0] w_tmp;
+  reg [31 : 0] w_new;
+  assign w = w_tmp;
+  always @ (posedge clk or negedge reset_n)
+    begin : reg_update
+      integer i;
+      if (!reset_n)
+        begin
+          for (i = 0 ; i < 16 ; i = i + 1) begin
+            w_mem[i] <= 32'h0;
+	  end
+        end
+      else
+        begin
+          if (w_mem_we)
+            begin
+              w_mem[00] <= w_mem00_new;
+              w_mem[01] <= w_mem01_new;
+              w_mem[02] <= w_mem02_new;
+              w_mem[03] <= w_mem03_new;
+              w_mem[04] <= w_mem04_new;
+              w_mem[05] <= w_mem05_new;
+              w_mem[06] <= w_mem06_new;
+              w_mem[07] <= w_mem07_new;
+              w_mem[08] <= w_mem08_new;
+              w_mem[09] <= w_mem09_new;
+              w_mem[10] <= w_mem10_new;
+              w_mem[11] <= w_mem11_new;
+              w_mem[12] <= w_mem12_new;
+              w_mem[13] <= w_mem13_new;
+              w_mem[14] <= w_mem14_new;
+              w_mem[15] <= w_mem15_new;
+            end
+        end
+    end
+  always @*
+    begin : select_w
+      if (round < 16)
+        w_tmp = w_mem[round[3 : 0]];
+      else
+        w_tmp = w_new;
+    end
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3e76c3e1e66ecf3f1b562bec31d61e2ae6e904ab052e022e658d625228f0e85a.txt","{\n  \"top_module\": \"vga_fifo\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

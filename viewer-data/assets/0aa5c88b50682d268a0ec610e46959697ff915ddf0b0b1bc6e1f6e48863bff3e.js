@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/0aa5c88b50682d268a0ec610e46959697ff915ddf0b0b1bc6e1f6e48863bff3e.txt","{\n  \"top_module\": \"xor_gate\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

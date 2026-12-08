@@ -1,0 +1,45 @@
+module origen_148114(
+    input [1:0] i_0r0,
+    input [1:0] i_0r1,
+    input reset,
+    output i_0a,
+    output o_0r,
+    input o_0a,
+    output o_1r,
+    input o_1a,
+    output o_2r,
+    input o_2a,
+    output oack_0
+);
+
+wire icomplete_0;
+wire sel_0, sel_1, sel_2;
+wire gsel_0, gsel_1, gsel_2;
+wire match0_0, match1_0, match2_0;
+wire [1:0] comp_0;
+
+// Combinational logic
+assign match0_0 = &i_0r0;
+assign match1_0 = &i_0r1;
+assign match2_0 = i_0r1[1] & i_0r0[0];
+
+assign icomplete_0 = match0_0 | match1_0 | match2_0;
+
+assign i_0a = reset ? 1'b0 : icomplete_0;
+
+assign o_0r = reset ? 1'b1 : icomplete_0;
+assign o_1r = reset ? 1'b1 : icomplete_0;
+assign o_2r = reset ? 1'b1 : icomplete_0;
+
+assign oack_0 = reset ? 1'b1 : (o_0a | o_1a | o_2a);
+
+// Unused signals (assigned to avoid warnings)
+assign sel_0 = 1'b0;
+assign sel_1 = 1'b0;
+assign sel_2 = 1'b0;
+assign gsel_0 = 1'b0;
+assign gsel_1 = 1'b0;
+assign gsel_2 = 1'b0;
+assign comp_0 = 2'b00;
+
+endmodule

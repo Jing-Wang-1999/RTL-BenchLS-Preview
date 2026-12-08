@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/07770b65f743826df282db237890235b49b4789b255014b9fcef1473e8458ca9.txt","{\n  \"repository\": \"lowRISC/ibex\",\n  \"revision\": \"0945aa84c635a1756311c076a6a7a5b5c239532f\",\n  \"required_files\": [\n    \"rtl/ibex_counter.sv\"\n  ]\n}\n");

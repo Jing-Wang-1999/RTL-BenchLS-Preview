@@ -1,0 +1,56 @@
+module origen_016725 (
+    input [1:0] opcode,
+    input [15:0] imm,
+    input input_fifo_empty,
+    output reg macc_en,
+    output reg macc_de,
+    output reg work_en,
+    output reg work_de,
+    output reg input_de,
+    output reg input_en
+);
+
+    // Instruction type parameters
+    parameter INSTR_I = 2'b00;
+    parameter INSTR_M = 2'b01;
+    parameter INSTR_A = 2'b10;
+    parameter INSTR_F = 2'b11;
+
+    always @(*) begin
+        // Default values
+        macc_en = 1'b0;
+        macc_de = 1'b0;
+        work_en = 1'b0;
+        work_de = 1'b0;
+        input_de = 1'b0;
+        input_en = 1'b0;
+
+        case (opcode)
+            INSTR_I: begin
+                macc_en = 1'b1;
+            end
+
+            INSTR_M: begin
+                if (input_fifo_empty) begin
+                    work_de = 1'b1;
+                end else begin
+                    input_de = 1'b1;
+                end
+                macc_de = 1'b1;
+                macc_en = 1'b1;
+            end
+
+            INSTR_A: begin
+                if (|imm) begin
+                    work_en = 1'b1;
+                end
+                macc_de = 1'b1;
+            end
+
+            INSTR_F: begin
+                // No action for INSTR_F
+            end
+        endcase
+    end
+
+endmodule

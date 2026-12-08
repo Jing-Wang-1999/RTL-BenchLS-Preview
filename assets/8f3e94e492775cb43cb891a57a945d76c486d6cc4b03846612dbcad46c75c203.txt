@@ -1,0 +1,43 @@
+module origen_074470 (
+    input [31:0] instr,
+    output reg [4:0] rs,
+    output reg [4:0] rt,
+    output reg [25:0] imm,
+    output [3:0] function_code,
+    output [1:0] op_code
+);
+
+    wire [25:0] temp;
+
+    assign op_code = instr[31:30];
+    assign function_code = instr[3:0];
+    assign temp = instr[29:4];
+
+    always @(*) begin
+        // rs assignment
+        case (op_code)
+            2'b00, 2'b01: rs = instr[29:25];
+            default: rs = 5'b0;
+        endcase
+
+        // rt assignment
+        case (op_code)
+            2'b01: rt = instr[24:20];
+            default: rt = 5'b0;
+        endcase
+
+        // imm assignment
+        imm[15:0] = temp[15:0];
+        
+        case (op_code)
+            2'b01: imm[20:16] = {5{temp[15]}};
+            default: imm[20:16] = temp[20:16];
+        endcase
+
+        case (op_code)
+            2'b10: imm[25:21] = temp[25:21];
+            default: imm[25:21] = {5{imm[20]}};
+        endcase
+    end
+
+endmodule

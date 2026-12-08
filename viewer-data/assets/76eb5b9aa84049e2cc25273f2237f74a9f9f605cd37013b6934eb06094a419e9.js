@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/76eb5b9aa84049e2cc25273f2237f74a9f9f605cd37013b6934eb06094a419e9.txt","{\n  \"top_module\": \"NAND2_X1\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

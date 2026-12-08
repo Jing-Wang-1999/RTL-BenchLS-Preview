@@ -1,0 +1,121 @@
+module cia_serial(
+    input clk_i,
+    input rst_i,
+    input  [7:0] dat_i,
+    output [7:0] dat_o,
+    input       unfl_i,
+    input       cnt_i,
+    output reg  cnt_o,
+    input      sp_i,
+    output reg sp_o,
+    input      spmd_i,
+    input      spoe_i,
+    output reg spoe_o,
+    output     spo_o,
+    output reg spi_o
+  );
+  reg [8:0] shft;
+  reg spi_rdy;
+  wire [8:0] spi_nxt = { shft[7:0], sp_i };
+  wire       spi_done = spi_nxt[8];
+  assign dat_o = shft[7:0];
+  reg cnt_d;
+  reg sp_d;
+  reg  spo_rdy;
+  wire spo_pnd = spoe_i ^ spoe_o;
+  wire [8:0] spo_new = { dat_i, 1'b1 };
+  wire [8:0] spo_nxt = { shft[7:0], 1'b0 };
+  wire spo_done = ~(|spo_nxt[7:0]);
+  assign spo_o = spo_s[0] & ~spo_s[1];
+  reg [1:0] spo_s;
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+  always @(posedge clk_i)
+  begin
+    if (rst_i)
+    begin
+      shft <= 9'b0;
+      spi_rdy <= 1'b0;
+      spo_rdy <= 1'b0;
+      cnt_d <= 1'b1;
+      sp_d <= 1'b0;
+      spoe_o <= 1'b0;
+    end
+    else
+    begin
+      if (spmd_i)
+      begin
+        spi_rdy <= 1'b0;
+        if (spo_rdy)
+        begin
+          if (unfl_i)
+          begin
+            if (cnt_d)
+            begin
+              if (spo_done)
+              begin
+                if (spo_pnd)
+                begin
+                  shft <= spo_new;
+                  spoe_o <= spoe_i;
+                  cnt_d <= ~cnt_d;
+                  sp_d <= spo_new[8];
+                end
+                else
+                begin
+                  shft <= spo_nxt;
+                end
+              end
+              else
+              begin
+                shft <= spo_nxt;
+                cnt_d <= ~cnt_d;
+                sp_d <= spo_nxt[8];
+              end
+            end
+            else
+            begin
+              cnt_d <= 1'b1;
+            end
+          end
+        end
+        else
+        begin
+          shft <= 9'b000000000;
+          spo_rdy <= 1'b1;
+        end
+      end
+      else
+      begin
+        spo_rdy <= 1'b0;
+        cnt_d <= 1'b1;
+        if (spi_rdy)
+        begin
+          if (cnt_i)
+          begin
+            shft <= spi_nxt;
+            spi_rdy <= ~spi_done;
+          end
+        end
+        else
+        begin
+          if (cnt_i)
+          begin
+            shft <= { 8'b00000001, sp_i };
+          end
+          else
+          begin
+            shft <= 9'b000000001;
+          end
+          spi_rdy <= 1'b1;
+        end
+      end
+    end
+  end
+  always @(negedge clk_i)
+  begin
+    cnt_o <= cnt_d;
+    sp_o <= sp_d;
+  end
+endmodule

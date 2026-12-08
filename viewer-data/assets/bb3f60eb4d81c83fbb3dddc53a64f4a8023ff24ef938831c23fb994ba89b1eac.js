@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/bb3f60eb4d81c83fbb3dddc53a64f4a8023ff24ef938831c23fb994ba89b1eac.txt","_GET_OBJS=$(find ./out/run -type f -iregex '.*test\\.o')\nfor obj in $_GET_OBJS; do\n    $RISCV_TOOLCHAIN/bin/riscv32-unknown-elf-objdump -d $obj > $(dirname $obj)/test.dump\ndone\n");

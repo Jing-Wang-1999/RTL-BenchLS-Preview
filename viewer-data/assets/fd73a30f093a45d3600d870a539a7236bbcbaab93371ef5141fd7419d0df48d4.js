@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/fd73a30f093a45d3600d870a539a7236bbcbaab93371ef5141fd7419d0df48d4.txt","#!/bin/bash\n\nvlib ./work\n\nvlog -sv               ../../../alu_div.sv  || exit 1\nvlog -sv +incdir+../   ../tb.sv             || exit 1\n");

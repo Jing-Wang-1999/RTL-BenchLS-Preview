@@ -1,0 +1,47 @@
+module origen_098252(
+    input [4:0] rsD, rtD, rsE, rtE, writeregE, writeregM, writeregW,
+    input regwriteE, regwriteM, regwriteW,
+    input memtoregE, memtoregM,
+    input [1:0] branchD,
+    input [2:0] jumpD,
+    input predict_miss,
+    output reg forwardaD, forwardbD,
+    output reg [1:0] forwardaE, forwardbE,
+    output stallF, stallD, flushE, flushD
+);
+
+    // Forwarding logic for Decode stage
+    always @(*) begin
+        forwardaD = (rsD != 0) && (rsD == writeregM) && regwriteM;
+        forwardbD = (rtD != 0) && (rtD == writeregM) && regwriteM;
+    end
+
+    // Forwarding logic for Execute stage
+    always @(*) begin
+        if (rsE != 0) begin
+            if ((rsE == writeregM) && regwriteM) forwardaE = 2'b10;
+            else if ((rsE == writeregW) && regwriteW) forwardaE = 2'b01;
+            else forwardaE = 2'b00;
+        end else forwardaE = 2'b00;
+
+        if (rtE != 0) begin
+            if ((rtE == writeregM) && regwriteM) forwardbE = 2'b10;
+            else if ((rtE == writeregW) && regwriteW) forwardbE = 2'b01;
+            else forwardbE = 2'b00;
+        end else forwardbE = 2'b00;
+    end
+
+    // Stall logic
+    wire lwstallD, branchstallD;
+    assign lwstallD = memtoregE && ((rtE == rsD) || (rtE == rtD));
+    assign branchstallD = (branchD != 2'b00) && 
+                          ((regwriteE && ((writeregE == rsD) || (writeregE == rtD))) ||
+                           (memtoregM && ((writeregM == rsD) || (writeregM == rtD))));
+
+    // Pipeline control
+    assign stallD = lwstallD || branchstallD;
+    assign stallF = stallD;
+    assign flushE = stallD || predict_miss;
+    assign flushD = predict_miss || (jumpD != 3'b000);
+
+endmodule

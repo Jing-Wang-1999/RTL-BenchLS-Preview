@@ -1,0 +1,21 @@
+`include "defines.v"
+module stage_if (
+	input  wire               rst       ,
+	input  wire [`MemAddrBus] pc_i      ,
+	input  wire [    `RegBus] mem_data_i,
+	input  wire               mem_busy  ,
+	input  wire               mem_done  ,
+	input  wire               br        ,
+	input  wire               right_one ,
+	output reg                mem_re    ,
+	output reg  [`MemAddrBus] mem_addr_o,
+	output reg  [`MemAddrBus] pc_o      ,
+	output reg  [   `InstBus] inst_o    ,
+	output reg                stallreq
+);
+	reg mem_taking;
+	reg waiting_one;
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+endmodule

@@ -1,0 +1,56 @@
+module autovcoder_122657(
+    in,
+    op,
+    out
+    );
+
+parameter WIDTH=32;
+
+input [WIDTH-1:0] in;
+input [3:0] op;
+output [WIDTH-1:0] out;
+
+wire op_outsigned;
+wire op_signed;
+wire op_size;
+
+reg [WIDTH-1:0] out;
+
+  assign op_outsigned=op[3];
+  assign op_signed=op[2];
+  assign op_size=op[1:0]; //0 - word, 1 - byte, 2 - half
+
+always@*
+case(op_size)
+    2'b01:  //byte
+    case({op_signed,op_outsigned})
+        2'b11:    // signed
+        out = ((in[WIDTH-1])&(!(&in[WIDTH-2:7]))) ? {{WIDTH-8{1'b1}},8'h80} :
+                ((~in[WIDTH-1]) && (|in[WIDTH-2:7])) ? 127 : in;
+        2'b10:    // signed-unsigned
+        out = (in[WIDTH-1]) ? 0 :
+                (~in[WIDTH-1]&&(|in[WIDTH-2:8])) ? 255 : in;
+        default:  //2'b00: unsigned
+        out=(|in[WIDTH-1:8]) ? 255 : in;
+        endcase
+    2'b10:  //half-word 16-bits
+    case({op_signed,op_outsigned})
+        2'b11:    // signed
+        out=((in[WIDTH-1])&(!(&in[WIDTH-2:15])))? {{WIDTH-16{1'b1}},16'h8000}:
+                ((~in[WIDTH-1]) && (|in[WIDTH-2:15])) ? 32767 : in;
+        2'b10:    // signed-unsigned
+        out = (in[WIDTH-1]) ? 0 :
+                (~in[WIDTH-1]&&(|in[WIDTH-2:16])) ? 65535 : in;
+        default:  //2'b00: unsigned
+        out=(|in[WIDTH-1:16]) ? 65535 : in;
+        endcase
+    default: 
+    case({op_signed,op_outsigned})
+        2'b10:    // signed-unsigned
+        out = (in[WIDTH-1]) ? 0 : in;
+        default:  //2'b00: unsigned
+        out=in;
+        endcase
+endcase
+  
+endmodule

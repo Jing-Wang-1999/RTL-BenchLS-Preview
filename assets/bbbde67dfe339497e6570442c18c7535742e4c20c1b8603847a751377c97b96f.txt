@@ -1,0 +1,102 @@
+`resetall
+`timescale 1ns / 1ps
+`default_nettype none
+module ptp_td_phc #
+(
+    parameter PERIOD_NS_NUM = 32,
+    parameter PERIOD_NS_DENOM = 5
+)
+(
+    input  wire         clk,
+    input  wire         rst,
+    input  wire [47:0]  input_ts_tod_s,
+    input  wire [29:0]  input_ts_tod_ns,
+    input  wire         input_ts_tod_valid,
+    output wire         input_ts_tod_ready,
+    input  wire [29:0]  input_ts_tod_offset_ns,
+    input  wire         input_ts_tod_offset_valid,
+    output wire         input_ts_tod_offset_ready,
+    input  wire [47:0]  input_ts_rel_ns,
+    input  wire         input_ts_rel_valid,
+    output wire         input_ts_rel_ready,
+    input  wire [31:0]  input_ts_rel_offset_ns,
+    input  wire         input_ts_rel_offset_valid,
+    output wire         input_ts_rel_offset_ready,
+    input  wire [31:0]  input_ts_offset_fns,
+    input  wire         input_ts_offset_valid,
+    output wire         input_ts_offset_ready,
+    input  wire [7:0]   input_period_ns,
+    input  wire [31:0]  input_period_fns,
+    input  wire         input_period_valid,
+    output wire         input_period_ready,
+    input  wire [15:0]  input_drift_num,
+    input  wire [15:0]  input_drift_denom,
+    input  wire         input_drift_valid,
+    output wire         input_drift_ready,
+    output wire         ptp_td_sdo,
+    output wire         output_pps,
+    output wire         output_pps_str
+);
+localparam INC_NS_W = 9+8;
+localparam FNS_W = 32;
+localparam PERIOD_NS = PERIOD_NS_NUM / PERIOD_NS_DENOM;
+localparam PERIOD_NS_REM = PERIOD_NS_NUM - PERIOD_NS*PERIOD_NS_DENOM;
+localparam PERIOD_FNS = (PERIOD_NS_REM * {32'd1, {FNS_W{1'b0}}}) / PERIOD_NS_DENOM;
+localparam PERIOD_FNS_REM = (PERIOD_NS_REM * {32'd1, {FNS_W{1'b0}}}) - PERIOD_FNS*PERIOD_NS_DENOM;
+localparam [30:0] NS_PER_S = 31'd1_000_000_000;
+reg [7:0] period_ns_reg = PERIOD_NS;
+reg [FNS_W-1:0] period_fns_reg = PERIOD_FNS;
+reg [15:0] drift_num_reg = PERIOD_FNS_REM;
+reg [15:0] drift_denom_reg = PERIOD_NS_DENOM;
+reg [15:0] drift_cnt_reg = 0;
+reg [15:0] drift_cnt_d1_reg = 0;
+reg drift_apply_reg = 1'b0;
+reg [23:0] drift_acc_reg = 0;
+reg [INC_NS_W-1:0] ts_inc_ns_reg = 0;
+reg [FNS_W-1:0] ts_fns_reg = 0;
+reg [32:0] ts_rel_ns_inc_reg = 0;
+reg [47:0] ts_rel_ns_reg = 0;
+reg ts_rel_updated_reg = 1'b0;
+reg [47:0] ts_tod_s_reg = 0;
+reg [29:0] ts_tod_ns_reg = 0;
+reg ts_tod_updated_reg = 1'b0;
+reg [31:0] ts_tod_offset_ns_reg = 0;
+reg [47:0] ts_tod_alt_s_reg = 0;
+reg [31:0] ts_tod_alt_offset_ns_reg = 0;
+reg [7:0] td_update_cnt_reg = 0;
+reg td_update_reg = 1'b0;
+reg [1:0] td_msg_i_reg = 0;
+reg input_ts_tod_ready_reg = 1'b0;
+reg input_ts_tod_offset_ready_reg = 1'b0;
+reg input_ts_rel_ready_reg = 1'b0;
+reg input_ts_rel_offset_ready_reg = 1'b0;
+reg input_ts_offset_ready_reg = 1'b0;
+reg [17*14-1:0] td_shift_reg = {17*14{1'b1}};
+reg [15:0] pps_gen_fns_reg = 0;
+reg [9:0]  pps_gen_ns_inc_reg = 0;
+reg [30:0] pps_gen_ns_reg = 31'h40000000;
+reg [9:0] pps_delay_reg = 0;
+reg pps_reg = 0;
+reg pps_str_reg = 0;
+reg [3:0] update_state_reg = 0;
+reg [47:0] adder_a_reg = 0;
+reg [47:0] adder_b_reg = 0;
+reg adder_cin_reg = 0;
+reg [47:0] adder_sum_reg = 0;
+reg adder_cout_reg = 0;
+reg adder_busy_reg = 0;
+assign input_ts_tod_ready = input_ts_tod_ready_reg;
+assign input_ts_tod_offset_ready = input_ts_tod_offset_ready_reg;
+assign input_ts_rel_ready = input_ts_rel_ready_reg;
+assign input_ts_rel_offset_ready = input_ts_rel_offset_ready_reg;
+assign input_ts_offset_ready = input_ts_offset_ready_reg;
+assign input_period_ready = 1'b1;
+assign input_drift_ready = 1'b1;
+assign output_pps = pps_reg;
+assign output_pps_str = pps_str_reg;
+assign ptp_td_sdo = td_shift_reg[0];
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+endmodule
+`resetall

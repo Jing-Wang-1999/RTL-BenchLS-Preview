@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/cb2263e478c584af986d071206ba45bf38126ebb76c8614662669e13222ccfae.txt","module fullAdd (\n    input  x,\n    input  y,\n    input  cin,\n    output s,\n    output cout\n);\n\n  assign s = x ^ y ^ cin;\n  assign cout = (x & y) | (x & cin) | (y & cin);\nendmodule");

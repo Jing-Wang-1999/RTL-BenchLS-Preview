@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d1985528fefc1c837ee66ebd89fbf473601a5836bcda5d113f74c2a673e6146b.txt","{\n  \"top_module\": \"bithex\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,37 @@
+module origen_181449(
+    input [7:0] EXControl,
+    input [5:0] instr,
+    output reg [3:0] ALUctl
+);
+
+always @(*) begin
+    if (EXControl[4:3] == 2'b10) begin
+        case (instr)
+            6'b011000: ALUctl = 4'b1000; // Add
+            6'b100000: ALUctl = 4'b0010; // Add
+            6'b100010: ALUctl = 4'b0110; // Subtract
+            6'b100100: ALUctl = 4'b0000; // And
+            6'b100101: ALUctl = 4'b0001; // Or
+            6'b100111: ALUctl = 4'b1100; // Nor
+            6'b101010: ALUctl = 4'b0111; // Slt
+            6'b100110: ALUctl = 4'b1111; // Xor
+            default:    ALUctl = 4'b0000;
+        endcase
+    end
+    else if (EXControl[4:3] == 2'b01) begin
+        ALUctl = 4'b0011; // Shift left logical
+    end
+    else if (EXControl[4:3] == 2'b00) begin
+        if (EXControl == 8'b00000000) begin
+            ALUctl = 4'b0011; // Shift left logical
+        end
+        else begin
+            ALUctl = 4'b0010; // Add
+        end
+    end
+    else begin
+        ALUctl = 4'b0000; // Default
+    end
+end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/08e7eaf3966c7911970b1036cd9c9c0395a1ab1ec9d45a0fa27645e6c265ec2d.txt","{\n  \"top_module\": \"rtlpp_03524\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

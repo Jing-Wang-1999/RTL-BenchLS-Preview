@@ -1,0 +1,39 @@
+module autovcoder_067501 (
+    in0,
+    in1,
+    in2,
+    in3,
+    in4,
+    in5,
+    in6,
+    in7,
+    s,
+    out
+);
+  input in0, in1, in2, in3, in4, in5, in6, in7;
+  input [2:0] s;
+  output out;
+  wire w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20;
+  assign w1  = in0 & ~s[0];
+  assign w2  = in1 & s[0];
+  assign w3  = in2 & ~s[0];
+  assign w4  = in3 & s[0];
+  assign w5  = in4 & ~s[0];
+  assign w6  = in5 & s[0];
+  assign w7  = in6 & ~s[0];
+  assign w8  = in7 & s[0];
+  assign w9  = w1 | w2;
+  assign w10 = w3 | w4;
+  assign w11 = w5 | w6;
+  assign w12 = w7 | w8;
+  assign w13 = w9 & ~s[1];
+  assign w14 = w10 & s[1];
+  assign w15 = w11 & ~s[1];
+  assign w16 = w12 & s[1];
+  assign w17 = w13 | w14;
+  assign w18 = w15 | w16;
+  assign w19 = w17 & ~s[2];
+  assign w20 = w18 & s[2];
+  assign out = w19 | w20;
+endmodule
+

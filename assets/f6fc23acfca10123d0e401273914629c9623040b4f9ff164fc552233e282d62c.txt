@@ -1,0 +1,56 @@
+module origen_073732 (
+    input [31:0] ImmIn,
+    output reg [31:0] ImmOut
+);
+
+    wire [6:0] opcode;
+    assign opcode = ImmIn[6:0];
+
+    always @(*) begin
+        case (opcode)
+            7'b0000011: begin // Load instructions
+                case (ImmIn[14:12])
+                    3'b100, 3'b010: // LBU, LW
+                        ImmOut = {{20{ImmIn[31]}}, ImmIn[31:20]};
+                    default:
+                        ImmOut = 32'b0;
+                endcase
+            end
+
+            7'b0010011: begin // I-type ALU instructions
+                case (ImmIn[14:12])
+                    3'b000, 3'b100, 3'b111: // ADDI, XORI, ANDI
+                        ImmOut = {{20{ImmIn[31]}}, ImmIn[31:20]};
+                    3'b001: // SLLI
+                        ImmOut = {27'b0, ImmIn[24:20]};
+                    3'b101: // SRLI/SRAI
+                        ImmOut = {27'b0, ImmIn[24:20]};
+                    default:
+                        ImmOut = 32'b0;
+                endcase
+            end
+
+            7'b0100011: begin // Store instructions
+                case (ImmIn[14:12])
+                    3'b000, 3'b010: // SB, SW
+                        ImmOut = {{20{ImmIn[31]}}, ImmIn[31:25], ImmIn[11:7]};
+                    default:
+                        ImmOut = 32'b0;
+                endcase
+            end
+
+            7'b0110111: // LUI
+                ImmOut = {ImmIn[31:12], 12'b0};
+
+            7'b1100011: // Branch instructions
+                ImmOut = {{20{ImmIn[31]}}, ImmIn[7], ImmIn[30:25], ImmIn[11:8], 1'b0};
+
+            7'b1101111: // JAL
+                ImmOut = {{12{ImmIn[31]}}, ImmIn[19:12], ImmIn[20], ImmIn[30:21], 1'b0};
+
+            default:
+                ImmOut = 32'b0;
+        endcase
+    end
+
+endmodule

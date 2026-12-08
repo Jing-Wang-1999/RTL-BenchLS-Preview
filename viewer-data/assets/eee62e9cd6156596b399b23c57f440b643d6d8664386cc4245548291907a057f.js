@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/eee62e9cd6156596b399b23c57f440b643d6d8664386cc4245548291907a057f.txt","# install PlatformIO\nsudo pip install -U platformio\n\n# update PlatformIO\nplatformio update\n");

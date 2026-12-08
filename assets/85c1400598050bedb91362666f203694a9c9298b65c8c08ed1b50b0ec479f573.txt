@@ -1,0 +1,49 @@
+module origen_051022(
+    input ZeroSum,
+    input [8:0] NormE,
+    input [22:0] NormM,
+    input R,
+    input S,
+    input G,
+    input Sa,
+    input Sb,
+    input Ctrl,
+    input MaxAB,
+    input NegE,
+    input [4:0] InputExc,
+    output [31:0] P,
+    output [4:0] Flags
+);
+
+    wire [22:0] RoundM;
+    wire [8:0] RoundE;
+    wire FSgn, RoundUp;
+    wire [31:0] Z;
+    
+    // Rounding
+    assign RoundUp = (G & ((R | S) | NormM[0]));
+    assign RoundM = (RoundUp ? NormM + 1 : NormM);
+    
+    // Exponent adjustment
+    assign RoundE = (RoundUp && RoundM[22]) ? NormE + 1 : NormE;
+    
+    // Sign determination
+    assign FSgn = (ZeroSum & (Sa ^ Sb)) | (ZeroSum ? (Sa & Sb & Ctrl) : ((~MaxAB & Sa) | (MaxAB & Sb)));
+    
+    // Result composition
+    assign Z = {FSgn, RoundE[7:0], RoundM[21:0]};
+    
+    // Exception handling
+    wire Overflow, Underflow, DivideByZero, Invalid, Inexact;
+    
+    assign Overflow = (RoundE[8] & ~InputExc[1]) | InputExc[2];
+    assign Underflow = NegE & (RoundUp | RoundE[7:0]);
+    assign DivideByZero = &RoundE[7:0] & ~|RoundM & ~InputExc[4] & ~InputExc[3];
+    assign Invalid = InputExc[4] | InputExc[3];
+    assign Inexact = (|InputExc[4:0]) | (RoundUp) | Overflow | Underflow;
+    
+    // Output
+    assign P = Z;
+    assign Flags = {Invalid, DivideByZero, Overflow, Underflow, Inexact};
+
+endmodule

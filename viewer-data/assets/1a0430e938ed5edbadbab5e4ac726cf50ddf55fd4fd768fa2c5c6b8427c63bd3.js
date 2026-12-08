@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1a0430e938ed5edbadbab5e4ac726cf50ddf55fd4fd768fa2c5c6b8427c63bd3.txt","{\n  \"repository\": \"black-parrot/black-parrot\",\n  \"revision\": \"c7df996839cc9f89ae8210243c30d4d729de28a2\",\n  \"required_files\": [\n    \"bp_be/src/v/bp_be_calculator/bp_be_pipe_ctrl.v\"\n  ]\n}\n");

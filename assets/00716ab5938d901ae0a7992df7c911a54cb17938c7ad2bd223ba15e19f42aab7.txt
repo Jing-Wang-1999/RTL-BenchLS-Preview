@@ -1,0 +1,47 @@
+module origen_073330(
+    input [3:0] number,
+    output A, B, C, D, E, F, G
+);
+
+    assign A = (~number[3] & ~number[2] & ~number[1] & number[0]) | 
+                (~number[3] & number[2] & ~number[1] & ~number[0]) | 
+                (number[3] & ~number[2] & number[1] & number[0]) | 
+                (number[3] & number[2] & ~number[1] & number[0]);
+                
+    assign B = (~number[3] & number[2] & ~number[1] & number[0]) | 
+                (~number[3] & number[2] & number[1] & ~number[0]) |
+                (number[3] & ~number[2] & number[1] & number[0]) | 
+                (number[3] & number[2] & ~number[1] & ~number[0]) | 
+                (number[3] & number[2] & number[1] & ~number[0]) | 
+                (number[3] & number[2] & number[1] & number[0]);
+                
+    assign C = (~number[3] & ~number[2] & number[1] & ~number[0]) | 
+                (number[3] & number[2] & ~number[1] & ~number[0]) | 
+                (number[3] & number[2] & number[1] & ~number[0]) | 
+                (number[3] & number[2] & number[1] & number[0]);
+                
+    assign D = (~number[3] & ~number[2] & ~number[1] & number[0]) | 
+                (~number[3] & number[2] & ~number[1] & ~number[0]) | 
+                (~number[3] & number[2] & number[1] & number[0]) | 
+                (number[3] & ~number[2] & number[1] & ~number[0]) | 
+                (number[3] & number[2] & number[1] & number[0]);
+                
+    assign E = (~number[3] & ~number[2] & ~number[1] & number[0]) | 
+                (~number[3] & ~number[2] & number[1] & number[0]) | 
+                (~number[3] & number[2] & ~number[1] & ~number[0]) | 
+                (~number[3] & number[2] & ~number[1] & number[0]) | 
+                (~number[3] & number[2] & number[1] & number[0]) | 
+                (number[3] & ~number[2] & ~number[1] & number[0]);
+                
+    assign F = (~number[3] & ~number[2] & ~number[1] & number[0]) | 
+                (~number[3] & ~number[2] & ~number[1] & ~number[0]) | 
+                (~number[3] & ~number[2] & number[1] & number[0]) | 
+                (~number[3] & number[2] & number[1] & number[0]) | 
+                (number[3] & number[2] & ~number[1] & number[0]);
+                
+    assign G = (~number[3] & ~number[2] & ~number[1] & ~number[0]) | 
+                (~number[3] & ~number[2] & ~number[1] & number[0]) | 
+                (~number[3] & number[2] & number[1] & number[0]) | 
+                (number[3] & number[2] & ~number[1] & ~number[0]);
+
+endmodule

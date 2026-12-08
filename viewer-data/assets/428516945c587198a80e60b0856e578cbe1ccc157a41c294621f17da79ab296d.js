@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/428516945c587198a80e60b0856e578cbe1ccc157a41c294621f17da79ab296d.txt","module OAI21_X2(A, B1, B2, ZN);\n  input A;\n  wire A;\n  input B1;\n  wire B1;\n  input B2;\n  wire B2;\n  output ZN;\n  wire ZN;\n  wire _0_;\n  wire _1_;\n  assign _0_ = A & _1_;\n  assign _1_ = B1 | B2;\n  assign ZN = ~_0_;\nendmodule");

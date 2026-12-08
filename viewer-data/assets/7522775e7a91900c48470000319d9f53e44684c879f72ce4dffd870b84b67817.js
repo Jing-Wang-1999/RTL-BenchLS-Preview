@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7522775e7a91900c48470000319d9f53e44684c879f72ce4dffd870b84b67817.txt","{\n  \"top_module\": \"NV_BLKBOX_BUFFER\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

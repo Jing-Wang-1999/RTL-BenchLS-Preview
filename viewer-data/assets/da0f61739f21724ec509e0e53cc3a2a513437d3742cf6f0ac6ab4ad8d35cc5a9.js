@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/da0f61739f21724ec509e0e53cc3a2a513437d3742cf6f0ac6ab4ad8d35cc5a9.txt","{\n  \"top_module\": \"oh_nand4\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

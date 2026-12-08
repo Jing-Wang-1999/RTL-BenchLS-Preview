@@ -1,0 +1,44 @@
+module origen_032024 #(
+    parameter PC_WIDE = 7
+)(
+    input wire rst,
+    input wire [5:0] opcode,
+    input wire [31:0] d1,
+    input wire [31:0] d2,
+    input wire [PC_WIDE-1:0] pc_next,
+    input wire [6:0] pc_branch,
+    output reg taken,
+    output reg [PC_WIDE-1:0] branch_pc
+);
+
+    localparam [5:0] BEQ  = 6'b000100;
+    localparam [5:0] BNE  = 6'b000101;
+    localparam [5:0] JUMP = 6'b000010;
+
+    always @(*) begin
+        if (rst) begin
+            taken = 1'b0;
+            branch_pc = {PC_WIDE{1'b0}};
+        end else begin
+            case (opcode)
+                BEQ: begin
+                    taken = (d1 == d2);
+                    branch_pc = taken ? (pc_next + pc_branch[PC_WIDE-1:0]) : {PC_WIDE{1'b0}};
+                end
+                BNE: begin
+                    taken = (d1 != d2);
+                    branch_pc = taken ? (pc_next + pc_branch[PC_WIDE-1:0]) : {PC_WIDE{1'b0}};
+                end
+                JUMP: begin
+                    taken = 1'b1;
+                    branch_pc = pc_branch[PC_WIDE-1:0];
+                end
+                default: begin
+                    taken = 1'b0;
+                    branch_pc = {PC_WIDE{1'b0}};
+                end
+            endcase
+        end
+    end
+
+endmodule

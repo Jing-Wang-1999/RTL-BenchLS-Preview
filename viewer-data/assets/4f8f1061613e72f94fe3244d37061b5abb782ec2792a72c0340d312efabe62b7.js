@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4f8f1061613e72f94fe3244d37061b5abb782ec2792a72c0340d312efabe62b7.txt","{\n  \"top_module\": \"dprio_mux\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

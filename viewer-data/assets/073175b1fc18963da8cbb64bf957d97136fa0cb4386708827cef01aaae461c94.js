@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/073175b1fc18963da8cbb64bf957d97136fa0cb4386708827cef01aaae461c94.txt","{\n  \"top_module\": \"test_pattern\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

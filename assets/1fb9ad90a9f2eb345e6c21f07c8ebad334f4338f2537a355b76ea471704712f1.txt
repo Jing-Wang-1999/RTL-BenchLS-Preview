@@ -1,0 +1,49 @@
+module origen_061089 (
+    input wire pc_sel,
+    input wire pc_ld,
+    input wire mem_sel,
+    input wire mem_read,
+    input wire mem_write,
+    input wire [3:0] mem_wrbits,
+    input wire ir_ld,
+    input wire [4:0] rs1_addr,
+    input wire [4:0] rs2_addr,
+    input wire [4:0] rd_addr,
+    input wire [1:0] rd_sel,
+    input wire rd_ld,
+    input wire a_ld,
+    input wire b_ld,
+    input wire a_sel,
+    input wire b_sel,
+    input wire [3:0] alu_ctl,
+    input wire c_ld,
+    output wire [63:0] seg7_dot64
+);
+
+    assign seg7_dot64 = {
+        // Bits 63-56: PC and memory control signals
+        pc_sel, pc_ld, mem_sel, mem_read, mem_write, 3'b0,
+        
+        // Bits 55-48: IR load and memory write bits
+        ir_ld, mem_wrbits, 3'b0,
+        
+        // Bits 47-40: RS1 address
+        rs1_addr, 3'b0,
+        
+        // Bits 39-32: RS2 address
+        rs2_addr, 3'b0,
+        
+        // Bits 31-24: RD address
+        rd_addr, 3'b0,
+        
+        // Bits 23-16: RD control signals
+        rd_sel, rd_ld, 5'b0,
+        
+        // Bits 15-8: A and B register control signals
+        a_ld, b_ld, a_sel, b_sel, 4'b0,
+        
+        // Bits 7-0: ALU control and C register load signal
+        alu_ctl, c_ld, 3'b0
+    };
+
+endmodule

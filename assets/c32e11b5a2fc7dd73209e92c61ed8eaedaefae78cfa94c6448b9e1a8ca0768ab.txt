@@ -1,0 +1,39 @@
+module origen_164708(
+    // Inputs
+    input  [4:0] reg_addr_MEM,
+    input        reg_write_MEM,
+    input  [4:0] reg_addr_WB,
+    input        reg_write_WB,
+    input  [4:0] reg_addr_ALUin1,
+    input  [4:0] reg_addr_ALUin2,
+    input  [4:0] regfile_addr1,
+    input  [4:0] regfile_addr2,
+    input        MemtoReg_MEM,
+    input        MemtoReg_WB,
+    input        reg_read1_ID,
+    input        reg_read2_ID,
+    input        reg_read1_EX,
+    input        reg_read2_EX,
+
+    // Outputs
+    output [1:0] EX_forward_src_in1,
+    output [1:0] EX_forward_src_in2,
+    output       ID_forward_src_in1,
+    output       ID_forward_src_in2
+);
+
+    // EX Forwarding Logic
+    assign EX_forward_src_in1 = (reg_read1_EX && reg_write_MEM && (reg_addr_ALUin1 == reg_addr_MEM)) ? 2'b01 :
+                                (reg_read1_EX && reg_write_WB && (reg_addr_ALUin1 == reg_addr_WB)) ? 2'b10 :
+                                (reg_read1_EX && MemtoReg_WB && (reg_addr_ALUin1 == reg_addr_WB)) ? 2'b11 :
+                                2'b00;
+
+    assign EX_forward_src_in2 = (reg_read2_EX && reg_write_MEM && (reg_addr_ALUin2 == reg_addr_MEM)) ? 2'b01 :
+                                (reg_read2_EX && reg_write_WB && (reg_addr_ALUin2 == reg_addr_WB)) ? 2'b10 :
+                                (reg_read2_EX && MemtoReg_WB && (reg_addr_ALUin2 == reg_addr_WB)) ? 2'b11 :
+                                2'b00;
+
+    // ID Forwarding Logic
+    assign ID_forward_src_in1 = (reg_read1_ID && reg_write_WB && (regfile_addr1 == reg_addr_WB)) ? 1'b1 : 1'b0;
+    assign ID_forward_src_in2 = (reg_read2_ID && reg_write_WB && (regfile_addr2 == reg_addr_WB)) ? 1'b1 : 1'b0;
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2449b97b901b495842dedcfc33871cfc278a1ce8e8c98fa9c9bbdc5ad28a1728.txt","---\ntitle: \"PATTGEN UVM Agent\"\n---\n\nPATTGEN UVM Agent is extended from DV library agent classes.\n");

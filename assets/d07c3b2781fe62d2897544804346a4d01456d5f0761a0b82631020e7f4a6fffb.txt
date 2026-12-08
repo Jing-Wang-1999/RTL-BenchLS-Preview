@@ -1,0 +1,102 @@
+
+module cia_decoder(
+    input  [3:0] adr_i, 
+
+    
+    input  [7:0] pra_i,
+    input  [7:0] prb_i,
+    input  [7:0] ddra_i,
+    input  [7:0] ddrb_i,
+    input  [7:0] talo_i,
+    input  [7:0] tahi_i,
+    input  [7:0] tblo_i,
+    input  [7:0] tbhi_i,
+    input  [7:0] todlo_i,
+    input  [7:0] todmid_i,
+    input  [7:0] todhi_i,
+    input  [7:0] ext_i,
+    input  [7:0] sdr_i,
+    input  [7:0] icr_i,
+    input  [7:0] cra_i,
+    input  [7:0] crb_i,
+
+    
+    output [7:0] dat_o,
+
+    
+    output pra_o,
+    output prb_o,
+    output ddra_o,
+    output ddrb_o,
+    output talo_o,
+    output tahi_o,
+    output tblo_o,
+    output tbhi_o,
+    output todlo_o,
+    output todmid_o,
+    output todhi_o,
+    output ext_o,
+    output sdr_o,
+    output icr_o,
+    output cra_o,
+    output crb_o
+  );
+
+  
+  localparam [3:0] REG_PRA     = 4'h0;
+  localparam [3:0] REG_PRB     = 4'h1;
+  localparam [3:0] REG_DDRA    = 4'h2;
+  localparam [3:0] REG_DDRB    = 4'h3;
+  localparam [3:0] REG_TA_LO   = 4'h4;
+  localparam [3:0] REG_TA_HI   = 4'h5;
+  localparam [3:0] REG_TB_LO   = 4'h6;
+  localparam [3:0] REG_TB_HI   = 4'h7;
+  localparam [3:0] REG_TOD_LOW = 4'h8;
+  localparam [3:0] REG_TOD_MID = 4'h9;
+  localparam [3:0] REG_TOD_HI  = 4'ha;
+  localparam [3:0] REG_EXT     = 4'hb;
+  localparam [3:0] REG_SDR     = 4'hc;
+  localparam [3:0] REG_ICR     = 4'hd;
+  localparam [3:0] REG_CRA     = 4'he;
+  localparam [3:0] REG_CRB     = 4'hf;
+
+  
+  wire [15:0] adr_sel = 16'b1 << adr_i;
+
+  
+  assign pra_o    = adr_sel[REG_PRA];
+  assign prb_o    = adr_sel[REG_PRB];
+  assign ddra_o   = adr_sel[REG_DDRA];
+  assign ddrb_o   = adr_sel[REG_DDRB];
+  assign talo_o   = adr_sel[REG_TA_LO];
+  assign tahi_o   = adr_sel[REG_TA_HI];
+  assign tblo_o   = adr_sel[REG_TB_LO];
+  assign tbhi_o   = adr_sel[REG_TB_HI];
+  assign todlo_o  = adr_sel[REG_TOD_LOW];
+  assign todmid_o = adr_sel[REG_TOD_MID];
+  assign todhi_o  = adr_sel[REG_TOD_HI];
+  assign ext_o    = adr_sel[REG_EXT];
+  assign sdr_o    = adr_sel[REG_SDR];
+  assign icr_o    = adr_sel[REG_ICR];
+  assign cra_o    = adr_sel[REG_CRA];
+  assign crb_o    = adr_sel[REG_CRB];
+
+  
+  assign dat_o =
+         ({8{pra_o}}   & pra_i)   |
+         ({8{prb_o}}   & prb_i)   |
+         ({8{ddra_o}}  & ddra_i)  |
+         ({8{ddrb_o}}  & ddrb_i)  |
+         ({8{talo_o}}  & talo_i)  |
+         ({8{tahi_o}}  & tahi_i)  |
+         ({8{tblo_o}}  & tblo_i)  |
+         ({8{tbhi_o}}  & tbhi_i)  |
+         ({8{todlo_o}} & todlo_i) |
+         ({8{todmid_o}}& todmid_i)|
+         ({8{todhi_o}} & todhi_i) |
+         ({8{ext_o}}   & ext_i)   |
+         ({8{sdr_o}}   & sdr_i)   |
+         ({8{icr_o}}   & icr_i)   |
+         ({8{cra_o}}   & cra_i)   |
+         ({8{crb_o}}   & crb_i);
+endmodule

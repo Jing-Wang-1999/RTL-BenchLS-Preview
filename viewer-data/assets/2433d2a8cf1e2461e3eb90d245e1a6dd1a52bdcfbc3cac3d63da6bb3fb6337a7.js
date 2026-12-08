@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2433d2a8cf1e2461e3eb90d245e1a6dd1a52bdcfbc3cac3d63da6bb3fb6337a7.txt","{\n  \"top_module\": \"mux_4to1\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

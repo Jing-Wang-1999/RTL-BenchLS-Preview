@@ -1,0 +1,135 @@
+module origen_070339(
+    input [5:0] insop,
+    input [5:0] funct,
+    input [4:0] bc,
+    input [4:0] mc,
+    output reg memtoreg,
+    output reg j,
+    output reg jr,
+    output reg alr,
+    output reg tzx,
+    output reg regwrite,
+    output reg blzlop,
+    output reg alusrc,
+    output reg regdst,
+    output reg ert,
+    output reg memwrite,
+    output reg mtr,
+    output reg mtw,
+    output reg lui,
+    output reg bgl,
+    output reg [2:0] zhx,
+    output reg [2:0] lsc,
+    output reg [3:0] op
+);
+
+always @(*) begin
+    memtoreg = 0; j = 0; jr = 0; alr = 0; tzx = 0; regwrite = 0; blzlop = 0;
+    alusrc = 0; regdst = 0; ert = 0; memwrite = 0; mtr = 0; mtw = 0; lui = 0; bgl = 0;
+    zhx = 0; lsc = 0; op = 0;
+
+    case(insop)
+        6'b000000: begin // R-type
+            op = 4'b1111;
+            regwrite = 1;
+            regdst = 1;
+            if (funct == 6'b001000 || funct == 6'b001001) begin // JR or JALR
+                jr = 1;
+                regwrite = (funct == 6'b001001); // JALR
+            end
+        end
+        6'b001000, 6'b001001: begin // ADDI, ADDIU
+            op = 4'b0000;
+            alusrc = 1;
+            regwrite = 1;
+        end
+        6'b001100: begin // ANDI
+            op = 4'b0010;
+            alusrc = 1;
+            regwrite = 1;
+            tzx = 1;
+        end
+        6'b001101: begin // ORI
+            op = 4'b0011;
+            alusrc = 1;
+            regwrite = 1;
+            tzx = 1;
+        end
+        6'b001110: begin // XORI
+            op = 4'b0100;
+            alusrc = 1;
+            regwrite = 1;
+            tzx = 1;
+        end
+        6'b001111: begin // LUI
+            lui = 1;
+            regwrite = 1;
+        end
+        6'b000100: begin // BEQ
+            zhx = 3'b001;
+            op = 4'b0001;
+        end
+        6'b000101: begin // BNE
+            zhx = 3'b010;
+            op = 4'b0001;
+        end
+        6'b000001: begin // BGEZ, BLTZ
+            case(bc)
+                5'b00001: zhx = 3'b011; // BGEZ
+                5'b00000: zhx = 3'b100; // BLTZ
+            endcase
+            op = 4'b0001;
+        end
+        6'b000010: begin // J
+            j = 1;
+        end
+        6'b000011: begin // JAL
+            j = 1;
+            alr = 1;
+        end
+        6'b100000: begin // LB
+            lsc = 3'b001;
+            memtoreg = 1;
+            alusrc = 1;
+            regwrite = 1;
+        end
+        6'b100001: begin // LH
+            lsc = 3'b010;
+            memtoreg = 1;
+            alusrc = 1;
+            regwrite = 1;
+        end
+        6'b100011: begin // LW
+            lsc = 3'b011;
+            memtoreg = 1;
+            alusrc = 1;
+            regwrite = 1;
+        end
+        6'b101000: begin // SB
+            lsc = 3'b001;
+            alusrc = 1;
+            memwrite = 1;
+        end
+        6'b101001: begin // SH
+            lsc = 3'b010;
+            alusrc = 1;
+            memwrite = 1;
+        end
+        6'b101011: begin // SW
+            lsc = 3'b011;
+            alusrc = 1;
+            memwrite = 1;
+        end
+        6'b010000: begin // Coprocessor 0
+            case(mc)
+                5'b00000: ert = 1;
+                5'b00100: mtw = 1;
+                5'b00011: mtr = 1;
+                default: blzlop = 1;
+            endcase
+        end
+        default: blzlop = 1;
+    endcase
+end
+
+endmodule

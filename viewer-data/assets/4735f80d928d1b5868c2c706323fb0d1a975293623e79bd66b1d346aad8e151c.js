@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4735f80d928d1b5868c2c706323fb0d1a975293623e79bd66b1d346aad8e151c.txt","// Copyright lowRISC contributors (OpenTitan project).\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n// waiver file for Trivium/Bivium stream cipher primitives\n\n`verilator_config\n");

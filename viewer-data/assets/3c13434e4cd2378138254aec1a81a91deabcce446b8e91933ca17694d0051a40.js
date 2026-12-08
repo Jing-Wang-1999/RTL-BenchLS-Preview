@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3c13434e4cd2378138254aec1a81a91deabcce446b8e91933ca17694d0051a40.txt","/* Copyright lowRISC contributors (OpenTitan project). */\n/* Licensed under the Apache License, Version 2.0, see LICENSE for details. */\n/* SPDX-License-Identifier: Apache-2.0 */\n/*\n  Underflow call stack and loop at end of loop\n*/\n  loopi 1, 1\n    loop x1, 1\n");

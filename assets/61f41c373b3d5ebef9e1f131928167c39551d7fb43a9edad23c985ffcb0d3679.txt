@@ -1,0 +1,6 @@
+# PWM heartbeat can start in the wrong direction after configuration
+
+After updating the heartbeat duty cycles, the first ramp can use the
+direction left by reset or a previous configuration. Reinitialize the
+direction when the blink counter is cleared so the ramp starts toward
+the second programmed duty cycle.

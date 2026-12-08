@@ -1,0 +1,44 @@
+module origen_062306 (
+    input A, B, C, D, E, F, G, H,
+    input S0, S1, S2, S3,
+    input [1:0] ConfigBits,
+    output M_AB, M_AD, M_AH, M_EF
+);
+
+    wire c0, c1;
+    assign c0 = ConfigBits[0];
+    assign c1 = ConfigBits[1];
+
+    wire AB, CD, EF, GH, AD, EH, AH;
+    wire sCD, sEF, sGH, sEH;
+    wire EH_GH;
+
+    // Initial 2-to-1 multiplexers
+    assign AB = S0 ? B : A;
+    assign CD = sCD ? D : C;
+    assign EF = sEF ? F : E;
+    assign GH = sGH ? H : G;
+
+    // Intermediate 2-to-1 multiplexers
+    assign AD = S1 ? CD : AB;
+    assign EH = sEH ? GH : EF;
+
+    // Final 2-to-1 multiplexer
+    assign AH = S3 ? EH : AD;
+
+    // Configurable select lines
+    assign sCD = c0 ? S1 : S0;
+    assign sEF = c0 ? S1 : S0;
+    assign sGH = c1 ? S2 : S1;
+    assign sEH = c1 ? S2 : S1;
+
+    // Output assignments
+    assign M_AB = AB;
+    assign M_AD = c0 ? CD : AD;
+    assign M_AH = c1 ? EH_GH : AH;
+    assign M_EF = EF;
+
+    // Additional multiplexer for M_AH
+    assign EH_GH = S2 ? GH : EH;
+
+endmodule

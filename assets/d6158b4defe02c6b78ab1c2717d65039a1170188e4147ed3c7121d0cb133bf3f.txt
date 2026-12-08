@@ -1,0 +1,41 @@
+module origen_040836(
+    input [31:0] IR,
+    output reg [7:0] OUT
+);
+
+always @(*) begin
+    if (IR[27:25] == 3'b010) begin
+        if (IR[20] == 1'b1) begin
+            if (IR[23] == 1'b1)
+                OUT = 8'd39;
+            else
+                OUT = 8'd35;
+        end
+        else begin
+            if (IR[23] == 1'b1)
+                OUT = 8'd20;
+            else
+                OUT = 8'd16;
+        end
+    end
+    else if (IR[27:25] == 3'b000) begin
+        if (IR[4] == 1'b0) begin
+            if (IR[24] == 1'b1 || IR[23] == 1'b1)
+                OUT = 8'd14;
+            else
+                OUT = 8'd10;
+        end
+        else
+            OUT = 8'd10;
+    end
+    else if (IR[27:25] == 3'b001) begin
+        if (IR[24] == 1'b1 || IR[23] == 1'b1)
+            OUT = 8'd15;
+        else
+            OUT = 8'd11;
+    end
+    else
+        OUT = 8'd0;
+end
+
+endmodule

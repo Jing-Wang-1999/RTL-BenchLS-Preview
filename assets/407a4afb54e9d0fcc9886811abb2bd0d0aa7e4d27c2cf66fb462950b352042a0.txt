@@ -1,0 +1,47 @@
+module origen_034691 (
+    input [16:0] Abus,
+    input [16:0] Bbus,
+    input [2:0] alu_control,
+    output reg [16:0] Cbus,
+    output reg z
+);
+
+    always @(*) begin
+        case (alu_control)
+            3'b000: begin // ZERO
+                Cbus = Abus;
+                z = 1'b0;
+            end
+            3'b001: begin // ADD
+                Cbus = Abus + Bbus;
+                z = 1'b0;
+            end
+            3'b010: begin // SUB
+                Cbus = Abus - Bbus;
+                z = (Abus == 17'b0) ? 1'b1 : 1'b0;
+            end
+            3'b011: begin // PAS
+                Cbus = Bbus;
+                z = (Abus == 17'b0) ? 1'b1 : 1'b0;
+            end
+            3'b100: begin // MUL2
+                // Not implemented
+                Cbus = 17'b0;
+                z = 1'b0;
+            end
+            3'b101: begin // DIV2
+                Cbus = Bbus >> 1;
+                z = 1'b0;
+            end
+            3'b110: begin // DECAC
+                Cbus = Abus - 1;
+                z = 1'b0;
+            end
+            default: begin
+                Cbus = 17'b0;
+                z = 1'b0;
+            end
+        endcase
+    end
+
+endmodule

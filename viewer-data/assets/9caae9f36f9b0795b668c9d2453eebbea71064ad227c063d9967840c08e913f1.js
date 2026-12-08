@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/9caae9f36f9b0795b668c9d2453eebbea71064ad227c063d9967840c08e913f1.txt","{\n  \"top_module\": \"sync_r2w\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

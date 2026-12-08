@@ -1,0 +1,97 @@
+module origen_063497 (
+    input [31:26] OP,
+    input [5:0] Funct,
+    output reg [3:0] ALUOP,
+    output reg WE3,
+    output reg DSTREG,
+    output reg ALUSRC,
+    output reg MWE,
+    output reg MEMREG,
+    output reg Branch,
+    output reg JMP
+);
+
+    // Instruction types
+    localparam OP_Rtype = 6'b000000;
+    localparam OP_LW    = 6'b100011;
+    localparam OP_SW    = 6'b101011;
+    localparam OP_BEQ   = 6'b000100;
+    localparam OP_ADDI  = 6'b001000;
+    localparam OP_JMP   = 6'b000010;
+
+    always @(*) begin
+        case (OP)
+            OP_Rtype: begin
+                ALUOP  = Funct[3:0];
+                WE3    = 1'b1;
+                DSTREG = 1'b1;
+                ALUSRC = 1'b0;
+                MWE    = 1'b0;
+                MEMREG = 1'b0;
+                Branch = 1'b0;
+                JMP    = 1'b0;
+            end
+            OP_LW: begin
+                ALUOP  = 4'b0000;
+                WE3    = 1'b1;
+                DSTREG = 1'b0;
+                ALUSRC = 1'b1;
+                MWE    = 1'b0;
+                MEMREG = 1'b1;
+                Branch = 1'b0;
+                JMP    = 1'b0;
+            end
+            OP_SW: begin
+                ALUOP  = 4'b0000;
+                WE3    = 1'b0;
+                DSTREG = 1'b0;
+                ALUSRC = 1'b1;
+                MWE    = 1'b1;
+                MEMREG = 1'b0;
+                Branch = 1'b0;
+                JMP    = 1'b0;
+            end
+            OP_BEQ: begin
+                ALUOP  = 4'b0010;
+                WE3    = 1'b0;
+                DSTREG = 1'b0;
+                ALUSRC = 1'b0;
+                MWE    = 1'b0;
+                MEMREG = 1'b0;
+                Branch = 1'b1;
+                JMP    = 1'b0;
+            end
+            OP_ADDI: begin
+                ALUOP  = 4'b0000;
+                WE3    = 1'b1;
+                DSTREG = 1'b0;
+                ALUSRC = 1'b1;
+                MWE    = 1'b0;
+                MEMREG = 1'b0;
+                Branch = 1'b0;
+                JMP    = 1'b0;
+            end
+            OP_JMP: begin
+                ALUOP  = 4'b0000;
+                WE3    = 1'b0;
+                DSTREG = 1'b0;
+                ALUSRC = 1'b0;
+                MWE    = 1'b0;
+                MEMREG = 1'b0;
+                Branch = 1'b0;
+                JMP    = 1'b1;
+            end
+            default: begin
+                ALUOP  = 4'b0000;
+                WE3    = 1'b0;
+                DSTREG = 1'b0;
+                ALUSRC = 1'b0;
+                MWE    = 1'b0;
+                MEMREG = 1'b0;
+                Branch = 1'b0;
+                JMP    = 1'b0;
+            end
+        endcase
+    end
+
+endmodule

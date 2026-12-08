@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/6650d35a07a4e4e11a0699730e42c57b8406566bd7072b5e1efee29a949888f3.txt","{\n  \"top_module\": \"autovcoder_018237\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

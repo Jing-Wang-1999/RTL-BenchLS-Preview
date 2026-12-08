@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/35ca1d3a637c7ad978e64597759265dfbbdb250f8b293a59e58e60feb02c106a.txt","# See LICENSE for license details.\n\n#include \"riscv_test.h\"\n#undef RVTEST_RV64M\n#define RVTEST_RV64M RVTEST_RV32M\n\n#undef SATP_MODE_SV39\n#define SATP_MODE_SV39 SATP_MODE_SV32\n\n#include \"../rv64si/dirty.S\"\n");

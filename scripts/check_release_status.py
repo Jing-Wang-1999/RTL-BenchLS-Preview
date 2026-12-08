@@ -65,9 +65,9 @@ def main():
             raise ValueError('JSON and script data differ')
         if len(script.encode()) >= 8 * 1024 * 1024:
             raise ValueError('Data script exceeds the anonymous host file limit')
-    navigation = (ROOT / 'index.html').read_text() + (ROOT / 'app.js').read_text()
-    if re.search(r'https?://(?:jing-wang-1999|github\.com/Jing-Wang-1999)', navigation, re.I):
-        raise ValueError('Personal navigation link in preview')
+    navigation = (ROOT / 'index.html').read_text() + (ROOT / 'app.js').read_text() + (ROOT / 'README.md').read_text()
+    if re.search(r'anonymous\.4open\.science', navigation, re.I):
+        raise ValueError('Stale anonymous link in browser files')
     for task in catalog['tasks']:
         for item in task['cases']:
             if not (ROOT / item['detail']).is_file():

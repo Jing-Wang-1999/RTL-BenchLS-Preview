@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b0789b89cd2a8d54fbc8050688ce2ac0fe68c5936b042410e31054eac02deb64.txt","{\n  \"top_module\": \"I2C_OV7670_RGB565_Config\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

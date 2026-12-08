@@ -1,0 +1,45 @@
+module origen_093694 (
+    input logic [7:0] in_a, in_b,
+    input logic [3:0] opcode,
+    output logic [7:0] alu_out,
+    output logic alu_zero,
+    output logic alu_carry
+);
+
+    // Operation codes
+    localparam c_add      = 4'b0000;
+    localparam c_sub      = 4'b0001;
+    localparam c_inc      = 4'b0010;
+    localparam c_dec      = 4'b0011;
+    localparam c_or       = 4'b0100;
+    localparam c_and      = 4'b0101;
+    localparam c_xor      = 4'b0110;
+    localparam c_shr      = 4'b0111;
+    localparam c_shl      = 4'b1000;
+    localparam c_onescomp = 4'b1001;
+    localparam c_twoscomp = 4'b1010;
+
+    logic [8:0] result;
+
+    always_comb begin
+        case(opcode)
+            c_add:      result = {1'b0, in_a} + {1'b0, in_b};
+            c_sub:      result = {1'b0, in_a} - {1'b0, in_b};
+            c_inc:      result = {1'b0, in_a} + 9'd1;
+            c_dec:      result = {1'b0, in_a} - 9'd1;
+            c_or:       result = {1'b0, in_a | in_b};
+            c_and:      result = {1'b0, in_a & in_b};
+            c_xor:      result = {1'b0, in_a ^ in_b};
+            c_shr:      result = {in_a[0], 1'b0, in_a[7:1]};
+            c_shl:      result = {in_a[7], in_a[6:0], 1'b0};
+            c_onescomp: result = {1'b0, ~in_a};
+            c_twoscomp: result = {1'b0, ~in_a} + 9'd1;
+            default:    result = 9'd0;
+        endcase
+
+        alu_out = result[7:0];
+        alu_carry = result[8];
+        alu_zero = (alu_out == 8'd0);
+    end
+
+endmodule

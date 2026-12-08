@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/a978e2146fa9c3c048b9b31a50e0718b50833038344903c30c3c3c5c31294eef.txt","{\n  \"top_module\": \"read_pointer\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

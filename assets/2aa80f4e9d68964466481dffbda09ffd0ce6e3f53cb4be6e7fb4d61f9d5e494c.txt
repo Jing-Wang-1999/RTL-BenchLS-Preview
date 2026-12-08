@@ -1,0 +1,44 @@
+module origen_202108(
+    input [7:0] a,
+    input [7:0] b,
+    input [15:0] inst,
+    output [7:0] res,
+    output cond
+);
+
+    wire [7:0] bi;
+    wire [7:0] adder_a, adder_b, adder_result;
+    wire carry;
+    wire [2:0] func;
+    wire zero, neg, borrow, ovf, ult, slt, sle;
+
+    // Input selection
+    assign bi = (inst[12]) ? inst[7:0] : b;
+
+    // Arithmetic operation
+    assign adder_a = a;
+    assign adder_b = (inst[11:8] == 4'b1000) ? ~bi : bi;
+    assign {carry, adder_result} = adder_a + adder_b;
+
+    // Logical operations
+    assign func = inst[10:8];
+    assign res = (func == 3'b000) ? (a & bi) :
+                 (func == 3'b001) ? (a | bi) :
+                 (func == 3'b010) ? (a ^ bi) :
+                 (func == 3'b011) ? {bi[6:0], 1'b0} :
+                 (func == 3'b100) ? a :
+                 (func == 3'b101) ? bi :
+                 adder_result;
+
+    // Condition flags
+    assign zero = (res == 8'b0);
+    assign neg = res[7];
+    assign borrow = ~carry;
+    assign ovf = (a[7] == bi[7]) && (a[7] != res[7]);
+    assign ult = (a < bi);
+    assign slt = (a[7] != bi[7]) ? a[7] : (adder_result[7]);
+    assign sle = (slt || zero);
+
+    assign cond = (inst[13]) ? (ult || sle) : (zero || neg || ovf || borrow);
+
+endmodule

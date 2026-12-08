@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/872d15ec19c5c187b713861a759115e86ac61a04f717717a7ff05d98ebf5bf69.txt","#!/bin/sh\n# Copyright lowRISC contributors.\n# Licensed under the Apache License, Version 2.0, see LICENSE for details.\n# SPDX-License-Identifier: Apache-2.0\n\nfind sw hw \\\n    -name '*.rs' \\\n    -exec rustfmt --check {} \\;\n\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/6f5cf9da252f6e64042eadc5eba1a9e9b40ad4253a14e8e2fc7aceb61ce75068.txt","{\n  \"top_module\": \"CDP_OCVT_mgc_in_wire_wait_v1\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

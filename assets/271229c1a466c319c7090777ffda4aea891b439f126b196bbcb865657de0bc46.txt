@@ -1,0 +1,40 @@
+module origen_179128 (
+    input  wire [2:0] addr,
+    output reg  [2:0] branch,
+    output reg  [2:0] csel,
+    output reg        inc_J,
+    output reg        inc_I,
+    output reg        inc_K,
+    output reg        done,
+    output reg        clear,
+    output reg        select_q,
+    output reg        write_EN
+);
+
+    reg [12:0] data_out;
+
+    always @(*) begin
+        case (addr)
+            3'b000: data_out = 13'b0000000000100;
+            3'b001: data_out = 13'b1010010000000;
+            3'b010: data_out = 13'b0100100000001;
+            3'b011: data_out = 13'b0001001000010;
+            3'b100: data_out = 13'b0000110100011;
+            3'b101: data_out = 13'b1000011010100;
+            3'b110: data_out = 13'b0010100110101;
+            3'b111: data_out = 13'b0100001011110;
+            default: data_out = 13'b0000000000000;
+        endcase
+
+        branch = data_out[12:10];
+        csel = data_out[9:7];
+        inc_J = data_out[6];
+        inc_I = data_out[5];
+        inc_K = data_out[4];
+        done = data_out[3];
+        clear = data_out[2];
+        select_q = data_out[1];
+        write_EN = data_out[0];
+    end
+
+endmodule

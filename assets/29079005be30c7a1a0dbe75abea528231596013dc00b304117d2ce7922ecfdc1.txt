@@ -1,0 +1,49 @@
+module origen_176480(
+    input FETCH,
+    input EXEC1,
+    input EXEC2,
+    input [15:12] OP,
+    input [15:0] ACC_OUT,
+    output EXTRA,
+    output MUX1,
+    output MUX3,
+    output SLOAD,
+    output CNT_EN,
+    output WREN,
+    output SLOAD_ACC,
+    output shift,
+    output enable_acc,
+    output add_sub,
+    output mux4
+);
+
+wire LDA, STA, ADD, SUB, JMP, JMI, JEQ, STP, LDI, LSL, LSR, EQ, MI;
+
+assign LDA = (OP == 4'b0001);
+assign STA = (OP == 4'b0010);
+assign ADD = (OP == 4'b0011);
+assign SUB = (OP == 4'b0100);
+assign JMP = (OP == 4'b0101);
+assign JMI = (OP == 4'b0110);
+assign JEQ = (OP == 4'b0111);
+assign STP = (OP == 4'b1000);
+assign LDI = (OP == 4'b1001);
+assign LSL = (OP == 4'b1010);
+assign LSR = (OP == 4'b1011);
+
+assign EQ = (ACC_OUT == 16'b0);
+assign MI = (ACC_OUT[15] == 1'b1);
+
+assign EXTRA = (LDA | ADD | SUB);
+assign MUX1 = (LDA | STA | ADD | SUB);
+assign MUX3 = (LDI | LDA);
+assign SLOAD = (JMP | JMI | JEQ);
+assign CNT_EN = (LDA | ADD | SUB | LDI | STA);
+assign WREN = STA;
+assign SLOAD_ACC = (LDI | SUB | ADD | LDA);
+assign shift = (LSL | LSR);
+assign enable_acc = (LDI | SUB | ADD | LDA | LSL | LSR);
+assign add_sub = ADD;
+assign mux4 = LSR;
+
+endmodule

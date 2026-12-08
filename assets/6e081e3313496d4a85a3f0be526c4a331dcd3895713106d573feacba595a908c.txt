@@ -1,0 +1,151 @@
+module origen_060723(
+    input [2:0] state,
+    input [2:0] next_state,
+    input [5:0] OP,
+    input zero,
+    output reg PCWre,
+    output reg IRWre,
+    output reg [1:0] ALUSrcA,
+    output reg [1:0] ALUSrcB,
+    output reg [1:0] WrRegDSrc,
+    output reg [1:0] DBDataSrc,
+    output reg RegWre,
+    output reg InsMemRW,
+    output reg mRD,
+    output reg mWR,
+    output reg Extsel,
+    output reg [1:0] RegDst,
+    output reg [1:0] PCSrc,
+    output reg [3:0] ALUOp
+);
+
+    // State encoding
+    parameter IF = 3'b000, ID = 3'b001, aEXE = 3'b010, bEXE = 3'b011, cEXE = 3'b100, MEM = 3'b101, aWB = 3'b110, cWB = 3'b111;
+
+    // Instruction opcodes
+    parameter ADD = 6'b000000, SUB = 6'b000001, AND = 6'b000010, OR = 6'b000011, XOR = 6'b000100, SLT = 6'b000101,
+              SLL = 6'b000110, ADDIU = 6'b000111, ANDI = 6'b001000, ORI = 6'b001001, XORI = 6'b001010, SLTI = 6'b001011,
+              SW = 6'b001100, LW = 6'b001101, BEQ = 6'b001110, BNE = 6'b001111, BLTZ = 6'b010000, J = 6'b010001,
+              JR = 6'b010010, JAL = 6'b010011, HALT = 6'b111111;
+
+    always @(*) begin
+        // Default values
+        PCWre = 0; IRWre = 0; ALUSrcA = 2'b00; ALUSrcB = 2'b00; WrRegDSrc = 2'b00; DBDataSrc = 2'b00;
+        RegWre = 0; InsMemRW = 1; mRD = 0; mWR = 0; Extsel = 0; RegDst = 2'b00; PCSrc = 2'b00; ALUOp = 4'b0000;
+
+        case(state)
+            IF: begin
+                PCWre = 1;
+                IRWre = 1;
+                InsMemRW = 1;
+                PCSrc = 2'b00;
+            end
+
+            ID: begin
+                ALUSrcA = 2'b00;
+                ALUSrcB = 2'b11;
+                ALUOp = 4'b0000;
+            end
+
+            aEXE: begin
+                case(OP)
+                    ADD, SUB, AND, OR, XOR, SLT: begin
+                        ALUSrcA = 2'b01;
+                        ALUSrcB = 2'b00;
+                        RegDst = 2'b01;
+                        ALUOp = (OP == ADD) ? 4'b0000 :
+                                (OP == SUB) ? 4'b0001 :
+                                (OP == AND) ? 4'b0010 :
+                                (OP == OR)  ? 4'b0011 :
+                                (OP == XOR) ? 4'b0100 :
+                                              4'b0101; // SLT
+                    end
+                    SLL: begin
+                        ALUSrcA = 2'b10;
+                        ALUSrcB = 2'b00;
+                        RegDst = 2'b01;
+                        ALUOp = 4'b0110;
+                    end
+                    ADDIU, ANDI, ORI, XORI, SLTI: begin
+                        ALUSrcA = 2'b01;
+                        ALUSrcB = 2'b10;
+                        RegDst = 2'b00;
+                        Extsel = (OP == ADDIU || OP == SLTI);
+                        ALUOp = (OP == ADDIU) ? 4'b0000 :
+                                (OP == ANDI)  ? 4'b0010 :
+                                (OP == ORI)   ? 4'b0011 :
+                                (OP == XORI)  ? 4'b0100 :
+                                               4'b0101; // SLTI
+                    end
+                    SW, LW: begin
+                        ALUSrcA = 2'b01;
+                        ALUSrcB = 2'b10;
+                        Extsel = 1;
+                        ALUOp = 4'b0000;
+                    end
+                    BEQ, BNE, BLTZ: begin
+                        ALUSrcA = 2'b01;
+                        ALUSrcB = 2'b00;
+                        ALUOp = 4'b0001;
+                        PCSrc = 2'b01;
+                        PCWre = (OP == BEQ && zero) || (OP == BNE && !zero) || (OP == BLTZ && ALUOp[3]);
+                    end
+                    J, JAL: begin
+                        PCSrc = 2'b10;
+                        PCWre = 1;
+                        if (OP == JAL) begin
+                            RegWre = 1;
+                            RegDst = 2'b10;
+                            WrRegDSrc = 2'b10;
+                        end
+                    end
+                    JR: begin
+                        PCSrc = 2'b11;
+                        PCWre = 1;
+                    end
+                endcase
+            end
+
+            bEXE: begin
+                // Additional execution cycle if needed
+            end
+
+            cEXE: begin
+                // Additional execution cycle if needed
+            end
+
+            MEM: begin
+                case(OP)
+                    SW: begin
+                        mWR = 1;
+                        DBDataSrc = 2'b01;
+                    end
+                    LW: begin
+                        mRD = 1;
+                    end
+                endcase
+            end
+
+            aWB: begin
+                case(OP)
+                    ADD, SUB, AND, OR, XOR, SLT, SLL, ADDIU, ANDI, ORI, XORI, SLTI: begin
+                        RegWre = 1;
+                        WrRegDSrc = 2'b00;
+                    end
+                    LW: begin
+                        RegWre = 1;
+                        WrRegDSrc = 2'b01;
+                    end
+                endcase
+            end
+
+            cWB: begin
+                // Additional write-back cycle if needed
+            end
+        endcase
+
+        if (OP == HALT) begin
+            PCWre = 0;
+        end
+    end
+endmodule

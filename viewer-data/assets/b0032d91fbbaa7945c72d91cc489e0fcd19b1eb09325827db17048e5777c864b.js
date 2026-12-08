@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b0032d91fbbaa7945c72d91cc489e0fcd19b1eb09325827db17048e5777c864b.txt","# .github/release.yml\n\nchangelog:\n  exclude:\n    labels:\n      - ignore-for-release\n  categories:\n    - title: Documentation Changes\n      labels:\n        - Component:Doc\n");

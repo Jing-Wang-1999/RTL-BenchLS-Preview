@@ -1,0 +1,43 @@
+module origen_215641(
+    input [5:0] Opcode,
+    input [5:0] Function_opcode,
+    output reg Jrn,
+    output reg RegDST,
+    output reg ALUSrc,
+    output reg MemtoReg,
+    output reg RegWrite,
+    output reg MemWrite,
+    output reg Branch,
+    output reg nBranch,
+    output reg Jmp,
+    output reg Jal,
+    output reg I_format,
+    output reg Sftmd,
+    output reg [1:0] ALUOp
+);
+
+    wire R_format, Lw, Sw, sll_srl_sra;
+
+    // Instruction type logic
+    assign R_format = (Opcode == 6'b000000);
+    assign Lw = (Opcode == 6'b100011);
+    assign Sw = (Opcode == 6'b101011);
+    assign sll_srl_sra = (Opcode == 6'b000000) && (Function_opcode == 6'b000000 || Function_opcode == 6'b000010 || Function_opcode == 6'b000011);
+
+    // Control signal logic
+    always @(*) begin
+        Jrn = (R_format && (Function_opcode == 6'b001000));
+        RegDST = R_format;
+        ALUSrc = Lw || Sw;
+        MemtoReg = Lw;
+        RegWrite = R_format || Lw || (Opcode == 6'b001111);
+        MemWrite = Sw;
+        Branch = (Opcode == 6'b000100);
+        nBranch = (Opcode == 6'b000101);
+        Jmp = (Opcode == 6'b000010);
+        Jal = (Opcode == 6'b000011);
+        I_format = Lw || Sw || (Opcode == 6'b001111) || (Opcode == 6'b000100) || (Opcode == 6'b000101);
+        Sftmd = sll_srl_sra;
+        ALUOp = (R_format) ? 2'b10 : ((Lw || Sw) ? 2'b00 : ((Branch || nBranch) ? 2'b01 : 2'b11));
+    end
+endmodule

@@ -1,0 +1,40 @@
+module origen_210724(
+    input [4:0] MEM_WB_WA,
+    input [4:0] EX_MEM_WA,
+    input [4:0] ID_EX_rs,
+    input [4:0] ID_EX_rt,
+    input MEM_WB_reg_write,
+    input EX_MEM_reg_write,
+    input alu_src,
+    output reg [1:0] alu_a_src,
+    output reg [1:0] alu_b_src
+);
+
+always @(*) begin
+    // Operand A Forwarding
+    if (EX_MEM_reg_write && (EX_MEM_WA == ID_EX_rs)) begin
+        alu_a_src = 2'b10; // Forward from EX_MEM stage
+    end
+    else if (MEM_WB_reg_write && (MEM_WB_WA == ID_EX_rs)) begin
+        alu_a_src = 2'b01; // Forward from MEM_WB stage
+    end
+    else begin
+        alu_a_src = 2'b00; // Read from register file
+    end
+
+    // Operand B Forwarding
+    if (EX_MEM_reg_write && (EX_MEM_WA == ID_EX_rt)) begin
+        alu_b_src = 2'b10; // Forward from EX_MEM stage
+    end
+    else if (MEM_WB_reg_write && (MEM_WB_WA == ID_EX_rt)) begin
+        alu_b_src = 2'b01; // Forward from MEM_WB stage
+    end
+    else if (alu_src) begin
+        alu_b_src = 2'b11; // Read from immediate value
+    end
+    else begin
+        alu_b_src = 2'b00; // Read from register file
+    end
+end
+
+endmodule

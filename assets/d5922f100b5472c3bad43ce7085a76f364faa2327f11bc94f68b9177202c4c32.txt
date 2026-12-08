@@ -1,0 +1,43 @@
+module origen_202390(
+  input [9:0] x,
+  input [9:0] y,
+  input [9:0] right_bound,
+  input [9:0] left_bound,
+  output reg [7:0] red,
+  output reg [7:0] green,
+  output reg [7:0] blue
+);
+
+reg [2:0] idx;
+
+always @(*) begin
+  if (x < 80) begin
+    idx = 3'b000;
+  end else if (x >= left_bound && x <= right_bound && y > 400) begin
+    idx = 3'b000;
+  end else if (x < 560) begin
+    idx = 3'b111;
+  end else begin
+    idx = 3'd0;
+  end
+
+  if (idx[0]) begin
+    red = 8'hb0;
+  end else begin
+    red = 8'h3c;
+  end
+
+  if (idx[1]) begin
+    green = 8'hc4;
+  end else begin
+    green = 8'hb3;
+  end
+
+  if (idx[2]) begin
+    blue = 8'hde;
+  end else begin
+    blue = 8'h71;
+  end
+end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ce2cd230f611a3d5a4b92067b9b244f0c0417c89c160cdf3ef8e9dd8758a919e.txt","{\n  \"repository\": \"lowRISC/ibex\",\n  \"revision\": \"65bf9c94f9611f7e0ab1db49d8181ef97cb5c4fb\",\n  \"required_files\": [\n    \"rtl/ibex_load_store_unit.sv\"\n  ]\n}\n");

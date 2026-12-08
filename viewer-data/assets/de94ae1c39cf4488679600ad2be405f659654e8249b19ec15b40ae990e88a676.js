@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/de94ae1c39cf4488679600ad2be405f659654e8249b19ec15b40ae990e88a676.txt","module mg_05484(in,out);\ninput [11:0] in; \n output[15:0] out; \n assign out= {{4{in[11]}},in[11:0]}; \n endmodule");

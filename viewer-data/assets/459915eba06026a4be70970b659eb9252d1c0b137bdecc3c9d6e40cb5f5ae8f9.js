@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/459915eba06026a4be70970b659eb9252d1c0b137bdecc3c9d6e40cb5f5ae8f9.txt","{\n  \"top_module\": \"CDMA_mgc_in_wire_v1\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

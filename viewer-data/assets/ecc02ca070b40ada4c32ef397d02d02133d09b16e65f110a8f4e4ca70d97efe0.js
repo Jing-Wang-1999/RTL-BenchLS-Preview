@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ecc02ca070b40ada4c32ef397d02d02133d09b16e65f110a8f4e4ca70d97efe0.txt","\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nmodule el2_prim_generic_buf #(\n  parameter int Width = 1\n) (\n  input        [Width-1:0] in_i,\n  output logic [Width-1:0] out_o\n);\n\n  logic [Width-1:0] inv;\n  assign inv = ~in_i;\n  assign out_o = ~inv;\n\nendmodule\n");

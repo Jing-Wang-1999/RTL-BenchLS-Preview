@@ -1,0 +1,18 @@
+`timescale 1ns/100ps
+module splitter #(
+  parameter NUM_M = 2
+) (
+  input clk,
+  input resetn,
+  input s_valid,
+  output s_ready,
+  output [NUM_M-1:0] m_valid,
+  input [NUM_M-1:0] m_ready
+);
+  reg [NUM_M-1:0] acked;
+  assign s_ready = &(m_ready | acked);
+  assign m_valid = s_valid ? ~acked : {NUM_M{1'b0}};
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+endmodule

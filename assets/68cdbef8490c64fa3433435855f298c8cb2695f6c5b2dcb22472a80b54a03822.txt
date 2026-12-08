@@ -1,0 +1,45 @@
+module origen_187907(
+    input [4:0] opcode,
+    output reg WrPC,
+    output reg [1:0] SelA,
+    output reg SelB,
+    output reg WrAcc,
+    output reg [2:0] Op,
+    output reg WrRam,
+    output reg RdRam
+);
+
+    always @(*) begin
+        case (opcode)
+            5'b00001: begin
+                WrPC = 1'b1;
+                SelA = 2'b00;
+                SelB = 1'b0;
+                WrAcc = 1'b1;
+                Op = 3'b000;
+                WrRam = 1'b0;
+                RdRam = 1'b1;
+            end
+            5'b00010: begin
+                WrPC = 1'b1;
+                SelA = 2'b01;
+                SelB = 1'b1;
+                WrAcc = 1'b1;
+                Op = 3'b001;
+                WrRam = 1'b0;
+                RdRam = 1'b1;
+            end
+            // Add more cases for other instructions
+            default: begin
+                WrPC = 1'b0;
+                SelA = 2'b00;
+                SelB = 1'b0;
+                WrAcc = 1'b0;
+                Op = 3'b000;
+                WrRam = 1'b0;
+                RdRam = 1'b0;
+            end
+        endcase
+    end
+
+endmodule

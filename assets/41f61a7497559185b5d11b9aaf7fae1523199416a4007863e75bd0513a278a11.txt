@@ -1,0 +1,33 @@
+module rtlpp_00896(
+    input [11:0] Inp0,
+    input [11:0] Inp1,
+    input S_0,
+    output [15:0] Output
+);
+
+    wire S0;
+    wire XLXN_1;
+    wire XLXN_50;
+
+    assign S0 = 1'b0;
+    assign XLXN_1 = 1'b0;
+    assign XLXN_50 = 1'b0;
+
+    assign Output[0] = (S0 & Inp0[0]) | (S_0 & Inp0[0]);
+    assign Output[1] = (S0 & Inp0[1]) | (S_0 & Inp0[1]);
+    assign Output[2] = (XLXN_50 & Inp0[2]) | (S_0 & Inp0[2]);
+    assign Output[3] = (Inp1[0] & Inp0[3]) | (S_0 & Inp0[3]);
+    assign Output[4] = (Inp1[1] & Inp0[4]) | (S_0 & Inp0[4]);
+    assign Output[5] = (Inp1[2] & Inp0[5]) | (S_0 & Inp0[5]);
+    assign Output[6] = (Inp1[3] & Inp0[6]) | (S_0 & Inp0[6]);
+    assign Output[7] = (Inp1[4] & Inp0[7]) | (S_0 & Inp0[7]);
+    assign Output[8] = (Inp1[5] & Inp0[8]) | (S_0 & Inp0[8]);
+    assign Output[9] = (Inp1[6] & Inp0[9]) | (S_0 & Inp0[9]);
+    assign Output[10] = (Inp1[7] & Inp0[10]) | (S_0 & Inp0[10]);
+    assign Output[11] = (Inp1[8] & Inp0[11]) | (S_0 & Inp0[11]);
+    assign Output[12] = (Inp1[9] & Inp0[11]) | (S_0 & Inp0[11]);
+    assign Output[13] = (Inp1[10] & Inp0[11]) | (S_0 & Inp0[11]);
+    assign Output[14] = (Inp1[11] & Inp0[11]) | (S_0 & Inp0[11]);
+    assign Output[15] = Inp0[11];
+
+endmodule

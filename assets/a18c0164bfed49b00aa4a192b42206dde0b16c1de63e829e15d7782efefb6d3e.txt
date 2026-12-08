@@ -1,0 +1,46 @@
+module autovcoder_083407 (
+    localnegi,
+    leadbit,
+    negi,
+    signbit,
+    stopin,
+    negselo,
+    nego,
+    stopout
+);
+
+  output [6:0] localnegi, leadbit;
+  output negselo, nego, stopout;
+  input negi, stopin;
+  input [6:0] signbit;
+
+  // localnegi inputs to a row indicates whether any previous rows have selected
+  // a negative multiplicand.
+  assign localnegi[0] = negi;
+  assign localnegi[1] = negi | signbit[0];
+  assign localnegi[2] = negi | signbit[0] | signbit[1];
+  assign localnegi[3] = negi | signbit[0] | signbit[1] | signbit[2];
+  assign localnegi[4] = negi | signbit[0] | signbit[1] | signbit[2] | signbit[3];
+  assign localnegi[5] = negi | signbit[0] | signbit[1] | signbit[2] | signbit[3] | signbit[4];
+  assign localnegi[6] = negi | signbit[0] | signbit[1] | signbit[2] | signbit[3] 
+			| signbit[4] | signbit[5];
+
+  assign negselo = signbit[6];
+  assign nego = localnegi[6] | signbit[6];
+
+
+  // leadbits are used for "sign extension."  we actually only have unsigned numbers,
+  // so what we do is not really sign extension, but rather flipping the leading bits
+  // if a negative multiple is selected.
+  assign leadbit[0] = stopin;
+  assign leadbit[1] = localnegi[0] ^ signbit[0];
+  assign leadbit[2] = localnegi[1] ^ signbit[1];
+  assign leadbit[3] = localnegi[2] ^ signbit[2];
+  assign leadbit[4] = localnegi[3] ^ signbit[3];
+  assign leadbit[5] = localnegi[4] ^ signbit[4];
+  assign leadbit[6] = localnegi[5] ^ signbit[5];
+
+  assign stopout = localnegi[6] ^ signbit[6];
+
+endmodule
+

@@ -1,0 +1,43 @@
+module origen_094710 (
+    input wire [3:0] op1, op2, op3, op4,
+    input wire ins1_in_vld, ins2_in_vld, ins3_in_vld, ins4_in_vld,
+    output reg ins1_out, ins2_out, ins3_out, ins4_out
+);
+
+    always @* begin
+        if (!ins1_in_vld && op1 == 4'b0001) begin
+            ins1_out = 1'b0;
+            if (op2 == 4'b0001) begin
+                ins2_out = 1'b0;
+                ins3_out = 1'b0;
+                ins4_out = 1'b0;
+            end else begin
+                ins2_out = ins2_in_vld;
+                if (!ins3_in_vld && op3 == 4'b0001) begin
+                    ins3_out = 1'b0;
+                    ins4_out = 1'b0;
+                end else begin
+                    ins3_out = ins3_in_vld;
+                    ins4_out = ins4_in_vld && !(op4 == 4'b0001);
+                end
+            end
+        end else begin
+            ins1_out = ins1_in_vld;
+            if (!ins2_in_vld && op2 == 4'b0001) begin
+                ins2_out = 1'b0;
+                ins3_out = 1'b0;
+                ins4_out = 1'b0;
+            end else begin
+                ins2_out = ins2_in_vld;
+                if (!ins3_in_vld && op3 == 4'b0001) begin
+                    ins3_out = 1'b0;
+                    ins4_out = 1'b0;
+                end else begin
+                    ins3_out = ins3_in_vld;
+                    ins4_out = ins4_in_vld && !(op4 == 4'b0001);
+                end
+            end
+        end
+    end
+
+endmodule

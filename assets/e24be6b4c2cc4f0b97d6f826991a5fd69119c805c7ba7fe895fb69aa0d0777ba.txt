@@ -1,0 +1,103 @@
+module origen_125781 (
+    input I0,
+    input I1,
+    input I3,
+    input CIN,
+    input [3:0] ALU_MODE,
+    output reg SUM,
+    output reg COUT
+);
+
+    // Internal wires
+    wire add_sum, add_cout;
+    wire sub_sum, sub_cout;
+    wire addsub_sum, addsub_cout;
+    wire ne_sum;
+    wire ge_sum;
+    wire le_sum;
+    wire cup_sum;
+    wire cdn_sum;
+    wire cupcdn_sum, cupcdn_cout;
+    wire mult_sum;
+
+    // Addition
+    assign {add_cout, add_sum} = I0 + I1 + CIN;
+
+    // Subtraction
+    assign {sub_cout, sub_sum} = I0 - I1 - CIN;
+
+    // Add/Sub
+    assign {addsub_cout, addsub_sum} = I3 ? (I0 + I1 + CIN) : (I0 - I1 - CIN);
+
+    // Not Equal
+    assign ne_sum = (I0 != I1);
+
+    // Greater than or Equal
+    assign {ge_sum, ge_cout} = (I0 >= I1);
+
+    // Less than or Equal
+    assign {le_sum, le_cout} = (I0 <= I1);
+
+    // Complement Up
+    assign cup_sum = I0;
+
+    // Complement Down
+    assign cdn_sum = ~I0;
+
+    // Complement Up/Down
+    assign cupcdn_sum = I3 ? I0 : ~I0;
+    assign cupcdn_cout = ~I3;
+
+    // Multiply (Bitwise AND)
+    assign mult_sum = I0 & I1;
+
+    always @(*) begin
+        case (ALU_MODE)
+            4'b0000: begin // ADD
+                SUM = add_sum;
+                COUT = add_cout;
+            end
+            4'b0001: begin // SUB
+                SUM = sub_sum;
+                COUT = sub_cout;
+            end
+            4'b0010: begin // ADDSUB
+                SUM = addsub_sum;
+                COUT = addsub_cout;
+            end
+            4'b0011: begin // NE
+                SUM = ne_sum;
+                COUT = 1'b1;
+            end
+            4'b0100: begin // GE
+                SUM = ge_sum;
+                COUT = ge_cout;
+            end
+            4'b0101: begin // LE
+                SUM = le_sum;
+                COUT = le_cout;
+            end
+            4'b0110: begin // CUP
+                SUM = cup_sum;
+                COUT = 1'b0;
+            end
+            4'b0111: begin // CDN
+                SUM = cdn_sum;
+                COUT = 1'b1;
+            end
+            4'b1000: begin // CUPCDN
+                SUM = cupcdn_sum;
+                COUT = cupcdn_cout;
+            end
+            4'b1001: begin // MULT
+                SUM = mult_sum;
+                COUT = mult_sum;
+            end
+            default: begin
+                SUM = 1'b0;
+                COUT = 1'b0;
+            end
+        endcase
+    end
+
+endmodule

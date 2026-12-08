@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f8902aa91d465dc31820f2e1072d5af0c27d7f0a890bc341a135a43c8ef4a9a4.txt","# Copyright lowRISC contributors (OpenTitan project).\n# Licensed under the Apache License, Version 2.0, see LICENSE for details.\n# SPDX-License-Identifier: Apache-2.0\n\n.PHONY: test\ntest:\n\tpytest .\n");

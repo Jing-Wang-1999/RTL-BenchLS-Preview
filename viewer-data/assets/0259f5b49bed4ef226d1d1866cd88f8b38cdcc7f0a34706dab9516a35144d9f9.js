@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/0259f5b49bed4ef226d1d1866cd88f8b38cdcc7f0a34706dab9516a35144d9f9.txt","# Implementation Guidelines\n\n## [Secure Hardware Design Guidelines](./hardware/README.md)\n\n## [Reset vs. Non-Reset Flops](./reset_vs_non-reset_flops/README.md)\n");

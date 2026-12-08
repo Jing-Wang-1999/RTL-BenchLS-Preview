@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5b32b9f82065ca0cd5799a4aac074a3ba3af462b5482ac8534890f05689257c1.txt","{\n  \"top_module\": \"CountGenerator\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,52 @@
+module rtlpp_02452(
+    input i_carry,
+    input i_x,
+    input i_y,
+    output o_carry,
+    output o_sum
+);
+
+wire _7_;
+wire _4_;
+wire _1_;
+wire _6_;
+wire _3_;
+wire _0_;
+wire _8_;
+wire _5_;
+wire _2_;
+
+// OR2X2 logic
+assign _4_ = i_x | i_y;
+
+// NAND2X1 logic
+assign _5_ = ~(i_x & i_y);
+
+// NAND3X1 logic
+assign _6_ = ~(_3_ & _5_ & _4_);
+
+// NOR2X1 logic
+assign _0_ = ~(i_x | i_y);
+
+// AND2X2 logic
+assign _1_ = i_x & i_y;
+
+// OAI21X1 logic
+assign _2_ = ~((_1_ & _0_) | ~i_carry);
+
+// NAND2X1 logic
+assign _8_ = ~(_2_ & _6_);
+
+// OAI21X1 logic
+assign _7_ = ~((_0_ & _3_) | _5_);
+
+// BUFX2 logic
+assign o_carry = _7_;
+
+// BUFX2 logic
+assign o_sum = _8_;
+
+// INVX1 logic
+assign _3_ = ~i_carry;
+
+endmodule

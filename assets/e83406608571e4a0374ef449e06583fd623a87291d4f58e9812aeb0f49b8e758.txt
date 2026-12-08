@@ -1,0 +1,41 @@
+module origen_006102 (
+    input wire reset,
+    input wire [31:0] address,
+    input wire [3:0] icode,
+    output reg readEnable,
+    output reg writeEnable,
+    output reg [31:0] readAddress,
+    output reg [31:0] writeAddress
+);
+
+always @(*) begin
+    if (!reset) begin
+        readEnable = 1'b0;
+        writeEnable = 1'b0;
+        readAddress = 32'b0;
+        writeAddress = 32'b0;
+    end else begin
+        case (icode)
+            4'b0101, 4'b1001, 4'b1011: begin
+                readEnable = 1'b1;
+                writeEnable = 1'b0;
+                readAddress = address;
+                writeAddress = 32'b0;
+            end
+            4'b0100, 4'b1000, 4'b1010: begin
+                readEnable = 1'b0;
+                writeEnable = 1'b1;
+                readAddress = 32'b0;
+                writeAddress = address;
+            end
+            default: begin
+                readEnable = 1'b0;
+                writeEnable = 1'b0;
+                readAddress = 32'b0;
+                writeAddress = 32'b0;
+            end
+        endcase
+    end
+end
+
+endmodule

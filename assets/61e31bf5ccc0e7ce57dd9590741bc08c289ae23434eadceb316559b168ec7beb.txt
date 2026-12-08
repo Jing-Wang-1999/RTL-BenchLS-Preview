@@ -1,0 +1,40 @@
+module origen_061274(
+    input [15:0] programcounter,
+    output reg [15:0] outRegister
+);
+
+always @(*) begin
+    case(programcounter)
+        16'd00: outRegister = 16'hf120;
+        16'd02: outRegister = 16'hf121;
+        16'd04: outRegister = 16'hf122;
+        16'd06: outRegister = 16'hf123;
+        16'd08: outRegister = 16'hf124;
+        16'd10: outRegister = 16'hf125;
+        16'd12: outRegister = 16'hf126;
+        16'd14: outRegister = 16'hf127;
+        16'd16: outRegister = 16'h7801;
+        16'd18: outRegister = 16'h7902;
+        16'd20: outRegister = 16'h8102;
+        16'd22: outRegister = 16'h8202;
+        16'd24: outRegister = 16'h8302;
+        16'd26: outRegister = 16'h8402;
+        16'd28: outRegister = 16'h8502;
+        16'd30: outRegister = 16'h8602;
+        16'd32: outRegister = 16'h8702;
+        16'd34: outRegister = 16'h8802;
+        16'd36: outRegister = 16'h8902;
+        16'd38: outRegister = 16'h8a02;
+        16'd40: outRegister = 16'h8b02;
+        16'd42: outRegister = 16'h8c02;
+        16'd44: outRegister = 16'h8d02;
+        16'd46: outRegister = 16'h8e02;
+        16'd48: outRegister = 16'h8f02;
+        16'd50: outRegister = 16'h9002;
+        16'd52: outRegister = 16'h9102;
+        16'd54: outRegister = 16'h9202;
+        default: outRegister = 16'h0000;
+    endcase
+end
+
+endmodule

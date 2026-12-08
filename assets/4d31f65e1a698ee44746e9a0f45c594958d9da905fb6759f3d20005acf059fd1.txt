@@ -1,0 +1,48 @@
+module origen_052773(
+    input wire rst,
+    input wire pcexceptM,
+    input wire eretM,
+    input wire brkM,
+    input wire callM,
+    input wire invalidM,
+    input wire overflowM,
+    input wire ADEL,
+    input wire ADES,
+    input wire [31:0] cp0_status,
+    input wire [31:0] cp0_cause,
+    output reg [31:0] exctype
+);
+
+    wire int_enable;
+    wire [5:0] int_pending;
+
+    assign int_enable = cp0_status[0] & cp0_status[1];
+    assign int_pending = cp0_cause[15:10] & cp0_status[15:10];
+
+    always @(*) begin
+        if (rst) begin
+            exctype = 32'h0;
+        end else begin
+            if (int_enable && (|int_pending)) begin
+                exctype = 32'h1;  // Interrupt
+            end else if (pcexceptM || ADEL) begin
+                exctype = 32'h2;  // Address error (Instruction fetch or load)
+            end else if (ADES) begin
+                exctype = 32'h3;  // Address error (Store)
+            end else if (callM) begin
+                exctype = 32'h4;  // System call
+            end else if (brkM) begin
+                exctype = 32'h5;  // Breakpoint
+            end else if (invalidM && !eretM) begin
+                exctype = 32'h6;  // Reserved instruction
+            end else if (overflowM) begin
+                exctype = 32'h7;  // Arithmetic overflow
+            end else if (eretM) begin
+                exctype = 32'h8;  // ERET (Exception Return)
+            end else begin
+                exctype = 32'h0;  // No exception
+            end
+        end
+    end
+
+endmodule

@@ -1,0 +1,41 @@
+module origen_217724(
+    input  [15:0] instruc_reg_out,
+    input   [1:0] nsel,
+    output  [4:0] imm5,
+    output  [7:0] imm8,
+    output  [3:0] shift,
+    output  [3:0] opcode,
+    output  [1:0] op,
+    output  [3:0] Rn,
+    output  [3:0] Rd,
+    output  [3:0] Rm,
+    output  [15:0] sximm5,
+    output  [15:0] sximm8,
+    output  [3:0] ALUop,
+    output  [3:0] readnum,
+    output  [3:0] writenum,
+    output  [3:0] cond
+);
+
+    wire [1:0] mux_sel;
+
+    assign imm5 = instruc_reg_out[4:0];
+    assign imm8 = instruc_reg_out[15:8];
+    assign shift = instruc_reg_out[7:4];
+    assign opcode = instruc_reg_out[11:8];
+    assign op = instruc_reg_out[13:12];
+    assign Rn = instruc_reg_out[11:8];
+    assign Rd = instruc_reg_out[7:4];
+    assign Rm = instruc_reg_out[3:0];
+    assign sximm5 = {{11{imm5[4]}}, imm5};
+    assign sximm8 = {{8{imm8[7]}}, imm8};
+    assign cond = instruc_reg_out[15:12];
+
+    // Replace the mux3in module with a simple 2-to-1 multiplexer
+    assign mux_sel = nsel;
+    assign readnum = (mux_sel == 2'b00) ? Rn : (mux_sel == 2'b01) ? Rd : Rm;
+    assign writenum = readnum;
+
+    assign ALUop = {op, opcode};
+
+endmodule

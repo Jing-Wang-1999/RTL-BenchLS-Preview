@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/6455cff9ce9779ba83932ae5da14f5dc28eb82261b2aba0c47b7c3a00f309390.txt","{\n  \"repository\": \"lowRISC/opentitan\",\n  \"revision\": \"d62dd200daa5ee8d1115af69aa6d02d30c117eea\",\n  \"required_files\": [\n    \"hw/ip/i2c/rtl/i2c_fifos.sv\"\n  ]\n}\n");

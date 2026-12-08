@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/92761bbf6481805253278586509e3018e965d17ce5f5b25d44d0e89603fa0e0b.txt","{\n  \"top_module\": \"gf_mult_by_4c\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

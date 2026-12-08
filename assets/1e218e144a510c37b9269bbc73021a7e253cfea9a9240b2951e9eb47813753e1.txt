@@ -1,0 +1,50 @@
+module origen_153308(
+    input [4:0] A1_D, A2_D, A1_E, A2_E, A2_M,
+    input RegWrite_E, RegWrite_M, RegWrite_W,
+    input [4:0] A3_E, A3_M, A3_W,
+    input [1:0] Tnew_E, Tnew_M, Tnew_W,
+    output reg [2:0] ForwardRSD, ForwardRTD, ForwardRSE, ForwardRTE, ForwardRTM
+);
+
+    always @(*) begin
+        // Forwarding logic for Decode stage
+        if ((RegWrite_E) && (A3_E != 0) && (A3_E == A1_D))
+            ForwardRSD = 3'b001;
+        else if ((RegWrite_M) && (A3_M != 0) && (A3_M == A1_D))
+            ForwardRSD = 3'b010;
+        else if ((RegWrite_W) && (A3_W != 0) && (A3_W == A1_D))
+            ForwardRSD = 3'b011;
+        else
+            ForwardRSD = 3'b000;
+
+        if ((RegWrite_E) && (A3_E != 0) && (A3_E == A2_D))
+            ForwardRTD = 3'b001;
+        else if ((RegWrite_M) && (A3_M != 0) && (A3_M == A2_D))
+            ForwardRTD = 3'b010;
+        else if ((RegWrite_W) && (A3_W != 0) && (A3_W == A2_D))
+            ForwardRTD = 3'b011;
+        else
+            ForwardRTD = 3'b000;
+
+        // Forwarding logic for Execute stage
+        if ((RegWrite_M) && (A3_M != 0) && (A3_M == A1_E))
+            ForwardRSE = 3'b010;
+        else if ((RegWrite_W) && (A3_W != 0) && (A3_W == A1_E))
+            ForwardRSE = 3'b011;
+        else
+            ForwardRSE = 3'b000;
+
+        if ((RegWrite_M) && (A3_M != 0) && (A3_M == A2_E))
+            ForwardRTE = 3'b010;
+        else if ((RegWrite_W) && (A3_W != 0) && (A3_W == A2_E))
+            ForwardRTE = 3'b011;
+        else
+            ForwardRTE = 3'b000;
+
+        // Forwarding logic for Memory stage
+        if ((RegWrite_W) && (A3_W != 0) && (A3_W == A2_M))
+            ForwardRTM = 3'b011;
+        else
+            ForwardRTM = 3'b000;
+    end
+endmodule

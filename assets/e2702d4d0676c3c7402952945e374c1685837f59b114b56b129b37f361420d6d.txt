@@ -1,0 +1,36 @@
+module autovcoder_068050 (
+    out,
+    in7,
+    in6,
+    in5,
+    in4,
+    in3,
+    in2,
+    in1,
+    in0,
+    sel
+);
+
+  output out;
+  input in7;
+  input in6;
+  input in5;
+  input in4;
+  input in3;
+  input in2;
+  input in1;
+  input in0;
+  input [7:0] sel;
+
+  assign out =
+    sel[7] ? in7 :
+    sel[6] ? in6 :
+    sel[5] ? in5 :
+    sel[4] ? in4 :
+    sel[3] ? in3 :
+    sel[2] ? in2 :
+    sel[1] ? in1 :
+    sel[0] ? in0 : 1'b0;
+
+endmodule
+

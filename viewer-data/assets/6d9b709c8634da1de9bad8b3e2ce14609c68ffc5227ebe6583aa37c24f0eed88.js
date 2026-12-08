@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/6d9b709c8634da1de9bad8b3e2ce14609c68ffc5227ebe6583aa37c24f0eed88.txt","Third-Party/External Code\n=========================\n\nThis directory contains \"vendored\" code, i.e. code which copied into this repository from external sources.\nDirectory names generally follow the scheme `<vendor>`_`<library>`.\n");

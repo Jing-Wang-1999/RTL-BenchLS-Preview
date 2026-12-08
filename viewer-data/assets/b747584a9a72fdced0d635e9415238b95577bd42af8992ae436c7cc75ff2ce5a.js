@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b747584a9a72fdced0d635e9415238b95577bd42af8992ae436c7cc75ff2ce5a.txt","{\n  \"repository\": \"openrisc/mor1kx\",\n  \"revision\": \"75b928a2287ca926d320915fa4ff165957bb0eaf\",\n  \"required_files\": [\n    \"rtl/verilog/mor1kx_pcu.v\"\n  ]\n}\n");

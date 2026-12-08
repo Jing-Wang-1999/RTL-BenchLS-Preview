@@ -1,0 +1,43 @@
+module origen_119977 (
+    input wire [3:0] i_speed,
+    output reg [6:0] o_seven_ten,
+    output reg [6:0] o_seven_one
+);
+
+    // Seven-segment display patterns (active low)
+    parameter D0 = 7'b1000000;
+    parameter D1 = 7'b1111001;
+    parameter D2 = 7'b0100100;
+    parameter D3 = 7'b0110000;
+    parameter D4 = 7'b0011001;
+    parameter D5 = 7'b0010010;
+    parameter D6 = 7'b0000010;
+    parameter D7 = 7'b1111000;
+    parameter D8 = 7'b0000000;
+    parameter D9 = 7'b0010000;
+    parameter DN = 7'b0101011; // Pattern for 'N'
+    parameter DCON = 7'b1111111; // All segments off
+
+    always @* begin
+        case (i_speed)
+            4'h0: begin o_seven_ten = DCON; o_seven_one = D0; end
+            4'h1: begin o_seven_ten = DCON; o_seven_one = D1; end
+            4'h2: begin o_seven_ten = DCON; o_seven_one = D2; end
+            4'h3: begin o_seven_ten = DCON; o_seven_one = D3; end
+            4'h4: begin o_seven_ten = DCON; o_seven_one = D4; end
+            4'h5: begin o_seven_ten = DCON; o_seven_one = D5; end
+            4'h6: begin o_seven_ten = DCON; o_seven_one = D6; end
+            4'h7: begin o_seven_ten = DCON; o_seven_one = D7; end
+            4'h8: begin o_seven_ten = DCON; o_seven_one = D8; end
+            4'h9: begin o_seven_ten = DN; o_seven_one = D2; end
+            4'hA: begin o_seven_ten = DN; o_seven_one = D3; end
+            4'hB: begin o_seven_ten = DN; o_seven_one = D4; end
+            4'hC: begin o_seven_ten = DN; o_seven_one = D5; end
+            4'hD: begin o_seven_ten = DN; o_seven_one = D6; end
+            4'hE: begin o_seven_ten = DN; o_seven_one = D7; end
+            4'hF: begin o_seven_ten = DN; o_seven_one = D8; end
+            default: begin o_seven_ten = DCON; o_seven_one = DCON; end
+        endcase
+    end
+
+endmodule

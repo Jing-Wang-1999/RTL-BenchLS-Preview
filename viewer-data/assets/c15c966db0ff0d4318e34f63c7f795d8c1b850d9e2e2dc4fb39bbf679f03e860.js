@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c15c966db0ff0d4318e34f63c7f795d8c1b850d9e2e2dc4fb39bbf679f03e860.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\ninterface usb20_if ();\n\n  // interface pins\n\n  // debug signals\n\nendinterface\n");

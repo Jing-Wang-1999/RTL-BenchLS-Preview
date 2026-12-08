@@ -1,0 +1,44 @@
+module origen_019263(
+    input [31:0] Instruction,
+    input [31:0] InstructionIFID,
+    input [4:0] rs,
+    input [4:0] rt,
+    input [4:0] IDEXrt,
+    input IDEXMemRead,
+    input Branch,
+    output reg ControlMux,
+    output reg IFIDWrite,
+    output reg PCWrite,
+    output reg Flush
+);
+
+    wire [5:0] opcode;
+    assign opcode = InstructionIFID[31:26];
+
+    always @(*) begin
+        // Default values
+        ControlMux = 1'b1;
+        IFIDWrite = 1'b1;
+        PCWrite = 1'b1;
+        Flush = 1'b0;
+
+        // Data Hazard Detection
+        if (IDEXMemRead && ((IDEXrt == rs) || (IDEXrt == rt))) begin
+            ControlMux = 1'b0;
+            PCWrite = 1'b0;
+        end
+
+        // Load-Use Hazard Detection
+        if (opcode == 6'b001000) begin // ADDI opcode
+            if (IDEXrt == InstructionIFID[25:21]) begin
+                IFIDWrite = 1'b0;
+            end
+        end
+
+        // Branch Hazard Handling
+        if (Branch) begin
+            Flush = 1'b1;
+        end
+    end
+
+endmodule

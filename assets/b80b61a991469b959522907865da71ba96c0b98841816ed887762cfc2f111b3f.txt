@@ -1,0 +1,44 @@
+module origen_012812 (
+    input [11:0] iBCD,
+    output reg [11:0] oIncr,
+    output reg oOverflow,
+    output reg oInvalid
+);
+
+    wire [3:0] iHundreds, iTens, iOnes;
+    reg [3:0] oHundreds, oTens, oOnes;
+
+    assign {iHundreds, iTens, iOnes} = iBCD;
+
+    always @(*) begin
+        oInvalid = (iHundreds > 4'h9) | (iTens > 4'h9) | (iOnes > 4'h9);
+        
+        if (oInvalid) begin
+            {oHundreds, oTens, oOnes} = 12'h000;
+            oOverflow = 1'b0;
+        end else begin
+            {oHundreds, oTens, oOnes} = {iHundreds, iTens, iOnes};
+            oOverflow = 1'b0;
+
+            if (iOnes == 4'h9) begin
+                oOnes = 4'h0;
+                if (iTens == 4'h9) begin
+                    oTens = 4'h0;
+                    if (iHundreds == 4'h9) begin
+                        oHundreds = 4'h0;
+                        oOverflow = 1'b1;
+                    end else begin
+                        oHundreds = iHundreds + 1'b1;
+                    end
+                end else begin
+                    oTens = iTens + 1'b1;
+                end
+            end else begin
+                oOnes = iOnes + 1'b1;
+            end
+        end
+
+        oIncr = {oHundreds, oTens, oOnes};
+    end
+
+endmodule

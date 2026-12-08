@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ad8dd3ab2dfbec6511ad9969f02aa319cabd6c4c89d0b07e65c2180db812934d.txt","{\n  \"top_module\": \"asic_nand2\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

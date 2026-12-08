@@ -1,0 +1,118 @@
+module origen_187534(
+    input [5:0] OP,
+    input [5:0] func,
+    input ZF,
+    input OF,
+    output reg [1:0] w_r_s,
+    output reg imm_s,
+    output reg rt_imm_s,
+    output reg [1:0] wr_data_s,
+    output reg Mem_Write,
+    output reg Write_Reg,
+    output reg [1:0] PC_s,
+    output reg [2:0] ALU_OP
+);
+
+always @(*) begin
+    case (OP)
+        6'b000000: begin // R-type instructions
+            w_r_s = 2'b01;
+            imm_s = 1'b0;
+            rt_imm_s = 1'b0;
+            wr_data_s = 2'b00;
+            Mem_Write = 1'b0;
+            Write_Reg = 1'b1;
+            PC_s = 2'b00;
+            case (func)
+                6'b100000: ALU_OP = 3'b000; // ADD
+                6'b100010: ALU_OP = 3'b001; // SUB
+                6'b100100: ALU_OP = 3'b010; // AND
+                6'b100101: ALU_OP = 3'b011; // OR
+                6'b101010: ALU_OP = 3'b100; // SLT
+                default: ALU_OP = 3'b000;
+            endcase
+        end
+        6'b001000: begin // ADDI
+            w_r_s = 2'b00;
+            imm_s = 1'b1;
+            rt_imm_s = 1'b1;
+            wr_data_s = 2'b00;
+            Mem_Write = 1'b0;
+            Write_Reg = 1'b1;
+            PC_s = 2'b00;
+            ALU_OP = 3'b000;
+        end
+        6'b100011: begin // LW
+            w_r_s = 2'b00;
+            imm_s = 1'b1;
+            rt_imm_s = 1'b1;
+            wr_data_s = 2'b01;
+            Mem_Write = 1'b0;
+            Write_Reg = 1'b1;
+            PC_s = 2'b00;
+            ALU_OP = 3'b000;
+        end
+        6'b101011: begin // SW
+            w_r_s = 2'b00;
+            imm_s = 1'b1;
+            rt_imm_s = 1'b1;
+            wr_data_s = 2'b00;
+            Mem_Write = 1'b1;
+            Write_Reg = 1'b0;
+            PC_s = 2'b00;
+            ALU_OP = 3'b000;
+        end
+        6'b000100: begin // BEQ
+            w_r_s = 2'b00;
+            imm_s = 1'b1;
+            rt_imm_s = 1'b0;
+            wr_data_s = 2'b00;
+            Mem_Write = 1'b0;
+            Write_Reg = 1'b0;
+            PC_s = ZF ? 2'b01 : 2'b00;
+            ALU_OP = 3'b001;
+        end
+        6'b000101: begin // BNE
+            w_r_s = 2'b00;
+            imm_s = 1'b1;
+            rt_imm_s = 1'b0;
+            wr_data_s = 2'b00;
+            Mem_Write = 1'b0;
+            Write_Reg = 1'b0;
+            PC_s = ~ZF ? 2'b01 : 2'b00;
+            ALU_OP = 3'b001;
+        end
+        6'b000010: begin // J
+            w_r_s = 2'b00;
+            imm_s = 1'b0;
+            rt_imm_s = 1'b0;
+            wr_data_s = 2'b00;
+            Mem_Write = 1'b0;
+            Write_Reg = 1'b0;
+            PC_s = 2'b10;
+            ALU_OP = 3'b000;
+        end
+        6'b000011: begin // JAL
+            w_r_s = 2'b10;
+            imm_s = 1'b0;
+            rt_imm_s = 1'b0;
+            wr_data_s = 2'b10;
+            Mem_Write = 1'b0;
+            Write_Reg = 1'b1;
+            PC_s = 2'b10;
+            ALU_OP = 3'b000;
+        end
+        default: begin
+            w_r_s = 2'b00;
+            imm_s = 1'b0;
+            rt_imm_s = 1'b0;
+            wr_data_s = 2'b00;
+            Mem_Write = 1'b0;
+            Write_Reg = 1'b0;
+            PC_s = 2'b00;
+            ALU_OP = 3'b000;
+        end
+    endcase
+end
+
+endmodule

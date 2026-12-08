@@ -1,0 +1,111 @@
+module origen_160850(
+    input [5:0] OpCode,
+    input [5:0] Funct,
+    input IRQ,
+    output reg [2:0] PCSrc,
+    output reg [1:0] RegDst,
+    output reg ExtOp,
+    output reg LuOp,
+    output reg Branch,
+    output reg [2:0] BranchOp,
+    output reg [3:0] ALUOp,
+    output reg ALUSrc1,
+    output reg ALUSrc2,
+    output reg MemRead,
+    output reg MemWrite,
+    output reg [1:0] MemToReg,
+    output reg RegWrite,
+    output reg Exception
+);
+
+    always @(*) begin
+        // Default values
+        PCSrc = 3'b000;
+        RegDst = 2'b00;
+        ExtOp = 1'b0;
+        LuOp = 1'b0;
+        Branch = 1'b0;
+        BranchOp = 3'b000;
+        ALUOp = 4'b0000;
+        ALUSrc1 = 1'b0;
+        ALUSrc2 = 1'b0;
+        MemRead = 1'b0;
+        MemWrite = 1'b0;
+        MemToReg = 2'b00;
+        RegWrite = 1'b0;
+        Exception = 1'b0;
+
+        case (OpCode)
+            6'b000000: begin // R-type
+                RegDst = 2'b01;
+                ALUOp = 4'b0010;
+                ALUSrc2 = 1'b0;
+                RegWrite = 1'b1;
+                case (Funct)
+                    6'b100000: ALUOp = 4'b0010; // ADD
+                    6'b100010: ALUOp = 4'b0110; // SUB
+                    6'b100100: ALUOp = 4'b0000; // AND
+                    6'b100101: ALUOp = 4'b0001; // OR
+                    6'b101010: ALUOp = 4'b0111; // SLT
+                    default: Exception = 1'b1;
+                endcase
+            end
+            6'b001000: begin // ADDI
+                RegDst = 2'b00;
+                ExtOp = 1'b1;
+                ALUSrc2 = 1'b1;
+                RegWrite = 1'b1;
+            end
+            6'b001111: begin // LUI
+                RegDst = 2'b00;
+                LuOp = 1'b1;
+                RegWrite = 1'b1;
+            end
+            6'b100011: begin // LW
+                RegDst = 2'b00;
+                ExtOp = 1'b1;
+                ALUSrc2 = 1'b1;
+                MemRead = 1'b1;
+                MemToReg = 2'b01;
+                RegWrite = 1'b1;
+            end
+            6'b101011: begin // SW
+                ExtOp = 1'b1;
+                ALUSrc2 = 1'b1;
+                MemWrite = 1'b1;
+            end
+            6'b000100: begin // BEQ
+                Branch = 1'b1;
+                BranchOp = 3'b000;
+                ALUOp = 4'b0110;
+                ALUSrc1 = 1'b0;
+                ALUSrc2 = 1'b0;
+            end
+            6'b000101: begin // BNE
+                Branch = 1'b1;
+                BranchOp = 3'b001;
+                ALUOp = 4'b0110;
+                ALUSrc1 = 1'b0;
+                ALUSrc2 = 1'b0;
+            end
+            6'b000010: begin // J
+                PCSrc = 3'b010;
+            end
+            6'b000011: begin // JAL
+                PCSrc = 3'b011;
+                RegDst = 2'b10;
+                RegWrite = 1'b1;
+            end
+            6'b000000: begin // HALT
+                PCSrc = 3'b100;
+            end
+            6'b100000: begin // IRQ
+                PCSrc = 3'b101;
+            end
+            default: begin
+                Exception = 1'b1;
+            end
+        endcase
+    end
+
+endmodule

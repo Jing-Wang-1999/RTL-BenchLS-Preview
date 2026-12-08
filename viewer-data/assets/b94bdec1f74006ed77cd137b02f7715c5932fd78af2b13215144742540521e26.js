@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b94bdec1f74006ed77cd137b02f7715c5932fd78af2b13215144742540521e26.txt","{\n  \"top_module\": \"DataDelay\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

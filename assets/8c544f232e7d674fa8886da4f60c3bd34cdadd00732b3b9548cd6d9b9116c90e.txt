@@ -1,0 +1,46 @@
+module origen_176575(
+    input [31:0] Addr,
+    input [2:0] load_Sel_tmp,
+    input [1:0] save_Sel,
+    input is_load_M,
+    input is_save_M,
+    input is_loadb,
+    input is_saveb,
+    output reg [4:0] ExcCode,
+    output reg we
+);
+
+    wire legal_range, legal_load, legal_save;
+
+    // Address Validation
+    assign legal_range = (Addr[31:13] == 19'b0) || (Addr[31:12] == 20'h00002) ||
+                        (Addr == 32'h0000_7f00) || (Addr == 32'h0000_7f04) ||
+                        (Addr == 32'h0000_7f10) || (Addr == 32'h0000_7f14) ||
+                        ((is_loadb || is_saveb) && (Addr[31:13] == 19'b0 || Addr[31:12] == 20'h00002));
+
+    // Load Operation Validation
+    assign legal_load = legal_range &&
+                       ((load_Sel_tmp == 3'b000 && Addr[1:0] == 2'b00) ||
+                        (load_Sel_tmp == 3'b001 || load_Sel_tmp == 3'b011) ||
+                        (load_Sel_tmp == 3'b010 && Addr[0] == 1'b0) ||
+                        (load_Sel_tmp == 3'b100 && Addr[0] == 1'b0));
+
+    // Save Operation Validation
+    assign legal_save = legal_range &&
+                       ((save_Sel == 2'b00 && Addr[1:0] == 2'b00) ||
+                        (save_Sel == 2'b01) ||
+                        (save_Sel == 2'b10 && Addr[0] == 1'b0));
+
+    // Output Generation
+    always @(*) begin
+        if (is_load_M && !legal_load)
+            ExcCode = 5'b10000; // Address error exception
+        else if (is_save_M && !legal_save)
+            ExcCode = 5'b10000; // Address error exception
+        else
+            ExcCode = 5'b00000; // No exception
+
+        we = (is_load_M && legal_load) || (is_save_M && legal_save) || (!is_load_M && !is_save_M);
+    end
+
+endmodule

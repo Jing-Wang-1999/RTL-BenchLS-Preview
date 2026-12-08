@@ -1,0 +1,574 @@
+{
+  "top_module": "mqnic_core_axi",
+  "required_files": [
+    {
+      "path": "fpga/common/rtl/mqnic_core_axi.v",
+      "module": "mqnic_core_axi",
+      "modules": [
+        "mqnic_core_axi"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_core.v",
+      "module": "mqnic_core",
+      "modules": [
+        "mqnic_core"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_dram_if.v",
+      "module": "mqnic_dram_if",
+      "modules": [
+        "mqnic_dram_if"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_interface.v",
+      "module": "mqnic_interface",
+      "modules": [
+        "mqnic_interface"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_interface_tx.v",
+      "module": "mqnic_interface_tx",
+      "modules": [
+        "mqnic_interface_tx"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_interface_rx.v",
+      "module": "mqnic_interface_rx",
+      "modules": [
+        "mqnic_interface_rx"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_port.v",
+      "module": "mqnic_port",
+      "modules": [
+        "mqnic_port"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_port_tx.v",
+      "module": "mqnic_port_tx",
+      "modules": [
+        "mqnic_port_tx"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_port_rx.v",
+      "module": "mqnic_port_rx",
+      "modules": [
+        "mqnic_port_rx"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_egress.v",
+      "module": "mqnic_egress",
+      "modules": [
+        "mqnic_egress"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_ingress.v",
+      "module": "mqnic_ingress",
+      "modules": [
+        "mqnic_ingress"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_l2_egress.v",
+      "module": "mqnic_l2_egress",
+      "modules": [
+        "mqnic_l2_egress"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_l2_ingress.v",
+      "module": "mqnic_l2_ingress",
+      "modules": [
+        "mqnic_l2_ingress"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_rx_queue_map.v",
+      "module": "mqnic_rx_queue_map",
+      "modules": [
+        "mqnic_rx_queue_map"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_ptp.v",
+      "module": "mqnic_ptp",
+      "modules": [
+        "mqnic_ptp"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_ptp_clock.v",
+      "module": "mqnic_ptp_clock",
+      "modules": [
+        "mqnic_ptp_clock"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_ptp_perout.v",
+      "module": "mqnic_ptp_perout",
+      "modules": [
+        "mqnic_ptp_perout"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_rb_clk_info.v",
+      "module": "mqnic_rb_clk_info",
+      "modules": [
+        "mqnic_rb_clk_info"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/cpl_write.v",
+      "module": "cpl_write",
+      "modules": [
+        "cpl_write"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/cpl_op_mux.v",
+      "module": "cpl_op_mux",
+      "modules": [
+        "cpl_op_mux"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/desc_fetch.v",
+      "module": "desc_fetch",
+      "modules": [
+        "desc_fetch"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/desc_op_mux.v",
+      "module": "desc_op_mux",
+      "modules": [
+        "desc_op_mux"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/queue_manager.v",
+      "module": "queue_manager",
+      "modules": [
+        "queue_manager"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/cpl_queue_manager.v",
+      "module": "cpl_queue_manager",
+      "modules": [
+        "cpl_queue_manager"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/tx_fifo.v",
+      "module": "tx_fifo",
+      "modules": [
+        "tx_fifo"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/rx_fifo.v",
+      "module": "rx_fifo",
+      "modules": [
+        "rx_fifo"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/tx_req_mux.v",
+      "module": "tx_req_mux",
+      "modules": [
+        "tx_req_mux"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/tx_engine.v",
+      "module": "tx_engine",
+      "modules": [
+        "tx_engine"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/rx_engine.v",
+      "module": "rx_engine",
+      "modules": [
+        "rx_engine"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/tx_checksum.v",
+      "module": "tx_checksum",
+      "modules": [
+        "tx_checksum"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/rx_hash.v",
+      "module": "rx_hash",
+      "modules": [
+        "rx_hash"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/rx_checksum.v",
+      "module": "rx_checksum",
+      "modules": [
+        "rx_checksum"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/stats_counter.v",
+      "module": "stats_counter",
+      "modules": [
+        "stats_counter"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/stats_collect.v",
+      "module": "stats_collect",
+      "modules": [
+        "stats_collect"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/stats_pcie_if.v",
+      "module": "stats_pcie_if",
+      "modules": [
+        "stats_pcie_if"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/stats_pcie_tlp.v",
+      "module": "stats_pcie_tlp",
+      "modules": [
+        "stats_pcie_tlp"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/stats_dma_if_axi.v",
+      "module": "stats_dma_if_axi",
+      "modules": [
+        "stats_dma_if_axi"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/stats_dma_latency.v",
+      "module": "stats_dma_latency",
+      "modules": [
+        "stats_dma_latency"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/mqnic_tx_scheduler_block_rr.v",
+      "module": "mqnic_tx_scheduler_block",
+      "modules": [
+        "mqnic_tx_scheduler_block"
+      ]
+    },
+    {
+      "path": "fpga/common/rtl/tx_scheduler_rr.v",
+      "module": "tx_scheduler_rr",
+      "modules": [
+        "tx_scheduler_rr"
+      ]
+    },
+    {
+      "path": "fpga/lib/eth/rtl/mac_ctrl_rx.v",
+      "module": "mac_ctrl_rx",
+      "modules": [
+        "mac_ctrl_rx"
+      ]
+    },
+    {
+      "path": "fpga/lib/eth/rtl/mac_ctrl_tx.v",
+      "module": "mac_ctrl_tx",
+      "modules": [
+        "mac_ctrl_tx"
+      ]
+    },
+    {
+      "path": "fpga/lib/eth/rtl/mac_pause_ctrl_rx.v",
+      "module": "mac_pause_ctrl_rx",
+      "modules": [
+        "mac_pause_ctrl_rx"
+      ]
+    },
+    {
+      "path": "fpga/lib/eth/rtl/mac_pause_ctrl_tx.v",
+      "module": "mac_pause_ctrl_tx",
+      "modules": [
+        "mac_pause_ctrl_tx"
+      ]
+    },
+    {
+      "path": "fpga/lib/eth/rtl/ptp_td_phc.v",
+      "module": "ptp_td_phc",
+      "modules": [
+        "ptp_td_phc"
+      ]
+    },
+    {
+      "path": "fpga/lib/eth/rtl/ptp_td_leaf.v",
+      "module": "ptp_td_leaf",
+      "modules": [
+        "ptp_td_leaf"
+      ]
+    },
+    {
+      "path": "fpga/lib/eth/rtl/ptp_perout.v",
+      "module": "ptp_perout",
+      "modules": [
+        "ptp_perout"
+      ]
+    },
+    {
+      "path": "fpga/lib/axi/rtl/axil_crossbar.v",
+      "module": "axil_crossbar",
+      "modules": [
+        "axil_crossbar"
+      ]
+    },
+    {
+      "path": "fpga/lib/axi/rtl/axil_crossbar_addr.v",
+      "module": "axil_crossbar_addr",
+      "modules": [
+        "axil_crossbar_addr"
+      ]
+    },
+    {
+      "path": "fpga/lib/axi/rtl/axil_crossbar_rd.v",
+      "module": "axil_crossbar_rd",
+      "modules": [
+        "axil_crossbar_rd"
+      ]
+    },
+    {
+      "path": "fpga/lib/axi/rtl/axil_crossbar_wr.v",
+      "module": "axil_crossbar_wr",
+      "modules": [
+        "axil_crossbar_wr"
+      ]
+    },
+    {
+      "path": "fpga/lib/axi/rtl/axil_reg_if.v",
+      "module": "axil_reg_if",
+      "modules": [
+        "axil_reg_if"
+      ]
+    },
+    {
+      "path": "fpga/lib/axi/rtl/axil_reg_if_rd.v",
+      "module": "axil_reg_if_rd",
+      "modules": [
+        "axil_reg_if_rd"
+      ]
+    },
+    {
+      "path": "fpga/lib/axi/rtl/axil_reg_if_wr.v",
+      "module": "axil_reg_if_wr",
+      "modules": [
+        "axil_reg_if_wr"
+      ]
+    },
+    {
+      "path": "fpga/lib/axi/rtl/axil_register_rd.v",
+      "module": "axil_register_rd",
+      "modules": [
+        "axil_register_rd"
+      ]
+    },
+    {
+      "path": "fpga/lib/axi/rtl/axil_register_wr.v",
+      "module": "axil_register_wr",
+      "modules": [
+        "axil_register_wr"
+      ]
+    },
+    {
+      "path": "fpga/lib/axi/rtl/arbiter.v",
+      "module": "arbiter",
+      "modules": [
+        "arbiter"
+      ]
+    },
+    {
+      "path": "fpga/lib/axi/rtl/priority_encoder.v",
+      "module": "priority_encoder",
+      "modules": [
+        "priority_encoder"
+      ]
+    },
+    {
+      "path": "fpga/lib/eth/lib/axis/rtl/axis_adapter.v",
+      "module": "axis_adapter",
+      "modules": [
+        "axis_adapter"
+      ]
+    },
+    {
+      "path": "fpga/lib/eth/lib/axis/rtl/axis_arb_mux.v",
+      "module": "axis_arb_mux",
+      "modules": [
+        "axis_arb_mux"
+      ]
+    },
+    {
+      "path": "fpga/lib/eth/lib/axis/rtl/axis_async_fifo.v",
+      "module": "axis_async_fifo",
+      "modules": [
+        "axis_async_fifo"
+      ]
+    },
+    {
+      "path": "fpga/lib/eth/lib/axis/rtl/axis_async_fifo_adapter.v",
+      "module": "axis_async_fifo_adapter",
+      "modules": [
+        "axis_async_fifo_adapter"
+      ]
+    },
+    {
+      "path": "fpga/lib/eth/lib/axis/rtl/axis_demux.v",
+      "module": "axis_demux",
+      "modules": [
+        "axis_demux"
+      ]
+    },
+    {
+      "path": "fpga/lib/eth/lib/axis/rtl/axis_fifo.v",
+      "module": "axis_fifo",
+      "modules": [
+        "axis_fifo"
+      ]
+    },
+    {
+      "path": "fpga/lib/eth/lib/axis/rtl/axis_fifo_adapter.v",
+      "module": "axis_fifo_adapter",
+      "modules": [
+        "axis_fifo_adapter"
+      ]
+    },
+    {
+      "path": "fpga/lib/eth/lib/axis/rtl/axis_pipeline_fifo.v",
+      "module": "axis_pipeline_fifo",
+      "modules": [
+        "axis_pipeline_fifo"
+      ]
+    },
+    {
+      "path": "fpga/lib/eth/lib/axis/rtl/axis_register.v",
+      "module": "axis_register",
+      "modules": [
+        "axis_register"
+      ]
+    },
+    {
+      "path": "fpga/lib/pcie/rtl/irq_rate_limit.v",
+      "module": "irq_rate_limit",
+      "modules": [
+        "irq_rate_limit"
+      ]
+    },
+    {
+      "path": "fpga/lib/pcie/rtl/dma_if_axi.v",
+      "module": "dma_if_axi",
+      "modules": [
+        "dma_if_axi"
+      ]
+    },
+    {
+      "path": "fpga/lib/pcie/rtl/dma_if_axi_rd.v",
+      "module": "dma_if_axi_rd",
+      "modules": [
+        "dma_if_axi_rd"
+      ]
+    },
+    {
+      "path": "fpga/lib/pcie/rtl/dma_if_axi_wr.v",
+      "module": "dma_if_axi_wr",
+      "modules": [
+        "dma_if_axi_wr"
+      ]
+    },
+    {
+      "path": "fpga/lib/pcie/rtl/dma_if_mux.v",
+      "module": "dma_if_mux",
+      "modules": [
+        "dma_if_mux"
+      ]
+    },
+    {
+      "path": "fpga/lib/pcie/rtl/dma_if_mux_rd.v",
+      "module": "dma_if_mux_rd",
+      "modules": [
+        "dma_if_mux_rd"
+      ]
+    },
+    {
+      "path": "fpga/lib/pcie/rtl/dma_if_mux_wr.v",
+      "module": "dma_if_mux_wr",
+      "modules": [
+        "dma_if_mux_wr"
+      ]
+    },
+    {
+      "path": "fpga/lib/pcie/rtl/dma_if_desc_mux.v",
+      "module": "dma_if_desc_mux",
+      "modules": [
+        "dma_if_desc_mux"
+      ]
+    },
+    {
+      "path": "fpga/lib/pcie/rtl/dma_ram_demux_rd.v",
+      "module": "dma_ram_demux_rd",
+      "modules": [
+        "dma_ram_demux_rd"
+      ]
+    },
+    {
+      "path": "fpga/lib/pcie/rtl/dma_ram_demux_wr.v",
+      "module": "dma_ram_demux_wr",
+      "modules": [
+        "dma_ram_demux_wr"
+      ]
+    },
+    {
+      "path": "fpga/lib/pcie/rtl/dma_psdpram.v",
+      "module": "dma_psdpram",
+      "modules": [
+        "dma_psdpram"
+      ]
+    },
+    {
+      "path": "fpga/lib/pcie/rtl/dma_client_axis_sink.v",
+      "module": "dma_client_axis_sink",
+      "modules": [
+        "dma_client_axis_sink"
+      ]
+    },
+    {
+      "path": "fpga/lib/pcie/rtl/dma_client_axis_source.v",
+      "module": "dma_client_axis_source",
+      "modules": [
+        "dma_client_axis_source"
+      ]
+    },
+    {
+      "path": "fpga/lib/pcie/rtl/pulse_merge.v",
+      "module": "pulse_merge",
+      "modules": [
+        "pulse_merge"
+      ]
+    }
+  ],
+  "top_parameter_overrides": {},
+  "contract_scope": "Complete frozen module closure plus frozen include dependencies; no golden contents supplied at recovery."
+}

@@ -1,0 +1,20 @@
+module x7seg(sw, anodes, sevenseg);
+    input [3:0] sw;
+    output [3:0] anodes;
+    output [6:0] sevenseg;
+
+    // Your x7seg logic here
+    // This is a placeholder, please replace with actual 7-segment decoding logic
+    assign anodes = 4'b1110; // Activate only the first display (for example purposes)
+    assign sevenseg = (sw == 4'b0000) ? 7'b1000000 : // 0
+                      (sw == 4'b0001) ? 7'b1111001 : // 1
+                      (sw == 4'b0010) ? 7'b0100100 : // 2
+                      (sw == 4'b0011) ? 7'b0110000 : // 3
+                      (sw == 4'b0100) ? 7'b0011001 : // 4
+                      (sw == 4'b0101) ? 7'b0010010 : // 5
+                      (sw == 4'b0110) ? 7'b0000010 : // 6
+                      (sw == 4'b0111) ? 7'b1111000 : // 7
+                      (sw == 4'b1000) ? 7'b0000000 : // 8
+                      (sw == 4'b1001) ? 7'b0010000 : // 9
+                      7'b1111111;                    // All segments off for invalid inputs
+endmodule

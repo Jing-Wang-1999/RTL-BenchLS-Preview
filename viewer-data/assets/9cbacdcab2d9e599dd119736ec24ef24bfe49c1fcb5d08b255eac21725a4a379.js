@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/9cbacdcab2d9e599dd119736ec24ef24bfe49c1fcb5d08b255eac21725a4a379.txt","[advisories]\nignore = [\n    \"RUSTSEC-2020-0168\", # `mach`, dependency of `serialport`, only affects MacOS\n]\n");

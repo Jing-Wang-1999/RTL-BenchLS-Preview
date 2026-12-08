@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/95caf7ae2ad0dcb58aee7e413bc78bf6df6ad0094ea447930794ea3ed8f5bde7.txt","module GTECH_AND2 (\n    A,\n    B,\n    Z\n);\n  output Z;\n  input A, B;\n\n  and g1 (Z, A, B);\nendmodule");

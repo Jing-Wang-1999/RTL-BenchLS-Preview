@@ -1,0 +1,73 @@
+module ftdi_245fifo_fsm #(
+    parameter  CHIP_EW               = 0,
+    parameter  CHIP_DRIVE_AT_NEGEDGE = 0
+) (
+    input  wire                    rstn,
+    input  wire                    clk,
+    output wire                    tx_tready,
+    input  wire                    tx_tvalid,
+    input  wire [(8<<CHIP_EW)-1:0] tx_tdata,
+    input  wire [(1<<CHIP_EW)-1:0] tx_tkeep,
+    input  wire                    rx_almost_full,
+    output wire                    rx_tvalid,
+    output wire [(8<<CHIP_EW)-1:0] rx_tdata,
+    output wire [(1<<CHIP_EW)-1:0] rx_tkeep,
+    output wire                    rx_tlast,
+    input  wire                    ftdi_rxf_n,
+    input  wire                    ftdi_txe_n,
+    output reg                     ftdi_oe_n,
+    output reg                     ftdi_rd_n,
+    output reg                     ftdi_wr_n,
+    output reg                     ftdi_master_oe,
+    output reg  [(8<<CHIP_EW)-1:0] ftdi_data_out,
+    output reg  [(1<<CHIP_EW)-1:0] ftdi_be_out,
+    input  wire [(8<<CHIP_EW)-1:0] ftdi_data_in,
+    input  wire [(1<<CHIP_EW)-1:0] ftdi_be_in
+);
+localparam [(8<<CHIP_EW)-1:0] DATA_ZERO  = {(8<<CHIP_EW){1'b0}};
+localparam [(1<<CHIP_EW)-1:0] BE_ZERO    = {(1<<CHIP_EW){1'b0}};
+localparam [(1<<CHIP_EW)-1:0] BE_ALL_ONE = ~BE_ZERO;
+localparam [5:0] S_RX_IDLE = 6'b000011,
+                 S_RX_OE   = 6'b000010,
+                 S_RX_EN   = 6'b000000,
+                 S_RX_WAIT = 6'b000111,
+                 S_RX_END  = 6'b001011,
+                 S_TX_IDLE = 6'b010011,
+                 S_TX_EN   = 6'b100011;
+reg  [ 5:0]      state     = S_RX_IDLE;
+wire             state_n_rx_oe_or_rx_en = state[0];
+wire             state_n_rx_en          = state[1];
+wire             state_rx_end           = state[3];
+wire             state_tx_en            = state[5];
+assign           rx_tlast  = (state_rx_end & ftdi_rxf_n);
+assign           rx_tvalid = (~state_n_rx_en & ~ftdi_rxf_n) | rx_tlast;
+assign           rx_tdata  = state_n_rx_en ? DATA_ZERO : ftdi_data_in;
+generate if (CHIP_EW==0)
+    assign       rx_tkeep  = state_n_rx_en ? BE_ZERO   : BE_ALL_ONE;
+else
+    assign       rx_tkeep  = state_n_rx_en ? BE_ZERO   : ftdi_be_in;
+endgenerate
+assign           tx_tready = state_tx_en & ~ftdi_txe_n;
+generate if (CHIP_DRIVE_AT_NEGEDGE) begin
+    always @ (negedge clk) begin
+        ftdi_oe_n      <= state_n_rx_oe_or_rx_en;
+        ftdi_rd_n      <= state_n_rx_en;
+        ftdi_wr_n      <= state_tx_en ? ~tx_tvalid : 1'b1;
+        ftdi_master_oe <= state_tx_en;
+        ftdi_data_out  <= tx_tdata;
+        ftdi_be_out    <= tx_tkeep;
+    end
+end else begin
+    always @ (*) begin
+        ftdi_oe_n      = state_n_rx_oe_or_rx_en;
+        ftdi_rd_n      = state_n_rx_en;
+        ftdi_wr_n      = state_tx_en ? ~tx_tvalid : 1'b1;
+        ftdi_master_oe = state_tx_en;
+        ftdi_data_out  = tx_tdata;
+        ftdi_be_out    = tx_tkeep;
+    end
+end endgenerate
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/37f1eab6226cf3bed7b9e4fc4d4d654e38217c82fd735f47e48c8795f9f4bab4.txt","# Tools Setup\n\nGuides showing how to set up the tools used in OpenTitan's development:\n\n- [FPGA Setup](./setup_fpga.md)\n- [Verilator Setup](./setup_verilator.md)\n- [Installing Vivado](./install_vivado/README.md)\n");

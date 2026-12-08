@@ -1,0 +1,45 @@
+module origen_160593 (
+    chn1_en,
+    chn2_en,
+    chn1_in_pvld,
+    chn2_in_pvld,
+    chn_out_prdy,
+    data1_in,
+    data2_in,
+    chn1_in_prdy,
+    chn2_in_prdy,
+    chn_out_pvld,
+    data1_out,
+    data2_out
+);
+
+input chn1_en;
+input chn2_en;
+input chn1_in_pvld;
+input chn2_in_pvld;
+input chn_out_prdy;
+input [31:0] data1_in;
+input [31:0] data2_in;
+
+output chn1_in_prdy;
+output chn2_in_prdy;
+output chn_out_pvld;
+output [31:0] data1_out;
+output [31:0] data2_out;
+
+assign chn_out_pvld = (chn1_en & chn2_en & chn1_in_pvld & chn2_in_pvld) |
+                     (chn2_en & chn2_in_pvld) |
+                     (chn1_en & chn1_in_pvld);
+
+assign chn1_in_prdy = (chn1_en & chn2_en & chn_out_prdy & chn2_in_pvld) |
+                     (chn2_en) |
+                     (chn1_en & chn_out_prdy);
+
+assign chn2_in_prdy = (chn1_en & chn2_en & chn_out_prdy & chn1_in_pvld) |
+                     (chn2_en & chn_out_prdy) |
+                     (chn1_en);
+
+assign data1_out = chn1_en ? data1_in : 32'b0;
+assign data2_out = chn2_en ? data2_in : 32'b0;
+
+endmodule

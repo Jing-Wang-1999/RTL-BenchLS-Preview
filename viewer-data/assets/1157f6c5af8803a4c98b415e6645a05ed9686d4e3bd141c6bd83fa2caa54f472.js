@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1157f6c5af8803a4c98b415e6645a05ed9686d4e3bd141c6bd83fa2caa54f472.txt","# Build output\nbuild\n\n# Common editor/IDE config and temporary files\n.project\n.vscode/\n.sw[a-p]\n");

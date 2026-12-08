@@ -1,0 +1,34 @@
+module autovcoder_126160 (
+    input [3:0] in_char,
+    output reg [3:0] out_code,
+    output reg [1:0] code_length
+);
+    always @(*) begin
+        case (in_char)
+            4'b0000: begin // A
+                out_code = 4'b0000; // Binary code for A
+                code_length = 2;
+            end
+            4'b0001: begin // B
+                out_code = 4'b0001; // Binary code for B
+                code_length = 2;
+            end
+            4'b0010: begin // C
+                out_code = 4'b0010; // Binary code for C
+                code_length = 2;
+            end
+            4'b0011: begin // D
+                out_code = 4'b0110; // Binary code for D
+                code_length = 3;
+            end
+            4'b0100: begin // E
+                out_code = 4'b0111; // Binary code for E
+                code_length = 3;
+            end
+            default: begin // Invalid input
+                out_code = 4'b0000; // Output zero for invalid inputs
+                code_length = 2;    // Default length
+            end
+        endcase
+    end
+endmodule

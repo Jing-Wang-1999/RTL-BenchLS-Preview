@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d98ea9c76234bdea6dd657e91078a602931b8520004765b02402aa07931b3c28.txt","{\n  \"top_module\": \"clock_follow\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

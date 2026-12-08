@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d6fe06b765f4664cd831e841ff0f2482986461ae279de87b1826d12e37e5889b.txt","# Chip select follows an unaccepted segment\n\nAt the end of a transfer, apply the chip-select hold bit of the accepted\nsegment. Changing the command bus while command-valid is low must not change\nwhen chip select is released.\n");

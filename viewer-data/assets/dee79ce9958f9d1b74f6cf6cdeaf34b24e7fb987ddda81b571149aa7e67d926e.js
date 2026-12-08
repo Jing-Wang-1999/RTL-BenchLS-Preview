@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/dee79ce9958f9d1b74f6cf6cdeaf34b24e7fb987ddda81b571149aa7e67d926e.txt","{\n  \"top_module\": \"ColorBin2Channels\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

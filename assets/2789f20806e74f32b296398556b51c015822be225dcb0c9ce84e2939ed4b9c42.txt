@@ -1,0 +1,56 @@
+module origen_062852 (
+    input wire io_ptw_resp_valid,
+    input wire [19:0] io_req_bits_vpn,
+    input wire [19:0] io_ptw_resp_bits_pte_ppn,
+    output wire [19:0] passthrough_ppn,
+    output wire prot_r,
+    output wire prot_w,
+    output wire prot_x,
+    output wire cacheable_buf
+);
+
+    wire [19:0] refill_ppn;
+    wire [19:0] mpu_ppn;
+    wire [31:0] T_226;
+
+    assign refill_ppn = io_ptw_resp_bits_pte_ppn;
+    assign passthrough_ppn = io_req_bits_vpn;
+    assign mpu_ppn = io_ptw_resp_valid ? refill_ppn : passthrough_ppn;
+    assign T_226 = {mpu_ppn, 12'b0};
+
+    wire check_0, check_1, check_2, check_3, check_4;
+    wire [2:0] prot_0, prot_1, prot_2, prot_3, prot_4;
+    wire cacheable_0, cacheable_1, cacheable_2, cacheable_3, cacheable_4;
+
+    // Check 0: 0x0000 - 0x0FFF
+    assign check_0 = (T_226 >= 32'h0000) && (T_226 <= 32'h0FFF);
+    assign prot_0 = check_0 ? 3'b111 : 3'b000;
+    assign cacheable_0 = 1'b0;
+
+    // Check 1: 0x1000 - 0x1FFF
+    assign check_1 = (T_226 >= 32'h1000) && (T_226 <= 32'h1FFF);
+    assign prot_1 = check_1 ? 3'b101 : 3'b000;
+    assign cacheable_1 = 1'b0;
+
+    // Check 2: 0x2000000 - 0x200FFFF
+    assign check_2 = (T_226 >= 32'h2000000) && (T_226 <= 32'h200FFFF);
+    assign prot_2 = check_2 ? 3'b011 : 3'b000;
+    assign cacheable_2 = 1'b0;
+
+    // Check 3: 0xC000000 - 0xFFFFFFF
+    assign check_3 = (T_226 >= 32'hC000000) && (T_226 <= 32'hFFFFFFF);
+    assign prot_3 = check_3 ? 3'b011 : 3'b000;
+    assign cacheable_3 = 1'b0;
+
+    // Check 4: 0x80000000 - 0x8FFFFFFF
+    assign check_4 = (T_226 >= 32'h80000000) && (T_226 <= 32'h8FFFFFFF);
+    assign prot_4 = check_4 ? 3'b111 : 3'b000;
+    assign cacheable_4 = check_4;
+
+    // Combine all protection and cacheability flags
+    assign prot_r = |{prot_0[2], prot_1[2], prot_2[2], prot_3[2], prot_4[2]};
+    assign prot_w = |{prot_0[1], prot_1[1], prot_2[1], prot_3[1], prot_4[1]};
+    assign prot_x = |{prot_0[0], prot_1[0], prot_2[0], prot_3[0], prot_4[0]};
+    assign cacheable_buf = |{cacheable_0, cacheable_1, cacheable_2, cacheable_3, cacheable_4};
+
+endmodule

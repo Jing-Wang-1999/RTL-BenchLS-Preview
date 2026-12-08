@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/a0cecefe6cbca2fb26fe22793abdaa2acc568c4e94fcf0a78412e7a816c6e905.txt","{\n  \"top_module\": \"asic_clkxor2\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

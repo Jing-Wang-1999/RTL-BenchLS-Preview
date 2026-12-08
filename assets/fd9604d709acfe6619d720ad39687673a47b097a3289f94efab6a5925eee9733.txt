@@ -1,0 +1,15 @@
+# Conditional selector output
+
+Implement the combinational module `mg_02317` in `solution.v`.
+
+Declare the ports in the order below.
+
+| Port | Direction | Width |
+| --- | --- | ---: |
+| `p_l` | output | 1 |
+| `z` | output | 1 |
+| `a` | input | 1 |
+| `b` | input | 3 |
+| `pm1_l` | input | 1 |
+
+Form the AND of b bit 1 with the XOR of a and b bit 2. Drive p_l with the complement of that value. When b bit 0 is high, drive z with the complement of pm1_l. Otherwise use the complement of p_l. For unknown b bit 0, merge the two cases with the Verilog conditional operator semantics.

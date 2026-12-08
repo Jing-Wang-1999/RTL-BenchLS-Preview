@@ -1,0 +1,132 @@
+module origen_177166(
+    input [5:0] opCode,
+    input [4:0] rs, rt,
+    output reg [2:0] ALUcntrl,
+    output reg RegDst, RegWr, MemWr, MemToReg, ALUsrc, Branch
+);
+
+    localparam LW   = 6'b100011;
+    localparam SW   = 6'b101011;
+    localparam J    = 6'b000010;
+    localparam JAL  = 6'b000011;
+    localparam BNE  = 6'b000101;
+    localparam XORI = 6'b001110;
+    localparam ADDI = 6'b001000;
+    localparam ADD  = 6'b100000;
+    localparam SUB  = 6'b100010;
+    localparam SLT  = 6'b101010;
+    localparam JR   = 6'b001000;
+
+    always @(*) begin
+        case (opCode)
+            LW: begin
+                ALUcntrl = 3'b000;
+                RegDst = 0;
+                RegWr = 1;
+                MemWr = 0;
+                MemToReg = 1;
+                ALUsrc = 1;
+                Branch = 0;
+            end
+            SW: begin
+                ALUcntrl = 3'b000;
+                RegDst = 0;
+                RegWr = 0;
+                MemWr = 1;
+                MemToReg = 0;
+                ALUsrc = 1;
+                Branch = 0;
+            end
+            J: begin
+                ALUcntrl = 3'b000;
+                RegDst = 0;
+                RegWr = 0;
+                MemWr = 0;
+                MemToReg = 0;
+                ALUsrc = 0;
+                Branch = 0;
+            end
+            JAL: begin
+                ALUcntrl = 3'b000;
+                RegDst = 1;
+                RegWr = 1;
+                MemWr = 0;
+                MemToReg = 0;
+                ALUsrc = 0;
+                Branch = 0;
+            end
+            BNE: begin
+                ALUcntrl = 3'b001;
+                RegDst = 0;
+                RegWr = 0;
+                MemWr = 0;
+                MemToReg = 0;
+                ALUsrc = 0;
+                Branch = 1;
+            end
+            XORI: begin
+                ALUcntrl = 3'b100;
+                RegDst = 0;
+                RegWr = 1;
+                MemWr = 0;
+                MemToReg = 0;
+                ALUsrc = 1;
+                Branch = 0;
+            end
+            ADDI: begin
+                ALUcntrl = 3'b000;
+                RegDst = 0;
+                RegWr = 1;
+                MemWr = 0;
+                MemToReg = 0;
+                ALUsrc = 1;
+                Branch = 0;
+            end
+            ADD: begin
+                ALUcntrl = 3'b000;
+                RegDst = 1;
+                RegWr = 1;
+                MemWr = 0;
+                MemToReg = 0;
+                ALUsrc = 0;
+                Branch = 0;
+            end
+            SUB: begin
+                ALUcntrl = 3'b001;
+                RegDst = 1;
+                RegWr = 1;
+                MemWr = 0;
+                MemToReg = 0;
+                ALUsrc = 0;
+                Branch = 0;
+            end
+            SLT: begin
+                ALUcntrl = 3'b010;
+                RegDst = 1;
+                RegWr = 1;
+                MemWr = 0;
+                MemToReg = 0;
+                ALUsrc = 0;
+                Branch = 0;
+            end
+            JR: begin
+                ALUcntrl = 3'b000;
+                RegDst = 0;
+                RegWr = 0;
+                MemWr = 0;
+                MemToReg = 0;
+                ALUsrc = 0;
+                Branch = 0;
+            end
+            default: begin
+                ALUcntrl = 3'b000;
+                RegDst = 0;
+                RegWr = 0;
+                MemWr = 0;
+                MemToReg = 0;
+                ALUsrc = 0;
+                Branch = 0;
+            end
+        endcase
+    end
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/880af66106db9899faa27297038f534d7c54521a12928c857b878bb6b754c67f.txt","*.ini\n*.bin\n*out_*/\nwork/\n*.pyc\n/.cproject\n/.project\n/outdir/\nucli.key\nqrun.out/\nqrun.log\n*.ucdb\n*.vstf\nriscv_dv.egg-info\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/207ec89dff14b3e671aa9aa17807ac78267928987a35f0d868d39c4dc38738f7.txt","{\n  \"top_module\": \"byte_enabled_simple_dual_port_ram\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

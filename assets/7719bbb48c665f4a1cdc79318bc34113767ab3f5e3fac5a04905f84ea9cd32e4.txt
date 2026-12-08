@@ -1,0 +1,54 @@
+module origen_103870(
+    input [31:0] ReadData,
+    output reg [5:0] rs, rd, rt,
+    output reg [3:0] funct, ALUopsel,
+    output reg [8:0] Immid,
+    output reg [14:0] Immid2,
+    output reg Ms1, Ms2, WE1, WE2
+);
+
+    wire Instructiontype;
+    assign Instructiontype = ReadData[0];
+
+    always @(*) begin
+        rs = ReadData[6:1];
+        rd = ReadData[12:7];
+        funct = ReadData[16:13];
+        ALUopsel = funct;
+        Ms1 = Instructiontype;
+
+        if (Instructiontype == 1'b0) begin
+            rt = ReadData[22:17];
+            Immid = ReadData[31:23];
+            Immid2 = 15'b0;
+        end else begin
+            rt = 6'b0;
+            Immid = 9'b0;
+            Immid2 = ReadData[31:17];
+        end
+
+        case (funct)
+            4'b0000, 4'b0001, 4'b0010, 4'b0011, 4'b0100: begin
+                Ms2 = 1'b0;
+                WE1 = 1'b1;
+                WE2 = 1'b1;
+            end
+            4'b0101: begin
+                Ms2 = 1'b1;
+                WE1 = 1'b1;
+                WE2 = 1'b0;
+            end
+            4'b0110: begin
+                Ms2 = 1'b0;
+                WE1 = 1'b0;
+                WE2 = 1'b1;
+            end
+            default: begin
+                Ms2 = 1'b1;
+                WE1 = 1'b0;
+                WE2 = 1'b0;
+            end
+        endcase
+    end
+
+endmodule

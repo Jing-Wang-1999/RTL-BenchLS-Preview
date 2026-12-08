@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/365ce31e12b7f45eadf50f4ed91aa9a4d7d200ffdfa70ee0ab0746fe2297cf5e.txt","{\n  \"top_module\": \"right_shift_arithmetic\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

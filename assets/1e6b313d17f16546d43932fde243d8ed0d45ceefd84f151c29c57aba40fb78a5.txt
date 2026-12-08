@@ -1,0 +1,44 @@
+module origen_037996(
+    input [3:0] halt,
+    input [3:0] bufferIFID_RR1,
+    input [3:0] bufferIFID_RR2,
+    input [3:0] bufferIDEX_RR1,
+    input bufferIDEX_memRead,
+    output reg pc_pc,
+    output reg pc_halt,
+    output reg bIFID_stall,
+    output reg bIDEX_flush
+);
+
+    wire hazard_detected;
+
+    // Detect load-use hazard
+    assign hazard_detected = bufferIDEX_memRead &&
+                             (bufferIFID_RR1 != 4'b0000 && bufferIFID_RR2 != 4'b0000) &&
+                             ((bufferIFID_RR1 == bufferIDEX_RR1) || (bufferIFID_RR2 == bufferIDEX_RR1));
+
+    always @(*) begin
+        // Check for halt condition
+        if (halt == 4'b1111) begin
+            pc_halt = 1'b1;
+            pc_pc = 1'b0;
+            bIFID_stall = 1'b0;
+            bIDEX_flush = 1'b0;
+        end
+        // Check for hazard
+        else if (hazard_detected) begin
+            pc_halt = 1'b0;
+            pc_pc = 1'b0;
+            bIFID_stall = 1'b1;
+            bIDEX_flush = 1'b1;
+        end
+        // Normal operation
+        else begin
+            pc_halt = 1'b0;
+            pc_pc = 1'b1;
+            bIFID_stall = 1'b0;
+            bIDEX_flush = 1'b0;
+        end
+    end
+
+endmodule

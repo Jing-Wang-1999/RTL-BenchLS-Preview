@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2473af43968377669d05cfe2adbc35c0e0ab3b5bb6853382d2fbf16348563020.txt","module OR2_X1(A1, A2, ZN);\n  input A1;\n  wire A1;\n  input A2;\n  wire A2;\n  output ZN;\n  wire ZN;\n  assign ZN = A1 | A2;\nendmodule");

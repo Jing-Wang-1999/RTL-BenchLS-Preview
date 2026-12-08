@@ -1,0 +1,21 @@
+# HINT instruction decoding issue - 0x7065
+
+Based on the spec, it should be decoded as HINT instruction (C.LUI, rd == 0), but it's decoded as illegal instruction by design incorrectly.
+https://github.com/lowRISC/ibex/blob/master/rtl/ibex_compressed_decoder.sv#L105
+
+```
+          3'b011: begin
+            // c.lui -> lui rd, imm
+            instr_o = {{15 {instr_i[12]}}, instr_i[6:2], instr_i[11:7], {OPCODE_LUI}};
+
+            if (instr_i[11:7] == 5'h02) begin
+              // c.addi16sp -> addi x2, x2, nzimm
+              instr_o = {{3 {instr_i[12]}}, instr_i[4:3], instr_i[5], instr_i[2],
+                         instr_i[6], 4'b0, 5'h02, 3'b000, 5'h02, {OPCODE_OPIMM}};
+            end else if (instr_i[11:7] == 5'b0) begin // this is INCORRECT
+              illegal_instr_o = 1'b1;
+            end
+
+            if ({instr_i[12], instr_i[6:2]} == 6'b0) illegal_instr_o = 1'b1;
+          end
+```

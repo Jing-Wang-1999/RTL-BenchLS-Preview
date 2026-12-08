@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2afa93401da359453c883c8e7639fd3291b440febbabd8c278d56b147b154ad7.txt","module csu (\n    bp,\n    cprdt,\n    gin,\n    ci,\n    control,\n    cout\n);\n  output cout;\n  input bp, cprdt, gin, ci, control;\n\n  assign cout = cprdt & (~bp) | (~control) & bp & gin | control & bp & ci;\nendmodule");

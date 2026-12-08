@@ -1,0 +1,25 @@
+module rtlpp_03830(A, 
+                                 B, 
+                                 D0, 
+                                 D1, 
+                                 D2, 
+                                 D3);
+
+    input A;
+    input B;
+    output D0;
+    output D1;
+    output D2;
+    output D3;
+   
+    wire XLXN_79;
+    wire XLXN_80;
+   
+    assign XLXN_79 = ~B;
+    assign XLXN_80 = ~A;
+
+    assign D0 = XLXN_79 & XLXN_80;
+    assign D1 = XLXN_79 & A;
+    assign D2 = B & XLXN_80;
+    assign D3 = B & A;
+endmodule

@@ -1,0 +1,45 @@
+module origen_031473(
+    input wire [4:0] RsD, RtD, RsE, RtE,
+    input wire [4:0] WriteRegE, WriteRegM, WriteRegW,
+    input wire RegWriteE, RegWriteM, RegWriteW,
+    input wire MemtoRegE, MemtoRegM, BranchD,
+    input wire [1:0] MemtoRegW,
+    input wire HIWriteE, HIWriteM, HIWriteW,
+    input wire LOWriteE, LOWriteM, LOWriteW,
+    output wire StallF, StallD, FlushE,
+    output wire [1:0] ForwardAE, ForwardBE,
+    output wire ForwardAD, ForwardBD,
+    output wire [1:0] ForwardHIE, ForwardLOE
+);
+
+    wire lwStallD, branchStallD;
+
+    // Forwarding logic for Execute stage
+    assign ForwardAE = ((RsE != 0) & (RsE == WriteRegM) & RegWriteM) ? 2'b10 :
+                       ((RsE != 0) & (RsE == WriteRegW) & RegWriteW) ? 2'b01 : 2'b00;
+    
+    assign ForwardBE = ((RtE != 0) & (RtE == WriteRegM) & RegWriteM) ? 2'b10 :
+                       ((RtE != 0) & (RtE == WriteRegW) & RegWriteW) ? 2'b01 : 2'b00;
+
+    // Forwarding logic for Decode stage (for branches)
+    assign ForwardAD = (RsD != 0) & (RsD == WriteRegM) & RegWriteM;
+    assign ForwardBD = (RtD != 0) & (RtD == WriteRegM) & RegWriteM;
+
+    // Stall logic
+    assign lwStallD = ((RsD == RtE) | (RtD == RtE)) & MemtoRegE;
+    assign branchStallD = (BranchD & RegWriteE & (WriteRegE == RsD | WriteRegE == RtD)) |
+                          (BranchD & MemtoRegM & (WriteRegM == RsD | WriteRegM == RtD));
+
+    // Stall and Flush signals
+    assign StallF = lwStallD | branchStallD;
+    assign StallD = lwStallD | branchStallD;
+    assign FlushE = lwStallD | branchStallD;
+
+    // HI/LO Forwarding logic
+    assign ForwardHIE = (HIWriteM) ? 2'b10 :
+                        (HIWriteW) ? 2'b01 : 2'b00;
+
+    assign ForwardLOE = (LOWriteM) ? 2'b10 :
+                        (LOWriteW) ? 2'b01 : 2'b00;
+
+endmodule

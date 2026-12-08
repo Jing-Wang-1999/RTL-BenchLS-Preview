@@ -1,0 +1,10 @@
+# Enabled JK flip-flop with preset
+
+Implement the sequential module `FJKPE_HXILINX_counterm0` in `solution.v`.
+
+All ports are one bit, in the order Q, C, CE, J, K, PRE. Q is
+the only output and initializes from parameter INIT, which defaults to
+one. On rising C or PRE, a high PRE sets Q to one. Otherwise update
+only when CE is high. If !J is true, clear Q only if K is true.
+Otherwise set Q if !K is true and toggle it otherwise. Evaluate every
+condition with Verilog if semantics, including unknown inputs.

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7471dd03611cc73c6651571059a3f163b9ea7784190ca01fd86f87a7327940f2.txt","{\n  \"top_module\": \"UART_FIFO_IO_cntl\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

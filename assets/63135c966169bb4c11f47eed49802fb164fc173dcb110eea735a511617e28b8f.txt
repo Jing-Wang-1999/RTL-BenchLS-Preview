@@ -1,0 +1,131 @@
+module origen_078736 (
+    input wire [5:0] in_instruction,
+    input wire in_special,
+    output reg out_J,
+    output reg out_JW,
+    output reg out_JR,
+    output reg out_BEQ,
+    output reg out_BNE,
+    output reg out_BGEZ,
+    output reg out_MemWrite,
+    output reg out_half
+);
+
+    always @(*) begin
+        if (~in_special && in_instruction == 6'h10) begin
+            out_J = 1'b0;
+            out_JW = 1'b0;
+            out_JR = 1'b0;
+            out_BEQ = 1'b0;
+            out_BNE = 1'b0;
+            out_BGEZ = 1'b0;
+            out_MemWrite = 1'b0;
+            out_half = 1'b0;
+        end else begin
+            case (in_instruction)
+                6'b000010: begin // J
+                    out_J = 1'b1;
+                    out_JW = 1'b0;
+                    out_JR = 1'b0;
+                    out_BEQ = 1'b0;
+                    out_BNE = 1'b0;
+                    out_BGEZ = 1'b0;
+                    out_MemWrite = 1'b0;
+                    out_half = 1'b0;
+                end
+                6'b000011: begin // JAL
+                    out_J = 1'b1;
+                    out_JW = 1'b1;
+                    out_JR = 1'b0;
+                    out_BEQ = 1'b0;
+                    out_BNE = 1'b0;
+                    out_BGEZ = 1'b0;
+                    out_MemWrite = 1'b0;
+                    out_half = 1'b0;
+                end
+                6'b000000: begin // Special instructions
+                    if (in_special) begin
+                        out_J = 1'b0;
+                        out_JW = 1'b0;
+                        out_JR = 1'b1;
+                        out_BEQ = 1'b0;
+                        out_BNE = 1'b0;
+                        out_BGEZ = 1'b0;
+                        out_MemWrite = 1'b0;
+                        out_half = 1'b0;
+                    end else begin
+                        out_J = 1'b0;
+                        out_JW = 1'b0;
+                        out_JR = 1'b0;
+                        out_BEQ = 1'b0;
+                        out_BNE = 1'b0;
+                        out_BGEZ = 1'b0;
+                        out_MemWrite = 1'b0;
+                        out_half = 1'b0;
+                    end
+                end
+                6'b000100: begin // BEQ
+                    out_J = 1'b0;
+                    out_JW = 1'b0;
+                    out_JR = 1'b0;
+                    out_BEQ = 1'b1;
+                    out_BNE = 1'b0;
+                    out_BGEZ = 1'b0;
+                    out_MemWrite = 1'b0;
+                    out_half = 1'b0;
+                end
+                6'b000101: begin // BNE
+                    out_J = 1'b0;
+                    out_JW = 1'b0;
+                    out_JR = 1'b0;
+                    out_BEQ = 1'b0;
+                    out_BNE = 1'b1;
+                    out_BGEZ = 1'b0;
+                    out_MemWrite = 1'b0;
+                    out_half = 1'b0;
+                end
+                6'b000001: begin // BGEZ
+                    out_J = 1'b0;
+                    out_JW = 1'b0;
+                    out_JR = 1'b0;
+                    out_BEQ = 1'b0;
+                    out_BNE = 1'b0;
+                    out_BGEZ = 1'b1;
+                    out_MemWrite = 1'b0;
+                    out_half = 1'b0;
+                end
+                6'b101011: begin // SW
+                    out_J = 1'b0;
+                    out_JW = 1'b0;
+                    out_JR = 1'b0;
+                    out_BEQ = 1'b0;
+                    out_BNE = 1'b0;
+                    out_BGEZ = 1'b0;
+                    out_MemWrite = 1'b1;
+                    out_half = 1'b0;
+                end
+                6'b101001: begin // SH
+                    out_J = 1'b0;
+                    out_JW = 1'b0;
+                    out_JR = 1'b0;
+                    out_BEQ = 1'b0;
+                    out_BNE = 1'b0;
+                    out_BGEZ = 1'b0;
+                    out_MemWrite = 1'b1;
+                    out_half = 1'b1;
+                end
+                default: begin
+                    out_J = 1'b0;
+                    out_JW = 1'b0;
+                    out_JR = 1'b0;
+                    out_BEQ = 1'b0;
+                    out_BNE = 1'b0;
+                    out_BGEZ = 1'b0;
+                    out_MemWrite = 1'b0;
+                    out_half = 1'b0;
+                end
+            endcase
+        end
+    end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/001df4e2c301f44227e4146b5971c41c0f1c66742b49719c32d5e8c296eb1368.txt","#include <stdio.h>\n\nint main(){\n    printf(\"hello world!\\n\");\n    return 0;\n}\n");

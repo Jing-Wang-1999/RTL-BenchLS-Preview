@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3540d1ccd1a2a5462e15dbee960a027502c0bb2aab7a3af8d64c95a576468fe6.txt","{\n  \"repository\": \"openhwgroup/cv32e40p\",\n  \"revision\": \"6d7d8d667e0b1a4fe9bb12e76b6ab29bd40c39d7\",\n  \"required_files\": [\n    \"rtl/riscv_mult.sv\"\n  ]\n}\n");

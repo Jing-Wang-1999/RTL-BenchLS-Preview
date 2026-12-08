@@ -1,0 +1,40 @@
+module origen_071676 (
+    output reg [1:0] f_mux1_ctrl,
+    output reg [1:0] f_mux2_ctrl,
+    input [4:0] id_ex_src1,
+    input [4:0] id_ex_src2,
+    input [4:0] wb_dest_reg,
+    input [4:0] mem_dest_reg,
+    input wb_mem2reg,
+    input [4:0] ex_mem_branch
+);
+
+    // Parameters for forwarding control
+    parameter R_DATA  = 2'b00;
+    parameter ALU_OUT = 2'b01;
+    parameter W_DATA  = 2'b10;
+
+    // Forwarding logic
+    always @(*) begin
+        // Default: Use register file data
+        f_mux1_ctrl = R_DATA;
+        f_mux2_ctrl = R_DATA;
+
+        // Check for forwarding conditions for src1
+        if (id_ex_src1 == mem_dest_reg && mem_dest_reg != 5'b0) begin
+            f_mux1_ctrl = W_DATA;
+        end
+        else if (id_ex_src1 == wb_dest_reg && wb_dest_reg != 5'b0) begin
+            f_mux1_ctrl = ALU_OUT;
+        end
+
+        // Check for forwarding conditions for src2
+        if (id_ex_src2 == mem_dest_reg && mem_dest_reg != 5'b0) begin
+            f_mux2_ctrl = W_DATA;
+        end
+        else if (id_ex_src2 == wb_dest_reg && wb_dest_reg != 5'b0) begin
+            f_mux2_ctrl = ALU_OUT;
+        end
+    end
+
+endmodule

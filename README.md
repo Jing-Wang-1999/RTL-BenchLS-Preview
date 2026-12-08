@@ -1,4 +1,4 @@
-# RTL-BenchLS case preview
+# RTL-BenchLS overview and case browser
 
 We provide **18,851 cases** for RTL generation, completion, and debugging at
 Module-level and Project-level scopes, using Direct and Round-trip protocols.
@@ -9,12 +9,11 @@ This website presents the benchmark overview and design-size figures. Its case
 browser provides filters, agent contracts, round-trip stages, file browsing,
 and reference/oracle access.
 
-## Our website: [RTL-BenchLS overview and case browser](https://anonymous.4open.science/w/RTL-BenchLS-Preview-D301/)
+- **Website:** [RTL-BenchLS overview and case browser](https://jing-wang-1999.github.io/RTL-BenchLS-Preview/) ([case browser](https://jing-wang-1999.github.io/RTL-BenchLS-Preview/review.html))
+- **Official repository:** [hkust-zhiyao/RTL-BenchLS on GitHub](https://github.com/hkust-zhiyao/RTL-BenchLS)
+- **Dataset:** [RTL-BenchLS on Hugging Face](https://huggingface.co/datasets/sebsastianWJ007/RTL-BenchLS)
 
-Open the [benchmark homepage](https://anonymous.4open.science/w/RTL-BenchLS-Preview-D301/) or the
-[case browser](https://anonymous.4open.science/w/RTL-BenchLS-Preview-D301/review.html).
-
-## Review a case
+## Browse a case
 
 Choose a task, filter by case ID, source group, or balanced slice, and open a
 case. The page identifies the agent input, expected output, reference RTL, and
@@ -33,8 +32,8 @@ models or verification tools.
 | `figures/` | Vector exports of paper figures |
 | `review.html`, `app.js`, `style.css` | Case browser |
 | `catalog.json` | Task index and case membership |
-| `evaluation-status.json` | Availability from validated public evaluation manifests |
-| `viewer-data/` | Script-loadable data for anonymous hosting |
+| `evaluation-status.json` | Verification method and evaluation metadata |
+| `viewer-data/` | Script-loadable static data for the case browser |
 | `cases/` | Case-specific contracts and file lists |
 | `assets/` | Content-addressed specifications, RTL, scripts, and retained metadata |
 | `.nojekyll`, `robots.txt` | Static publication and indexing preferences |

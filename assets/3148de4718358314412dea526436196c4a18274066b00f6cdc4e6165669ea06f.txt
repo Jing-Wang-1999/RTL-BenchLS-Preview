@@ -1,0 +1,44 @@
+module origen_042325 (
+    input [7:0] regA,
+    input [7:0] regB,
+    input [4:0] control,
+    output reg [7:0] regOut,
+    output reg overflow
+);
+
+    // Constants for control signals
+    localparam SUMS = 5'b10000;
+    localparam ORS  = 5'b01000;
+    localparam XORS = 5'b00100;
+    localparam ANDS = 5'b00010;
+    localparam SRS  = 5'b00001;
+
+    // Intermediate signals
+    wire [7:0] or_result, xor_result, and_result, srs_result;
+    reg [8:0] sum_result;
+
+    // Combinatorial operations
+    assign or_result  = regA | regB;
+    assign xor_result = regA ^ regB;
+    assign and_result = regA & regB;
+    assign srs_result = regA >> regB;
+
+    // Addition and overflow detection
+    always @(*) begin
+        sum_result = {1'b0, regA} + {1'b0, regB};
+        overflow = sum_result[8] ^ sum_result[7];
+    end
+
+    // Operation selection
+    always @(*) begin
+        case (control)
+            SUMS: regOut = sum_result[7:0];
+            ORS:  regOut = or_result;
+            XORS: regOut = xor_result;
+            ANDS: regOut = and_result;
+            SRS:  regOut = srs_result;
+            default: regOut = 8'b0;
+        endcase
+    end
+
+endmodule

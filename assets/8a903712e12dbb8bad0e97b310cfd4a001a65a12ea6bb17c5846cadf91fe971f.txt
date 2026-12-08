@@ -1,0 +1,34 @@
+module autovcoder_094104 (
+    NormM,
+    NormE,
+    RoundE,
+    RoundEP,
+    RoundM,
+    RoundMP
+);
+
+  // Input Ports
+  input [23-1:0] NormM;  // Normalized 7
+  input [8:0] NormE;  // Normalized exponent
+
+  // Output Ports
+  output [8:0] RoundE;
+  output [8:0] RoundEP;
+  output [23:0] RoundM;
+  output [23:0] RoundMP;
+
+  // 8= 5 
+  // 8-1 = 4
+  // NEED to subtract 2^4 -1 = 15
+
+  //wire [8-1 : 0] bias;
+
+  //assign bias =  ((1<< (8-1)) -1);
+
+  assign RoundE  = NormE - 9'd127;
+  assign RoundEP = NormE - 9'd127 - 1;
+  assign RoundM  = NormM;
+  assign RoundMP = NormM;
+
+endmodule
+

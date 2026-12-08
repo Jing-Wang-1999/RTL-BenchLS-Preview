@@ -1,0 +1,44 @@
+module origen_073134(
+    input [4:0] opcode,
+    output reg WrPC,
+    output reg [1:0] SelA,
+    output reg SelB,
+    output reg WrAcc,
+    output reg Op,
+    output reg WrRam,
+    output reg RdRam
+);
+
+always @(*) begin
+    case(opcode)
+        5'b00000: begin
+            WrPC = 0; SelA = 2'b00; SelB = 0; WrAcc = 0; Op = 0; WrRam = 0; RdRam = 0;
+        end
+        5'b00001: begin
+            WrPC = 1; SelA = 2'b00; SelB = 0; WrAcc = 1; Op = 0; WrRam = 0; RdRam = 1;
+        end
+        5'b00010: begin
+            WrPC = 1; SelA = 2'b01; SelB = 0; WrAcc = 1; Op = 0; WrRam = 0; RdRam = 0;
+        end
+        5'b00011: begin
+            WrPC = 1; SelA = 2'b10; SelB = 0; WrAcc = 1; Op = 0; WrRam = 0; RdRam = 0;
+        end
+        5'b00100: begin
+            WrPC = 1; SelA = 2'b00; SelB = 0; WrAcc = 0; Op = 0; WrRam = 1; RdRam = 0;
+        end
+        5'b00101: begin
+            WrPC = 1; SelA = 2'b00; SelB = 1; WrAcc = 1; Op = 0; WrRam = 0; RdRam = 0;
+        end
+        5'b00110: begin
+            WrPC = 1; SelA = 2'b00; SelB = 0; WrAcc = 1; Op = 0; WrRam = 0; RdRam = 1;
+        end
+        5'b00111: begin
+            WrPC = 1; SelA = 2'b00; SelB = 1; WrAcc = 1; Op = 1; WrRam = 0; RdRam = 0;
+        end
+        default: begin
+            WrPC = 0; SelA = 2'b00; SelB = 0; WrAcc = 0; Op = 0; WrRam = 0; RdRam = 0;
+        end
+    endcase
+end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/436311637764dd245b382961f3c1e04b165b14717914a8d0ddc9f2c8bfb356f1.txt","\nset_false_path  -from [get_registers *up_drp_locked*] -to [get_registers *dac_status_m1*]\n\n");

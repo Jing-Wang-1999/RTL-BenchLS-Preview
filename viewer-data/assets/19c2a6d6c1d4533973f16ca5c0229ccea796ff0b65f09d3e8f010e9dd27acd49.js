@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/19c2a6d6c1d4533973f16ca5c0229ccea796ff0b65f09d3e8f010e9dd27acd49.txt","{\n  \"top_module\": \"parallel_to_serial_module\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

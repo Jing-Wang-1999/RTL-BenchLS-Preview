@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/6b64322eb353241f352ec62ba074c864ae8ec3b9b57639b90b77e6d64907d04f.txt","#!/bin/bash\n# Copyright lowRISC contributors.\n# Licensed under the Apache License, Version 2.0, see LICENSE for details.\n# SPDX-License-Identifier: Apache-2.0\n\n# this is needed for the terminal to respond correctly within DC\nTERM=\"dtterm\" dc_shell-xg-t \"$@\"\n");

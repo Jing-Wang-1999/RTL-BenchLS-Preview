@@ -1,0 +1,97 @@
+module origen_116565 (
+    input [6:0] opcode,
+    output reg branch_op,
+    output reg memRead,
+    output reg memtoReg,
+    output reg memWrite,
+    output reg regWriteEn,
+    output reg operand_B_sel,
+    output reg [1:0] next_PC_sel,
+    output reg [1:0] operand_A_sel,
+    output reg [2:0] ALUOp,
+    output reg [1:0] extend_sel
+);
+
+    // Local parameters for instruction types
+    localparam R_TYPE = 7'b0110011;
+    localparam I_TYPE = 7'b0010011;
+    localparam STORE  = 7'b0100011;
+    localparam LOAD   = 7'b0000011;
+    localparam BRANCH = 7'b1100011;
+    localparam JALR   = 7'b1100111;
+    localparam JAL    = 7'b1101111;
+    localparam AUIPC  = 7'b0010111;
+    localparam LUI    = 7'b0110111;
+
+    always @(*) begin
+        // Default values
+        branch_op = 1'b0;
+        memRead = 1'b0;
+        memtoReg = 1'b0;
+        memWrite = 1'b0;
+        regWriteEn = 1'b0;
+        operand_B_sel = 1'b0;
+        next_PC_sel = 2'b00;
+        operand_A_sel = 2'b00;
+        ALUOp = 3'b000;
+        extend_sel = 2'b00;
+
+        case(opcode)
+            R_TYPE: begin
+                regWriteEn = 1'b1;
+                ALUOp = 3'b000;
+            end
+            I_TYPE: begin
+                regWriteEn = 1'b1;
+                operand_B_sel = 1'b1;
+                ALUOp = 3'b001;
+            end
+            STORE: begin
+                memWrite = 1'b1;
+                operand_B_sel = 1'b1;
+                ALUOp = 3'b101;
+                extend_sel = 2'b01;
+            end
+            LOAD: begin
+                regWriteEn = 1'b1;
+                memRead = 1'b1;
+                memtoReg = 1'b1;
+                operand_B_sel = 1'b1;
+                ALUOp = 3'b100;
+            end
+            BRANCH: begin
+                branch_op = 1'b1;
+                next_PC_sel = 2'b01;
+                ALUOp = 3'b010;
+            end
+            JALR: begin
+                regWriteEn = 1'b1;
+                operand_A_sel = 2'b10;
+                operand_B_sel = 1'b1;
+                next_PC_sel = 2'b11;
+                ALUOp = 3'b011;
+            end
+            JAL: begin
+                regWriteEn = 1'b1;
+                operand_A_sel = 2'b10;
+                next_PC_sel = 2'b10;
+                ALUOp = 3'b011;
+            end
+            AUIPC: begin
+                regWriteEn = 1'b1;
+                operand_A_sel = 2'b01;
+                operand_B_sel = 1'b1;
+                ALUOp = 3'b110;
+                extend_sel = 2'b10;
+            end
+            LUI: begin
+                regWriteEn = 1'b1;
+                operand_A_sel = 2'b11;
+                operand_B_sel = 1'b1;
+                ALUOp = 3'b110;
+                extend_sel = 2'b10;
+            end
+        endcase
+    end
+
+endmodule

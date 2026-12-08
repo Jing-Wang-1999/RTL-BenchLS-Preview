@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/cafef02ef64a775c9f13777e74fe8357c2ec298b2783d8a7dfc19fb37065a6bb.txt",".*\n!.travis.yml\n!.git*\n*.out\n*~\n/Bender.lock\n/Bender.local\nbuild\nformal/fifo_v3\nformal/counter\nformal/fall_through_register\n*.check\n*.vcd\nobj_dir/\n");

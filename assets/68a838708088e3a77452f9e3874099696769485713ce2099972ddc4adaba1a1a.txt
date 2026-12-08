@@ -1,0 +1,42 @@
+module origen_033753(
+    input [31:0] Addr,
+    output reg CS_MEM_N,
+    output reg CS_TC_N,
+    output reg CS_UART_N,
+    output reg CS_GPIO_N
+);
+
+always @(*) begin
+    if (Addr[31:13] == 19'b0) begin
+        CS_MEM_N = 1'b0;
+        CS_TC_N = 1'b1;
+        CS_UART_N = 1'b1;
+        CS_GPIO_N = 1'b1;
+    end
+    else if (Addr[31:12] == 20'hFFFF0) begin
+        CS_MEM_N = 1'b1;
+        CS_TC_N = 1'b0;
+        CS_UART_N = 1'b1;
+        CS_GPIO_N = 1'b1;
+    end
+    else if (Addr[31:12] == 20'hFFFF1) begin
+        CS_MEM_N = 1'b1;
+        CS_TC_N = 1'b1;
+        CS_UART_N = 1'b0;
+        CS_GPIO_N = 1'b1;
+    end
+    else if (Addr[31:12] == 20'hFFFF2) begin
+        CS_MEM_N = 1'b1;
+        CS_TC_N = 1'b1;
+        CS_UART_N = 1'b1;
+        CS_GPIO_N = 1'b0;
+    end
+    else begin
+        CS_MEM_N = 1'b1;
+        CS_TC_N = 1'b1;
+        CS_UART_N = 1'b1;
+        CS_GPIO_N = 1'b1;
+    end
+end
+
+endmodule

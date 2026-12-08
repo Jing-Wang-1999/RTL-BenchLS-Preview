@@ -1,0 +1,33 @@
+module autovcoder_021661 (
+    idat,
+    rdy,
+    ivld,
+    dat,
+    irdy,
+    vld
+);
+
+  parameter integer rscid = 1;
+  parameter integer width = 8;
+
+  output [width-1:0] idat;
+  output rdy;
+  output ivld;
+  input [width-1:0] dat;
+  input irdy;
+  input vld;
+
+  wire [width-1:0] idat;
+  wire             rdy;
+  wire             ivld;
+
+  localparam stallOff = 0;
+  wire stall_ctrl;
+  assign stall_ctrl = stallOff;
+
+  assign idat = dat;
+  assign rdy = irdy && !stall_ctrl;
+  assign ivld = vld && !stall_ctrl;
+
+endmodule
+

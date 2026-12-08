@@ -1,0 +1,43 @@
+module origen_155828(
+    input x0, x1, x2, x3, x4,
+    output z00, z01, z02, z03, z04, z05, z06, z07,
+    output z08, z09, z10, z11, z12, z13, z14, z15
+);
+
+    wire new_n1, new_n2, new_n3, new_n4, new_n5, new_n6, new_n7, new_n8;
+    wire new_n9, new_n10, new_n11, new_n12, new_n13, new_n14, new_n15, new_n16;
+
+    assign new_n1 = ~x2;
+    assign new_n2 = ~x4;
+    assign new_n3 = x0 & x1 & x2 & x4;
+    assign new_n4 = x0 & x1 & x2 & ~x3;
+    assign new_n5 = ~x2;
+    assign new_n6 = ~x3;
+    assign new_n7 = x0 & x1 & new_n6;
+    assign new_n8 = ~(x0 & x1 & x3);
+    assign new_n9 = x1 & x3 & x4;
+    assign new_n10 = x0 & x2 & x4;
+    assign new_n11 = x0 & x1 & x4;
+    assign new_n12 = x2 & x3 & x4;
+    assign new_n13 = ~x0;
+    assign new_n14 = ~x1;
+    assign new_n15 = ~(x0 & x1 & x3);
+    assign new_n16 = x2 & x3;
+
+    assign z00 = new_n1 | new_n2 | new_n3;
+    assign z01 = new_n1 | new_n2 | new_n4;
+    assign z02 = new_n5 & new_n8;
+    assign z03 = new_n1 | new_n7;
+    assign z04 = new_n9 | new_n10;
+    assign z05 = new_n11 | new_n12;
+    assign z06 = new_n13 & new_n14 & x3;
+    assign z07 = new_n15 | x4;
+    assign z08 = new_n2 | new_n3;
+    assign z09 = new_n2 | new_n4;
+    assign z10 = new_n5 | new_n8;
+    assign z11 = new_n1 | new_n7;
+    assign z12 = new_n9 | new_n10;
+    assign z13 = new_n11 | new_n12;
+    assign z14 = new_n13 & new_n14 & x3;
+    assign z15 = new_n15 | x4;
+endmodule

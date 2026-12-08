@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/bcac36bb778669a58762c1289550dbf5f3f7ac60cd37ddd4f8447aa5cb81d667.txt","{\n  \"top_module\": \"lab4_2\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

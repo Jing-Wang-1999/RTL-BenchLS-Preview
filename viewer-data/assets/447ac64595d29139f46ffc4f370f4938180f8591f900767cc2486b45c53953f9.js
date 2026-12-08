@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/447ac64595d29139f46ffc4f370f4938180f8591f900767cc2486b45c53953f9.txt","// Copyright lowRISC contributors (OpenTitan project).\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n#define UJSON_SERDE_IMPL 1\n#include \"ibex_fi_commands.h\"\n");

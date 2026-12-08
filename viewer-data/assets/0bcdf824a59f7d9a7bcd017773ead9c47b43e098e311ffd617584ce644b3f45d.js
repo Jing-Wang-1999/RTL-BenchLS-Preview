@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/0bcdf824a59f7d9a7bcd017773ead9c47b43e098e311ffd617584ce644b3f45d.txt","(* abc9_lut=1 *)\nmodule LUT1(output O, input I0);\n  parameter [1:0] INIT = 0;\n  assign O = I0 ? INIT[1] : INIT[0];\n  specify\n    (I0 => O) = 127;\n  endspecify\nendmodule");

@@ -1,0 +1,42 @@
+module origen_128489 (
+    X   ,
+    A1  ,
+    A2  ,
+    A3  ,
+    B1  ,
+    B2  ,
+    VPWR,
+    VGND,
+    VPB ,
+    VNB
+);
+
+    output X   ;
+    input  A1  ;
+    input  A2  ;
+    input  A3  ;
+    input  B1  ;
+    input  B2  ;
+    input  VPWR;
+    input  VGND;
+    input  VPB ;
+    input  VNB ;
+
+    // Internal wires
+    wire a_condition;
+    wire b_condition;
+    wire power_condition;
+
+    // Check if A1, A2, and A3 are all 1
+    assign a_condition = A1 & A2 & A3;
+
+    // Check if B1 and B2 are both 0
+    assign b_condition = ~B1 & ~B2;
+
+    // Check power conditions
+    assign power_condition = VPWR & ~VGND & VPB & ~VNB;
+
+    // Output is 1 if and only if all conditions are met
+    assign X = a_condition & b_condition & power_condition;
+
+endmodule

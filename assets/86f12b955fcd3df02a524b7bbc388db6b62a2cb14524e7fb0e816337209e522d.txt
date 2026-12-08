@@ -1,0 +1,18 @@
+module BoothBase (
+    input negx,
+    input x,
+    input neg2x,
+    input _2x,  
+    input InX,  
+    input PosLastX,
+    input NegLastX,  
+    output PosNextX,
+    output NegNextX,  
+    output OutX  
+);
+  
+  assign OutX = (negx & ~InX) | (x & InX) | (neg2x & NegLastX) | (_2x & PosLastX);
+  assign PosNextX = InX;  
+  assign NegNextX = ~InX;  
+
+endmodule

@@ -1,0 +1,50 @@
+module origen_171310(
+    input [4:0] EXMEM_Rd_i,
+    input EXMEM_RegWr_i,
+    input [4:0] MEMWB_Rd_i,
+    input MEMWB_RegWr_i,
+    input [4:0] IDEX_Rs_i,
+    input [4:0] IDEX_Rt_i,
+    input [4:0] IFID_Rs_i,
+    input [4:0] IFID_Rt_i,
+    output reg [1:0] ForwardA_o,
+    output reg [1:0] ForwardB_o,
+    output reg RSselect_o,
+    output reg RTselect_o
+);
+
+always @(*) begin
+    // Forwarding logic for source register 1 (RS)
+    if ((MEMWB_RegWr_i) && (MEMWB_Rd_i != 0) && (MEMWB_Rd_i == IFID_Rs_i)) begin
+        RSselect_o = 1'b1;
+    end else begin
+        RSselect_o = 1'b0;
+    end
+
+    // Forwarding logic for source register 2 (RT)
+    if ((MEMWB_RegWr_i) && (MEMWB_Rd_i != 0) && (MEMWB_Rd_i == IFID_Rt_i)) begin
+        RTselect_o = 1'b1;
+    end else begin
+        RTselect_o = 1'b0;
+    end
+
+    // Forwarding logic for ALU operand 1 (ForwardA)
+    if ((EXMEM_RegWr_i) && (EXMEM_Rd_i != 0) && (EXMEM_Rd_i == IDEX_Rs_i)) begin
+        ForwardA_o = 2'b10;
+    end else if ((MEMWB_RegWr_i) && (MEMWB_Rd_i != 0) && (MEMWB_Rd_i == IDEX_Rs_i) && !(EXMEM_RegWr_i && EXMEM_Rd_i == IDEX_Rs_i)) begin
+        ForwardA_o = 2'b01;
+    end else begin
+        ForwardA_o = 2'b00;
+    end
+
+    // Forwarding logic for ALU operand 2 (ForwardB)
+    if ((EXMEM_RegWr_i) && (EXMEM_Rd_i != 0) && (EXMEM_Rd_i == IDEX_Rt_i)) begin
+        ForwardB_o = 2'b10;
+    end else if ((MEMWB_RegWr_i) && (MEMWB_Rd_i != 0) && (MEMWB_Rd_i == IDEX_Rt_i) && !(EXMEM_RegWr_i && EXMEM_Rd_i == IDEX_Rt_i)) begin
+        ForwardB_o = 2'b01;
+    end else begin
+        ForwardB_o = 2'b00;
+    end
+end
+
+endmodule

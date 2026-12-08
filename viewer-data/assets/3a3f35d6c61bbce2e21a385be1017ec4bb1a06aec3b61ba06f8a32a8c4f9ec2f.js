@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3a3f35d6c61bbce2e21a385be1017ec4bb1a06aec3b61ba06f8a32a8c4f9ec2f.txt","\nsource ../common/adrv9361z7035_bd.tcl\nsource ../common/ccbob_bd.tcl\n\ncfg_ad9361_interface LVDS\n\nad_ip_parameter axi_ad9361 CONFIG.ADC_INIT_DELAY 29\n\n");

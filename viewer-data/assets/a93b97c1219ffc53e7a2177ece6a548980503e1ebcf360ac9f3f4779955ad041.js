@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/a93b97c1219ffc53e7a2177ece6a548980503e1ebcf360ac9f3f4779955ad041.txt","module mg_02707(input[3:0] xIn , output[3:0] xOut);\nassign xOut = xIn[3] ? ({xIn[3],!xIn[2],!xIn[1],!xIn[0]}+4'b1) : xIn; \n endmodule");

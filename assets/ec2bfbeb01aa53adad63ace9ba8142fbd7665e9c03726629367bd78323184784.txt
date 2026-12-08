@@ -1,0 +1,52 @@
+module origen_048526(
+    input [2:0] OP,
+    output wire CISEL,
+    output reg BSEL,
+    output reg [1:0] OSEL,
+    output reg SHIFT_LA,
+    output reg SHIFT_LR,
+    output reg LOGICAL_OP
+);
+
+    assign CISEL = (OP == 3'b001);
+
+    always @(*) begin
+        BSEL = 1'b0;
+        OSEL = 2'b00;
+        SHIFT_LA = 1'b0;
+        SHIFT_LR = 1'b0;
+        LOGICAL_OP = 1'b0;
+
+        case(OP)
+            3'b000: begin
+                // Default/NOP operation
+            end
+            3'b001: begin
+                BSEL = 1'b1;
+            end
+            3'b010: begin
+                SHIFT_LR = 1'b1;
+                OSEL = 2'b01;
+            end
+            3'b011: begin
+                SHIFT_LA = 1'b1;
+                SHIFT_LR = 1'b1;
+                OSEL = 2'b01;
+            end
+            3'b100: begin
+                OSEL = 2'b01;
+            end
+            3'b101: begin
+                LOGICAL_OP = 1'b1;
+                OSEL = 2'b10;
+            end
+            3'b110: begin
+                OSEL = 2'b10;
+            end
+            default: begin
+                // Same as OP = 3'b000
+            end
+        endcase
+    end
+
+endmodule

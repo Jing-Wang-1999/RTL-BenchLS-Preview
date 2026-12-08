@@ -1,0 +1,49 @@
+module origen_112826 (
+    input [1:0] alu_op,
+    input [5:0] funct,
+    output reg [6:0] op
+);
+
+    // Parameters for function codes
+    parameter ADD = 6'h20;
+    parameter SUB = 6'h22;
+    parameter AND = 6'h24;
+    parameter OR  = 6'h25;
+    parameter SLT = 6'h2a;
+    parameter SLTU = 6'h2b;
+    parameter XOR = 6'h26;
+    parameter NOR = 6'h27;
+
+    // ALU operation codes
+    parameter ALU_ADD  = 7'b0000001;
+    parameter ALU_SUB  = 7'b0000010;
+    parameter ALU_AND  = 7'b0000100;
+    parameter ALU_OR   = 7'b0001000;
+    parameter ALU_SLT  = 7'b0010000;
+    parameter ALU_SLTU = 7'b0100000;
+    parameter ALU_XOR  = 7'b1000000;
+    parameter ALU_NOR  = 7'b0000011;
+    parameter ALU_NOP  = 7'b0000000;
+
+    always @* begin
+        case (alu_op)
+            2'b00: op = ALU_ADD;  // Load/Store
+            2'b01: op = ALU_SUB;  // Branch
+            2'b10: begin  // R-type
+                case (funct)
+                    ADD:  op = ALU_ADD;
+                    SUB:  op = ALU_SUB;
+                    AND:  op = ALU_AND;
+                    OR:   op = ALU_OR;
+                    SLT:  op = ALU_SLT;
+                    SLTU: op = ALU_SLTU;
+                    XOR:  op = ALU_XOR;
+                    NOR:  op = ALU_NOR;
+                    default: op = ALU_NOP;
+                endcase
+            end
+            default: op = ALU_NOP;
+        endcase
+    end
+
+endmodule

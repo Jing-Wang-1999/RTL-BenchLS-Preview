@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/a630f5aefca7c4a373fdafd7b8e733da4909cd1a6338ac9539f9dd1078b9ec95.txt","setuptools_scm\nsphinx~=4.2\nsphinx_rtd_theme\nsphinxcontrib-wavedrom\nwavedrom>=1.9.0rc1\njinja2 == 3.0.3\n");

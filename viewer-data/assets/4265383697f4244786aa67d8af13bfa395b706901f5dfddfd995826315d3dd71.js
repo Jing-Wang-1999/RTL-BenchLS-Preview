@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4265383697f4244786aa67d8af13bfa395b706901f5dfddfd995826315d3dd71.txt","{\n  \"repository\": \"lowRISC/ibex\",\n  \"revision\": \"3dca68286933eed7c4332ce58b3c0013413f8f37\",\n  \"required_files\": [\n    \"zeroriscy_fetch_fifo.sv\"\n  ]\n}\n");

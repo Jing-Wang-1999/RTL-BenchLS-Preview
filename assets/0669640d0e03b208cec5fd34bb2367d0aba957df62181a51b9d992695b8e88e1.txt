@@ -1,0 +1,125 @@
+module origen_180518(
+    input  [5:0] i_op,
+    output reg o_regDst,
+    output reg o_regWrite,
+    output reg o_ExtOp,
+    output reg o_aluSrc,
+    output reg o_Beq,
+    output reg o_Bne,
+    output reg o_J,
+    output reg o_memRead,
+    output reg o_memWrite,
+    output reg o_memToReg,
+    output reg [1:0] o_aluOp
+);
+
+    always @(*) begin
+        case (i_op)
+            6'b000000: begin // RTYPE
+                o_regDst = 1'b1;
+                o_regWrite = 1'b1;
+                o_ExtOp = 1'b0;
+                o_aluSrc = 1'b0;
+                o_Beq = 1'b0;
+                o_Bne = 1'b0;
+                o_J = 1'b0;
+                o_memRead = 1'b0;
+                o_memWrite = 1'b0;
+                o_memToReg = 1'b0;
+                o_aluOp = 2'b10;
+            end
+            6'b000100: begin // BEQ
+                o_regDst = 1'b0;
+                o_regWrite = 1'b0;
+                o_ExtOp = 1'b1;
+                o_aluSrc = 1'b0;
+                o_Beq = 1'b1;
+                o_Bne = 1'b0;
+                o_J = 1'b0;
+                o_memRead = 1'b0;
+                o_memWrite = 1'b0;
+                o_memToReg = 1'b0;
+                o_aluOp = 2'b01;
+            end
+            6'b000101: begin // BNE
+                o_regDst = 1'b0;
+                o_regWrite = 1'b0;
+                o_ExtOp = 1'b1;
+                o_aluSrc = 1'b0;
+                o_Beq = 1'b0;
+                o_Bne = 1'b1;
+                o_J = 1'b0;
+                o_memRead = 1'b0;
+                o_memWrite = 1'b0;
+                o_memToReg = 1'b0;
+                o_aluOp = 2'b01;
+            end
+            6'b000010: begin // J
+                o_regDst = 1'b0;
+                o_regWrite = 1'b0;
+                o_ExtOp = 1'b0;
+                o_aluSrc = 1'b0;
+                o_Beq = 1'b0;
+                o_Bne = 1'b0;
+                o_J = 1'b1;
+                o_memRead = 1'b0;
+                o_memWrite = 1'b0;
+                o_memToReg = 1'b0;
+                o_aluOp = 2'b00;
+            end
+            6'b101011: begin // SW
+                o_regDst = 1'b0;
+                o_regWrite = 1'b0;
+                o_ExtOp = 1'b1;
+                o_aluSrc = 1'b1;
+                o_Beq = 1'b0;
+                o_Bne = 1'b0;
+                o_J = 1'b0;
+                o_memRead = 1'b0;
+                o_memWrite = 1'b1;
+                o_memToReg = 1'b0;
+                o_aluOp = 2'b00;
+            end
+            6'b100011: begin // LW
+                o_regDst = 1'b0;
+                o_regWrite = 1'b1;
+                o_ExtOp = 1'b1;
+                o_aluSrc = 1'b1;
+                o_Beq = 1'b0;
+                o_Bne = 1'b0;
+                o_J = 1'b0;
+                o_memRead = 1'b1;
+                o_memWrite = 1'b0;
+                o_memToReg = 1'b1;
+                o_aluOp = 2'b00;
+            end
+            6'b001001: begin // ADDIU
+                o_regDst = 1'b0;
+                o_regWrite = 1'b1;
+                o_ExtOp = 1'b1;
+                o_aluSrc = 1'b1;
+                o_Beq = 1'b0;
+                o_Bne = 1'b0;
+                o_J = 1'b0;
+                o_memRead = 1'b0;
+                o_memWrite = 1'b0;
+                o_memToReg = 1'b0;
+                o_aluOp = 2'b00;
+            end
+            default: begin
+                o_regDst = 1'b0;
+                o_regWrite = 1'b0;
+                o_ExtOp = 1'b0;
+                o_aluSrc = 1'b0;
+                o_Beq = 1'b0;
+                o_Bne = 1'b0;
+                o_J = 1'b0;
+                o_memRead = 1'b0;
+                o_memWrite = 1'b0;
+                o_memToReg = 1'b0;
+                o_aluOp = 2'b00;
+            end
+        endcase
+    end
+
+endmodule

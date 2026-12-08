@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e2afe05958ae0cfe2d155e5d86618328b2830708e782023b6298c1f82f44165a.txt","module mg_02654(cout, sum,oper1, oper2, cin);\ninput oper1; \n input oper2; \n input cin; \n output cout; \n output sum; \n assign sum = oper1 ^ oper2 ^ cin ; \n assign cout = ( cin & ( oper1 | oper2 ) ) | \n  ( oper1 & oper2 ) ; \n endmodule");

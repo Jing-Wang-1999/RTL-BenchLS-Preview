@@ -1,0 +1,92 @@
+module origen_075283(
+    input [5:0] Op,
+    input [5:0] Function,
+    output reg RegWrite,
+    output reg MemRead,
+    output reg MemWrite,
+    output reg Branch_Jump,
+    output reg [1:0] WaSel,
+    output reg [1:0] WdSel,
+    output reg ExtOp,
+    output reg AluSrc,
+    output reg [3:0] AluOp,
+    output reg [1:0] nPc_Sel
+);
+
+    always @(*) begin
+        // Default values
+        RegWrite = 0;
+        MemRead = 0;
+        MemWrite = 0;
+        Branch_Jump = 0;
+        WaSel = 2'b00;
+        WdSel = 2'b00;
+        ExtOp = 0;
+        AluSrc = 0;
+        AluOp = 4'b0000;
+        nPc_Sel = 2'b00;
+
+        case(Op)
+            6'b000000: begin // R-type instructions
+                case(Function)
+                    6'b100001: begin // addu
+                        RegWrite = 1;
+                        WaSel = 2'b01;
+                        AluOp = 4'b0001;
+                    end
+                    6'b100011: begin // subu
+                        RegWrite = 1;
+                        WaSel = 2'b01;
+                        AluOp = 4'b0010;
+                    end
+                    6'b001000: begin // jr
+                        Branch_Jump = 1;
+                        nPc_Sel = 2'b10;
+                    end
+                    6'b000000: begin // sll
+                        RegWrite = 1;
+                        WaSel = 2'b01;
+                        AluOp = 4'b0011;
+                    end
+                endcase
+            end
+            6'b001101: begin // ori
+                RegWrite = 1;
+                AluSrc = 1;
+                AluOp = 4'b0100;
+            end
+            6'b100011: begin // lw
+                RegWrite = 1;
+                MemRead = 1;
+                ExtOp = 1;
+                AluSrc = 1;
+                WdSel = 2'b01;
+                AluOp = 4'b0001;
+            end
+            6'b101011: begin // sw
+                MemWrite = 1;
+                ExtOp = 1;
+                AluSrc = 1;
+                AluOp = 4'b0001;
+            end
+            6'b000100: begin // beq
+                Branch_Jump = 1;
+                ExtOp = 1;
+                AluOp = 4'b0101;
+            end
+            6'b001111: begin // lui
+                RegWrite = 1;
+                AluSrc = 1;
+                AluOp = 4'b0110;
+            end
+            6'b000011: begin // jal
+                RegWrite = 1;
+                Branch_Jump = 1;
+                WaSel = 2'b10;
+                WdSel = 2'b10;
+                nPc_Sel = 2'b01;
+            end
+        endcase
+    end
+
+endmodule

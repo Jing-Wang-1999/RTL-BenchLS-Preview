@@ -1,0 +1,47 @@
+module origen_012694 (
+    input wire BranchHappen,
+    input wire HazardHappen,
+    output reg PCWriteEN,
+    output reg IFIDWriteEN,
+    output reg IDEXWriteEN,
+    output reg EXMEMWriteEN,
+    output reg MEMWBWriteEN,
+    output reg PCClear,
+    output reg IFIDClear,
+    output reg IDEXClear,
+    output reg EXMEMClear,
+    output reg MEMWBClear,
+    output reg BothBranchAndHazard
+);
+
+    always @(*) begin
+        // Default state
+        PCWriteEN = 1'b1;
+        IFIDWriteEN = 1'b1;
+        IDEXWriteEN = 1'b1;
+        EXMEMWriteEN = 1'b1;
+        MEMWBWriteEN = 1'b1;
+        PCClear = 1'b0;
+        IFIDClear = 1'b0;
+        IDEXClear = 1'b0;
+        EXMEMClear = 1'b0;
+        MEMWBClear = 1'b0;
+        BothBranchAndHazard = 1'b0;
+
+        // Branch taken
+        if (BranchHappen) begin
+            if (HazardHappen) begin
+                BothBranchAndHazard = 1'b1;
+            end else begin
+                IFIDClear = 1'b1;
+            end
+        end
+        // Hazard detected (and no branch)
+        else if (HazardHappen) begin
+            IFIDWriteEN = 1'b0;
+            IDEXClear = 1'b1;
+            PCWriteEN = 1'b0;
+        end
+    end
+
+endmodule

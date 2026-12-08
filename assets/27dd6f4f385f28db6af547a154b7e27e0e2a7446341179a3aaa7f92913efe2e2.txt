@@ -1,0 +1,127 @@
+module origen_091835 (
+    input [4:0] opcode,
+    output reg reg_write,
+    output reg is_move,
+    output reg is_mem_access,
+    output reg is_imm,
+    output reg [2:0] alu_function,
+    output reg flags_write,
+    output reg dm_write_enable,
+    output reg is_jz,
+    output reg is_jnz,
+    output reg is_jl,
+    output reg is_jg,
+    output reg is_jump
+);
+
+    // Instruction opcodes
+    parameter ADD  = 5'b00000;
+    parameter SUB  = 5'b00001;
+    parameter OR   = 5'b00010;
+    parameter AND  = 5'b00011;
+    parameter XOR  = 5'b00100;
+    parameter MOV  = 5'b00101;
+    parameter LW   = 5'b00110;
+    parameter SW   = 5'b00111;
+    parameter LI   = 5'b01000;
+    parameter ADDI = 5'b01001;
+    parameter SUBI = 5'b01010;
+    parameter CMP  = 5'b01011;
+    parameter JZ   = 5'b01100;
+    parameter JNZ  = 5'b01101;
+    parameter JG   = 5'b01110;
+    parameter JL   = 5'b01111;
+    parameter JUMP = 5'b10000;
+
+    always @(*) begin
+        // Default values
+        reg_write = 0;
+        is_move = 0;
+        is_mem_access = 0;
+        is_imm = 0;
+        alu_function = 3'b000;
+        flags_write = 0;
+        dm_write_enable = 0;
+        is_jz = 0;
+        is_jnz = 0;
+        is_jl = 0;
+        is_jg = 0;
+        is_jump = 0;
+
+        case(opcode)
+            ADD: begin
+                reg_write = 1;
+                alu_function = 3'b000;
+                flags_write = 1;
+            end
+            SUB: begin
+                reg_write = 1;
+                alu_function = 3'b001;
+                flags_write = 1;
+            end
+            OR: begin
+                reg_write = 1;
+                alu_function = 3'b010;
+                flags_write = 1;
+            end
+            AND: begin
+                reg_write = 1;
+                alu_function = 3'b011;
+                flags_write = 1;
+            end
+            XOR: begin
+                reg_write = 1;
+                alu_function = 3'b100;
+                flags_write = 1;
+            end
+            MOV: begin
+                reg_write = 1;
+                is_move = 1;
+            end
+            LW: begin
+                reg_write = 1;
+                is_mem_access = 1;
+            end
+            SW: begin
+                is_mem_access = 1;
+                dm_write_enable = 1;
+            end
+            LI: begin
+                reg_write = 1;
+                is_imm = 1;
+            end
+            ADDI: begin
+                reg_write = 1;
+                is_imm = 1;
+                alu_function = 3'b000;
+                flags_write = 1;
+            end
+            SUBI: begin
+                reg_write = 1;
+                is_imm = 1;
+                alu_function = 3'b001;
+                flags_write = 1;
+            end
+            CMP: begin
+                reg_write = 1;
+                flags_write = 1;
+            end
+            JZ: begin
+                is_jz = 1;
+            end
+            JNZ: begin
+                is_jnz = 1;
+            end
+            JG: begin
+                is_jg = 1;
+            end
+            JL: begin
+                is_jl = 1;
+            end
+            JUMP: begin
+                is_jump = 1;
+            end
+        endcase
+    end
+
+endmodule

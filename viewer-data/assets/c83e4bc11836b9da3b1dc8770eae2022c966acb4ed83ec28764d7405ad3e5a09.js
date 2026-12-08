@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c83e4bc11836b9da3b1dc8770eae2022c966acb4ed83ec28764d7405ad3e5a09.txt","module mg_01177(d,en,q);\nparameter WIDTH=32; \n input en; \n input [WIDTH-1:0] d; \n output [WIDTH-1:0] q; \n assign q= (en) ? d : 0; \n endmodule");

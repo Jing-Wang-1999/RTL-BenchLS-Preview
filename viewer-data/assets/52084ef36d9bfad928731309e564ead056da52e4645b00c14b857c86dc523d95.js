@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/52084ef36d9bfad928731309e564ead056da52e4645b00c14b857c86dc523d95.txt","\nsource $ad_hdl_dir/projects/common/microzed/microzed_system_bd.tcl\nsource ../common/cn0363_bd.tcl\n");

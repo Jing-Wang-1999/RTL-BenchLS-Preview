@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/08ff7abf2a6ae96382b469d044d89169f881cbdc4f8eb07c14c034624b18cc79.txt","{\n  \"top_module\": \"CDMA_mgc_shift_l\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

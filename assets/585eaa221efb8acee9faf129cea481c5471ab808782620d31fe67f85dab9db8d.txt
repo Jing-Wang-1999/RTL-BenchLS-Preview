@@ -1,0 +1,41 @@
+`timescale 1 ns / 1 ns
+module wb_lpc_host(clk_i, nrst_i, wbs_adr_i, wbs_dat_o, wbs_dat_i, wbs_sel_i, wbs_tga_i, wbs_we_i,
+                   wbs_stb_i, wbs_cyc_i, wbs_ack_o, wbs_err_o,
+                   dma_chan_i, dma_tc_i,
+                   lframe_o, lad_i, lad_o, lad_oe
+);
+    input              clk_i;
+    input              nrst_i;
+    input       [31:0] wbs_adr_i;
+    output      [31:0] wbs_dat_o;
+    input       [31:0] wbs_dat_i;
+    input       [3:0]  wbs_sel_i;
+    input       [1:0]  wbs_tga_i;
+    input              wbs_we_i;
+    input              wbs_stb_i;
+    input              wbs_cyc_i;
+    output reg         wbs_ack_o;
+    output reg         wbs_err_o;
+    output reg        lframe_o;
+    output reg        lad_oe;
+    input       [3:0] lad_i;
+    output reg  [3:0] lad_o;
+    input       [2:0] dma_chan_i;
+    input             dma_tc_i;
+    reg         [13:0] state;
+    reg         [2:0] adr_cnt;
+    reg         [3:0] dat_cnt;
+    reg         [2:0] xfr_len;
+    wire        [2:0] byte_cnt = dat_cnt[3:1];
+    wire              nibble_cnt = dat_cnt[0];
+    reg         [31:0] lpc_dat_i;
+    wire wbs_acc = wbs_cyc_i & wbs_stb_i;
+    wire wbs_wr  = wbs_acc & wbs_we_i;
+    wire    mem_xfr = (wbs_tga_i == 2'b00);
+    wire    dma_xfr = (wbs_tga_i == 2'b11);
+    wire    fw_xfr  = (wbs_tga_i == 2'b10);
+    assign wbs_dat_o[31:0] = lpc_dat_i;
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+endmodule

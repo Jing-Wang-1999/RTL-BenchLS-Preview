@@ -1,0 +1,58 @@
+module origen_154522(
+    input wire [5:0] instr_op_i,
+    output reg RegDst_o,
+    output reg RegWrite_o,
+    output reg [2:0] ALUOp_o,
+    output reg ALUSrc_o,
+    output reg jump,
+    output reg jal,
+    output reg branch,
+    output reg branchType,
+    output reg MemWrite,
+    output reg MemRead,
+    output reg MemtoReg
+);
+
+    always @(*) begin
+        // Determine the Register Destination (RegDst_o)
+        RegDst_o = (instr_op_i == 6'b111111) ? 1 : 0;
+
+        // Determine the Register Write Enable (RegWrite_o)
+        RegWrite_o = (instr_op_i == 6'b111011 || instr_op_i == 6'b100101 || instr_op_i == 6'b100011 || instr_op_i == 6'b100010) ? 0 : 1;
+
+        // Determine the ALU Operation (ALUOp_o)
+        case (instr_op_i)
+            6'b111111: ALUOp_o = 3'b010;  // R-type: Subtract
+            6'b110111: ALUOp_o = 3'b100;  // JALR: Add
+            6'b100001, 6'b100011: ALUOp_o = 3'b000;  // LW or SW: Add
+            6'b111011: ALUOp_o = 3'b001;  // BEQ: Subtract
+            6'b100101: ALUOp_o = 3'b110;  // BNE: AND
+            default: ALUOp_o = 3'b000;  // Add
+        endcase
+
+        // Determine the ALU Source (ALUSrc_o)
+        ALUSrc_o = (instr_op_i == 6'b111111 || instr_op_i == 6'b100101 || instr_op_i == 6'b111011) ? 0 : 1;
+
+        // Determine the Jump Signal (jump)
+        jump = (instr_op_i == 6'b100010 || instr_op_i == 6'b100111) ? 1 : 0;
+
+        // Determine the Jump and Link Signal (jal)
+        jal = (instr_op_i == 6'b100111) ? 1 : 0;
+
+        // Determine the Branch Signal (branch)
+        branch = (instr_op_i == 6'b111011 || instr_op_i == 6'b100101) ? 1 : 0;
+
+        // Determine the Branch Type (branchType)
+        branchType = (instr_op_i == 6'b111011) ? 0 : 1;
+
+        // Determine the Memory Write Signal (MemWrite)
+        MemWrite = (instr_op_i == 6'b100011) ? 1 : 0;
+
+        // Determine the Memory Read Signal (MemRead)
+        MemRead = (instr_op_i == 6'b100001) ? 1 : 0;
+
+        // Determine the Memory to Register Signal (MemtoReg)
+        MemtoReg = (instr_op_i == 6'b100001) ? 1 : 0;
+    end
+
+endmodule

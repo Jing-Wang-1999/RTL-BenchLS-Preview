@@ -1,0 +1,50 @@
+module origen_213373(
+    input [5:0] instr_op_i,
+    output reg RegWrite_o,
+    output reg [2:0] ALU_op_o,
+    output reg [1:0] ALUSrc_o,
+    output reg RegDst_o,
+    output reg Branch_o
+);
+
+always @(*) begin
+    case (instr_op_i)
+        6'b000000: begin // R-type
+            RegWrite_o = 1'b1;
+            ALU_op_o = 3'b010; // ADD
+            ALUSrc_o = 2'b00; // Operand 2 from register file
+            RegDst_o = 1'b1; // Destination register from instruction
+            Branch_o = 1'b0; // Not a branch instruction
+        end
+        6'b100011: begin // Load (LW)
+            RegWrite_o = 1'b1;
+            ALU_op_o = 3'b000; // ADD
+            ALUSrc_o = 2'b01; // Operand 2 from immediate
+            RegDst_o = 1'b0; // Destination register from instruction (rt)
+            Branch_o = 1'b0; // Not a branch instruction
+        end
+        6'b101011: begin // Store (SW)
+            RegWrite_o = 1'b0;
+            ALU_op_o = 3'b000; // ADD
+            ALUSrc_o = 2'b01; // Operand 2 from immediate
+            RegDst_o = 1'b0; // Destination register from instruction (rt)
+            Branch_o = 1'b0; // Not a branch instruction
+        end
+        6'b000100: begin // Branch (BEQ)
+            RegWrite_o = 1'b0;
+            ALU_op_o = 3'b001; // Subtract
+            ALUSrc_o = 2'b00; // Operand 2 from register file
+            RegDst_o = 1'b0; // Destination register from instruction (rt)
+            Branch_o = 1'b1; // Branch instruction
+        end
+        default: begin
+            RegWrite_o = 1'b0;
+            ALU_op_o = 3'b000; // ADD
+            ALUSrc_o = 2'b00; // Operand 2 from register file
+            RegDst_o = 1'b0; // Destination register from instruction (rt)
+            Branch_o = 1'b0; // Not a branch instruction
+        end
+    endcase
+end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/0bae802d04d1d92b65298abec5628b36e72f990db66577a6935e27e38ec11d7d.txt","module aib_mux21 (\n    input  wire mux_in0,  // mux in 0\n    input  wire mux_in1,  // mux in 1\n    input  wire mux_sel,  // mux selector\n    output wire mux_out   // mux out\n);\n\n  assign mux_out = mux_sel ? mux_in1 : mux_in0;\n\nendmodule");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/387fb09b872107d5be19d4ba0d0b780b866c13c51ca1134fdb299f266cacd4ce.txt","{\n  \"top_module\": \"asic_delay\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

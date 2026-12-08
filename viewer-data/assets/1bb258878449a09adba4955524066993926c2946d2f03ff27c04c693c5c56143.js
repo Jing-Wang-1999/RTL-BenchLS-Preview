@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1bb258878449a09adba4955524066993926c2946d2f03ff27c04c693c5c56143.txt","{\n  \"top_module\": \"pattern_detect\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/444f10724718c96d9fa663a87e38f58513aba435232833b204493d4d4f9d2a0c.txt","module compress3_2 (\n    in,\n    s,\n    c\n);\n  input [2:0] in;\n  output s, c;\n\n  assign s = in[0] ^ in[1] ^ in[2];\n\n  assign c = (in[0] & in[1]) | in[2] & (in[0] | in[1]);\n\nendmodule");

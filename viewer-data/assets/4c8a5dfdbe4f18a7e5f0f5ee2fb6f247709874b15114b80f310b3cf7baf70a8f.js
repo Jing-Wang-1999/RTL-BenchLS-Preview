@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4c8a5dfdbe4f18a7e5f0f5ee2fb6f247709874b15114b80f310b3cf7baf70a8f.txt","module mg_02343 (input wire [31:0] pc_plus_four,input wire [31:0] extended_times_four,output wire [31:0] branch_address);\nassign branch_address = pc_plus_four + extended_times_four; \n endmodule");

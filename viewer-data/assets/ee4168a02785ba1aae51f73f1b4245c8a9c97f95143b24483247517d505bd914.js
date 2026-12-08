@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ee4168a02785ba1aae51f73f1b4245c8a9c97f95143b24483247517d505bd914.txt","{\n  \"top_module\": \"INV_X1\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

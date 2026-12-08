@@ -1,0 +1,533 @@
+module ram_32768x39
+  ( input logic CLK,
+    input logic [14:0] ADR,
+    input logic [38:0] D,
+    output logic [38:0] Q,
+    input logic WE );
+   reg [38:0]   ram_core [32767:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_16384x39
+  ( input logic CLK,
+    input logic [13:0] ADR,
+    input logic [38:0] D,
+    output logic [38:0] Q,
+    input logic WE );
+   reg [38:0]   ram_core [16383:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_8192x39
+  ( input logic CLK,
+    input logic [12:0] ADR,
+    input logic [38:0] D,
+    output logic [38:0] Q,
+    input logic WE );
+   reg [38:0]   ram_core [8191:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_4096x39
+  ( input logic CLK,
+    input logic [11:0] ADR,
+    input logic [38:0] D,
+    output logic [38:0] Q,
+    input logic WE );
+   reg [38:0]   ram_core [4095:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_3072x39
+  ( input logic CLK,
+    input logic [11:0] ADR,
+    input logic [38:0] D,
+    output logic [38:0] Q,
+    input logic WE );
+   reg [38:0]   ram_core [3071:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_2048x39
+  ( input logic CLK,
+    input logic [10:0] ADR,
+    input logic [38:0] D,
+    output logic [38:0] Q,
+    input logic WE );
+   reg [38:0]   ram_core [2047:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_1536x39
+  ( input logic CLK,
+    input logic [10:0] ADR,
+    input logic [38:0] D,
+    output logic [38:0] Q,
+    input logic WE );
+   reg [38:0]   ram_core [1535:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_1024x39
+  ( input logic CLK,
+    input logic [9:0] ADR,
+    input logic [38:0] D,
+    output logic [38:0] Q,
+    input logic WE );
+   reg [38:0]   ram_core [1023:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_768x39
+  ( input logic CLK,
+    input logic [9:0] ADR,
+    input logic [38:0] D,
+    output logic [38:0] Q,
+    input logic WE );
+   reg [38:0]   ram_core [767:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_512x39
+  ( input logic CLK,
+    input logic [8:0] ADR,
+    input logic [38:0] D,
+    output logic [38:0] Q,
+    input logic WE );
+   reg [38:0]   ram_core [511:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_256x39
+  ( input logic CLK,
+    input logic [7:0] ADR,
+    input logic [38:0] D,
+    output logic [38:0] Q,
+    input logic WE );
+   reg [38:0]   ram_core [255:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_128x39
+  ( input logic CLK,
+    input logic [6:0] ADR,
+    input logic [38:0] D,
+    output logic [38:0] Q,
+    input logic WE );
+   reg [38:0]   ram_core [127:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_1024x20
+  ( input logic CLK,
+    input logic [9:0] ADR,
+    input logic [19:0] D,
+    output logic [19:0] Q,
+    input logic WE );
+   reg [19:0]   ram_core [1023:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_512x20
+  ( input logic CLK,
+    input logic [8:0] ADR,
+    input logic [19:0] D,
+    output logic [19:0] Q,
+    input logic WE );
+   reg [19:0]   ram_core [511:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_256x20
+  ( input logic CLK,
+    input logic [7:0] ADR,
+    input logic [19:0] D,
+    output logic [19:0] Q,
+    input logic WE );
+   reg [19:0]   ram_core [255:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_128x20
+  ( input logic CLK,
+    input logic [6:0] ADR,
+    input logic [19:0] D,
+    output logic [19:0] Q,
+    input logic WE );
+   reg [19:0]   ram_core [127:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_64x20
+  ( input logic CLK,
+    input logic [5:0] ADR,
+    input logic [19:0] D,
+    output logic [19:0] Q,
+    input logic WE );
+   reg [19:0]   ram_core [63:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_4096x34
+  ( input logic CLK,
+    input logic [11:0] ADR,
+    input logic [33:0] D,
+    output logic [33:0] Q,
+    input logic WE );
+   reg [33:0]   ram_core [4095:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_2048x34
+  ( input logic CLK,
+    input logic [10:0] ADR,
+    input logic [33:0] D,
+    output logic [33:0] Q,
+    input logic WE );
+   reg [33:0]   ram_core [2047:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_1024x34
+  ( input logic CLK,
+    input logic [9:0] ADR,
+    input logic [33:0] D,
+    output logic [33:0] Q,
+    input logic WE );
+   reg [33:0]   ram_core [1023:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_512x34
+  ( input logic CLK,
+    input logic [8:0] ADR,
+    input logic [33:0] D,
+    output logic [33:0] Q,
+    input logic WE );
+   reg [33:0]   ram_core [511:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_256x34
+  ( input logic CLK,
+    input logic [7:0] ADR,
+    input logic [33:0] D,
+    output logic [33:0] Q,
+    input logic WE );
+   reg [33:0]   ram_core [255:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_128x34
+  ( input logic CLK,
+    input logic [6:0] ADR,
+    input logic [33:0] D,
+    output logic [33:0] Q,
+    input logic WE );
+   reg [33:0]   ram_core [127:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_64x34
+  ( input logic CLK,
+    input logic [5:0] ADR,
+    input logic [33:0] D,
+    output logic [33:0] Q,
+    input logic WE );
+   reg [33:0]   ram_core [63:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_4096x42
+  ( input logic CLK,
+    input logic [11:0] ADR,
+    input logic [41:0] D,
+    output logic [41:0] Q,
+    input logic WE );
+   reg [41:0]   ram_core [4095:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_2048x42
+  ( input logic CLK,
+    input logic [10:0] ADR,
+    input logic [41:0] D,
+    output logic [41:0] Q,
+    input logic WE );
+   reg [41:0]   ram_core [2047:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_1024x42
+  ( input logic CLK,
+    input logic [9:0] ADR,
+    input logic [41:0] D,
+    output logic [41:0] Q,
+    input logic WE );
+   reg [41:0]   ram_core [1023:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_512x42
+  ( input logic CLK,
+    input logic [8:0] ADR,
+    input logic [41:0] D,
+    output logic [41:0] Q,
+    input logic WE );
+   reg [41:0]   ram_core [511:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_256x42
+  ( input logic CLK,
+    input logic [7:0] ADR,
+    input logic [41:0] D,
+    output logic [41:0] Q,
+    input logic WE );
+   reg [41:0]   ram_core [255:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_128x42
+  ( input logic CLK,
+    input logic [6:0] ADR,
+    input logic [41:0] D,
+    output logic [41:0] Q,
+    input logic WE );
+   reg [41:0]   ram_core [127:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_64x42
+  ( input logic CLK,
+    input logic [5:0] ADR,
+    input logic [41:0] D,
+    output logic [41:0] Q,
+    input logic WE );
+   reg [41:0]   ram_core [63:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_1024x21
+  ( input logic CLK,
+    input logic [9:0] ADR,
+    input logic [20:0] D,
+    output logic [20:0] Q,
+    input logic WE );
+   reg [20:0]   ram_core [1023:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_512x21
+  ( input logic CLK,
+    input logic [8:0] ADR,
+    input logic [20:0] D,
+    output logic [20:0] Q,
+    input logic WE );
+   reg [20:0]   ram_core [511:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_256x21
+  ( input logic CLK,
+    input logic [7:0] ADR,
+    input logic [20:0] D,
+    output logic [20:0] Q,
+    input logic WE );
+   reg [20:0]   ram_core [255:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_128x21
+  ( input logic CLK,
+    input logic [6:0] ADR,
+    input logic [20:0] D,
+    output logic [20:0] Q,
+    input logic WE );
+   reg [20:0]   ram_core [127:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_64x21
+  ( input logic CLK,
+    input logic [5:0] ADR,
+    input logic [20:0] D,
+    output logic [20:0] Q,
+    input logic WE );
+   reg [20:0]   ram_core [63:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_1024x25
+  ( input logic CLK,
+    input logic [9:0] ADR,
+    input logic [24:0] D,
+    output logic [24:0] Q,
+    input logic WE );
+   reg [24:0]   ram_core [1023:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_512x25
+  ( input logic CLK,
+    input logic [8:0] ADR,
+    input logic [24:0] D,
+    output logic [24:0] Q,
+    input logic WE );
+   reg [24:0]   ram_core [511:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_256x25
+  ( input logic CLK,
+    input logic [7:0] ADR,
+    input logic [24:0] D,
+    output logic [24:0] Q,
+    input logic WE );
+   reg [24:0]   ram_core [255:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_128x25
+  ( input logic CLK,
+    input logic [6:0] ADR,
+    input logic [24:0] D,
+    output logic [24:0] Q,
+    input logic WE );
+   reg [24:0]   ram_core [127:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule
+module ram_64x25
+  ( input logic CLK,
+    input logic [5:0] ADR,
+    input logic [24:0] D,
+    output logic [24:0] Q,
+    input logic WE );
+   reg [24:0]   ram_core [63:0];
+   always @(posedge CLK) begin
+      if (WE) begin
+         ram_core[ADR] <= D; Q <= 'x; end else
+           Q <= ram_core[ADR];
+   end
+endmodule

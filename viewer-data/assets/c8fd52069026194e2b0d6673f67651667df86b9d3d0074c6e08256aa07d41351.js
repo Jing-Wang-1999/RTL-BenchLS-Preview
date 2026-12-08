@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c8fd52069026194e2b0d6673f67651667df86b9d3d0074c6e08256aa07d41351.txt","// See LICENSE for license details.\n\n#ifndef _ENV_PHYSICAL_MULTI_CORE_H\n#define _ENV_PHYSICAL_MULTI_CORE_H\n\n#include \"../p/riscv_test.h\"\n\n#undef RISCV_MULTICORE_DISABLE\n#define RISCV_MULTICORE_DISABLE\n\n#endif\n");

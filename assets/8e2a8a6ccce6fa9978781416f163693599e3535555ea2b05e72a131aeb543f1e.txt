@@ -1,0 +1,27 @@
+# Load instructions that cause an error still write to registers
+
+Hi,
+There seems to be a bug in Ibex when performing a read from memory which returns an error.
+
+I would expect that when the memory slave sets data_err high, the core would not write the data that was read in into a register, but it appears to still be written to the register regardless.
+
+What i observe is that the data is still written into the register.
+
+I'm using the following instructions:
+```
+addi r2, r0, 1
+lw r2, r2[2]
+addi r3, r2, 1
+```
+When using the load word instruction, the register is overwritten with 0x0, but when using load halfword or load byte, it seems to actually read what is returned by memory and store it in the register.
+
+My memory slave is configured such that accesses outside of the range 0x80000000 - 0x80007fff will set data_err high.
+
+I've performed a fix that seemed to work locally by changing the line
+https://github.com/lowRISC/ibex/blob/b7ef64b62da74afe52bb40165e17a7e87539d47a/rtl/ibex_id_stage.sv#L283
+to
+```
+assign regfile_we = (illegal_csr_insn_i || !instr_executing || lsu_load_err_i) ? 1'b0          :
+```
+
+This fix seems to work with other failing loads as well, but I'm not sure that it conforms to your style guide or whether it should be done here or at some other point in the code.

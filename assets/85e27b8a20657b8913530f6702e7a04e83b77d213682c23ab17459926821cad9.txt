@@ -1,0 +1,39 @@
+module origen_073803 (
+    input wire MemRead_EX, MemRead_MEM,
+    input wire RegWrite_EX,
+    input wire Branch,
+    input wire [4:0] rs_ID, rt_ID,
+    input wire [4:0] rt_EX, rd_EX, rd_MEM,
+    output reg IFID_flush,
+    output reg IDEX_flush,
+    output reg nop
+);
+
+    always @(*) begin
+        // Initialize outputs
+        IFID_flush = 1'b0;
+        IDEX_flush = 1'b0;
+        nop = 1'b0;
+
+        if (Branch) begin
+            // Branch instruction
+            IFID_flush = 1'b1;
+
+            // Check for data hazards
+            if ((RegWrite_EX && ((rd_EX == rs_ID) || (rd_EX == rt_ID))) ||
+                (MemRead_MEM && ((rd_MEM == rs_ID) || (rd_MEM == rt_ID))) ||
+                (MemRead_EX && ((rt_EX == rs_ID) || (rt_EX == rt_ID)))) begin
+                nop = 1'b1;
+                IDEX_flush = 1'b1;
+            end
+        end else begin
+            // Non-branch instruction
+            // Check for load-use data hazard
+            if (MemRead_EX && ((rt_EX == rs_ID) || (rt_EX == rt_ID))) begin
+                nop = 1'b1;
+                IDEX_flush = 1'b1;
+            end
+        end
+    end
+
+endmodule

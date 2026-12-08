@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1aa097f3722929a639b9de14681c47614c10c6dcd6024fc414c72b9ba8c35df9.txt","{\n  \"top_module\": \"eight_bit_adder\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,19 @@
+# Number of performance counters
+
+the parameter MHPMCounterNum does not seem to influence the number of performance counters. I synthesized the core once with MHPMCounterNum=1 and then with MHPMCounterNum=8 and it results in almost exactly the same area.
+
+by looking at the code I also don't see how this parameter is changing the number of physically present counters/flipflops. I'm pretty sure there are 32 64b registers and 32 64b adders no matter what the parameters are.
+
+I think MHPMCounterWidth has the same problem. it probably only counts to the desired width, but the registers [63:MHPMCounteWidth] cannot be optimized away.
+
+the problem with the width can be easily fixed by changing:
+```
+csr_rdata_int = mhpmcounter_q[mhpmcounter_idx][63:32];
+```
+to
+```
+csr_rdata_int[MHPMCounterWidth-1:0] = mhpmcounter_q[mhpmcounter_idx][MHPMCounterWidth-1:32];
+csr_rdata_int[32-1:MHPMCounterWidth-32] = '0;
+```
+
+if mhpmcounter_q[63:MHPMCounterWidth] is never accessed, the synthesizer can optimize it away. otherwise these registers are there but cannot really be used.

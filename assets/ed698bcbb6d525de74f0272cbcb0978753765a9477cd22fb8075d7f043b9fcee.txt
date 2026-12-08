@@ -1,0 +1,20 @@
+# 7d10b363 is not decoded as illegal instruction
+
+Based on the RISC-V instruction encoding, 7d10b363 doesn't map to any legal instruction. The trace log shows the instruction as INVALID. However, the id_stage doesn't assert the illegal_insn signal, and the core continues executing the instructions without jump to exception handling routine. Looks like the core can only detect illegal compressed instructions and illegal CSR instructions.
+
+Spike log
+
+```
+core   0: 0xffffffff8000faaa (0x7d10b363) unknown
+core   0: exception trap_illegal_instruction, epc 0xffffffff8000faaa
+core   0:           tval 0x0000000000000000
+core   0: 0x000000008001d000 (0x00007119) addi    sp, sp, -128
+```
+
+ibex log
+```
+            22039000           10921 8000faa8 40b6d693 srai             x13, x13, 0x40b     x13=0x00000000 x13:0x00000000
+            22041000           10922 8000faaa 7d10b363 INVALID                             
+            22047000           10925 8000faae 001d0d13 addi             x26, x26, 1         x26=0x5fab433a x26:0x5fab4339
+
+```

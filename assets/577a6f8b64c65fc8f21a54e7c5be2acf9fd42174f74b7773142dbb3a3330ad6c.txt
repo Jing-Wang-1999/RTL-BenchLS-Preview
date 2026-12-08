@@ -1,0 +1,40 @@
+module origen_124357 (
+    X   ,
+    A0  ,
+    A1  ,
+    A2  ,
+    A3  ,
+    S0  ,
+    S1  ,
+    VPWR,
+    VGND,
+    VPB ,
+    VNB
+);
+
+    // Module ports
+    output X   ;
+    input  A0  ;
+    input  A1  ;
+    input  A2  ;
+    input  A3  ;
+    input  S0  ;
+    input  S1  ;
+    input  VPWR;
+    input  VGND;
+    input  VPB ;
+    input  VNB ;
+
+    // Internal wire
+    wire [1:0] select;
+
+    // Concatenate select inputs
+    assign select = {S1, S0};
+
+    // 4-to-1 MUX implementation
+    assign X = (select == 2'b00) ? A0 :
+               (select == 2'b01) ? A1 :
+               (select == 2'b10) ? A2 :
+               A3;
+
+endmodule

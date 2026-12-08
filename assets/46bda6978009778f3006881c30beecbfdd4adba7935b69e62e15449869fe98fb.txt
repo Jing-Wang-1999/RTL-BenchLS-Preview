@@ -1,0 +1,100 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+`include "oc8051_timescale.v"
+
+
+`include "oc8051_defines.v"
+
+
+module oc8051_comp (sel, b_in, cy, acc, des, eq);
+
+
+
+
+
+
+
+
+
+
+
+
+input [1:0] sel;
+input b_in, cy;
+input [7:0] acc, des;
+
+output eq;
+
+reg eq_r;
+
+assign eq = eq_r;
+
+
+always @(sel or b_in or cy or acc or des)
+begin
+  case (sel) 
+    `OC8051_CSS_AZ  : eq_r = (acc == 8'h00);
+    `OC8051_CSS_DES : eq_r = (des == 8'h00);
+    `OC8051_CSS_CY  : eq_r = cy;
+    `OC8051_CSS_BIT : eq_r = b_in;
+  endcase
+end
+
+endmodule

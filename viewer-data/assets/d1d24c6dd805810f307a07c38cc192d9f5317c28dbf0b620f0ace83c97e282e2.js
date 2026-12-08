@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d1d24c6dd805810f307a07c38cc192d9f5317c28dbf0b620f0ace83c97e282e2.txt","{\n  \"top_module\": \"vga_read_iface\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

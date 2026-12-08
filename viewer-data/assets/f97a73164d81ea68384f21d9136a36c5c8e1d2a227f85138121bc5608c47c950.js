@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f97a73164d81ea68384f21d9136a36c5c8e1d2a227f85138121bc5608c47c950.txt","{\n  \"top_module\": \"HLS_fp32_sub_core_chn_o_rsci_chn_o_wait_ctrl\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

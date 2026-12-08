@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1dcf119188ff36137f996dc76037e12acbebd40696a265806557fbeaa94091c7.txt","{\n  \"top_module\": \"spi_master_rx\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

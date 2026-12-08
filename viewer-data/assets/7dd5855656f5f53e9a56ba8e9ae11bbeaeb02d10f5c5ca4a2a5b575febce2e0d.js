@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7dd5855656f5f53e9a56ba8e9ae11bbeaeb02d10f5c5ca4a2a5b575febce2e0d.txt","{\n  \"top_module\": \"axi_dmac_resize_dest\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

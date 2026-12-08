@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/de6e3c092317f336e72b3971aba38d1a74097356e0d2da23541fbbcf2e987903.txt","{\n  \"top_module\": \"FULL_ADDER\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,15 @@
+# Instruction field decoder
+
+Implement the combinational module `origen_011375` in `solution.v`.
+
+The 32-bit inputs are instruction and p_count. p_count has no effect.
+The outputs, in order, are opcode (6 bits), rs, rt, rd and shamt (5 bits each),
+funct (6 bits), immediate (16 bits), and address (26 bits).
+
+Always copy instruction bits 31 through 26 to opcode. For opcode zero, return
+the instruction fields 25:21, 20:16, 15:11, 10:6 and 5:0 in rs, rt, rd, shamt
+and funct respectively. Set immediate and address to zero. For opcode 2 or 3,
+set address to instruction bits 25 through 0 and zero the other fields. For
+every other opcode, including a four-state opcode that matches none of the
+three values, set rs and rt from 25:21 and 20:16, set immediate from 15:0,
+and zero rd, shamt, funct and address.

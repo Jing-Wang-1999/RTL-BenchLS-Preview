@@ -1,0 +1,50 @@
+module origen_208310(
+    output reg [3:0] bcd_out1,
+    output reg [3:0] bcd_out2,
+    output reg [3:0] bcd_out3,
+    input [2:0] state,
+    input [3:0] left_unit,
+    input [3:0] left_tens,
+    input [3:0] right_unit,
+    input [3:0] right_tens,
+    input [3:0] ans_unit,
+    input [3:0] ans_tens,
+    input [3:0] ans_hund
+);
+
+    always @(*) begin
+        case (state)
+            3'b000: begin
+                bcd_out1 = 4'd15;
+                bcd_out2 = (left_tens == 4'd0) ? 4'd15 : left_tens;
+                bcd_out3 = left_unit;
+            end
+            3'b001: begin
+                bcd_out1 = 4'd15;
+                bcd_out2 = (right_tens == 4'd0) ? 4'd15 : right_tens;
+                bcd_out3 = right_unit;
+            end
+            3'b010: begin
+                bcd_out1 = 4'd15;
+                bcd_out2 = (right_tens == 4'd0) ? 4'd15 : right_tens;
+                bcd_out3 = right_unit;
+            end
+            3'b011: begin
+                bcd_out1 = ans_hund;
+                bcd_out2 = ans_tens;
+                bcd_out3 = ans_unit;
+            end
+            3'b100: begin
+                bcd_out1 = ans_hund;
+                bcd_out2 = ans_tens;
+                bcd_out3 = ans_unit;
+            end
+            default: begin
+                bcd_out1 = 4'd15;
+                bcd_out2 = 4'd15;
+                bcd_out3 = 4'd15;
+            end
+        endcase
+    end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d1bb929d0d0d9aaebd7925af3ad7302636200e983812d3fb4461a726a685d0bd.txt","{\n  \"repository\": \"lowRISC/ibex\",\n  \"revision\": \"ac22439374a0bafd6fc2f9d38aefc02e44fa2abb\",\n  \"required_files\": [\n    \"rtl/ibex_controller.sv\"\n  ]\n}\n");

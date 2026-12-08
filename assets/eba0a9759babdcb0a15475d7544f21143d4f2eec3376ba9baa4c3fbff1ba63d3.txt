@@ -1,0 +1,19 @@
+module clk_ctl (
+       clk_o,
+       mclk,
+       reset_n,
+       clk_div_ratio
+   );
+parameter  WD = 'h1;
+   input        mclk          ;
+   input        reset_n       ;
+   input [WD:0] clk_div_ratio ;
+   output       clk_o             ;
+reg  [WD-1:0]    high_count       ;
+reg  [WD-1:0]    low_count        ;
+reg              mclk_div         ;
+assign clk_o  = mclk_div;
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+endmodule

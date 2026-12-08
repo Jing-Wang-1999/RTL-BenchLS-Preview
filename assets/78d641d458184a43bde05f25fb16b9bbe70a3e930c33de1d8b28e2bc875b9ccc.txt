@@ -1,0 +1,46 @@
+module autovcoder_008349 (
+    input wire in_vld,
+    input wire out_rdy,
+    input wire log_en,
+    input wire log_rdy,
+    input wire inj_vld,
+    input wire pause,
+    input wire drop,
+
+    output wire in_rdy,
+    output wire out_vld,
+    output wire log_vld,
+    output wire inj_rdy
+);
+
+  //(~inj_vld && out_rdy) means the slave is ready to receive a flit from the
+  //master. OR'ing this with drop means the slave (and injector) cannot 
+  //backpressure the master if drop is high.
+  //
+  //(log_rdy || ~log_en) means that the logger is not backpressuring the
+  //master
+  //
+  //Finally, in_rd is forced low if we are paused
+  assign in_rdy  = ~pause && (log_rdy || ~log_en) && (drop || (~inj_vld && out_rdy));
+
+  //If the injector has valid data, it takes precedence
+  //The other condition means that the master is trying to send something to
+  //the slave, and that the logger is not backpressuring the master
+  assign out_vld = inj_vld || (in_vld && ~drop && ~pause && (~log_en || log_rdy));
+
+  //Note: this next line is written this way to let Vivado synthesize the logic
+  //in simple LUTs. However, it is better understood as
+  //
+  //assign log_vld = log_en && in_vld && s_rdy;
+  //
+  //Also note that log_vld depends on log_rdy. Technically, this violates the
+  //AXI Stream specification. In order for this to work, you need to connect
+  //the log AXI Stream channel to a core which does not have a combinational
+  //path from ready to valid (a register slice, for example)
+  assign log_vld = log_en && ~pause && in_vld && (drop || (~inj_vld && out_rdy));
+
+  //At least this is simple...
+  assign inj_rdy = out_rdy;
+
+endmodule
+

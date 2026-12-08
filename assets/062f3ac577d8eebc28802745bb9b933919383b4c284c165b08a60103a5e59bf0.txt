@@ -1,0 +1,6 @@
+# [dv/prim] Fix prim_clock_meas to improve coverage
+
+There are a couple conditions that cause low coverage for this module and drags the full clkmgr coverage down.
+
+- In the code for setting cnt_ref (line156) cnt_ref is always 0. It is possible to specialize the code for RefCnt == 1?
+- In the code incrementing cnt (line 170) the term "cnt_en" in "end else if (cnt_en && cnt_ovfl) begin" is unnecessary.

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/8a9f286dd77ee297947ddf50293498e5e8f532df97cfab6df1bc3ae158b90c8f.txt","{\n  \"top_module\": \"sirv_spigpioport\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

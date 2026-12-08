@@ -1,0 +1,51 @@
+module origen_135620 (
+    input [19:0] Data_A_i,
+    input [19:0] Data_B_i,
+    input Q_middle_temp__4,
+    input Data_A_i_20_0,
+    input Data_A_i_20_1,
+    input Data_A_i_20_2,
+    input Data_A_i_20_3,
+    input Data_A_i_20_4,
+    input Data_A_i_16,
+    input Data_A_i_16_0,
+    input Data_B_i_20,
+    input Data_B_i_16,
+    input Data_B_i_16_0,
+    input Data_B_i_16_1,
+    output [2:0] O,
+    output CO,
+    output [3:0] S,
+    output [3:0] DI
+);
+
+    wire [20:0] sum;
+    wire [20:0] sum_with_cin;
+
+    // Calculate sum without carry-in
+    assign sum = Data_A_i + Data_B_i;
+
+    // Calculate sum with carry-in
+    assign sum_with_cin = Data_A_i + Data_B_i + Q_middle_temp__4;
+
+    // Output assignments
+    assign O = sum[2:0];
+    assign CO = sum[20];
+    assign S = sum_with_cin[3:0];
+    assign DI = {sum_with_cin[20], sum_with_cin[19:17]};
+
+    // Additional logic (LUTs) can be added here if needed
+    // For example:
+    // LUT6 #(
+    //     .INIT(64'h8000000000000000)
+    // ) LUT6_inst (
+    //     .O(some_output),
+    //     .I0(Data_A_i_20_0),
+    //     .I1(Data_A_i_20_1),
+    //     .I2(Data_A_i_20_2),
+    //     .I3(Data_A_i_20_3),
+    //     .I4(Data_A_i_20_4),
+    //     .I5(Data_A_i_16)
+    // );
+
+endmodule

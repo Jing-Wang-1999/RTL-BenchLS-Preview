@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/12b4b3fedc88b595a874dbc7bc439faf1a6131dbc4ac5ec75ebfc4dd9617f118.txt","module BUFX2(A, Y);\n  input A;\n  wire A;\n  output Y;\n  wire Y;\n  assign Y = A;\nendmodule");

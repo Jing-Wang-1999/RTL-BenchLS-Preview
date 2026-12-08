@@ -1,0 +1,14 @@
+# Streaming metadata byte swap
+
+Implement the combinational module `mg_05525` in `solution.v`.
+
+In order, inputs are ACLK, ARESETN, S_AXIS_DAT_TDATA[32:0],
+S_AXIS_DAT_TVALID, S_AXIS_DAT_TSTRB[3:0], S_AXIS_DAT_TUSER[127:0],
+and S_AXIS_DAT_TLAST. Follow these with output S_AXIS_DAT_TREADY,
+outputs M_AXIS_DAT_TDATA[32:0], M_AXIS_DAT_TVALID,
+M_AXIS_DAT_TSTRB[3:0], M_AXIS_DAT_TUSER[127:0], M_AXIS_DAT_TLAST,
+and input M_AXIS_DAT_TREADY. All outputs are combinational. Copy
+the input data, valid, strobe, and last fields to the corresponding
+outputs. Swap metadata bytes [31:24] and [23:16] and preserve the
+other 112 bits. Return M_AXIS_DAT_TREADY on S_AXIS_DAT_TREADY.
+ACLK and ARESETN do not affect these connections.

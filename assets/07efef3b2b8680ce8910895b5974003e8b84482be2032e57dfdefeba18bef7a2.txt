@@ -1,0 +1,8 @@
+# Parallel CRC state update
+
+Implement the combinational module `fec_rot_1` in `solution.v`.
+
+The 32-bit input c precedes the 32-bit output co. Shift c left by one
+position. Drive bit 0 with the old bit 31 and XOR that feedback into
+output bits 2, 11, 21 and 23. Preserve all other copied four-state
+bits and use ordinary four-state XOR on the feedback taps.

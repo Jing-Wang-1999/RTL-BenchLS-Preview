@@ -1,0 +1,11 @@
+# Registered valid and dump control
+
+Implement the sequential module `rtlpp_08188` in `solution.v`.
+
+All ports are one bit. In order they are clk, reset, enb,
+processDataIn, validIn, dumping, outputData, processData, and dumpOrValid.
+High reset asynchronously clears a valid register. Each rising clock edge
+with enb high loads validIn. Otherwise it holds. DumpOrValid is the OR of
+the register and dumping. When outputData is zero, processData is zero.
+Otherwise processData is processDataIn AND dumpOrValid. Use the Verilog
+conditional merge if outputData is unknown.

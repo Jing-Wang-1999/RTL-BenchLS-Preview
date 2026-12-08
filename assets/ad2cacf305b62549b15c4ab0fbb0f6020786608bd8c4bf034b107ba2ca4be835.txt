@@ -1,0 +1,32 @@
+{
+  "repository": "lowRISC/opentitan",
+  "base_commit": "e6e9fb2de76e92aeed4673e13d2c87ab7d5a6abd",
+  "head_commit": "619e3124398b90f562aa6eb18834514fcaf53ea9",
+  "task_id": "lowRISC_opentitan_spi_segment_last_pin_619e3124398b",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "hw/ip/spi_host/rtl/spi_host_fsm.sv"
+  ],
+  "additions": 3,
+  "deletions": 3,
+  "issue_info": {
+    "title": "Final SPI byte indication is off by one",
+    "body": "Assert the final-read handshake with the last accepted receive byte. Mark the\nlast write using the updated transmit byte count and retain the configured\nidle delay when switching chip select."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/lowRISC/opentitan/commit/619e3124398b90f562aa6eb18834514fcaf53ea9"
+  },
+  "patches": [
+    {
+      "filename": "hw/ip/spi_host/rtl/spi_host_fsm.sv",
+      "additions": 3,
+      "deletions": 3,
+      "changes": 6,
+      "patch": "@@ -277,7 +277,7 @@ module spi_host_fsm\n           if (wait_cntr_q == 4'h0) begin\n             state_d = WaitLead;\n           end else begin\n-            state_d = WaitIdle;\n+            state_d = CSBSwitch;\n           end\n         end\n         IdleCSBActive: begin\n@@ -443,8 +443,8 @@ module spi_host_fsm\n   assign speed_o           = cmd_speed;\n   assign sample_en_d       = byte_starting | shift_en_o;\n   assign full_cyc_o        = full_cyc;\n-  assign last_read_o       = (byte_cntr_q == 'h1) & rd_en_o & sr_rd_ready_i;\n-  assign last_write_o      = (byte_cntr_q == 'h0) & wr_en_o & sr_wr_ready_i;\n+  assign last_read_o       = (byte_cntr_q == 'h0) & rd_en_o & sr_rd_ready_i;\n+  assign last_write_o      = (byte_cntr_d == 'h0) & wr_en_o & sr_wr_ready_i;\n \n   always_ff @(posedge clk_i or negedge rst_ni) begin\n     if (!rst_ni) begin"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5e34a02990e7b28f9b91b41e525d73d0dd06395563b4fdf828b22ad9af279b48.txt","# Standard SPI receive samples the wrong input pin\n\nIn Standard mode, receive serial data on SD1. After a byte completes, the\nreceive buffer must contain the bits sampled on that pin. Preserve the\nexisting order of incoming bits for Dual and Quad transfers.\n");

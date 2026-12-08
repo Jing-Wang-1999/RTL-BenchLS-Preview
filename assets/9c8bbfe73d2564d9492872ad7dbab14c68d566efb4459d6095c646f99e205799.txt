@@ -1,0 +1,39 @@
+module origen_006210(
+    input [7:0] in,
+    output reg [6:0] out1,
+    output reg [6:0] out0
+);
+
+    always @(*) begin
+        case(in[3:0])
+            4'b0000: out0 = 7'b1111110; // 0
+            4'b0001: out0 = 7'b0110000; // 1
+            4'b0010: out0 = 7'b1101101; // 2
+            4'b0011: out0 = 7'b1111001; // 3
+            4'b0100: out0 = 7'b0110011; // 4
+            4'b0101: out0 = 7'b1011011; // 5
+            4'b0110: out0 = 7'b1011111; // 6
+            4'b0111: out0 = 7'b1110000; // 7
+            4'b1000: out0 = 7'b1111111; // 8
+            4'b1001: out0 = 7'b1111011; // 9
+            default: out0 = 7'b0000000; // Invalid BCD input
+        endcase
+    end
+
+    always @(*) begin
+        case(in[7:4])
+            4'b0000: out1 = 7'b1111110; // 0
+            4'b0001: out1 = 7'b0110000; // 1
+            4'b0010: out1 = 7'b1101101; // 2
+            4'b0011: out1 = 7'b1111001; // 3
+            4'b0100: out1 = 7'b0110011; // 4
+            4'b0101: out1 = 7'b1011011; // 5
+            4'b0110: out1 = 7'b1011111; // 6
+            4'b0111: out1 = 7'b1110000; // 7
+            4'b1000: out1 = 7'b1111111; // 8
+            4'b1001: out1 = 7'b1111011; // 9
+            default: out1 = 7'b0000000; // Invalid BCD input
+        endcase
+    end
+
+endmodule

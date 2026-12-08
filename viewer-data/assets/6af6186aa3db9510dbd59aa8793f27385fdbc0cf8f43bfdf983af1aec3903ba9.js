@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/6af6186aa3db9510dbd59aa8793f27385fdbc0cf8f43bfdf983af1aec3903ba9.txt","{\n  \"top_module\": \"axis_register\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

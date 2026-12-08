@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/132b49bdf89c783007f775c47b0b1d9771e2d92d63d7c3f29f93921190ed2883.txt","/* Copyright lowRISC contributors. */\n/* Licensed under the Apache License, Version 2.0, see LICENSE for details. */\n/* SPDX-License-Identifier: Apache-2.0 */\n/*\n  Bad target address and jump at end of loop\n*/\n  loopi 1, 1\n    jalr x0, x0, 1\n");

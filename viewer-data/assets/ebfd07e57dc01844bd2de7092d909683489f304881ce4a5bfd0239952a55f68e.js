@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ebfd07e57dc01844bd2de7092d909683489f304881ce4a5bfd0239952a55f68e.txt","#!/bin/bash\n# Copyright lowRISC contributors.\n# Licensed under the Apache License, Version 2.0, see LICENSE for details.\n# SPDX-License-Identifier: Apache-2.0\n\nset -e\n\nhugo -D server\n");

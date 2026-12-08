@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/44dea23a298fe8c6964a4a4eb9462b0420b320cf466235946de1b161350eb0c9.txt","Copyright\n=========\n\nIbex is released under the Apache license, version 2.0.\nThe full license text is available in the ``LICENSE`` file in the source code.\n");

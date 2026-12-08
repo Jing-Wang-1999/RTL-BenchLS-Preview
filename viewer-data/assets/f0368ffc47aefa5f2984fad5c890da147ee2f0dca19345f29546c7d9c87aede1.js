@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f0368ffc47aefa5f2984fad5c890da147ee2f0dca19345f29546c7d9c87aede1.txt","localparam RESP_OKAY = 2'b00;\nlocalparam RESP_EXOKAY = 2'b01;\nlocalparam RESP_SLVERR = 2'b10;\nlocalparam RESP_DECERR = 2'b11;");

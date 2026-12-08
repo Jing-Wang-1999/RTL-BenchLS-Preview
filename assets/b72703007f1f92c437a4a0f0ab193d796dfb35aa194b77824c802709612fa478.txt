@@ -1,0 +1,39 @@
+module origen_021277(
+    input wire [13:0] ssIn,
+    output reg [7:0] asciOutHigh,
+    output reg [7:0] asciOutLow
+);
+
+    always @* begin
+        case(ssIn[13:7])
+            7'b1000000: asciOutHigh = 8'h30; // 0
+            7'b1111001: asciOutHigh = 8'h31; // 1
+            7'b0100100: asciOutHigh = 8'h32; // 2
+            7'b0110000: asciOutHigh = 8'h33; // 3
+            7'b0011001: asciOutHigh = 8'h34; // 4
+            7'b0010010: asciOutHigh = 8'h35; // 5
+            7'b0000010: asciOutHigh = 8'h36; // 6
+            7'b1111000: asciOutHigh = 8'h37; // 7
+            7'b0000000: asciOutHigh = 8'h38; // 8
+            7'b0010000: asciOutHigh = 8'h39; // 9
+            default: asciOutHigh = 8'h30; // Default to '0'
+        endcase
+    end
+
+    always @* begin
+        case(ssIn[6:0])
+            7'b1000000: asciOutLow = 8'h30; // 0
+            7'b1111001: asciOutLow = 8'h31; // 1
+            7'b0100100: asciOutLow = 8'h32; // 2
+            7'b0110000: asciOutLow = 8'h33; // 3
+            7'b0011001: asciOutLow = 8'h34; // 4
+            7'b0010010: asciOutLow = 8'h35; // 5
+            7'b0000010: asciOutLow = 8'h36; // 6
+            7'b1111000: asciOutLow = 8'h37; // 7
+            7'b0000000: asciOutLow = 8'h38; // 8
+            7'b0010000: asciOutLow = 8'h39; // 9
+            default: asciOutLow = 8'h30; // Default to '0'
+        endcase
+    end
+
+endmodule

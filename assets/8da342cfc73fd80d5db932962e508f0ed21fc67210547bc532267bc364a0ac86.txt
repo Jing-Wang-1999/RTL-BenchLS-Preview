@@ -1,0 +1,160 @@
+module origen_168249(
+    input [5:0] opcode,
+    input [3:0] state,
+    output reg PCWrite,
+    output reg PCWriteCond,
+    output reg IorD,
+    output reg MemRead,
+    output reg MemWrite,
+    output reg IRWrite,
+    output reg MemToReg,
+    output reg [1:0] PCSource,
+    output reg [1:0] ALUOp,
+    output reg [1:0] ALUSrcB,
+    output reg ALUSrcA,
+    output reg RegWrite,
+    output reg RegDst,
+    output reg [3:0] NS
+);
+
+    always @(*) begin
+        case (state)
+            4'b0000: begin // Fetch
+                PCWrite = 1'b1;
+                PCWriteCond = 1'b0;
+                IorD = 1'b0;
+                MemRead = 1'b1;
+                MemWrite = 1'b0;
+                IRWrite = 1'b1;
+                MemToReg = 1'b0;
+                PCSource = 2'b00;
+                ALUOp = 2'b00;
+                ALUSrcB = 2'b01;
+                ALUSrcA = 1'b0;
+                RegWrite = 1'b0;
+                RegDst = 1'b0;
+                NS = 4'b0001; // Decode
+            end
+            4'b0001: begin // Decode
+                PCWrite = 1'b0;
+                PCWriteCond = 1'b0;
+                IorD = 1'b0;
+                MemRead = 1'b0;
+                MemWrite = 1'b0;
+                IRWrite = 1'b0;
+                MemToReg = 1'b0;
+                PCSource = 2'b00;
+                ALUOp = 2'b00;
+                ALUSrcB = 2'b00;
+                ALUSrcA = 1'b1;
+                RegWrite = 1'b0;
+                RegDst = 1'b0;
+                case (opcode)
+                    6'b000000: NS = 4'b0010; // R-Type
+                    6'b100011: NS = 4'b0011; // LW
+                    6'b101011: NS = 4'b0100; // SW
+                    6'b000100: NS = 4'b0101; // BEQ
+                    6'b001000: NS = 4'b0110; // ADDI
+                    default: NS = 4'b0000;
+                endcase
+            end
+            4'b0010: begin // R-Type
+                PCWrite = 1'b0;
+                PCWriteCond = 1'b0;
+                IorD = 1'b0;
+                MemRead = 1'b0;
+                MemWrite = 1'b0;
+                IRWrite = 1'b0;
+                MemToReg = 1'b0;
+                PCSource = 2'b00;
+                ALUOp = 2'b10;
+                ALUSrcB = 2'b00;
+                ALUSrcA = 1'b1;
+                RegWrite = 1'b1;
+                RegDst = 1'b1;
+                NS = 4'b0000; // Fetch
+            end
+            4'b0011: begin // LW
+                PCWrite = 1'b0;
+                PCWriteCond = 1'b0;
+                IorD = 1'b0;
+                MemRead = 1'b1;
+                MemWrite = 1'b0;
+                IRWrite = 1'b0;
+                MemToReg = 1'b1;
+                PCSource = 2'b00;
+                ALUOp = 2'b00;
+                ALUSrcB = 2'b01;
+                ALUSrcA = 1'b1;
+                RegWrite = 1'b1;
+                RegDst = 1'b0;
+                NS = 4'b0000; // Fetch
+            end
+            4'b0100: begin // SW
+                PCWrite = 1'b0;
+                PCWriteCond = 1'b0;
+                IorD = 1'b1;
+                MemRead = 1'b0;
+                MemWrite = 1'b1;
+                IRWrite = 1'b0;
+                MemToReg = 1'b0;
+                PCSource = 2'b00;
+                ALUOp = 2'b00;
+                ALUSrcB = 2'b01;
+                ALUSrcA = 1'b1;
+                RegWrite = 1'b0;
+                RegDst = 1'b0;
+                NS = 4'b0000; // Fetch
+            end
+            4'b0101: begin // BEQ
+                PCWrite = 1'b0;
+                PCWriteCond = 1'b1;
+                IorD = 1'b0;
+                MemRead = 1'b0;
+                MemWrite = 1'b0;
+                IRWrite = 1'b0;
+                MemToReg = 1'b0;
+                PCSource = 2'b01;
+                ALUOp = 2'b01;
+                ALUSrcB = 2'b00;
+                ALUSrcA = 1'b1;
+                RegWrite = 1'b0;
+                RegDst = 1'b0;
+                NS = 4'b0000; // Fetch
+            end
+            4'b0110: begin // ADDI
+                PCWrite = 1'b0;
+                PCWriteCond = 1'b0;
+                IorD = 1'b0;
+                MemRead = 1'b0;
+                MemWrite = 1'b0;
+                IRWrite = 1'b0;
+                MemToReg = 1'b0;
+                PCSource = 2'b00;
+                ALUOp = 2'b00;
+                ALUSrcB = 2'b01;
+                ALUSrcA = 1'b1;
+                RegWrite = 1'b1;
+                RegDst = 1'b0;
+                NS = 4'b0000; // Fetch
+            end
+            default: begin
+                PCWrite = 1'b0;
+                PCWriteCond = 1'b0;
+                IorD = 1'b0;
+                MemRead = 1'b0;
+                MemWrite = 1'b0;
+                IRWrite = 1'b0;
+                MemToReg = 1'b0;
+                PCSource = 2'b00;
+                ALUOp = 2'b00;
+                ALUSrcB = 2'b00;
+                ALUSrcA = 1'b0;
+                RegWrite = 1'b0;
+                RegDst = 1'b0;
+                NS = 4'b0000; // Fetch
+            end
+        endcase
+    end
+
+endmodule

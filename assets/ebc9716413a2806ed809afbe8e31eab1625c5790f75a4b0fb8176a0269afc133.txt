@@ -1,0 +1,54 @@
+module origen_107569(
+    input [3:0] a,
+    input [3:0] b,
+    input cIn,
+    output [3:0] s,
+    output cOut
+);
+
+    wire [3:0] internal_level1_p, internal_level1_g;
+    wire [3:0] internal_level2_p, internal_level2_g;
+    wire [3:0] internal_level3_p, internal_level3_g;
+    wire [3:0] internal_level4_c;
+
+    // Pre-processing
+    assign internal_level1_p = a ^ b;
+    assign internal_level1_g = a & b;
+
+    // Prefix computation - Stage 2
+    assign internal_level2_p[0] = internal_level1_p[0];
+    assign internal_level2_g[0] = internal_level1_g[0];
+
+    assign internal_level2_p[1] = internal_level1_p[1] & internal_level1_p[0];
+    assign internal_level2_g[1] = internal_level1_g[1] | (internal_level1_p[1] & internal_level1_g[0]);
+
+    assign internal_level2_p[2] = internal_level1_p[2];
+    assign internal_level2_g[2] = internal_level1_g[2];
+
+    assign internal_level2_p[3] = internal_level1_p[3] & internal_level1_p[2];
+    assign internal_level2_g[3] = internal_level1_g[3] | (internal_level1_p[3] & internal_level1_g[2]);
+
+    // Prefix computation - Stage 3
+    assign internal_level3_p[0] = internal_level2_p[0];
+    assign internal_level3_g[0] = internal_level2_g[0];
+
+    assign internal_level3_p[1] = internal_level2_p[1];
+    assign internal_level3_g[1] = internal_level2_g[1];
+
+    assign internal_level3_p[2] = internal_level2_p[2] & internal_level2_p[0];
+    assign internal_level3_g[2] = internal_level2_g[2] | (internal_level2_p[2] & internal_level2_g[0]);
+
+    assign internal_level3_p[3] = internal_level2_p[3] & internal_level2_p[1];
+    assign internal_level3_g[3] = internal_level2_g[3] | (internal_level2_p[3] & internal_level2_g[1]);
+
+    // Post-processing
+    assign internal_level4_c[0] = cIn;
+    assign internal_level4_c[1] = internal_level3_g[0] | (internal_level3_p[0] & cIn);
+    assign internal_level4_c[2] = internal_level3_g[1] | (internal_level3_p[1] & internal_level4_c[1]);
+    assign internal_level4_c[3] = internal_level3_g[2] | (internal_level3_p[2] & internal_level4_c[2]);
+
+    // Final sum and carry-out
+    assign s = internal_level1_p ^ internal_level4_c;
+    assign cOut = internal_level3_g[3] | (internal_level3_p[3] & internal_level4_c[3]);
+
+endmodule

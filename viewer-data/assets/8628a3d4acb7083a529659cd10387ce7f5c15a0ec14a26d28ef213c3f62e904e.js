@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/8628a3d4acb7083a529659cd10387ce7f5c15a0ec14a26d28ef213c3f62e904e.txt","*.ini\n*.bin\n*out_*/\nwork/\n*.pyc\n/.cproject\n/.project\n/outdir/\nucli.key\nqrun.out/\nqrun.log\n*.ucdb\n*.vstf\nriscv_dv.egg-info\npygen/pygen_src/test/out/*\n!.gitkeep\n\n");

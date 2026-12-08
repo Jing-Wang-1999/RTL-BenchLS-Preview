@@ -1,0 +1,40 @@
+module origen_107653(
+    input [7:0] a,
+    input [7:0] b,
+    output [14:0] out
+);
+
+    wire [7:0] row0, row1, row2, row3, row4, row5, row6, row7;
+    wire [14:0] p;
+
+    // Generate partial products
+    assign row0 = b[0] ? a : 8'b0;
+    assign row1 = b[1] ? a : 8'b0;
+    assign row2 = b[2] ? a : 8'b0;
+    assign row3 = b[3] ? a : 8'b0;
+    assign row4 = b[4] ? a : 8'b0;
+    assign row5 = b[5] ? a : 8'b0;
+    assign row6 = b[6] ? a : 8'b0;
+    assign row7 = b[7] ? a : 8'b0;
+
+    // Calculate expanded product
+    assign p[0] = row0[0];
+    assign p[1] = row0[1] ^ row1[0];
+    assign p[2] = row0[2] ^ row1[1] ^ row2[0];
+    assign p[3] = row0[3] ^ row1[2] ^ row2[1] ^ row3[0];
+    assign p[4] = row0[4] ^ row1[3] ^ row2[2] ^ row3[1] ^ row4[0];
+    assign p[5] = row0[5] ^ row1[4] ^ row2[3] ^ row3[2] ^ row4[1] ^ row5[0];
+    assign p[6] = row0[6] ^ row1[5] ^ row2[4] ^ row3[3] ^ row4[2] ^ row5[1] ^ row6[0];
+    assign p[7] = row0[7] ^ row1[6] ^ row2[5] ^ row3[4] ^ row4[3] ^ row5[2] ^ row6[1] ^ row7[0];
+    assign p[8] = row1[7] ^ row2[6] ^ row3[5] ^ row4[4] ^ row5[3] ^ row6[2] ^ row7[1];
+    assign p[9] = row2[7] ^ row3[6] ^ row4[5] ^ row5[4] ^ row6[3] ^ row7[2];
+    assign p[10] = row3[7] ^ row4[6] ^ row5[5] ^ row6[4] ^ row7[3];
+    assign p[11] = row4[7] ^ row5[6] ^ row6[5] ^ row7[4];
+    assign p[12] = row5[7] ^ row6[6] ^ row7[5];
+    assign p[13] = row6[7] ^ row7[6];
+    assign p[14] = row7[7];
+
+    // Assign output
+    assign out = p;
+
+endmodule

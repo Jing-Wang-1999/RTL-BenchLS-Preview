@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b32b0d531bee89d60b9e31333a12870456e0652fbb7c6a0d8207a3cb49eb78d9.txt","{\n  \"top_module\": \"SDP_Y_INP_mgc_shift_l_v4\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

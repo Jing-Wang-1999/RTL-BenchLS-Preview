@@ -1,0 +1,33 @@
+# Isolation flag logic
+
+Implement the combinational module `mg_05899` in `solution.v`.
+
+Declare the ports in the order below.
+
+| Port | Direction | Width |
+| --- | --- | ---: |
+| `MBC_ISOLATE` | input | 1 |
+| `ADDROUT_uniso` | input | 32 |
+| `DATAOUT_uniso` | input | 32 |
+| `PENDOUT_uniso` | input | 1 |
+| `REQOUT_uniso` | input | 1 |
+| `PRIORITYOUT_uniso` | input | 1 |
+| `ACKOUT_uniso` | input | 1 |
+| `RESPOUT_uniso` | input | 1 |
+| `ADDROUT` | output | 32 |
+| `DATAOUT` | output | 32 |
+| `PENDOUT` | output | 1 |
+| `REQOUT` | output | 1 |
+| `PRIORITYOUT` | output | 1 |
+| `ACKOUT` | output | 1 |
+| `RESPOUT` | output | 1 |
+| `LRC_SLEEP_uniso` | input | 1 |
+| `LRC_RESET_uniso` | input | 1 |
+| `LRC_ISOLATE_uniso` | input | 1 |
+| `LRC_SLEEP` | output | 1 |
+| `LRC_RESET` | output | 1 |
+| `LRC_ISOLATE` | output | 1 |
+| `SLEEP_REQ_uniso` | input | 1 |
+| `SLEEP_REQ` | output | 1 |
+
+LRC_SLEEP, LRC_RESET, and LRC_ISOLATE are the bitwise OR of MBC_ISOLATE and the respective unisolated signal. SLEEP_REQ is its unisolated signal AND the complement of MBC_ISOLATE. The seven remaining outputs are their unisolated versions AND the bitwise complement of the computed LRC_ISOLATE. For a 32-bit data or address bus, zero-extend the one-bit flag to 32 bits before complementing it.

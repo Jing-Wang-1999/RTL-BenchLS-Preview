@@ -1,0 +1,41 @@
+module origen_055031 #(parameter N = 8, n = 3) (
+    input [1:0] stage,
+    output reg [N-1:0] wr1, wi1, wr2, wi2, wr3, wi3, wr4, wi4
+);
+
+    always @(*) begin
+        case(stage)
+            2'b11: begin
+                wr1 = 8'h00; wi1 = 8'h00;
+                wr2 = 8'h01; wi2 = 8'h00;
+                wr3 = 8'h00; wi3 = 8'h00;
+                wr4 = 8'h00; wi4 = 8'h00;
+            end
+            2'b10: begin
+                wr1 = 8'h5A; wi1 = 8'hA5;
+                wr2 = 8'h00; wi2 = 8'h7F;
+                wr3 = 8'hA5; wi3 = 8'h5A;
+                wr4 = 8'h7F; wi4 = 8'h00;
+            end
+            2'b01: begin
+                wr1 = 8'h7F; wi1 = 8'h00;
+                wr2 = 8'h5A; wi2 = 8'hA5;
+                wr3 = 8'h00; wi3 = 8'h7F;
+                wr4 = 8'hA5; wi4 = 8'h5A;
+            end
+            2'b00: begin
+                wr1 = 8'h7F; wi1 = 8'h00;
+                wr2 = 8'h7F; wi2 = 8'h00;
+                wr3 = 8'h7F; wi3 = 8'h00;
+                wr4 = 8'h7F; wi4 = 8'h00;
+            end
+            default: begin
+                wr1 = 8'hxx; wi1 = 8'hxx;
+                wr2 = 8'hxx; wi2 = 8'hxx;
+                wr3 = 8'hxx; wi3 = 8'hxx;
+                wr4 = 8'hxx; wi4 = 8'hxx;
+            end
+        endcase
+    end
+
+endmodule

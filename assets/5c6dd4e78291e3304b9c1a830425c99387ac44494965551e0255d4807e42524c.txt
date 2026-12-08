@@ -1,0 +1,39 @@
+module origen_157352(
+    input [7:0] x0, y0, x1, y1,
+    input [3:0] w0, w1,
+    input [16:0] d0, d1,
+    input [2:0] i, j,
+    output reg [2:0] max
+);
+
+always @(*) begin
+    if (d1 > d0) begin
+        max = j;
+    end
+    else if (d1 < d0) begin
+        max = i;
+    end
+    else if (x1 > x0) begin
+        max = j;
+    end
+    else if (x1 < x0) begin
+        max = i;
+    end
+    else if (y1 > y0) begin
+        max = j;
+    end
+    else if (y1 < y0) begin
+        max = i;
+    end
+    else if (w1 > w0) begin
+        max = j;
+    end
+    else if (w1 < w0) begin
+        max = i;
+    end
+    else begin
+        max = 3'b000;
+    end
+end
+
+endmodule

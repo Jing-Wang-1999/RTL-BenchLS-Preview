@@ -1,0 +1,35 @@
+module autovcoder_067129 (
+    pp_i,
+    sign,
+    one,
+    two,
+    four,
+    x2,
+    x1,
+    x0
+);
+  input sign, one, two, four;
+  input x2, x1, x0;
+  output pp_i;
+
+  wire [2:0] a_vec;
+  wire [2:0] enc_vec;
+
+  assign a_vec   = {x2, x1, x0};
+  assign enc_vec = {four, two, one};
+  // sign change
+  wire [2:0] a_sign;
+
+  assign a_sign[2] = sign ^ a_vec[2];
+  assign a_sign[1] = sign ^ a_vec[1];
+  assign a_sign[0] = sign ^ a_vec[0];
+
+  // enc and  a_sign
+  wire [2:0] a_enc;
+  assign a_enc = a_sign & enc_vec;
+
+  // pp_i
+  assign pp_i  = (a_enc[2] | a_enc[1] | a_enc[0]);
+
+endmodule
+

@@ -1,0 +1,41 @@
+module origen_171430(
+    input  [3:0] op1_idex,
+    input  [3:0] op2_idex,
+    input  [3:0] op1_exmem,
+    input  [3:0] op2_exmem,
+    input        wrtback_sig,
+    output reg   forwardA,
+    output reg   forwardB,
+    output reg   swap0,
+    output reg   swap1
+);
+
+always @(*) begin
+    // Forwarding logic
+    if (wrtback_sig && (op1_exmem == op1_idex)) begin
+        forwardA = 1'b1;
+    end else begin
+        forwardA = 1'b0;
+    end
+
+    if (wrtback_sig && (op1_exmem == op2_idex)) begin
+        forwardB = 1'b1;
+    end else begin
+        forwardB = 1'b0;
+    end
+
+    // Operand swap logic
+    if (op2_exmem == op1_idex) begin
+        swap1 = 1'b1;
+    end else begin
+        swap1 = 1'b0;
+    end
+
+    if (op2_exmem == op2_idex) begin
+        swap0 = 1'b1;
+    end else begin
+        swap0 = 1'b0;
+    end
+end
+
+endmodule

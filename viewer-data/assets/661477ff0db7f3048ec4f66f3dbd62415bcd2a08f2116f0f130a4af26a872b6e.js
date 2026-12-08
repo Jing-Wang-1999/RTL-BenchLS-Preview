@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/661477ff0db7f3048ec4f66f3dbd62415bcd2a08f2116f0f130a4af26a872b6e.txt","{\n  \"top_module\": \"asic_or4\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

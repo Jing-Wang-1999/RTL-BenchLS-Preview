@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/36b3ed6341c44d6e58567b6664755e4a1c0ee84f3d8938faebce68c14ddb99eb.txt","{\n  \"top_module\": \"reference_arbiter\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

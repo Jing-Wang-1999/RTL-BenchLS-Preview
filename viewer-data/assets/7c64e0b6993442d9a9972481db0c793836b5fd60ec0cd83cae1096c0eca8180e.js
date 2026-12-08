@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7c64e0b6993442d9a9972481db0c793836b5fd60ec0cd83cae1096c0eca8180e.txt","{\n  \"top_module\": \"asic_clkor2\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,52 @@
+module origen_099567 (
+    input wire [15:0] instr,
+    input wire n,
+    input wire z,
+    output reg rf_wr,
+    output reg rf_seven,
+    output reg [2:0] rf_sel,
+    output wire flush_w
+);
+
+    always @(*) begin
+        rf_wr = 1'b0;
+        rf_seven = 1'b0;
+        rf_sel = 3'b000;
+
+        case (instr[3:0])
+            4'b0000: begin
+                rf_wr = 1'b1;
+                rf_sel = instr[4] ? 3'b101 : 3'b000;
+            end
+            4'b0001: begin
+                rf_wr = 1'b1;
+                rf_sel = 3'b010;
+            end
+            4'b0010: begin
+                rf_wr = 1'b1;
+                rf_sel = 3'b010;
+            end
+            4'b0100: begin
+                rf_wr = 1'b1;
+                rf_sel = 3'b100;
+            end
+            4'b0110: begin
+                rf_wr = 1'b1;
+                rf_sel = 3'b001;
+            end
+            4'b1100: begin
+                rf_wr = 1'b1;
+                rf_seven = 1'b1;
+                rf_sel = 3'b011;
+            end
+            default: begin
+                rf_wr = 1'b0;
+                rf_seven = 1'b0;
+                rf_sel = 3'b000;
+            end
+        endcase
+    end
+
+    assign flush_w = 1'b0;
+
+endmodule

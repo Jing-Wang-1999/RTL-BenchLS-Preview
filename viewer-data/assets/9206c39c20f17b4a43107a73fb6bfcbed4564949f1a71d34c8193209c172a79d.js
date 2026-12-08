@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/9206c39c20f17b4a43107a73fb6bfcbed4564949f1a71d34c8193209c172a79d.txt","module rtlpp_02304(instruction, opcode);\n\t\n\tinput [31:0] instruction;\n\toutput [5:0] opcode;\n\n\tassign opcode = instruction[31:26];\n\nendmodule");

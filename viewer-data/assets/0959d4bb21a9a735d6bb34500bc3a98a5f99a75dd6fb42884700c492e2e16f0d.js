@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/0959d4bb21a9a735d6bb34500bc3a98a5f99a75dd6fb42884700c492e2e16f0d.txt","{\n  \"repository\": \"lowRISC/ibex\",\n  \"revision\": \"145269fdc88e1d545fca692fd3e3a43c99e1ac12\",\n  \"required_files\": [\n    \"rtl/ibex_compressed_decoder.sv\"\n  ]\n}\n");

@@ -1,0 +1,43 @@
+module autovcoder_024116 (
+    cpurst_b,
+    hadrst_b,
+    pad_cpu_rst_b,
+    pad_had_jtg_trst_b,
+    pad_had_rst_b,
+    pad_yy_test_mode,
+    trst_b
+);
+
+  // &Ports; @23
+  input pad_cpu_rst_b;
+  input pad_had_jtg_trst_b;
+  input pad_had_rst_b;
+  input pad_yy_test_mode;
+  output cpurst_b;
+  output hadrst_b;
+  output trst_b;
+
+  // &Regs; @24
+
+  // &Wires; @25
+  wire cpurst_b;
+  wire hadrst_b;
+  wire pad_cpu_rst_b;
+  wire pad_had_jtg_trst_b;
+  wire pad_had_rst_b;
+  wire pad_yy_test_mode;
+  wire trst_b;
+
+
+  //cpu reset 
+  assign cpurst_b = pad_yy_test_mode ? pad_had_jtg_trst_b : pad_cpu_rst_b;
+
+  //had reset
+  //signal for reset cpuclk domain reg in HAD
+  assign hadrst_b = pad_yy_test_mode ? pad_had_jtg_trst_b : pad_had_rst_b;
+  //signal for reset JTAG in HAD
+  assign trst_b   = pad_had_jtg_trst_b;
+
+  // &ModuleEnd; @36
+endmodule
+

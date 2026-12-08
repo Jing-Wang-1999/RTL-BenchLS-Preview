@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/299905dd26e8981cda233d445226e277ce4aa8e1bae186fba5f4a4de0dd51fc2.txt","module mg_07122 (input colSelA,input colSelB,input colSelC,input datai,output datao);\nassign datao = colSelC & colSelB & colSelA & datai; \n endmodule");

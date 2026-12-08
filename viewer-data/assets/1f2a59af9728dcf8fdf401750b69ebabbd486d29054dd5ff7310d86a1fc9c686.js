@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1f2a59af9728dcf8fdf401750b69ebabbd486d29054dd5ff7310d86a1fc9c686.txt","{\n  \"top_module\": \"CSC_chn_data_out_rsci_unreg\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

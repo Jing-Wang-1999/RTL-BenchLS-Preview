@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f354af6a4270dcf7d2a0977a3bca4c10e341651d1b0d15fc8ab2bb502cf45dcc.txt","module mg_07062 ( GIN, PHI, GOUT );\ninput GIN; \n input PHI; \n output GOUT; \n  assign GOUT = ~ GIN; \n endmodule");

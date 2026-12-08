@@ -1,0 +1,32 @@
+{
+  "repository": "lowRISC/ibex",
+  "base_commit": "cb320352b9a7b7b7573b91dc1a71eb6f5de486a5",
+  "head_commit": "7a5c8ef5c65f670920b5698f458397126db3bb99",
+  "task_id": "lowRISC_ibex_performance_clear_7a5c8ef5c65f",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "rtl/ibex_cs_registers.sv"
+  ],
+  "additions": 12,
+  "deletions": 12,
+  "issue_info": {
+    "title": "Clearing performance counter mode bits changes unselected bits",
+    "body": "A CSR clear operation on the performance counter mode register must clear the\nselected bits and preserve the other mode bits. Preserve the existing CSR\ninterface and the behavior of the other CSR operations."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/lowRISC/ibex/commit/7a5c8ef5c65f670920b5698f458397126db3bb99"
+  },
+  "patches": [
+    {
+      "filename": "rtl/ibex_cs_registers.sv",
+      "additions": 12,
+      "deletions": 12,
+      "changes": 24,
+      "patch": "@@ -491,9 +491,9 @@ module ibex_cs_registers #(\n     if (is_pccr) begin\n       unique case (csr_op_i)\n         CSR_OP_NONE:   ;\n-        CSR_OP_WRITE:  PCCR_n[0] = csr_wdata_i;\n-        CSR_OP_SET:    PCCR_n[0] = csr_wdata_i | PCCR_q[0];\n-        CSR_OP_CLEAR:  PCCR_n[0] = csr_wdata_i & ~(PCCR_q[0]);\n+        CSR_OP_WRITE:  PCCR_n[0] =  csr_wdata_i;\n+        CSR_OP_SET:    PCCR_n[0] =  csr_wdata_i | PCCR_q[0];\n+        CSR_OP_CLEAR:  PCCR_n[0] = ~csr_wdata_i & PCCR_q[0];\n         default:       PCCR_n[0] = 'X;\n       endcase\n     end\n@@ -512,9 +512,9 @@ module ibex_cs_registers #(\n       if (is_pccr && (pccr_all_sel || pccr_index == c)) begin\n         unique case (csr_op_i)\n           CSR_OP_NONE:   ;\n-          CSR_OP_WRITE:  PCCR_n[c] = csr_wdata_i;\n-          CSR_OP_SET:    PCCR_n[c] = csr_wdata_i | PCCR_q[c];\n-          CSR_OP_CLEAR:  PCCR_n[c] = csr_wdata_i & ~(PCCR_q[c]);\n+          CSR_OP_WRITE:  PCCR_n[c] =  csr_wdata_i;\n+          CSR_OP_SET:    PCCR_n[c] =  csr_wdata_i | PCCR_q[c];\n+          CSR_OP_CLEAR:  PCCR_n[c] = ~csr_wdata_i & PCCR_q[c];\n           default:       PCCR_n[c] = 'X;\n         endcase\n       end\n@@ -530,9 +530,9 @@ module ibex_cs_registers #(\n     if (is_pcmr) begin\n       unique case (csr_op_i)\n         CSR_OP_NONE:   ;\n-        CSR_OP_WRITE:  PCMR_n = csr_wdata_i[1:0];\n-        CSR_OP_SET:    PCMR_n = csr_wdata_i[1:0] | PCMR_q;\n-        CSR_OP_CLEAR:  PCMR_n = csr_wdata_i[1:0] & ~(PCMR_q);\n+        CSR_OP_WRITE:  PCMR_n =  csr_wdata_i[1:0];\n+        CSR_OP_SET:    PCMR_n =  csr_wdata_i[1:0] | PCMR_q;\n+        CSR_OP_CLEAR:  PCMR_n = ~csr_wdata_i[1:0] & PCMR_q;\n         default:       PCMR_n = 'X;\n       endcase\n     end\n@@ -540,9 +540,9 @@ module ibex_cs_registers #(\n     if (is_pcer) begin\n       unique case (csr_op_i)\n         CSR_OP_NONE:   ;\n-        CSR_OP_WRITE:  PCER_n = csr_wdata_i[N_PERF_COUNTERS-1:0];\n-        CSR_OP_SET:    PCER_n = csr_wdata_i[N_PERF_COUNTERS-1:0] | PCER_q;\n-        CSR_OP_CLEAR:  PCER_n = csr_wdata_i[N_PERF_COUNTERS-1:0] & ~(PCER_q);\n+        CSR_OP_WRITE:  PCER_n =  csr_wdata_i[N_PERF_COUNTERS-1:0];\n+        CSR_OP_SET:    PCER_n =  csr_wdata_i[N_PERF_COUNTERS-1:0] | PCER_q;\n+        CSR_OP_CLEAR:  PCER_n = ~csr_wdata_i[N_PERF_COUNTERS-1:0] & PCER_q;\n         default:       PCER_n = 'X;\n       endcase\n     end"
+    }
+  ]
+}

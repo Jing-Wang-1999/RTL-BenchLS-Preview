@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f180a25694570e753e99814078f341ba00ee1ee39620dd06cf6145471a4cb427.txt","{\n  \"top_module\": \"altera_reset_synchronizer\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

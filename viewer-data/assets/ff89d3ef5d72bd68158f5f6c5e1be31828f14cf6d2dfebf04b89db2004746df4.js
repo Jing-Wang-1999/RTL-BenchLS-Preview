@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ff89d3ef5d72bd68158f5f6c5e1be31828f14cf6d2dfebf04b89db2004746df4.txt","{\n  \"top_module\": \"vga_text_mode\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,47 @@
+module origen_062244(
+    input [31:0] inst,
+    input [4:0] Rd_ID_EX,
+    input [4:0] Rd_EX_MEM,
+    input [4:0] Rd_MEM_WB,
+    input [31:0] ID_EX_inst,
+    output reg stall,
+    output reg [1:0] ALU_SEL_A,
+    output reg [1:0] ALU_SEL_B
+);
+
+    wire [4:0] Rs_input, Rt_input, ALU_Rs, ALU_Rt;
+    wire [5:0] opcode, ID_EX_opcode;
+
+    assign Rs_input = inst[25:21];
+    assign Rt_input = inst[20:16];
+    assign ALU_Rs = ID_EX_inst[25:21];
+    assign ALU_Rt = ID_EX_inst[20:16];
+    assign opcode = inst[31:26];
+    assign ID_EX_opcode = ID_EX_inst[31:26];
+
+    always @(*) begin
+        stall = 1'b1; // Default stall value
+
+        // ALU_SEL_A logic
+        if (ALU_Rs == Rd_EX_MEM && Rd_EX_MEM != 5'b0)
+            ALU_SEL_A = 2'b10;
+        else if (ALU_Rs == Rd_MEM_WB && Rd_MEM_WB != 5'b0)
+            ALU_SEL_A = 2'b01;
+        else
+            ALU_SEL_A = 2'b11;
+
+        // ALU_SEL_B logic
+        if (ID_EX_opcode == 6'b100011 || ID_EX_opcode == 6'b101011) begin
+            // Load or Store instruction
+            ALU_SEL_B = 2'b11;
+        end else begin
+            if (ALU_Rt == Rd_EX_MEM && Rd_EX_MEM != 5'b0)
+                ALU_SEL_B = 2'b10;
+            else if (ALU_Rt == Rd_MEM_WB && Rd_MEM_WB != 5'b0)
+                ALU_SEL_B = 2'b01;
+            else
+                ALU_SEL_B = 2'b11;
+        end
+    end
+
+endmodule

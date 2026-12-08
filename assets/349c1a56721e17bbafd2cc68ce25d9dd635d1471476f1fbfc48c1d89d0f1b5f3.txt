@@ -1,0 +1,8 @@
+# Sampled X detector
+
+Implement the sequential module `rtlpp_04785` in `solution.v`.
+
+The ports X, RST, CLK and y are each one bit. High RST
+asynchronously clears two state bits B and C. On each rising CLK edge
+otherwise, update B to X AND the prior C, and C to X AND the prior B.
+The output y is the bitwise XNOR of the current C and X.

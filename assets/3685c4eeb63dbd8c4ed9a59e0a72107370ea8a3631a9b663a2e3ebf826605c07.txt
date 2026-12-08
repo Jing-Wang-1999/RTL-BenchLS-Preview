@@ -1,0 +1,53 @@
+module origen_026286 (
+    input  wire        cp0_ifu_in_lpmd,
+    input  wire        cp0_ifu_lpmd_req,
+    input  wire        rtu_ifu_dbg_mask,
+    input  wire        vec_ctrl_reset_mask,
+    input  wire        ibuf_ctrl_inst_fetch,
+    input  wire        pred_ctrl_stall,
+    input  wire        icache_ctrl_stall,
+    input  wire        id_ctrl_stall,
+    input  wire        rtu_ifu_flush_fe,
+    input  wire        pcgen_ctrl_chgflw,
+    
+    output wire        ctrl_inst_fetch,
+    output wire        ctrl_if_stall,
+    output wire        ctrl_if_cancel,
+    output wire        ctrl_ibuf_pop_en,
+    output wire        ctrl_icache_req_vld,
+    output wire        ctrl_icache_abort,
+    output wire        ctrl_btb_stall,
+    output wire        ctrl_btb_inst_fetch,
+    output wire        ctrl_btb_chgflw,
+    output wire        ctrl_ipack_cancel
+);
+
+    // Instruction Fetch Control
+    assign ctrl_inst_fetch = ibuf_ctrl_inst_fetch & 
+                             ~cp0_ifu_in_lpmd & 
+                             ~cp0_ifu_lpmd_req & 
+                             ~rtu_ifu_dbg_mask & 
+                             ~vec_ctrl_reset_mask;
+
+    // Stall Logic
+    assign ctrl_if_stall = pred_ctrl_stall | icache_ctrl_stall;
+
+    // Cancel Logic
+    assign ctrl_if_cancel = rtu_ifu_flush_fe | pcgen_ctrl_chgflw;
+
+    // IBuf Pop Enable
+    assign ctrl_ibuf_pop_en = ~id_ctrl_stall;
+
+    // ICache Control
+    assign ctrl_icache_req_vld = ctrl_inst_fetch & ~ctrl_if_stall;
+    assign ctrl_icache_abort = ctrl_if_cancel;
+
+    // BTB Control
+    assign ctrl_btb_stall = ctrl_if_stall;
+    assign ctrl_btb_inst_fetch = ctrl_inst_fetch;
+    assign ctrl_btb_chgflw = pcgen_ctrl_chgflw;
+
+    // Instruction Packing Control
+    assign ctrl_ipack_cancel = ctrl_if_cancel;
+
+endmodule

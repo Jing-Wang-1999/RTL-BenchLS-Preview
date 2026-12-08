@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/dacf906df911de080cd053f854d23b1841cd44875d88ba1f55fdadad6ded5e07.txt","{\n  \"repository\": \"lowRISC/opentitan\",\n  \"revision\": \"b8f9e0e93a9a167838ca060cf618536b7e3ab415\",\n  \"required_files\": [\n    \"hw/ip/spi_device/rtl/spid_readbuffer.sv\"\n  ]\n}\n");

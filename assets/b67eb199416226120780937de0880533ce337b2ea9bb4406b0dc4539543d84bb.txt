@@ -1,0 +1,43 @@
+module origen_116416 (
+    input [2:0] a,
+    input mode,
+    input rs_en,
+    output reg [7:0] an_l
+);
+
+    reg [7:0] an;
+
+    always @(*) begin
+        // Default: all outputs inactive
+        an = 8'b00000000;
+
+        if (mode == 1'b0) begin
+            // Full 3-to-8 decoding
+            case (a)
+                3'b000: an = 8'b00000001;
+                3'b001: an = 8'b00000010;
+                3'b010: an = 8'b00000100;
+                3'b011: an = 8'b00001000;
+                3'b100: an = 8'b00010000;
+                3'b101: an = 8'b00100000;
+                3'b110: an = 8'b01000000;
+                3'b111: an = 8'b10000000;
+            endcase
+        end else begin
+            // Partial 3-to-3 decoding
+            case (a)
+                3'b000: an = 8'b00000001;
+                3'b001: an = 8'b00000010;
+                3'b010: an = 8'b00000100;
+                default: an = 8'b00000000;
+            endcase
+        end
+
+        // Output control
+        if (rs_en || mode)
+            an_l = ~an;
+        else
+            an_l = 8'b11111111;
+    end
+
+endmodule

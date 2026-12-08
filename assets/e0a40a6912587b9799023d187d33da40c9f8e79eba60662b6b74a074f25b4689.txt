@@ -1,0 +1,46 @@
+module origen_088032 (
+    input wire reset,
+    input wire jump,
+    input wire branch,
+    input wire link,
+    input wire aeqz,
+    input wire aeqb,
+    input wire agtz,
+    input wire altz,
+    input wire lt,
+    input wire gt,
+    input wire eq,
+    input wire src,
+    output reg rdsrc,
+    output reg [1:0] pcsrc,
+    output reg [1:0] pcbranchsrc,
+    output reg jumpreg
+);
+
+    wire abcompare, azcompare;
+
+    assign abcompare = aeqb | (lt & src) | (gt & ~src);
+    assign azcompare = aeqz | (agtz & src) | (altz & ~src);
+
+    always @(*) begin
+        rdsrc = (jump & ~src) | (branch & link);
+        jumpreg = jump & src;
+
+        if (reset) begin
+            pcsrc = 2'b00;
+            pcbranchsrc = 2'b00;
+        end else if ((branch & abcompare) | (branch & azcompare) | jump) begin
+            pcsrc = 2'b11;
+            if (jump & ~src)
+                pcbranchsrc = 2'b01;
+            else if (jump & src)
+                pcbranchsrc = 2'b10;
+            else
+                pcbranchsrc = 2'b00;
+        end else begin
+            pcsrc = 2'b10;
+            pcbranchsrc = 2'b00;
+        end
+    end
+
+endmodule

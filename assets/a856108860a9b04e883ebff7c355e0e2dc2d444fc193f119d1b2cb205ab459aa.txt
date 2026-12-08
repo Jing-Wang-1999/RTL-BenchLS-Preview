@@ -1,0 +1,43 @@
+module autovcoder_123577 (
+    input         io_en,
+    input         io_input_valid,
+    input  [15:0] io_input_RouteID,
+    input  [15:0] io_input_data,
+    input         io_sel,
+    output        io_outputs_0_valid,
+    output [15:0] io_outputs_0_RouteID,
+    output [15:0] io_outputs_0_data,
+    output        io_outputs_1_valid,
+    output [15:0] io_outputs_1_RouteID,
+    output [15:0] io_outputs_1_data
+);
+  wire [15:0] _GEN_0;
+  wire [15:0] _GEN_1;
+  wire _GEN_2;
+  wire _GEN_8;
+  wire _GEN_9;
+  wire _GEN_3;
+  wire _GEN_10;
+  wire _GEN_11;
+  wire _T_16;
+  wire _GEN_18;
+  wire _GEN_19;
+  assign io_outputs_0_valid = _GEN_18;
+  assign io_outputs_0_RouteID = _GEN_1;
+  assign io_outputs_0_data = _GEN_0;
+  assign io_outputs_1_valid = _GEN_19;
+  assign io_outputs_1_RouteID = _GEN_1;
+  assign io_outputs_1_data = _GEN_0;
+  assign _GEN_0 = io_input_data;
+  assign _GEN_1 = io_input_RouteID;
+  assign _GEN_2 = io_input_valid;
+  assign _GEN_8 = 1'h0 == io_sel ? _GEN_2 : 1'h0;
+  assign _GEN_9 = io_sel ? _GEN_2 : 1'h0;
+  assign _GEN_3 = 1'h1;
+  assign _GEN_10 = 1'h0 == io_sel ? _GEN_3 : _GEN_8;
+  assign _GEN_11 = io_sel ? _GEN_3 : _GEN_9;
+  assign _T_16 = io_en == 1'h0;
+  assign _GEN_18 = _T_16 ? 1'h0 : _GEN_10;
+  assign _GEN_19 = _T_16 ? 1'h0 : _GEN_11;
+endmodule
+

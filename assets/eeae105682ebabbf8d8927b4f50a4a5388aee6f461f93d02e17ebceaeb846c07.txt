@@ -1,0 +1,44 @@
+module origen_096318(
+    input [5:0] currentFloor,
+    input Up,
+    input Down,
+    output reg [6:0] HEX0,
+    output reg [6:0] HEX2,
+    output reg [6:0] HEX3,
+    output reg [6:0] HEX4
+);
+
+    always @(*) begin
+        // Default: All displays off
+        HEX0 = 7'b1111111;
+        HEX2 = 7'b1111111;
+        HEX3 = 7'b1111111;
+        HEX4 = 7'b1111111;
+
+        // Floor display
+        case (currentFloor)
+            6'b000001: HEX4 = 7'b1111001; // 1
+            6'b000010: HEX4 = 7'b0100100; // 2
+            6'b000100: begin
+                HEX4 = 7'b0110000; // 3
+                HEX3 = 7'b1111001; // 1
+                HEX2 = 7'b1111001; // 1
+            end
+            6'b001000: HEX4 = 7'b0011001; // 4
+            6'b010000: begin
+                HEX4 = 7'b0010010; // 5
+                HEX3 = 7'b1111001; // 1
+                HEX2 = 7'b0100100; // 2
+            end
+            6'b100000: HEX4 = 7'b0000010; // 6
+            default: HEX4 = 7'b1111111; // Off
+        endcase
+
+        // Direction indicator
+        if (Up)
+            HEX0 = 7'b1011111; // Up arrow
+        else
+            HEX0 = 7'b1110111; // Down arrow
+    end
+
+endmodule

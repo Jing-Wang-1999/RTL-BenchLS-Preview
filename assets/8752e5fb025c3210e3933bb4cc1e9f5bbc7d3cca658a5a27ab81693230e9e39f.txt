@@ -1,0 +1,118 @@
+module origen_188403(
+    input [31:0] INSTRUCTION,
+    input [7:0] OPCODE,
+    output reg [2:0] ALUOP,
+    output reg WRITEENABLE,
+    output reg TWOSCOMPMUX_SEL,
+    output reg IMMEDMUX_SEL,
+    output reg BRANCHENABLE,
+    output reg JUMPENABLE,
+    output reg [1:0] WRITEMUX_SEL,
+    output reg WRITE,
+    output reg READ
+);
+
+    always @(*) begin
+        case (OPCODE)
+            8'b00000000: begin // Add, Subtract
+                ALUOP = 3'b000;
+                WRITEENABLE = 1'b1;
+                TWOSCOMPMUX_SEL = 1'b0;
+                IMMEDMUX_SEL = 1'b0;
+                BRANCHENABLE = 1'b0;
+                JUMPENABLE = 1'b0;
+                WRITEMUX_SEL = 2'b00;
+                WRITE = 1'b0;
+                READ = 1'b0;
+            end
+            8'b00000001: begin // AND, OR, XOR
+                ALUOP = 3'b001;
+                WRITEENABLE = 1'b1;
+                TWOSCOMPMUX_SEL = 1'b0;
+                IMMEDMUX_SEL = 1'b0;
+                BRANCHENABLE = 1'b0;
+                JUMPENABLE = 1'b0;
+                WRITEMUX_SEL = 2'b00;
+                WRITE = 1'b0;
+                READ = 1'b0;
+            end
+            8'b00000010: begin // Shift Left, Shift Right
+                ALUOP = 3'b010;
+                WRITEENABLE = 1'b1;
+                TWOSCOMPMUX_SEL = 1'b0;
+                IMMEDMUX_SEL = 1'b1;
+                BRANCHENABLE = 1'b0;
+                JUMPENABLE = 1'b0;
+                WRITEMUX_SEL = 2'b00;
+                WRITE = 1'b0;
+                READ = 1'b0;
+            end
+            8'b00000011: begin // Less Than, Greater Than
+                ALUOP = 3'b011;
+                WRITEENABLE = 1'b1;
+                TWOSCOMPMUX_SEL = 1'b1;
+                IMMEDMUX_SEL = 1'b0;
+                BRANCHENABLE = 1'b0;
+                JUMPENABLE = 1'b0;
+                WRITEMUX_SEL = 2'b00;
+                WRITE = 1'b0;
+                READ = 1'b0;
+            end
+            8'b00000100: begin // Jump
+                ALUOP = 3'b100;
+                WRITEENABLE = 1'b0;
+                TWOSCOMPMUX_SEL = 1'b0;
+                IMMEDMUX_SEL = 1'b1;
+                BRANCHENABLE = 1'b0;
+                JUMPENABLE = 1'b1;
+                WRITEMUX_SEL = 2'b01;
+                WRITE = 1'b0;
+                READ = 1'b0;
+            end
+            8'b00000101: begin // Branch
+                ALUOP = 3'b011;
+                WRITEENABLE = 1'b0;
+                TWOSCOMPMUX_SEL = 1'b1;
+                IMMEDMUX_SEL = 1'b1;
+                BRANCHENABLE = 1'b1;
+                JUMPENABLE = 1'b0;
+                WRITEMUX_SEL = 2'b00;
+                WRITE = 1'b0;
+                READ = 1'b0;
+            end
+            8'b00000110: begin // Load
+                ALUOP = 3'b000;
+                WRITEENABLE = 1'b1;
+                TWOSCOMPMUX_SEL = 1'b0;
+                IMMEDMUX_SEL = 1'b1;
+                BRANCHENABLE = 1'b0;
+                JUMPENABLE = 1'b0;
+                WRITEMUX_SEL = 2'b10;
+                WRITE = 1'b0;
+                READ = 1'b1;
+            end
+            8'b00000111: begin // Store
+                ALUOP = 3'b000;
+                WRITEENABLE = 1'b0;
+                TWOSCOMPMUX_SEL = 1'b0;
+                IMMEDMUX_SEL = 1'b1;
+                BRANCHENABLE = 1'b0;
+                JUMPENABLE = 1'b0;
+                WRITEMUX_SEL = 2'b00;
+                WRITE = 1'b1;
+                READ = 1'b0;
+            end
+            default: begin
+                ALUOP = 3'b000;
+                WRITEENABLE = 1'b0;
+                TWOSCOMPMUX_SEL = 1'b0;
+                IMMEDMUX_SEL = 1'b0;
+                BRANCHENABLE = 1'b0;
+                JUMPENABLE = 1'b0;
+                WRITEMUX_SEL = 2'b00;
+                WRITE = 1'b0;
+                READ = 1'b0;
+            end
+        endcase
+    end
+endmodule

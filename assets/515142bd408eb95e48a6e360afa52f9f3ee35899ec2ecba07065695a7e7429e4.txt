@@ -1,0 +1,32 @@
+{
+  "repository": "lowRISC/opentitan",
+  "base_commit": "20f7f997728180c4008722babd0c06d7ba64d745",
+  "head_commit": "2d05e9fecdb379eae1a91ba11d8b3ff88002b546",
+  "task_id": "lowRISC_opentitan_usb_out_data_timeout_2d05e9fecdb3",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "hw/ip/usb_fs_nb_pe/rtl/usb_fs_nb_out_pe.sv"
+  ],
+  "additions": 1,
+  "deletions": 1,
+  "issue_info": {
+    "title": "A late USB OUT data packet is accepted after the response window",
+    "body": "When an OUT token is accepted but the host does not start the data packet\nwithin the programmed timeout, the transaction should return to idle. The\ncontroller currently remains ready for data indefinitely. Restore the\ntimeout while allowing packets that start within the response window."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/lowRISC/opentitan/commit/2d05e9fecdb379eae1a91ba11d8b3ff88002b546"
+  },
+  "patches": [
+    {
+      "filename": "hw/ip/usb_fs_nb_pe/rtl/usb_fs_nb_out_pe.sv",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "patch": "@@ -227,7 +227,7 @@ module usb_fs_nb_out_pe #(\n         // The spec says we have up to 18 bit times to wait for the host's\n         // data packet. If it doesn't arrive in time, we must invalidate the\n         // transaction.\n-        timeout_cntdown_d = timeout_cntdown_d - 1'b1;\n+        timeout_cntdown_d = timeout_cntdown_q - 1'b1;\n \n         if (rx_pkt_start_i) begin\n           out_xact_state_next = StRcvdDataStart;"
+    }
+  ]
+}

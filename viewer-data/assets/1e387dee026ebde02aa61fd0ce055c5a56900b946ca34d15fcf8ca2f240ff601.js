@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1e387dee026ebde02aa61fd0ce055c5a56900b946ca34d15fcf8ca2f240ff601.txt","---\ntitle: \"SPI UVM Agent\"\n---\n\nSPI UVM Agent is extended from DV library agent classes.\n");

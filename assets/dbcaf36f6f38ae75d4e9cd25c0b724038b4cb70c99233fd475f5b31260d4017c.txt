@@ -1,0 +1,336 @@
+
+
+
+`timescale 1 ns / 1 ps
+`default_nettype none
+
+
+
+
+
+
+
+module axicb_slv_ooo
+
+    #(
+        
+        parameter RD_PATH = 0,
+        
+        parameter AXI_ID_W = 8,
+        
+        parameter SLV_NB = 4,
+        
+        parameter MST_OSTDREQ_NUM = 4,
+        
+        parameter [AXI_ID_W-1:0] MST_ID_MASK = 'h00,
+        
+        parameter CCH_W = 8
+    )(
+        
+        input  wire                           aclk,
+        input  wire                           aresetn,
+        input  wire                           srst,
+        
+        
+        
+        
+        
+        
+        input  wire                           a_valid,
+        input  wire                           a_ready,
+        output logic                          a_full,
+        input  wire  [8                 -1:0] a_len,
+        input  wire  [AXI_ID_W          -1:0] a_id,
+        input  wire  [SLV_NB            -1:0] a_ix,
+        input  wire                           a_mr,
+        
+        
+        
+        
+        
+        
+        input  wire                           c_en,
+        output logic [SLV_NB            -1:0] c_grant,
+        output logic                          c_mr,
+        output logic [8                 -1:0] c_len,
+        output logic [AXI_ID_W          -1:0] c_id,
+        
+        
+        
+        
+        
+        input  wire  [SLV_NB            -1:0] c_valid,
+        input  wire                           c_ready,
+        input  wire  [CCH_W*SLV_NB      -1:0] c_ch,
+        input  wire                           c_end
+    );
+
+    
+    
+    
+
+    localparam OSTDREQ_NUM = (MST_OSTDREQ_NUM < 2) ? 1 : MST_OSTDREQ_NUM;
+    localparam NB_ID      = OSTDREQ_NUM;
+    localparam FIFO_DEPTH = $clog2(OSTDREQ_NUM);
+    localparam FIFO_WIDTH = (RD_PATH) ? 8 + SLV_NB + 1 + AXI_ID_W : SLV_NB + 1 + AXI_ID_W;
+
+    logic [           NB_ID-1:0] push;
+    logic [           NB_ID-1:0] pull;
+    logic [           NB_ID-1:0] id_full;
+    logic [           NB_ID-1:0] id_empty;
+    logic [      FIFO_WIDTH-1:0] fifo_in;
+    logic [FIFO_WIDTH*NB_ID-1:0] fifo_out;
+    logic [      FIFO_WIDTH-1:0] c_select;
+    logic [           NB_ID-1:0] c_reqs;
+    logic [           NB_ID-1:0] id_grant;
+    logic [        AXI_ID_W-1:0] a_id_m;
+    logic                        c_empty;
+    logic [           NB_ID-1:0] mr_reqs;
+
+    
+
+
+    
+    
+    
+    
+    
+    
+
+    generate
+
+    if (OSTDREQ_NUM==1) begin : NO_ID_FIFO
+
+        assign fifo_in = '0;
+        assign fifo_out = '0;
+        assign id_full = '0;
+        assign id_empty = '0;
+        assign a_id_m = '0;
+        assign mr_reqs = '0;
+
+    end else begin : W_ID_FIFO
+
+        
+        
+        
+        if (RD_PATH) begin : IN_RD_PATH_FIFO
+            always_comb fifo_in = {a_len,a_ix,a_mr,a_id};
+        end else begin: IN_WR_PATH_FIFO
+            always_comb fifo_in = {a_ix,a_mr,a_id};
+        end
+
+        
+        always_comb a_id_m = a_id ^ MST_ID_MASK;
+
+        
+        for (genvar i=0; i<NB_ID; i++) begin: FIFOS_GEN
+
+            assign push[i] = (a_id_m == i[0+:AXI_ID_W]) ? a_valid & a_ready : 1'b0;
+
+            axicb_scfifo
+            #(
+                .BLOCK      ("REGFILE"),
+                .ADDR_WIDTH (FIFO_DEPTH),
+                .DATA_WIDTH (FIFO_WIDTH)
+            )
+            id_fifo
+            (
+                .aclk     (aclk),
+                .aresetn  (aresetn),
+                .srst     (srst),
+                .flush    (1'b0),
+                .data_in  (fifo_in),
+                .push     (push[i]),
+                .full     (id_full[i]),
+                .data_out (fifo_out[i*FIFO_WIDTH+:FIFO_WIDTH]),
+                .pull     (pull[i]),
+                .empty    (id_empty[i])
+            );
+
+            
+            
+            assign mr_reqs[i] = (id_empty[i]) ? 1'b0 : fifo_out[i*FIFO_WIDTH+AXI_ID_W];
+
+        end
+
+        
+        
+        always_comb a_full = |id_full;
+
+    end
+    endgenerate
+    
+
+
+    
+    
+    
+    
+    
+    generate
+    if (OSTDREQ_NUM==1) begin : NO_CPL_PATH
+
+        assign c_reqs = '0;
+        assign pull = '0;
+        assign id_grant = '0;
+        assign c_select = '0;
+        assign c_empty = '0;
+
+    end else begin : CPL_PATH
+
+        
+        
+        always @ (*) begin
+
+            
+            if (|mr_reqs) begin
+                c_reqs = mr_reqs;
+
+            
+            end else begin
+
+                for (int i=0; i<NB_ID; i++) begin : CREQS
+
+                    c_reqs[i] = '0;
+
+                    for (int j=0; j<SLV_NB; j++) begin
+                        if (fifo_out[i*FIFO_WIDTH+AXI_ID_W + 1 + j] && !id_empty[i] && c_valid[j])
+                            
+                            if ((c_ch[j*CCH_W+:AXI_ID_W] ^ MST_ID_MASK) == i[0+:AXI_ID_W])
+                                c_reqs[i] = c_valid[j];
+                    end
+                end
+            end
+        end
+
+
+        assign pull = (c_end) ? id_grant : '0;
+
+        axicb_round_robin_core
+        #(
+            .REQ_NB  (NB_ID)
+        )
+        cch_round_robin
+        (
+            .aclk    (aclk),
+            .aresetn (aresetn),
+            .srst    (srst),
+            .en      (c_en),
+            .req     (c_reqs),
+            .grant   (id_grant)
+        );
+
+        
+        always_comb begin
+            c_select = '0;
+            c_empty = '0;
+            for (int i=0; i<NB_ID; i++) begin
+                if (id_grant[i]) begin
+                    c_select = fifo_out[i*FIFO_WIDTH +: FIFO_WIDTH];
+                    c_empty = id_empty[i];
+                end
+            end
+        end
+
+    end
+    endgenerate
+    
+
+
+    
+    
+    
+    
+    
+    
+    generate
+
+    
+    if (OSTDREQ_NUM==1) begin : NO_PATH_CPL
+
+        localparam PIPE_W = (RD_PATH) ? 1 + AXI_ID_W + 8 : 
+                                        1 + AXI_ID_W;
+
+        logic [PIPE_W-1:0] pipe_in;
+        logic [PIPE_W-1:0] pipe_out;
+        logic              pipe_aready;
+        logic              pipe_valid;
+
+        assign pipe_in = (RD_PATH) ? {a_len, a_id, a_mr} : {a_id, a_mr};
+        assign a_full = !pipe_aready;
+
+        
+        axicb_pipeline 
+        #(
+            .DATA_BUS_W  (PIPE_W),
+            .NB_PIPELINE (1)
+        )
+        rd_cpl_pipe_no_or 
+        (
+            .aclk    (aclk),
+            .aresetn (aresetn),
+            .srst    (srst),
+            .i_valid (a_valid & a_ready),
+            .i_ready (pipe_aready),
+            .i_data  (pipe_in),
+            .o_valid (pipe_valid),
+            .o_ready (c_end),
+            .o_data  (pipe_out)
+        );
+
+        
+        assign c_grant = c_valid;
+
+        if (RD_PATH) begin: C_LEN_RD_PATH
+            always @ (*) begin
+                
+                if (pipe_valid)
+                    c_len = pipe_out[(1+AXI_ID_W)+:8];
+                else
+                    c_len = '0;
+            end
+        end else begin: NO_C_LEN_WR_PATH
+            assign c_len = '0;
+        end
+
+        always @ (*) begin
+            
+            
+            if (pipe_valid) begin
+                c_id = pipe_out[1+:AXI_ID_W];
+                c_mr = pipe_out[0];
+            end else begin
+                c_id = '0;
+                c_mr = '0;
+            end
+        end
+
+    
+    end else if (RD_PATH) begin: RD_PATH_CPL
+
+        always @ (*) begin
+            if (c_empty)
+                {c_len,c_grant,c_mr,c_id} = '0;
+            else
+                {c_len,c_grant,c_mr,c_id} = c_select;
+        end
+
+    
+    end else begin: WR_PATH_CPL
+
+        always @ (*) begin
+            if (c_empty)
+                {c_grant,c_mr,c_id} = '0;
+            else
+                {c_grant,c_mr,c_id} = c_select;
+            c_len = '0;
+        end
+
+    end
+
+
+    endgenerate
+
+endmodule
+
+`resetall

@@ -1,0 +1,43 @@
+module origen_133662 (
+    input wire [7:0] pc,
+    output reg [7:0] instruction
+);
+
+always @(*) begin
+    case(pc)
+        8'h00: instruction = 8'h3E; // Load 0 into accumulator
+        8'h01: instruction = 8'h00;
+        8'h02: instruction = 8'h32; // Store accumulator in memory address 0x00
+        8'h03: instruction = 8'h00;
+        8'h04: instruction = 8'h32; // Store accumulator in memory address 0x01
+        8'h05: instruction = 8'h01;
+        8'h06: instruction = 8'h3C; // Increment accumulator
+        8'h07: instruction = 8'hFE; // Compare accumulator with 0xFF
+        8'h08: instruction = 8'hFF;
+        8'h09: instruction = 8'hCA; // Jump to 0x0C if equal (halt)
+        8'h0A: instruction = 8'h0C;
+        8'h0B: instruction = 8'h00;
+        8'h0C: instruction = 8'h32; // Store accumulator in memory address 0x01
+        8'h0D: instruction = 8'h01;
+        8'h0E: instruction = 8'h3A; // Load from memory address 0x00
+        8'h0F: instruction = 8'h00;
+        8'h10: instruction = 8'h87; // Add A to accumulator
+        8'h11: instruction = 8'h32; // Store result in memory address 0x00
+        8'h12: instruction = 8'h00;
+        8'h13: instruction = 8'h3E; // Load 0xFF into accumulator
+        8'h14: instruction = 8'hFF;
+        8'h15: instruction = 8'h32; // Store 0xFF in memory address 0xFF
+        8'h16: instruction = 8'hFF;
+        8'h17: instruction = 8'h2E; // Load 0x01 into Low Register
+        8'h18: instruction = 8'h01;
+        8'h19: instruction = 8'hC3; // Jump to instruction 0x03 (loop)
+        8'h1A: instruction = 8'h03;
+        8'h1B: instruction = 8'h00;
+        8'h1C: instruction = 8'hC3; // Jump to instruction 0x0C (halt)
+        8'h1D: instruction = 8'h0C;
+        8'h1E: instruction = 8'h00;
+        default: instruction = 8'h00; // All other addresses return 0
+    endcase
+end
+
+endmodule

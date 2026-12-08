@@ -1,0 +1,49 @@
+module origen_092730 (
+    input wire video_on,
+    input wire [9:0] pix_x, pix_y,
+    input wire [9:0] ball_x, ball_y,
+    input wire [9:0] paddle_x, paddle_y,
+    output reg [2:0] graph_rgb
+);
+
+    // Game element dimensions
+    localparam WALL_WIDTH = 16;
+    localparam PADDLE_WIDTH = 16;
+    localparam PADDLE_HEIGHT = 64;
+    localparam BALL_SIZE = 16;
+
+    // Game element colors
+    localparam WALL_COLOR = 3'b001;    // Blue
+    localparam PADDLE_COLOR = 3'b010;  // Green
+    localparam BALL_COLOR = 3'b100;    // Red
+    localparam BG_COLOR = 3'b110;      // Yellow
+
+    // Signal for game elements
+    wire wall_on, paddle_on, ball_on;
+
+    // Wall detection
+    assign wall_on = (pix_x < WALL_WIDTH) || (pix_y < WALL_WIDTH) || (pix_y > 479 - WALL_WIDTH);
+
+    // Paddle detection
+    assign paddle_on = (pix_x >= paddle_x) && (pix_x < paddle_x + PADDLE_WIDTH) &&
+                       (pix_y >= paddle_y) && (pix_y < paddle_y + PADDLE_HEIGHT);
+
+    // Ball detection
+    assign ball_on = (pix_x >= ball_x) && (pix_x < ball_x + BALL_SIZE) &&
+                     (pix_y >= ball_y) && (pix_y < ball_y + BALL_SIZE);
+
+    // RGB output logic
+    always @* begin
+        if (~video_on)
+            graph_rgb = 3'b000;  // Black if video is off
+        else if (wall_on)
+            graph_rgb = WALL_COLOR;
+        else if (paddle_on)
+            graph_rgb = PADDLE_COLOR;
+        else if (ball_on)
+            graph_rgb = BALL_COLOR;
+        else
+            graph_rgb = BG_COLOR;
+    end
+
+endmodule

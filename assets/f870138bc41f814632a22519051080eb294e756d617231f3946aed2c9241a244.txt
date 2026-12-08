@@ -1,0 +1,53 @@
+module cia_tod(
+    input clk_i,
+    input rst_i,
+    input tod_i,
+    input sel_i,
+    input we_i,
+    input sel_alrm_i,
+    input sel_todlo_i,
+    input sel_todmi_i,
+    input sel_todhi_i,
+    input      [23:0] alrm_i,
+    input      [23:0] count_i,
+    output reg [23:0] latch_o,
+    output cnt_o,
+    input  cnt_i,
+    output pls_o
+  );
+  reg [2:0] tod_s;
+  wire tod_pls = ~tod_s[2] & tod_s[1];
+  always @(posedge clk_i)
+  begin
+    tod_s[0] <= tod_i;
+    { tod_s[2:1] } <= { tod_s[1:0] };
+  end
+  reg tod_latch_e;
+  reg tod_count_e;
+  always @(negedge clk_i)
+  begin
+    if (rst_i)
+    begin
+      tod_latch_e <= 1'b0;
+      tod_count_e <= 1'b0;
+    end
+    else if (sel_i)
+    begin
+      if (~we_i)
+      begin
+        tod_latch_e <= (tod_latch_e | sel_todhi_i) & ~sel_todlo_i;
+      end
+      else if (~sel_alrm_i)
+      begin
+        tod_count_e <= sel_todlo_i;
+      end
+    end
+  end
+  always @(posedge clk_i)
+  begin
+    if (~tod_latch_e)
+      latch_o <= count_i;
+  end
+  assign cnt_o = tod_pls & tod_count_e;
+  assign pls_o = cnt_i & (alrm_i == count_i);
+endmodule

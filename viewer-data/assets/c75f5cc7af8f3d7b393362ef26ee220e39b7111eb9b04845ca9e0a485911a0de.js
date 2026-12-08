@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c75f5cc7af8f3d7b393362ef26ee220e39b7111eb9b04845ca9e0a485911a0de.txt","# Periodic ADC scans accept different consecutive filter matches\n\nA low-power scan must accumulate consecutive matches to the same filter\nbefore switching to normal power. A change of filter restarts that sequence.\n");

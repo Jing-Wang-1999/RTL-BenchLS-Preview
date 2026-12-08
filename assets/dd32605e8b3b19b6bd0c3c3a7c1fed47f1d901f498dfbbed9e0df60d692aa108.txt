@@ -1,0 +1,30 @@
+`timescale 1 ns/1 ps
+module MixColumns
+#
+(
+parameter DATA_W = 128
+)
+(
+input clk,
+input reset,
+input valid_in,
+input [DATA_W-1:0] data_in,
+output reg valid_out,
+output reg [DATA_W-1:0] data_out
+)
+;
+wire [7:0] State [0:15];
+wire [7:0] State_Mulx2 [0:15];
+wire [7:0] State_Mulx3 [0:15];
+genvar i ;
+generate
+for(i=0;i<=15;i=i+1) begin :MUL
+ assign State[i]= data_in[(((15-i)*8)+7):((15-i)*8)];
+ assign State_Mulx2[i]= (State[i][7])?((State[i]<<1) ^ 8'h1b):(State[i]<<1);
+ assign State_Mulx3[i]= (State_Mulx2[i])^State[i];
+end
+endgenerate
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+endmodule

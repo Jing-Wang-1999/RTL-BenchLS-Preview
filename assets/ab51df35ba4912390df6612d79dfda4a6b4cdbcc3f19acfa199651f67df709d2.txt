@@ -1,0 +1,46 @@
+module origen_020497 (
+    input wire [3:0] rs1,
+    input wire [3:0] rs2,
+    input wire [3:0] EX_MEM_rd,
+    input wire [3:0] MEM_WB_rd,
+    input wire EX_MEM_RegWrite,
+    input wire MEM_WB_RegWrite,
+    input wire [15:0] ID_EX_Instr,
+    input wire ID_EX_MemWrite,
+    output reg [1:0] ForwardA,
+    output reg [1:0] ForwardB,
+    output reg Select
+);
+
+    wire [3:0] opcode;
+    assign opcode = ID_EX_Instr[15:12];
+
+    always @(*) begin
+        // Default values
+        ForwardA = 2'b00;
+        ForwardB = 2'b00;
+        Select = 1'b0;
+
+        // Forwarding for operand A
+        if (EX_MEM_RegWrite && (EX_MEM_rd != 4'b1111) && (EX_MEM_rd == rs1) && (opcode != 4'b0110)) begin
+            ForwardA = 2'b01;
+        end
+        else if (MEM_WB_RegWrite && (MEM_WB_rd != 4'b1111) && (MEM_WB_rd == rs1) && (opcode != 4'b0110)) begin
+            ForwardA = 2'b10;
+        end
+
+        // Forwarding for operand B
+        if (EX_MEM_RegWrite && (EX_MEM_rd != 4'b1111) && (EX_MEM_rd == rs2) && (opcode != 4'b0110)) begin
+            ForwardB = 2'b01;
+        end
+        else if (MEM_WB_RegWrite && (MEM_WB_rd != 4'b1111) && (MEM_WB_rd == rs2) && (opcode != 4'b0110)) begin
+            ForwardB = 2'b10;
+        end
+
+        // Forwarding for store data
+        if (ID_EX_MemWrite && EX_MEM_RegWrite && (EX_MEM_rd != 4'b1111) && (EX_MEM_rd == rs2)) begin
+            Select = 1'b1;
+        end
+    end
+
+endmodule

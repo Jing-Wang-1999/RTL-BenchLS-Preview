@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3ed6bd6ce65b16a38b2403819db10a3d366c1faf8a3b035fca2f5a0aaeec0c88.txt","{\n  \"top_module\": \"csi_fuzzer\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

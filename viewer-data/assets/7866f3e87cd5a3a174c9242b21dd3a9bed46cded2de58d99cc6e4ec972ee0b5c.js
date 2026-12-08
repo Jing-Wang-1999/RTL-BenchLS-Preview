@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7866f3e87cd5a3a174c9242b21dd3a9bed46cded2de58d99cc6e4ec972ee0b5c.txt","`timescale 1ns / 1ps\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nmodule adder(\n\tinput wire[31:0] a,b,\n\toutput wire[31:0] y\n    );\n\n\tassign y = a + b;\nendmodule\n");

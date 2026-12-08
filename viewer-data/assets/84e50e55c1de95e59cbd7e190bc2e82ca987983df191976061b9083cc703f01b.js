@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/84e50e55c1de95e59cbd7e190bc2e82ca987983df191976061b9083cc703f01b.txt","module oks8_tcm2 (\n   c_o, \n   a_i, b_i\n) ;\n   parameter dw = 8; // Assuming a default value for W_DATA\n   input [dw-1:0] a_i,b_i;\n   output [dw-1:0]  c_o;\n   assign c_o = a_i & (~b_i);\nendmodule");

@@ -1,0 +1,48 @@
+module origen_056892(
+    input wire branchd, memtorege, regwritee, memtoregm, regwritem, regwritew,
+    input wire [4:0] rsd, rtd, rse, rte, writerege, writeregm, writeregw,
+    output reg stallf, stalld, flushe,
+    output reg forwardad, forwardbd,
+    output reg [1:0] forwardae, forwardbe
+);
+
+    // Data Forwarding Logic
+    always @(*) begin
+        // Forwarding for Execute stage
+        if ((rse != 0) && (rse == writeregm) && regwritem)
+            forwardae = 2'b10;
+        else if ((rse != 0) && (rse == writeregw) && regwritew)
+            forwardae = 2'b01;
+        else
+            forwardae = 2'b00;
+
+        if ((rte != 0) && (rte == writeregm) && regwritem)
+            forwardbe = 2'b10;
+        else if ((rte != 0) && (rte == writeregw) && regwritew)
+            forwardbe = 2'b01;
+        else
+            forwardbe = 2'b00;
+
+        // Forwarding for Decode stage
+        forwardad = (rsd != 0) && (rsd == writeregm) && regwritem;
+        forwardbd = (rtd != 0) && (rtd == writeregm) && regwritem;
+    end
+
+    // Stall and Flush Logic
+    wire lwstall, branchstall;
+
+    assign lwstall = ((rsd == rte) || (rtd == rte)) && memtorege;
+    assign branchstall = (branchd &&
+                          regwritee && 
+                          (writerege == rsd || writerege == rtd)) ||
+                         (branchd &&
+                          memtoregm &&
+                          (writeregm == rsd || writeregm == rtd));
+
+    always @(*) begin
+        stallf = lwstall || branchstall;
+        stalld = lwstall || branchstall;
+        flushe = lwstall || branchstall;
+    end
+
+endmodule

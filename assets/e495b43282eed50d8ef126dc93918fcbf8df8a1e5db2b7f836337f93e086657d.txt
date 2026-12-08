@@ -1,0 +1,37 @@
+module autovcoder_005314 (
+    sign,
+    zero,
+    overflow,
+    negative,
+    alufun,
+    result
+);
+  input zero, overflow, negative, sign;
+  input [2:0] alufun;
+  output	reg [31:0] result;
+  wire n_negative;
+
+  parameter EQ = 3'b001;
+  parameter NEQ = 3'b000;
+  parameter LT = 3'b010;
+  parameter LEZ = 3'b110;
+  parameter LTZ = 3'b101;
+  parameter GTZ = 3'b111;
+
+
+  assign n_negative = sign ? overflow ^ negative : negative;
+  always @(*) begin
+
+    case (alufun)
+      EQ:  result = zero ? 32'd1 : 0;
+      NEQ: result = zero ? 0 : 32'd1;
+      LT:  result = n_negative ? 32'd1 : 0;
+      LEZ: result = (zero || n_negative) ? 32'd1 : 0;
+      LTZ: result = n_negative ? 32'd1 : 0;
+      GTZ: result = ~(zero || n_negative) ? 32'd1 : 0;
+
+      default: result = 0;
+    endcase
+  end
+endmodule
+

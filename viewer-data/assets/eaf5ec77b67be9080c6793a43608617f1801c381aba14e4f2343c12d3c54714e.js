@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/eaf5ec77b67be9080c6793a43608617f1801c381aba14e4f2343c12d3c54714e.txt","{\n  \"top_module\": \"bandwidth_throttle\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

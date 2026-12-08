@@ -1,0 +1,38 @@
+module origen_080010(
+    input [4:0] Funct,
+    input ALUOp,
+    output reg [1:0] ALUControl,
+    output reg [1:0] FlagW
+);
+
+    always @(*) begin
+        if (ALUOp) begin
+            case (Funct[4:1])
+                4'b0100: begin
+                    ALUControl = 2'b00; // ADD
+                    FlagW = Funct[0] ? 2'b11 : 2'b00;
+                end
+                4'b0010, 4'b1010: begin
+                    ALUControl = 2'b01; // SUB or CMP
+                    FlagW = 2'b11;
+                end
+                4'b0000: begin
+                    ALUControl = 2'b10; // AND
+                    FlagW = Funct[0] ? 2'b10 : 2'b00;
+                end
+                4'b1100: begin
+                    ALUControl = 2'b11; // ORR
+                    FlagW = Funct[0] ? 2'b10 : 2'b00;
+                end
+                default: begin
+                    ALUControl = 2'b00; // Default to ADD
+                    FlagW = 2'b00;
+                end
+            endcase
+        end else begin
+            ALUControl = 2'b00; // Default to ADD when ALUOp is low
+            FlagW = 2'b00;
+        end
+    end
+
+endmodule

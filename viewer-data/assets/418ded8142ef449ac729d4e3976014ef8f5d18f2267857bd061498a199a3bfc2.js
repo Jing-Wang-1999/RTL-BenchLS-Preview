@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/418ded8142ef449ac729d4e3976014ef8f5d18f2267857bd061498a199a3bfc2.txt","{\n  \"top_module\": \"HalfAdder\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

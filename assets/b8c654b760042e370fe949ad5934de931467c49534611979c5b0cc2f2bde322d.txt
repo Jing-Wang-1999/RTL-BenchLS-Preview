@@ -1,0 +1,51 @@
+module origen_199767(
+    input [5:0] op,
+    input [5:0] funct,
+    output Jr_if,
+    output Bne_if,
+    output J_if,
+    output RegDst,
+    output ALUSrc,
+    output MemtoReg,
+    output RegWrite,
+    output MemWrite,
+    output Beq_if,
+    output [2:0] ALUOp,
+    output [1:0] EXTOp
+);
+
+wire j, jal, beq, bne, jr, addu, subu, ori, lw, sw, lui;
+
+assign j = (op == 6'b000010);
+assign jal = (op == 6'b000011);
+assign beq = (op == 6'b000100);
+assign bne = (op == 6'b000101);
+assign jr = (op == 6'b000000) && (funct == 6'b001000);
+assign addu = (op == 6'b000000) && (funct == 6'b100001);
+assign subu = (op == 6'b000000) && (funct == 6'b100011);
+assign ori = (op == 6'b001101);
+assign lw = (op == 6'b100011);
+assign sw = (op == 6'b101011);
+assign lui = (op == 6'b001111);
+
+assign Jr_if = jr;
+assign Bne_if = bne;
+assign J_if = j | jal;
+assign RegDst = addu | subu;
+assign ALUSrc = lw | sw | lui | ori;
+assign MemtoReg = lw;
+assign RegWrite = jal | ori | lw | addu | subu | lui;
+assign MemWrite = sw;
+assign Beq_if = beq;
+
+assign ALUOp = (addu | subu) ? 3'b000 : 
+               (ori | lw | sw) ? 3'b001 :
+               (beq | bne) ? 3'b010 :
+               3'b000;
+
+assign EXTOp = (lw | sw) ? 2'b00 :
+               (lui) ? 2'b01 :
+               (beq | bne) ? 2'b10 :
+               2'b00;
+
+endmodule

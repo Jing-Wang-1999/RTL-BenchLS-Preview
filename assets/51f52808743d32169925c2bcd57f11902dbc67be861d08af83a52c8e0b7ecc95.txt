@@ -1,0 +1,43 @@
+module origen_128671(
+    input [3:0] data0, data1, data2, data3, data4, data5,
+    input [2:0] select,
+    input [1:0] operation,
+    input module_select,
+    output reg [3:0] final_output
+);
+
+    reg [3:0] mux_output;
+    reg [3:0] bdd_output;
+
+    // 6-to-1 multiplexer
+    always @(*) begin
+        case(select)
+            3'd0: mux_output = data0;
+            3'd1: mux_output = data1;
+            3'd2: mux_output = data2;
+            3'd3: mux_output = data3;
+            3'd4: mux_output = data4;
+            3'd5: mux_output = data5;
+            default: mux_output = 4'b0000;
+        endcase
+    end
+
+    // BDD-based functional module
+    always @(*) begin
+        case(operation)
+            2'b00: bdd_output = mux_output & mux_output; // AND
+            2'b01: bdd_output = mux_output | mux_output; // OR
+            2'b10: bdd_output = mux_output ^ mux_output; // XOR
+            default: bdd_output = mux_output;
+        endcase
+    end
+
+    // Final output selection
+    always @(*) begin
+        if (module_select)
+            final_output = bdd_output;
+        else
+            final_output = mux_output;
+    end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/59d1b0eb044d76c4fb67b1cf564ff537089235d62d2287dc4c424251959f68c0.txt","# Build output\nbuild\n\n# Common editor/IDE config and temporary files\n.project\n.vscode/\n.sw[a-p]\n\n# ibex_tracer log file\ntrace_core_*.log\n");

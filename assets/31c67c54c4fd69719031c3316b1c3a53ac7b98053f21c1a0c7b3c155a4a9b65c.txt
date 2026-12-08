@@ -1,0 +1,13 @@
+module add_compare_select (n_pm, decision, pm1, bm1, pm2, bm2);
+	output [3:0] n_pm;
+	output decision;
+	input [3:0] pm1, pm2;
+	input [1:0] bm1, bm2;
+	wire [5:0] temp1, temp2;
+
+	assign temp1 = pm1 + bm1;
+	assign temp2 = pm2 + bm2;
+	assign decision = (temp1 < temp2);
+	assign n_pm = decision ? temp1[3:0] : temp2[3:0];
+
+endmodule

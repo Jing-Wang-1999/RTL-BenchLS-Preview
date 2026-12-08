@@ -1,0 +1,47 @@
+module origen_120088(
+    input wire Match_1E_M, Match_1E_W, Match_2E_M, Match_2E_W, Match_3E_M, Match_3E_W,
+    input wire Match_12D_E,
+    input wire RegWriteM, RegWriteW,
+    input wire MemtoRegE,
+    output reg [1:0] ForwardAE, ForwardBE, ForwardCE,
+    output wire StallF, StallD,
+    output wire FlushE
+);
+
+    // Load-use hazard detection
+    wire LDRStall;
+    assign LDRStall = Match_12D_E & MemtoRegE;
+
+    // Pipeline control signals
+    assign StallF = LDRStall;
+    assign StallD = LDRStall;
+    assign FlushE = LDRStall;
+
+    // Forwarding logic
+    always @(*) begin
+        // ForwardAE
+        if (Match_1E_M & RegWriteM)
+            ForwardAE = 2'b10;
+        else if (Match_1E_W & RegWriteW)
+            ForwardAE = 2'b01;
+        else
+            ForwardAE = 2'b00;
+
+        // ForwardBE
+        if (Match_2E_M & RegWriteM)
+            ForwardBE = 2'b10;
+        else if (Match_2E_W & RegWriteW)
+            ForwardBE = 2'b01;
+        else
+            ForwardBE = 2'b00;
+
+        // ForwardCE
+        if (Match_3E_M & RegWriteM)
+            ForwardCE = 2'b10;
+        else if (Match_3E_W & RegWriteW)
+            ForwardCE = 2'b01;
+        else
+            ForwardCE = 2'b00;
+    end
+
+endmodule

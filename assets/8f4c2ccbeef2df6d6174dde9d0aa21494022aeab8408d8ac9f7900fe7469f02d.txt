@@ -1,0 +1,40 @@
+module origen_203172(
+    input [3:0] a,
+    input [3:0] b,
+    input [3:0] opcode,
+    output [3:0] out
+);
+
+wire [3:0] _T;
+wire [3:0] _T_0;
+wire [3:0] _T_1;
+wire [3:0] _T_2;
+wire [3:0] _T_3;
+wire [3:0] _T_4;
+wire [3:0] _T_5;
+wire [3:0] _T_6;
+wire [3:0] _T_7;
+
+assign _T = a;
+assign _T_0 = b;
+assign _T_1 = b;
+assign _T_2 = a + 1;
+assign _T_3 = a - 1;
+assign _T_4 = a + 4;
+assign _T_5 = a - 4;
+assign _T_6 = a + b;
+assign _T_7 = (a == b) ? 4'b0001 : 4'b0000;
+
+assign out = (opcode == 4'h0) ? _T :
+             (opcode == 4'h1) ? _T_0 :
+             (opcode == 4'h2) ? _T_1 :
+             (opcode == 4'h3) ? _T_2 :
+             (opcode == 4'h4) ? _T_3 :
+             (opcode == 4'h5) ? _T_4 :
+             (opcode == 4'h6) ? _T_5 :
+             (opcode == 4'h7) ? _T_6 :
+             (opcode == 4'h8) ? _T_7 :
+             (opcode == 4'h9) ? (a < b ? 4'b0001 : 4'b0000) :
+             4'b0000;
+
+endmodule

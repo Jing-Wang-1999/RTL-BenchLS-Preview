@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/54dea1d9201037ee2b63b39b6db41062c719f10ec4f2ed5b1a6d62bcc086a402.txt","{\n  \"required_files\": [\n    \"rtl/sha256.v\"\n  ],\n  \"masked_file\": \"rtl/sha256.v\",\n  \"masked_module\": \"sha256\",\n  \"mask_kind\": \"process\",\n  \"collected_output\": \"project/completion.v\"\n}\n");

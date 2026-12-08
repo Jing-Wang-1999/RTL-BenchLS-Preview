@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/cbf578b80413ef6fff503472ec1560853befab5e7001405c0b9e9fc2eee6a6ca.txt","\n# clocks\n\nset_property -dict {PACKAGE_PIN  H9  IOSTANDARD LVDS}     [get_ports sys_clk_p]\nset_property -dict {PACKAGE_PIN  G9  IOSTANDARD LVDS}     [get_ports sys_clk_n]\n\nset_property -dict {PACKAGE_PIN  A8  IOSTANDARD LVCMOS15} [get_ports sys_rst]\n\n");

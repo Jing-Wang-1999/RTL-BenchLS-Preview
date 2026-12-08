@@ -1,0 +1,45 @@
+module origen_053428(
+    input [5:0] OP,
+    input [5:0] funct,
+    output reg Reg_WE,
+    output reg DM_WE,
+    output reg ALU_src,
+    output reg MEM_to_REG,
+    output reg REG_Dst,
+    output reg [1:0] ALU_OP
+);
+
+always @(*) begin
+    // Default values
+    Reg_WE = 0;
+    DM_WE = 0;
+    ALU_src = 0;
+    MEM_to_REG = 0;
+    REG_Dst = 0;
+    ALU_OP = 2'b00;
+
+    case(OP)
+        6'b00_0000: begin // R-type instructions
+            case(funct)
+                6'b10_0000, // ADD
+                6'b10_0010, // SUB
+                6'b10_1010: begin // SLT
+                    Reg_WE = 1;
+                    DM_WE = 0;
+                    ALU_src = 0;
+                    REG_Dst = 1;
+                    MEM_to_REG = 0;
+                    ALU_OP = 2'b10;
+                end
+                default: begin
+                    // Handle other R-type instructions or set to default values
+                end
+            endcase
+        end
+        default: begin
+            // Handle other instruction types (I-type, J-type) here
+        end
+    endcase
+end
+
+endmodule

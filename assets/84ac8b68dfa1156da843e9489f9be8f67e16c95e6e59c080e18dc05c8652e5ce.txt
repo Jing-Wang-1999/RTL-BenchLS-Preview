@@ -1,0 +1,31 @@
+module autovcoder_013423 (
+    hex_digit,
+    segments
+);
+  input [4:0] hex_digit;  // change the hex display to take in an extra bit
+  output reg [6:0] segments;  // we need to display an extra symbol: "Y"
+
+  always @(*)
+    case (hex_digit)
+      5'h0: segments = 7'b100_0000;
+      5'h1: segments = 7'b111_1001;
+      5'h2: segments = 7'b010_0100;
+      5'h3: segments = 7'b011_0000;
+      5'h4: segments = 7'b001_1001;
+      5'h5: segments = 7'b001_0010;
+      5'h6: segments = 7'b000_0010;
+      5'h7: segments = 7'b111_1000;
+      5'h8: segments = 7'b000_0000;
+      5'h9: segments = 7'b001_1000;
+      5'hA: segments = 7'b000_1000;
+      5'hB: segments = 7'b000_0011;
+      5'hC: segments = 7'b100_0110;
+      5'hD: segments = 7'b010_0001;
+      5'hE: segments = 7'b000_0110;
+      5'hF: segments = 7'b000_1110;
+      // new symbol: "Y" for input 16
+      5'b10000: segments = 7'b001_0001;
+      default: segments = 7'b100_0000;  // I made default 0
+    endcase
+endmodule
+

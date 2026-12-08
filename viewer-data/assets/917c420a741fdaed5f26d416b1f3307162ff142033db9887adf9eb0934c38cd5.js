@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/917c420a741fdaed5f26d416b1f3307162ff142033db9887adf9eb0934c38cd5.txt","always @(*)\n begin\n  byte_sel = 2'b00;\n  case(state_byte)\n   BYTE_0: byte_sel = BYTE_0;\n   BYTE_1: byte_sel = BYTE_1;\n   BYTE_2: byte_sel = BYTE_2;\n   BYTE_3: byte_sel = BYTE_3;\n  endcase\n end");

@@ -1,0 +1,117 @@
+module origen_185597(
+    input [5:0] Opcode,
+    input [5:0] Function_opcode,
+    input [21:0] Alu_resultHigh,
+
+    output reg Jr, Jmp, Jal,
+    output reg Branch, nBranch,
+    output reg RegDST,
+    output reg MemtoReg,
+    output reg RegWrite,
+    output reg MemWrite,
+    output reg MemorIOtoReg,
+    output reg MemRead, IORead,
+    output reg IOWrite,
+    output reg ALUSrc,
+    output reg I_format,
+    output reg Sftmd,
+    output reg [1:0] ALUOp
+);
+
+    always @(*) begin
+        Jr = 0; Jmp = 0; Jal = 0;
+        Branch = 0; nBranch = 0;
+        RegDST = 0; MemtoReg = 0;
+        RegWrite = 0; MemWrite = 0;
+        MemorIOtoReg = 0; MemRead = 0; IORead = 0;
+        IOWrite = 0; ALUSrc = 0;
+        I_format = 0; Sftmd = 0;
+        ALUOp = 2'b00;
+
+        case (Opcode)
+            6'b000000: begin // R-type
+                RegDST = 1;
+                RegWrite = 1;
+                Sftmd = (Function_opcode[0] | Function_opcode[1] | Function_opcode[2]);
+                case (Function_opcode)
+                    6'b100000: ALUOp = 2'b10; // ADD
+                    6'b100010: ALUOp = 2'b10; // SUB
+                    6'b100100: ALUOp = 2'b00; // AND
+                    6'b100101: ALUOp = 2'b01; // OR
+                    6'b101010: ALUOp = 2'b11; // SLT
+                    6'b000000: ALUOp = 2'b10; // SLL
+                    6'b000010: ALUOp = 2'b10; // SRL
+                    6'b000011: ALUOp = 2'b10; // SRA
+                    6'b001000: begin // JR
+                        Jr = 1;
+                    end
+                endcase
+            end
+            6'b100011: begin // LW
+                MemtoReg = 1;
+                RegWrite = 1;
+                MemRead = 1;
+                ALUSrc = 1;
+                I_format = 1;
+            end
+            6'b101011: begin // SW
+                MemWrite = 1;
+                ALUSrc = 1;
+                I_format = 1;
+            end
+            6'b000010: begin // J
+                Jmp = 1;
+            end
+            6'b000011: begin // JAL
+                Jal = 1;
+                RegWrite = 1;
+                MemtoReg = 1;
+            end
+            6'b000100: begin // BEQ
+                Branch = 1;
+                nBranch = 0;
+                I_format = 1;
+            end
+            6'b000101: begin // BNE
+                Branch = 1;
+                nBranch = 1;
+                I_format = 1;
+            end
+            6'b100000: begin // LB
+                MemtoReg = 1;
+                RegWrite = 1;
+                MemRead = 1;
+                ALUSrc = 1;
+                I_format = 1;
+            end
+            6'b100001: begin // LH
+                MemtoReg = 1;
+                RegWrite = 1;
+                MemRead = 1;
+                ALUSrc = 1;
+                I_format = 1;
+            end
+            6'b101000: begin // SB
+                MemWrite = 1;
+                ALUSrc = 1;
+                I_format = 1;
+            end
+            6'b101001: begin // SH
+                MemWrite = 1;
+                ALUSrc = 1;
+                I_format = 1;
+            end
+            6'b111111: begin // I/O Instructions
+                if (Alu_resultHigh[21]) begin
+                    IOWrite = 1;
+                end else begin
+                    IORead = 1;
+                end
+                MemorIOtoReg = 1;
+                RegWrite = 1;
+                ALUSrc = 1;
+                I_format = 1;
+            end
+        endcase
+    end
+endmodule

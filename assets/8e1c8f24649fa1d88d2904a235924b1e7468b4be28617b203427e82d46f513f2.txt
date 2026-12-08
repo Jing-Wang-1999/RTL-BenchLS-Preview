@@ -1,0 +1,41 @@
+module autovcoder_087416 (
+    ld,
+    vd,
+    d,
+    lz,
+    vz,
+    z,
+    sd,
+    sld,
+    sz,
+    slz
+);
+
+  parameter integer rscid = 1;
+  parameter integer width = 8;
+  parameter integer sz_width = 8;
+
+  input ld;
+  output vd;
+  output [width-1:0] d;
+  output lz;
+  input vz;
+  input [width-1:0] z;
+  output [sz_width-1:0] sd;
+  input sld;
+  input [sz_width-1:0] sz;
+  output slz;
+
+
+  wire             vd;
+  wire [width-1:0] d;
+  wire             lz;
+
+  assign d   = z;
+  assign lz  = ld;
+  assign vd  = vz;
+  assign sd  = sz;
+  assign slz = sld;
+
+endmodule
+

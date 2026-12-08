@@ -1,0 +1,55 @@
+module origen_108490 (
+    input [31:0] A,
+    input [31:0] B,
+    input [3:0] EXE_CMD,
+    input cin,
+    output reg [31:0] out,
+    output reg [3:0] status
+);
+
+    reg [32:0] temp;
+    reg N, Z, C, V;
+
+    always @(*) begin
+        case (EXE_CMD)
+            4'b0001: temp = {1'b0, B};                    // MOV
+            4'b1001: temp = {1'b0, ~B};                   // MVN
+            4'b0010: temp = A + B;                        // ADD
+            4'b0011: temp = A + B + cin;                  // ADC
+            4'b0100: temp = A - B;                        // SUB
+            4'b0101: temp = A - B - cin;                  // SBC
+            4'b0110: temp = {1'b0, A & B};                // AND
+            4'b0111: temp = {1'b0, A | B};                // ORR
+            4'b1000: temp = {1'b0, A ^ B};                // XOR
+            default: temp = 33'b0;
+        endcase
+
+        out = temp[31:0];
+
+        // Status flag calculation
+        N = out[31];
+        Z = (out == 32'b0);
+
+        case (EXE_CMD)
+            4'b0010, 4'b0011: begin // ADD, ADC
+                C = temp[32];
+                V = (A[31] == B[31]) && (A[31] != out[31]);
+            end
+            4'b0100, 4'b0101: begin // SUB, SBC
+                C = ~temp[32];
+                V = (A[31] != B[31]) && (B[31] == out[31]);
+            end
+            4'b0001, 4'b1001, 4'b0110, 4'b0111, 4'b1000: begin // MOV, MVN, AND, ORR, XOR
+                C = 1'b0;
+                V = 1'b0;
+            end
+            default: begin
+                C = 1'b0;
+                V = 1'b0;
+            end
+        endcase
+
+        status = {N, Z, C, V};
+    end
+
+endmodule

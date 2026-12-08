@@ -1,0 +1,38 @@
+module origen_079764 #(
+    parameter DataPathSize = 2,
+    parameter CH0 = 3'b000,
+    parameter CH1 = 3'b001,
+    parameter CH2 = 3'b010,
+    parameter CH3 = 3'b011,
+    parameter CH4 = 3'b100,
+    parameter CH5 = 3'b101,
+    parameter CH6 = 3'b110,
+    parameter CH7 = 3'b111
+)(
+    input [DataPathSize-1:0] CHOICE0,
+    input [DataPathSize-1:0] CHOICE1,
+    input [DataPathSize-1:0] CHOICE2,
+    input [DataPathSize-1:0] CHOICE3,
+    input [DataPathSize-1:0] CHOICE4,
+    input [DataPathSize-1:0] CHOICE5,
+    input [DataPathSize-1:0] CHOICE6,
+    input [DataPathSize-1:0] CHOICE7,
+    input [2:0] SEL,
+    output reg [DataPathSize-1:0] OUT
+);
+
+always @(*) begin
+    case (SEL)
+        CH0: OUT = CHOICE0;
+        CH1: OUT = CHOICE1;
+        CH2: OUT = CHOICE2;
+        CH3: OUT = CHOICE3;
+        CH4: OUT = CHOICE4;
+        CH5: OUT = CHOICE5;
+        CH6: OUT = CHOICE6;
+        CH7: OUT = CHOICE7;
+        default: OUT = {DataPathSize{1'bx}};
+    endcase
+end
+
+endmodule

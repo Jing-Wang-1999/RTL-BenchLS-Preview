@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/eb431b962cff08141788719d334687f5e59a907e73c2a13a2f044e79d02d6f4b.txt","# Copyright lowRISC contributors.\n# Licensed under the Apache License, Version 2.0, see LICENSE for details.\n# SPDX-License-Identifier: Apache-2.0\n# shellcheck shell=bash\n\nerror() {\n    log \"ERROR: $1\" 1 >&2\n    exit 1\n}\n");

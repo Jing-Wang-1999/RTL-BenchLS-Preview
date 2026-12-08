@@ -1,0 +1,107 @@
+module origen_025586(
+    input [5:0] OP,
+    input [5:0] func,
+    input zero,
+    input sign,
+    output reg PCWre,
+    output reg ALUSrcA,
+    output reg ALUSrcB,
+    output reg DBDataSrc,
+    output reg RegWre,
+    output reg InsMemRW,
+    output reg mRD,
+    output reg mWR,
+    output reg RegDst,
+    output reg ExtSel,
+    output reg [2:0] ALUOp,
+    output reg [1:0] PCSrc
+);
+
+    always @(*) begin
+        // Default values
+        PCWre = 1'b1;
+        ALUSrcA = 1'b0;
+        ALUSrcB = 1'b0;
+        DBDataSrc = 1'b0;
+        RegWre = 1'b0;
+        InsMemRW = 1'b1;
+        mRD = 1'b0;
+        mWR = 1'b0;
+        RegDst = 1'b0;
+        ExtSel = 1'b0;
+        ALUOp = 3'b000;
+        PCSrc = 2'b00;
+
+        case(OP)
+            6'b000000: begin // R-type instructions
+                RegDst = 1'b1;
+                RegWre = 1'b1;
+                case(func)
+                    6'b000000: begin // sll
+                        ALUSrcA = 1'b1;
+                        ALUOp = 3'b001;
+                    end
+                    6'b100000: ALUOp = 3'b010; // add
+                    6'b100010: ALUOp = 3'b110; // sub
+                    6'b100100: ALUOp = 3'b000; // and
+                    6'b100101: ALUOp = 3'b001; // or
+                    6'b101010: ALUOp = 3'b111; // slt
+                endcase
+            end
+            6'b001000: begin // addi
+                ALUSrcB = 1'b1;
+                RegWre = 1'b1;
+                ExtSel = 1'b1;
+                ALUOp = 3'b010;
+            end
+            6'b001100: begin // andi
+                ALUSrcB = 1'b1;
+                RegWre = 1'b1;
+                ALUOp = 3'b000;
+            end
+            6'b001101: begin // ori
+                ALUSrcB = 1'b1;
+                RegWre = 1'b1;
+                ALUOp = 3'b001;
+            end
+            6'b100011: begin // lw
+                ALUSrcB = 1'b1;
+                DBDataSrc = 1'b1;
+                RegWre = 1'b1;
+                mRD = 1'b1;
+                ExtSel = 1'b1;
+                ALUOp = 3'b010;
+            end
+            6'b101011: begin // sw
+                ALUSrcB = 1'b1;
+                mWR = 1'b1;
+                ExtSel = 1'b1;
+                ALUOp = 3'b010;
+            end
+            6'b000100: begin // beq
+                ALUOp = 3'b110;
+                PCSrc = zero ? 2'b01 : 2'b00;
+            end
+            6'b000101: begin // bne
+                ALUOp = 3'b110;
+                PCSrc = zero ? 2'b00 : 2'b01;
+            end
+            6'b000110: begin // blez
+                ALUOp = 3'b110;
+                PCSrc = (zero || sign) ? 2'b01 : 2'b00;
+            end
+            6'b000111: begin // bgtz
+                ALUOp = 3'b110;
+                PCSrc = (!zero && !sign) ? 2'b01 : 2'b00;
+            end
+            6'b000010: begin // j
+                PCSrc = 2'b10;
+            end
+            6'b111111: begin // halt
+                PCWre = 1'b0;
+                PCSrc = 2'b11;
+            end
+        endcase
+    end
+
+endmodule

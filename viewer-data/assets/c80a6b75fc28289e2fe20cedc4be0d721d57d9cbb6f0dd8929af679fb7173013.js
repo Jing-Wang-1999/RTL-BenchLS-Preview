@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c80a6b75fc28289e2fe20cedc4be0d721d57d9cbb6f0dd8929af679fb7173013.txt","assign fetch_ready_o = (ibus_ack_i | insn_buffered ) &\n\t\t\t  !(just_took_branch_addr) &\n\t\t\t  !(just_waited_single_cycle) &\n\t\t\t  !du_stall_i |\n\t\t\t  push_buffered_jump_through_pipeline ;");

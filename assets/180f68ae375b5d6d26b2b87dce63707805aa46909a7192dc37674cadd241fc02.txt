@@ -1,0 +1,42 @@
+`include "oc8051_timescale.v"
+module oc8051_divide (clk, rst, enable, src1, src2, des1, des2, desOv);
+input clk, rst, enable;
+input [7:0] src1, src2;
+output desOv;
+output [7:0] des1, des2;
+wire desOv;
+wire div0, div1;
+wire [7:0] rem0, rem1, rem2;
+wire [8:0] sub0, sub1;
+wire [15:0] cmp0, cmp1;
+wire [7:0] div_out, rem_out;
+reg [1:0] cycle;
+reg [5:0] tmp_div;
+reg [7:0] tmp_rem;
+assign cmp1 = src2 << ({2'h3 - cycle, 1'b0} + 3'h1);
+assign cmp0 = src2 << ({2'h3 - cycle, 1'b0} + 3'h0);
+assign rem2 = cycle != 0 ? tmp_rem : src1;
+assign sub1 = {1'b0, rem2} - {1'b0, cmp1[7:0]};
+assign div1 = |cmp1[15:8] ? 1'b0 : !sub1[8];
+assign rem1 = div1 ? sub1[7:0] : rem2[7:0];
+assign sub0 = {1'b0, rem1} - {1'b0, cmp0[7:0]};
+assign div0 = |cmp0[15:8] ? 1'b0 : !sub0[8];
+assign rem0 = div0 ? sub0[7:0] : rem1[7:0];
+assign div_out = {tmp_div, div1, div0};
+assign rem_out = rem0;
+assign desOv = src2 == 8'h0;
+always @(posedge clk or posedge rst)
+begin
+  if (rst) begin
+    cycle <= #1 2'b0;
+    tmp_div <= #1 6'h0;
+    tmp_rem <= #1 8'h0;
+  end else begin
+    if (enable) cycle <= #1 cycle + 2'b1;
+    tmp_div <= #1 div_out[5:0];
+    tmp_rem <= #1 rem_out;
+  end
+end
+assign des1 = rem_out;
+assign des2 = div_out;
+endmodule

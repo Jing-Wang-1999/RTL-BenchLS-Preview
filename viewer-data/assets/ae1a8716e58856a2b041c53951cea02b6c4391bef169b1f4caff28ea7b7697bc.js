@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ae1a8716e58856a2b041c53951cea02b6c4391bef169b1f4caff28ea7b7697bc.txt","{\n  \"repository\": \"lowRISC/opentitan\",\n  \"revision\": \"11b04a9994120f17817ca7627789649127fe5c85\",\n  \"required_files\": [\n    \"hw/ip/spi_host/rtl/spi_host_shift_register.sv\"\n  ]\n}\n");

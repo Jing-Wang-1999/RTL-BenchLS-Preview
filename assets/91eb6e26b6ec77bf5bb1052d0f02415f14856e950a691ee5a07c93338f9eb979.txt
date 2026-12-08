@@ -1,0 +1,44 @@
+module origen_050102 (
+    input [31:0] ir_e,
+    output reg hilo,
+    output reg mdwe,
+    output reg mdread,
+    output reg start,
+    output reg mf,
+    output reg [1:0] op
+);
+
+    // Function code macros
+    localparam MULT  = 6'b011000;
+    localparam MULTU = 6'b011001;
+    localparam DIV   = 6'b011010;
+    localparam DIVU  = 6'b011011;
+    localparam MFHI  = 6'b010000;
+    localparam MFLO  = 6'b010010;
+    localparam MTHI  = 6'b010001;
+    localparam MTLO  = 6'b010011;
+
+    reg [5:0] funt;
+
+    always @(*) begin
+        // Extract function code
+        funt = (ir_e[31:26] == 6'b000000) ? ir_e[5:0] : 6'b111111;
+
+        // Generate control signals
+        hilo = (funt == MTHI);
+        mdwe = (funt == MTHI) || (funt == MTLO);
+        mdread = (funt == MFLO);
+        start = (funt == DIV) || (funt == DIVU) || (funt == MULT) || (funt == MULTU);
+        mf = (funt == MFHI) || (funt == MFLO);
+
+        // Generate operation code
+        case (funt)
+            MULTU: op = 2'b00;
+            MULT:  op = 2'b01;
+            DIVU:  op = 2'b10;
+            DIV:   op = 2'b11;
+            default: op = 2'b00;
+        endcase
+    end
+
+endmodule

@@ -1,0 +1,48 @@
+module origen_167039 (
+    input [2:0] a,
+    output reg [7:0] Y,
+    output reg valid
+);
+
+always @(*) begin
+    case (a)
+        3'b000: begin
+            Y = 8'b00000000;
+            valid = 1'b1;
+        end
+        3'b001: begin
+            Y = 8'b00010001;
+            valid = 1'b1;
+        end
+        3'b010: begin
+            Y = 8'b00010010;
+            valid = 1'b1;
+        end
+        3'b011: begin
+            Y = 8'b00100010;
+            valid = 1'b1;
+        end
+        3'b100: begin
+            Y = 8'b00100100;
+            valid = 1'b1;
+        end
+        3'b101: begin
+            Y = 8'b01000100;
+            valid = 1'b1;
+        end
+        3'b110: begin
+            Y = 8'b01001000;
+            valid = 1'b1;
+        end
+        3'b111: begin
+            Y = 8'b10001000;
+            valid = 1'b1;
+        end
+        default: begin
+            Y = 8'b00000000;
+            valid = 1'b0;
+        end
+    endcase
+end
+
+endmodule

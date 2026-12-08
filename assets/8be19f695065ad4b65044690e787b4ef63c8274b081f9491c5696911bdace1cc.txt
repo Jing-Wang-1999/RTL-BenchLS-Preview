@@ -1,0 +1,44 @@
+module origen_167804(
+    input [4:0] RegWrAddr_mem,
+    input [4:0] RegWrAddr_wb,
+    input [4:0] CPWrAddr_mem,
+    input [4:0] CPWrAddr_wb,
+    input CPWr_mem,
+    input CPWr_wb,
+    input RegWr_mem,
+    input RegWr_wb,
+    input [4:0] RsAddr_ex,
+    input [4:0] RtAddr_ex,
+    input [4:0] RdAddr_ex,
+    output reg [1:0] ForwardA,
+    output reg [1:0] ForwardB,
+    output reg [1:0] ForwardCP
+);
+
+    always @(*) begin
+        // Forwarding logic for operand A (Rs)
+        if (RegWr_wb && (RegWrAddr_wb == RsAddr_ex))
+            ForwardA = 2'b01;
+        else if (RegWr_mem && (RegWrAddr_mem == RsAddr_ex))
+            ForwardA = 2'b10;
+        else
+            ForwardA = 2'b00;
+
+        // Forwarding logic for operand B (Rt)
+        if (RegWr_wb && (RegWrAddr_wb == RtAddr_ex))
+            ForwardB = 2'b01;
+        else if (RegWr_mem && (RegWrAddr_mem == RtAddr_ex))
+            ForwardB = 2'b10;
+        else
+            ForwardB = 2'b00;
+
+        // Forwarding logic for control processor operand (Rd)
+        if (CPWr_wb && (CPWrAddr_wb != RdAddr_ex) && (CPWrAddr_wb == RdAddr_ex))
+            ForwardCP = 2'b01;
+        else if (CPWr_mem && (CPWrAddr_mem == RdAddr_ex))
+            ForwardCP = 2'b10;
+        else
+            ForwardCP = 2'b00;
+    end
+
+endmodule

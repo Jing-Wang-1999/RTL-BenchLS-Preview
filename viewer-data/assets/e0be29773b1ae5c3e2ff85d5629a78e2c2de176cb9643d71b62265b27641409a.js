@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e0be29773b1ae5c3e2ff85d5629a78e2c2de176cb9643d71b62265b27641409a.txt","#!/bin/bash\n# Copyright lowRISC contributors.\n# Licensed under the Apache License, Version 2.0, see LICENSE for details.\n# SPDX-License-Identifier: Apache-2.0\n\n# Build the landing site\n\nset -e\ncd site/landing\n../../build/docs-hugo/hugo\n");

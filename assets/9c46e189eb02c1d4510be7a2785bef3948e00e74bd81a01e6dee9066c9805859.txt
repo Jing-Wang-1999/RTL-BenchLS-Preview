@@ -1,0 +1,55 @@
+module origen_048202 (
+    input wire nj_mode,
+    input wire s_final,
+    input wire [9:0] exp_norm,
+    input wire [26:0] frac_inter_norm,
+    input wire denorm_m,
+    input wire zero_m,
+    output reg [31:0] res
+);
+
+    wire [23:0] frac_z1, frac_z2;
+    wire [9:0] exp_z1, exp_z2;
+    wire [2:0] grs;
+    wire tie_m, round_m, overflow_m;
+
+    // Extract guard, round, and sticky bits
+    assign grs = frac_inter_norm[2:0];
+
+    // Base fraction and incremented fraction
+    assign frac_z1 = frac_inter_norm[26:3];
+    assign frac_z2 = frac_z1 + 1'b1;
+
+    // Tie case detection
+    assign tie_m = (grs == 3'b100);
+
+    // Round decision
+    assign round_m = (grs[2] & (grs[1] | grs[0] | frac_z1[0])) | (tie_m & frac_z1[0]);
+
+    // Overflow detection
+    assign overflow_m = &frac_z1 & round_m;
+
+    // Exponent adjustment
+    assign exp_z1 = (denorm_m) ? 10'd0 : exp_norm;
+    assign exp_z2 = exp_z1 + 1'b1;
+
+    // Final result composition
+    always @(*) begin
+        if (zero_m) begin
+            res = {s_final, 31'd0};
+        end else if (nj_mode) begin
+            res = {s_final, exp_norm, frac_inter_norm[26:4]};
+        end else if (&exp_z2[7:0] & ~denorm_m) begin
+            res = {s_final, 8'hFF, 23'd0}; // Infinity
+        end else begin
+            if (overflow_m) begin
+                res = {s_final, exp_z2[7:0], 23'd0};
+            end else if (round_m) begin
+                res = {s_final, exp_z1[7:0], frac_z2[22:0]};
+            end else begin
+                res = {s_final, exp_z1[7:0], frac_z1[22:0]};
+            end
+        end
+    end
+
+endmodule

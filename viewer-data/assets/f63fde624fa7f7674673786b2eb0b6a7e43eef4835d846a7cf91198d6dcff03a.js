@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f63fde624fa7f7674673786b2eb0b6a7e43eef4835d846a7cf91198d6dcff03a.txt","# Copyright lowRISC contributors.\n# Licensed under the Apache License, Version 2.0, see LICENSE for details.\n# SPDX-License-Identifier: Apache-2.0\n#\n# waiver file for usb_fs_nb_pe\n");

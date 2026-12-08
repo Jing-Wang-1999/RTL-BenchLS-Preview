@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/99e619141f12dc625e9f6dfc98ed3f628cc5c4c6f86d2499cb428b73079d6999.txt","{\n  \"top_module\": \"VGA640x480\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

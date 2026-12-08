@@ -1,0 +1,11 @@
+# Addressed two-bit output register
+
+Implement the sequential module `rtlpp_05193` in `solution.v`.
+
+Ports in order are two-bit address, chipselect, clk, reset_n,
+write_n, 32-bit writedata, two-bit out_port, and 32-bit readdata.
+Asynchronous low reset_n clears the register. On a rising clk edge,
+capture writedata[1:0] when chipselect is high, write_n is low, and
+address equals zero. Otherwise retain the register. out_port always
+copies the register. readdata[31:2] is zero, and its low bits are the
+bitwise AND of the register and the equality result replicated twice.

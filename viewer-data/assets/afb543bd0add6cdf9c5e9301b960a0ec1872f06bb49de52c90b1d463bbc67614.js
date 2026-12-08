@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/afb543bd0add6cdf9c5e9301b960a0ec1872f06bb49de52c90b1d463bbc67614.txt","module mg_06580 (w_bus_mux_out, w_bus_mux_in_0, w_bus_mux_in_1, w_channel);\noutput [7:0] w_bus_mux_out; \n  input [7:0] w_bus_mux_in_0, w_bus_mux_in_1; \n  input w_channel; \n  assign w_bus_mux_out = (w_channel) ? (w_bus_mux_in_1 + 1) : w_bus_mux_in_0; \n endmodule");

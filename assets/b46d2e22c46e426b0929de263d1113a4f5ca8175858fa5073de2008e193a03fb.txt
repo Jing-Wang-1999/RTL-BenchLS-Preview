@@ -1,0 +1,32 @@
+{
+  "repository": "lowRISC/opentitan",
+  "base_commit": "e76ca1fdd95ddaa5309473002f5f9191a3c3231a",
+  "head_commit": "c920c93586a7002360c878a4ace6c82d61947450",
+  "task_id": "lowRISC_opentitan_pwm_heartbeat_reload_c920c93586a7",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "hw/ip/pwm/rtl/pwm_chan.sv"
+  ],
+  "additions": 18,
+  "deletions": 8,
+  "issue_info": {
+    "title": "PWM heartbeat reloads the starting duty cycle mid-ramp",
+    "body": "In heartbeat mode, the duty cycle should advance at each programmed cycle\nboundary. After the first increment the channel reloads the starting value,\ninterrupting the ramp. Load the starting value while heartbeat is disabled\nand retain the programmed ramp while it is enabled."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/lowRISC/opentitan/commit/c920c93586a7002360c878a4ace6c82d61947450"
+  },
+  "patches": [
+    {
+      "filename": "hw/ip/pwm/rtl/pwm_chan.sv",
+      "additions": 18,
+      "deletions": 8,
+      "changes": 26,
+      "patch": "@@ -35,8 +35,11 @@ module pwm_chan (\n   logic [15:0] blink_ctr_d;\n   logic [15:0] duty_cycle_blink;\n \n+  logic unused_sum;\n+  logic [15:0] blink_sum;\n+  assign {unused_sum, blink_sum} = blink_param_x_i + blink_param_y_i + 16'h1;\n   assign blink_ctr_d = (!(blink_en_i && !htbt_en_i) || clr_blink_cntr_i) ? 16'h0 :\n-                       ((blink_ctr_q == blink_param_x_i + blink_param_y_i + 16'h1) && cycle_end_i)\n+                       ((blink_ctr_q == blink_sum[15:0]) && cycle_end_i)\n                        ? 16'h0 : (cycle_end_i) ? blink_ctr_q + 16'h1 : blink_ctr_q;\n \n   always_ff @(posedge clk_i or negedge rst_ni) begin\n@@ -112,7 +115,9 @@ module pwm_chan (\n   always_ff @(posedge clk_i or negedge rst_ni) begin\n     if (!rst_ni) begin\n       dc_htbt_q <= '0;\n-    end else if (dc_htbt_q != duty_cycle_a_i) begin\n+    end else if (!htbt_en_i && dc_htbt_q != duty_cycle_a_i) begin\n+      // the heart beat duty cycle is only changed when the heartbeat is not currently\n+      // ticking.\n       dc_htbt_q <= duty_cycle_a_i;\n     end else begin\n       dc_htbt_q <= ((htbt_ctr_q == blink_param_x_i) && cycle_end_i) ? dc_htbt_d : dc_htbt_q;\n@@ -123,14 +128,19 @@ module pwm_chan (\n   assign duty_cycle_actual = (blink_en_i && !htbt_en_i) ? duty_cycle_blink :\n                              (blink_en_i && htbt_en_i) ? duty_cycle_htbt : duty_cycle_a_i;\n \n-  logic [15:0] phase_delay_scaled;\n-  logic [15:0] duty_cycle_scaled;\n+  logic [30:0] phase_delay_scaled;\n+  logic [30:0] duty_cycle_scaled;\n+  logic [3:0] lshift;\n+  logic unused_shift;\n \n-  assign phase_delay_scaled = phase_delay_i << (4'd15 - dc_resn_i);\n-  assign duty_cycle_scaled = duty_cycle_actual << (4'd15 - dc_resn_i);\n+  assign lshift = 4'd15 - dc_resn_i;\n+  assign phase_delay_scaled = phase_delay_i << lshift;\n+  assign duty_cycle_scaled = duty_cycle_actual << lshift;\n+  assign unused_shift = ^phase_delay_scaled | ^duty_cycle_scaled;\n \n-  assign on_phase = phase_delay_scaled;\n-  assign {phase_wrap, off_phase} = {1'b0, phase_delay_scaled} + {1'b0, duty_cycle_scaled};\n+  assign on_phase = phase_delay_scaled[15:0];\n+  assign {phase_wrap, off_phase} = {1'b0, phase_delay_scaled[15:0]} +\n+                                   {1'b0, duty_cycle_scaled[15:0]};\n \n   logic on_phase_exceeded;\n   logic off_phase_exceeded;"
+    }
+  ]
+}

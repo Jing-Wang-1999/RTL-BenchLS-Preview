@@ -1,0 +1,44 @@
+module autovcoder_099440 #(
+    parameter W = 16
+) (
+    in0,
+    in1,
+    in2,
+    s0,
+    s1,
+    out
+);
+
+  input [W-1:0] in0;
+  input [W-1:0] in1;
+  input [W-9:0] in2;
+  input s0;
+  input s1;
+
+  output reg [W-1:0] out;
+
+  // in2 also needs to consider 8-bit sign extended immediate ( LI operation ).
+  // if s1 is high and s0 is high, then check if the MSB of in2 is high.
+  // if it is, then sign-extend high to 16 bits, else sign-extend low to 16 bits.
+  // if s1 is high and s0 is low, then input is in1.
+  // if s1 is low then input is in0. 
+
+  always @(*) begin
+    case ({
+      s1, s0
+    })
+      2'b00: out = in0;
+
+      2'b01: out = in1;
+
+      2'b10: begin
+        if (in2[W-9] == 1'b1) out = {8'hFF, in2[W-9:0]};
+        else out = {8'h00, in2[W-9:0]};
+      end
+
+      default: out = in0;
+    endcase
+  end
+
+endmodule
+

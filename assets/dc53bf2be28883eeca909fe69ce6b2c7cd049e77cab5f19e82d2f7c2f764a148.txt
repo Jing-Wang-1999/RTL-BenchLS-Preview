@@ -1,0 +1,38 @@
+module origen_067384 (
+    input wire mode,
+    input wire mode2,
+    input wire point_tmp,
+    input wire [3:0] hr0_24, hr1_24,
+    input wire [3:0] hr0_12, hr1_12,
+    input wire [3:0] min0, min1,
+    input wire [3:0] sec0, sec1,
+    output reg [3:0] digit3, digit2, digit1, digit0,
+    output reg point_tmp2
+);
+
+always @(*) begin
+    if (mode2) begin
+        // Display seconds (SS)
+        digit0 = 4'b1111;
+        digit1 = 4'b1111;
+        digit2 = sec1;
+        digit3 = sec0;
+        point_tmp2 = 1'b0;
+    end else if (mode) begin
+        // 12-hour format (HH:MM)
+        digit0 = hr1_12;
+        digit1 = hr0_12;
+        digit2 = min1;
+        digit3 = min0;
+        point_tmp2 = point_tmp;
+    end else begin
+        // 24-hour format (HH:MM)
+        digit0 = hr1_24;
+        digit1 = hr0_24;
+        digit2 = min1;
+        digit3 = min0;
+        point_tmp2 = 1'b0;
+    end
+end
+
+endmodule

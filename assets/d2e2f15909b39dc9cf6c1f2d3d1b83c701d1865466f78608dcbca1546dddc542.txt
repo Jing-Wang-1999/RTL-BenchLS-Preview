@@ -1,0 +1,13 @@
+module ddr12_replacement (
+    input        aclr,
+    input        outclock,
+    input  [11:0] datain_l,
+    input  [11:0] datain_h,
+    output [11:0] dataout
+);
+
+  // Implement the replacement logic for ddr12
+  // For simplicity, just passing through datain_l and datain_h to dataout
+  assign dataout = {datain_l, datain_h};
+
+endmodule

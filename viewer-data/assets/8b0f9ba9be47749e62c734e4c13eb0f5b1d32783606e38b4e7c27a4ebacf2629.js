@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/8b0f9ba9be47749e62c734e4c13eb0f5b1d32783606e38b4e7c27a4ebacf2629.txt","module  SDFQD1 (\n\t SI\n\t,D\n\t,SE\n\t,CP\n\t,Q\n\t);\n\ninput\t SI ;\ninput\t D ;\ninput\t SE ;\ninput\t CP ;\noutput\t Q ;\nreg Q;\n\nassign sel = SE ? SI : D;\n\nalways @(posedge CP)\nbegin\n    Q <= ~(sel);\nend\nendmodule");

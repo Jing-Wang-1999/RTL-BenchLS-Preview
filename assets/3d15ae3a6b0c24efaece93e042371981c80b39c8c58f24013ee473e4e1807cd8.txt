@@ -1,0 +1,46 @@
+module origen_081571 (
+    input [3:0] hex,
+    output reg [6:0] seg
+);
+
+    // Seven-segment display patterns for hexadecimal digits (active low)
+    parameter [6:0] DIGIT_0 = 7'b1000000;
+    parameter [6:0] DIGIT_1 = 7'b1111001;
+    parameter [6:0] DIGIT_2 = 7'b0100100;
+    parameter [6:0] DIGIT_3 = 7'b0110000;
+    parameter [6:0] DIGIT_4 = 7'b0011001;
+    parameter [6:0] DIGIT_5 = 7'b0010010;
+    parameter [6:0] DIGIT_6 = 7'b0000010;
+    parameter [6:0] DIGIT_7 = 7'b1111000;
+    parameter [6:0] DIGIT_8 = 7'b0000000;
+    parameter [6:0] DIGIT_9 = 7'b0010000;
+    parameter [6:0] DIGIT_A = 7'b0001000;
+    parameter [6:0] DIGIT_B = 7'b0000011;
+    parameter [6:0] DIGIT_C = 7'b1000110;
+    parameter [6:0] DIGIT_D = 7'b0100001;
+    parameter [6:0] DIGIT_E = 7'b0000110;
+    parameter [6:0] DIGIT_F = 7'b0001110;
+
+    always @* begin
+        case (hex)
+            4'h0: seg = DIGIT_0;
+            4'h1: seg = DIGIT_1;
+            4'h2: seg = DIGIT_2;
+            4'h3: seg = DIGIT_3;
+            4'h4: seg = DIGIT_4;
+            4'h5: seg = DIGIT_5;
+            4'h6: seg = DIGIT_6;
+            4'h7: seg = DIGIT_7;
+            4'h8: seg = DIGIT_8;
+            4'h9: seg = DIGIT_9;
+            4'hA: seg = DIGIT_A;
+            4'hB: seg = DIGIT_B;
+            4'hC: seg = DIGIT_C;
+            4'hD: seg = DIGIT_D;
+            4'hE: seg = DIGIT_E;
+            4'hF: seg = DIGIT_F;
+            default: seg = 7'b1111111; // All segments off
+        endcase
+    end
+
+endmodule

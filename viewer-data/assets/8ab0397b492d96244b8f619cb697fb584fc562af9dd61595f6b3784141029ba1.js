@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/8ab0397b492d96244b8f619cb697fb584fc562af9dd61595f6b3784141029ba1.txt","module mg_02266(ctrl, x0, x1, y0, y1);\nparameter width = 16; \n  input [width-1:0] x0, x1; \n  output [width-1:0] y0, y1; \n  input ctrl; \n  assign y0 = (ctrl == 0) ? x0 : x1; \n  assign y1 = (ctrl == 0) ? x1 : x0; \n endmodule");

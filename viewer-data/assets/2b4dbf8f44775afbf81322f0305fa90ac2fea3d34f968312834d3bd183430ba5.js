@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2b4dbf8f44775afbf81322f0305fa90ac2fea3d34f968312834d3bd183430ba5.txt","{\n  \"includes\": [\"opentitan.json\"],\n  \"interface\": \"verilator\",\n  \"pins\": [\n  ],\n  \"uarts\": [\n    {\n      \"name\": \"console\",\n      \"alias_of\": \"0\"\n    }\n  ]\n}\n");

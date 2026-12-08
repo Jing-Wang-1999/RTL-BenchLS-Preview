@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/12a3d647e4b4856513fc5a81b7d4d89a001ea789084a6ca54935fef740d271e6.txt","set_clock_groups -group [get_clocks clk_div_sel_0_s] -group [get_clocks clk_div_sel_1_s] -logically_exclusive\nset_false_path -to [get_pins i_div_clk_gbuf/S*]\n");

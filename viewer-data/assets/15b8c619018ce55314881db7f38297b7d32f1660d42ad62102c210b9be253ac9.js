@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/15b8c619018ce55314881db7f38297b7d32f1660d42ad62102c210b9be253ac9.txt","/* Copyright lowRISC contributors. */\n/* Licensed under the Apache License, Version 2.0, see LICENSE for details. */\n/* SPDX-License-Identifier: Apache-2.0 */\n/*\n  Underflow call stack and loop at end of loop\n*/\n  loopi 1, 1\n    loop x1, 1\n");

@@ -1,0 +1,40 @@
+module origen_016714 (
+    input wire select_i,
+    input wire [1:0] ALUOp_i,
+    input wire ALUSrc_i,
+    input wire Branch_i,
+    input wire MemRead_i,
+    input wire MemWrite_i,
+    input wire RegWrite_i,
+    input wire MemtoReg_i,
+    
+    output reg [1:0] ALUOp_o,
+    output reg ALUSrc_o,
+    output reg Branch_o,
+    output reg MemRead_o,
+    output reg MemWrite_o,
+    output reg RegWrite_o,
+    output reg MemtoReg_o
+);
+
+always @(*) begin
+    if (select_i == 1'b0) begin
+        ALUOp_o = ALUOp_i;
+        ALUSrc_o = ALUSrc_i;
+        Branch_o = Branch_i;
+        MemRead_o = MemRead_i;
+        MemWrite_o = MemWrite_i;
+        RegWrite_o = RegWrite_i;
+        MemtoReg_o = MemtoReg_i;
+    end else begin
+        ALUOp_o = 2'b00;
+        ALUSrc_o = 1'b0;
+        Branch_o = 1'b0;
+        MemRead_o = 1'b0;
+        MemWrite_o = 1'b0;
+        RegWrite_o = 1'b0;
+        MemtoReg_o = 1'b0;
+    end
+end
+
+endmodule

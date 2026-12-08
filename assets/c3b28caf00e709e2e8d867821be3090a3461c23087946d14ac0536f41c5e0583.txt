@@ -1,0 +1,52 @@
+module origen_217150(
+    input [5:0] in,
+    input [5:0] funcin,
+    output regdest,
+    output alusrc,
+    output memtoreg,
+    output regwrite,
+    output memread,
+    output memwrite,
+    output branch,
+    output [1:0] aluop1,
+    output [1:0] aluop2,
+    output balrz,
+    output jr,
+    output jrsal,
+    output jmadd,
+    output balmn,
+    output noupdatestat
+);
+
+    wire rformat, lw, sw, beq, bne, brz, jr_inst, jrsal_inst, jmadd_inst, balmn_inst;
+
+    // Instruction type decoding
+    assign rformat = (in == 6'b000000);
+    assign lw = (in == 6'b100011);
+    assign sw = (in == 6'b101011);
+    assign beq = (in == 6'b000100);
+    assign bne = (in == 6'b000101);
+    assign brz = (in == 6'b000110);
+    assign jr_inst = (in == 6'b001000);
+    assign jrsal_inst = (in == 6'b001001);
+    assign jmadd_inst = (in == 6'b001010);
+    assign balmn_inst = (in == 6'b000111);
+
+    // Control signal generation
+    assign regdest = rformat;
+    assign alusrc = lw | sw;
+    assign memtoreg = lw;
+    assign regwrite = rformat | lw;
+    assign memread = lw;
+    assign memwrite = sw;
+    assign branch = beq | bne | brz | balmn_inst;
+    assign aluop1 = (rformat) ? 2'b10 : ((beq | bne) ? 2'b01 : 2'b00);
+    assign aluop2 = (rformat) ? 2'b10 : ((beq | bne) ? 2'b01 : 2'b00);
+    assign balrz = brz;
+    assign jr = jr_inst;
+    assign jrsal = jrsal_inst;
+    assign jmadd = jmadd_inst;
+    assign balmn = balmn_inst;
+    assign noupdatestat = balmn_inst;
+
+endmodule

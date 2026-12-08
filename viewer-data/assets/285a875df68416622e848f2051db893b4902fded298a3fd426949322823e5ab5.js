@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/285a875df68416622e848f2051db893b4902fded298a3fd426949322823e5ab5.txt","module mg_04159(in1, in2 , out, carry);\noutput [15:0] out; \n  output carry; \n  input [15:0] in1, in2; \n  wire [16:0] outTemp; \n  assign outTemp = in1 + in2; \n  assign out = outTemp[15:0]; \n  assign carry = outTemp[16]; \n endmodule");

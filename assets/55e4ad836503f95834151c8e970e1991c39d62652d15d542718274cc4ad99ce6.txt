@@ -1,0 +1,51 @@
+module origen_143296(
+    input [2:0] Condition,
+    input [2:0] PC_Write,
+    input [1:0] addr,
+    input MemWBSrc,
+    input OverflowEn,
+    input Branch,
+    input Overflow,
+    input [3:0] Mem_Byte_Write,
+    input [3:0] Rd_Write_Byte_en,
+    output BranchValid,
+    output [3:0] RdWriteEn,
+    output [3:0] MemWriteEn
+);
+
+    wire condition_out;
+    wire [1:0] Right;
+    wire [3:0] LoadOut;
+    wire [3:0] StoreOut;
+
+    assign condition_out = (Condition == 3'b000) ? 1'b1 :
+                           (Condition == 3'b001 && Branch == 1'b1) ? 1'b1 :
+                           (Condition == 3'b010 && Branch == 1'b0) ? 1'b1 :
+                           (Condition == 3'b011 && Overflow == 1'b1) ? 1'b1 :
+                           (Condition == 3'b100 && Overflow == 1'b0) ? 1'b1 : 1'b0;
+
+    assign Right = PC_Write[2] ? 2'b11 :
+                   PC_Write[1] ? 2'b10 :
+                   PC_Write[0] ? 2'b01 : 2'b00;
+
+    assign LoadOut = ({Right, addr} == 4'b0000) ? 4'b0001 :
+                     ({Right, addr} == 4'b0001) ? 4'b0010 :
+                     ({Right, addr} == 4'b0010) ? 4'b0100 :
+                     ({Right, addr} == 4'b0011) ? 4'b1000 :
+                     ({Right, addr} == 4'b0100) ? 4'b0011 :
+                     ({Right, addr} == 4'b0101) ? 4'b1100 :
+                     ({Right, addr} == 4'b0110) ? 4'b1111 : 4'b0000;
+
+    assign StoreOut = ({MemWBSrc, addr} == 3'b000) ? Mem_Byte_Write :
+                      ({MemWBSrc, addr} == 3'b001) ? 4'b0001 :
+                      ({MemWBSrc, addr} == 3'b010) ? 4'b0010 :
+                      ({MemWBSrc, addr} == 3'b011) ? 4'b0100 :
+                      ({MemWBSrc, addr} == 3'b100) ? 4'b1000 :
+                      ({MemWBSrc, addr} == 3'b101) ? 4'b0011 :
+                      ({MemWBSrc, addr} == 3'b110) ? 4'b1100 : 4'b1111;
+
+    assign BranchValid = condition_out;
+    assign RdWriteEn = OverflowEn ? (LoadOut & Rd_Write_Byte_en) : LoadOut;
+    assign MemWriteEn = StoreOut;
+
+endmodule

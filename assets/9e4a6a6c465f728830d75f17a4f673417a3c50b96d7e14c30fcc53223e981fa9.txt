@@ -1,0 +1,46 @@
+module origen_143560 (
+    input [7:0] A,
+    input [7:0] B,
+    input [2:0] OP,
+    output reg [7:0] AND_OUT,
+    output reg [7:0] OR_OUT,
+    output reg [7:0] XOR_OUT,
+    output reg [7:0] NOT_OUT
+);
+
+always @(*) begin
+    case (OP)
+        3'b000: begin
+            AND_OUT = A & B;
+            OR_OUT = 8'b0;
+            XOR_OUT = 8'b0;
+            NOT_OUT = 8'b0;
+        end
+        3'b001: begin
+            AND_OUT = 8'b0;
+            OR_OUT = A | B;
+            XOR_OUT = 8'b0;
+            NOT_OUT = 8'b0;
+        end
+        3'b010: begin
+            AND_OUT = 8'b0;
+            OR_OUT = 8'b0;
+            XOR_OUT = A ^ B;
+            NOT_OUT = 8'b0;
+        end
+        3'b011: begin
+            AND_OUT = 8'b0;
+            OR_OUT = 8'b0;
+            XOR_OUT = 8'b0;
+            NOT_OUT = ~A;
+        end
+        default: begin
+            AND_OUT = 8'b0;
+            OR_OUT = 8'b0;
+            XOR_OUT = 8'b0;
+            NOT_OUT = 8'b0;
+        end
+    endcase
+end
+
+endmodule

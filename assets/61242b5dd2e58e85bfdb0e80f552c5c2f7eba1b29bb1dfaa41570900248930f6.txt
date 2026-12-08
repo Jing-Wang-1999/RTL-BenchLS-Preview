@@ -1,0 +1,42 @@
+module origen_141003 (
+    input wire ps2_clk_tx_1,
+    input wire ps2_clk_tx_2,
+    input wire ps2_d_tx_1,
+    input wire ps2_d_tx_2,
+    input wire ps2_mouse_clk_I,
+    input wire ps2_mouse_data_I,
+    input wire ps2_keyb_clk_I,
+    input wire ps2_keyb_data_I,
+    output wire ps2_clk_rx_1,
+    output wire ps2_clk_rx_2,
+    output wire ps2_d_rx_1,
+    output wire ps2_d_rx_2,
+    output wire ps2_mouse_clk_O,
+    output wire ps2_mouse_clk_T,
+    output wire ps2_mouse_data_O,
+    output wire ps2_mouse_data_T,
+    output wire ps2_keyb_clk_O,
+    output wire ps2_keyb_clk_T,
+    output wire ps2_keyb_data_O,
+    output wire ps2_keyb_data_T
+);
+
+    // Connect mouse and keyboard signals to PS/2 outputs
+    assign ps2_clk_rx_1 = ps2_mouse_clk_I;
+    assign ps2_clk_rx_2 = ps2_keyb_clk_I;
+    assign ps2_d_rx_1 = ps2_mouse_data_I;
+    assign ps2_d_rx_2 = ps2_keyb_data_I;
+
+    // Set mouse output signals
+    assign ps2_mouse_clk_O = 1'b0;
+    assign ps2_mouse_data_O = 1'b0;
+    assign ps2_mouse_clk_T = ~ps2_clk_tx_1;
+    assign ps2_mouse_data_T = ~ps2_d_tx_1;
+
+    // Set keyboard output signals
+    assign ps2_keyb_clk_O = 1'b0;
+    assign ps2_keyb_data_O = 1'b0;
+    assign ps2_keyb_clk_T = ~ps2_clk_tx_2;
+    assign ps2_keyb_data_T = ~ps2_d_tx_2;
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/948b64ae5111e659d3464d3dd000011eabf7aa999619adc47a910e71c5c84217.txt","{\n  \"mode\": \"hard\",\n  \"required_files\": [\n    \"rtl/uart.v\",\n    \"rtl/uart_rx.v\",\n    \"rtl/uart_tx.v\"\n  ],\n  \"protocol\": \"round_trip\",\n  \"max_target_paths\": 1,\n  \"localization_read_only\": true\n}\n");

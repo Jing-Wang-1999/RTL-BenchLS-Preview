@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/288e8502cfb953e47fa1e587aff9a28023fe585ed7d4b5ac31de3f49e01be929.txt","{\n  \"top_module\": \"asic_xor3\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

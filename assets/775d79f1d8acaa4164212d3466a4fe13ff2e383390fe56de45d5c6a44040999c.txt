@@ -1,0 +1,166 @@
+module origen_166455(
+    input [31:0] inIns,
+    output reg [1:0] branchOut,
+    output reg jumpReg,
+    output reg jump,
+    output reg regWrite,
+    output reg mem2Reg,
+    output reg memRead,
+    output reg memWrite,
+    output reg pc2Reg,
+    output reg [5:0] opcode,
+    output reg [5:0] funct,
+    output reg signExt,
+    output reg [1:0] ALUSrc,
+    output reg regDst,
+    output reg halt
+);
+
+    always @(*) begin
+        opcode = inIns[31:26];
+        funct = inIns[5:0];
+        
+        case (opcode)
+            6'b000000: begin // R-Type
+                regWrite = 1'b1;
+                mem2Reg = 1'b0;
+                regDst = 1'b1;
+                ALUSrc = 2'b00;
+                signExt = 1'b0;
+                memRead = 1'b0;
+                memWrite = 1'b0;
+                pc2Reg = 1'b0;
+                jump = 1'b0;
+                jumpReg = (funct == 6'b001000) ? 1'b1 : 1'b0; // jr
+                branchOut = 2'b00;
+                halt = 1'b0;
+            end
+            6'b001000: begin // addi
+                regWrite = 1'b1;
+                mem2Reg = 1'b0;
+                regDst = 1'b0;
+                ALUSrc = 2'b01;
+                signExt = 1'b1;
+                memRead = 1'b0;
+                memWrite = 1'b0;
+                pc2Reg = 1'b0;
+                jump = 1'b0;
+                jumpReg = 1'b0;
+                branchOut = 2'b00;
+                halt = 1'b0;
+            end
+            6'b101011: begin // sw
+                regWrite = 1'b0;
+                mem2Reg = 1'b0;
+                regDst = 1'b0;
+                ALUSrc = 2'b01;
+                signExt = 1'b1;
+                memRead = 1'b0;
+                memWrite = 1'b1;
+                pc2Reg = 1'b0;
+                jump = 1'b0;
+                jumpReg = 1'b0;
+                branchOut = 2'b00;
+                halt = 1'b0;
+            end
+            6'b100011: begin // lw
+                regWrite = 1'b1;
+                mem2Reg = 1'b1;
+                regDst = 1'b0;
+                ALUSrc = 2'b01;
+                signExt = 1'b1;
+                memRead = 1'b1;
+                memWrite = 1'b0;
+                pc2Reg = 1'b0;
+                jump = 1'b0;
+                jumpReg = 1'b0;
+                branchOut = 2'b00;
+                halt = 1'b0;
+            end
+            6'b000100: begin // beq
+                regWrite = 1'b0;
+                mem2Reg = 1'b0;
+                regDst = 1'b0;
+                ALUSrc = 2'b00;
+                signExt = 1'b1;
+                memRead = 1'b0;
+                memWrite = 1'b0;
+                pc2Reg = 1'b0;
+                jump = 1'b0;
+                jumpReg = 1'b0;
+                branchOut = 2'b11;
+                halt = 1'b0;
+            end
+            6'b000101: begin // bne
+                regWrite = 1'b0;
+                mem2Reg = 1'b0;
+                regDst = 1'b0;
+                ALUSrc = 2'b00;
+                signExt = 1'b1;
+                memRead = 1'b0;
+                memWrite = 1'b0;
+                pc2Reg = 1'b0;
+                jump = 1'b0;
+                jumpReg = 1'b0;
+                branchOut = 2'b10;
+                halt = 1'b0;
+            end
+            6'b000010: begin // j
+                regWrite = 1'b0;
+                mem2Reg = 1'b0;
+                regDst = 1'b0;
+                ALUSrc = 2'b00;
+                signExt = 1'b0;
+                memRead = 1'b0;
+                memWrite = 1'b0;
+                pc2Reg = 1'b0;
+                jump = 1'b1;
+                jumpReg = 1'b0;
+                branchOut = 2'b00;
+                halt = 1'b0;
+            end
+            6'b000011: begin // jal
+                regWrite = 1'b1;
+                mem2Reg = 1'b1;
+                regDst = 1'b1;
+                ALUSrc = 2'b00;
+                signExt = 1'b0;
+                memRead = 1'b0;
+                memWrite = 1'b0;
+                pc2Reg = 1'b1;
+                jump = 1'b1;
+                jumpReg = 1'b0;
+                branchOut = 2'b00;
+                halt = 1'b0;
+            end
+            6'b111111: begin // halt
+                regWrite = 1'b0;
+                mem2Reg = 1'b0;
+                regDst = 1'b0;
+                ALUSrc = 2'b00;
+                signExt = 1'b0;
+                memRead = 1'b0;
+                memWrite = 1'b0;
+                pc2Reg = 1'b0;
+                jump = 1'b0;
+                jumpReg = 1'b0;
+                branchOut = 2'b00;
+                halt = 1'b1;
+            end
+            default: begin
+                regWrite = 1'b0;
+                mem2Reg = 1'b0;
+                regDst = 1'b0;
+                ALUSrc = 2'b00;
+                signExt = 1'b0;
+                memRead = 1'b0;
+                memWrite = 1'b0;
+                pc2Reg = 1'b0;
+                jump = 1'b0;
+                jumpReg = 1'b0;
+                branchOut = 2'b00;
+                halt = 1'b0;
+            end
+        endcase
+    end
+endmodule

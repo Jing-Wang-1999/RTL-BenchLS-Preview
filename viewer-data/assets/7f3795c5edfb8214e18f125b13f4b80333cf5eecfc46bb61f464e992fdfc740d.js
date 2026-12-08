@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7f3795c5edfb8214e18f125b13f4b80333cf5eecfc46bb61f464e992fdfc740d.txt","-64\n-uvmhome uvm-1.2\n-sv\n-access=rwc+/.\n-mfcu\n-cuname design_cuname\n+define+UVM_REGEX_NO_DPI\n-debug\n+designfile\n-o design_opt\n-optimize\n");

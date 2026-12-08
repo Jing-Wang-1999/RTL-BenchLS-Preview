@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f7adfb8c42b85668d1cea9c983f7951f9c59aea5dd71eedd8d485c6f5d80a4a7.txt","{\n  \"top_module\": \"ready_skid\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

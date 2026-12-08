@@ -1,0 +1,96 @@
+module origen_175461(
+    input [5:0] op,
+    output reg Branch,
+    output reg Jump,
+    output reg RegDst,
+    output reg ALUSrc,
+    output reg [2:0] ALUOp,
+    output reg MemtoReg,
+    output reg RegWrite,
+    output reg MemWrite,
+    output reg ExtOp
+);
+
+    always @(*) begin
+        case (op)
+            6'b000000: begin // R-type
+                Branch = 0;
+                Jump = 0;
+                RegDst = 1;
+                ALUSrc = 0;
+                ALUOp = 3'b001;
+                MemtoReg = 0;
+                RegWrite = 1;
+                MemWrite = 0;
+                ExtOp = 0;
+            end
+            6'b100011: begin // lw
+                Branch = 0;
+                Jump = 0;
+                RegDst = 0;
+                ALUSrc = 1;
+                ALUOp = 3'b000;
+                MemtoReg = 1;
+                RegWrite = 1;
+                MemWrite = 0;
+                ExtOp = 1;
+            end
+            6'b101011: begin // sw
+                Branch = 0;
+                Jump = 0;
+                RegDst = 0; // Don't care
+                ALUSrc = 1;
+                ALUOp = 3'b000;
+                MemtoReg = 0; // Don't care
+                RegWrite = 0;
+                MemWrite = 1;
+                ExtOp = 1;
+            end
+            6'b000100: begin // beq
+                Branch = 1;
+                Jump = 0;
+                RegDst = 0; // Don't care
+                ALUSrc = 0;
+                ALUOp = 3'b010;
+                MemtoReg = 0; // Don't care
+                RegWrite = 0;
+                MemWrite = 0;
+                ExtOp = 1;
+            end
+            6'b000010: begin // j
+                Branch = 0;
+                Jump = 1;
+                RegDst = 0; // Don't care
+                ALUSrc = 0; // Don't care
+                ALUOp = 3'b000; // Don't care
+                MemtoReg = 0; // Don't care
+                RegWrite = 0;
+                MemWrite = 0;
+                ExtOp = 0; // Don't care
+            end
+            6'b001000: begin // addi
+                Branch = 0;
+                Jump = 0;
+                RegDst = 0;
+                ALUSrc = 1;
+                ALUOp = 3'b000;
+                MemtoReg = 0;
+                RegWrite = 1;
+                MemWrite = 0;
+                ExtOp = 1;
+            end
+            default: begin
+                Branch = 0;
+                Jump = 0;
+                RegDst = 0;
+                ALUSrc = 0;
+                ALUOp = 3'b000;
+                MemtoReg = 0;
+                RegWrite = 0;
+                MemWrite = 0;
+                ExtOp = 0;
+            end
+        endcase
+    end
+
+endmodule

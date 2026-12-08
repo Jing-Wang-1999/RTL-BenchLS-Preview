@@ -1,0 +1,39 @@
+module origen_060686(
+    input [5:0] opcode,
+    output reg RegDst,
+    output reg Branch,
+    output reg MemRead,
+    output reg MemtoReg,
+    output reg MemWrite,
+    output reg ALUSrc,
+    output reg RegWrite,
+    output reg [2:0] ALUOp
+);
+
+    reg [9:0] out;
+
+    always @(*) begin
+        case(opcode)
+            6'b000000: out = 10'b1001000100; // R-type
+            6'b001000: out = 10'b0000001010; // ADDI
+            6'b001100: out = 10'b0000001000; // ANDI
+            6'b001101: out = 10'b0000001001; // ORI
+            6'b101011: out = 10'b0000100010; // SW
+            6'b100011: out = 10'b0011001010; // LW
+            6'b000100: out = 10'b0100000011; // BEQ
+            default:   out = 10'b0000000000; // Default case
+        endcase
+    end
+
+    always @(*) begin
+        RegDst = out[9];
+        Branch = out[8];
+        MemRead = out[7];
+        MemtoReg = out[6];
+        MemWrite = out[5];
+        ALUSrc = out[4];
+        RegWrite = out[3];
+        ALUOp = out[2:0];
+    end
+
+endmodule

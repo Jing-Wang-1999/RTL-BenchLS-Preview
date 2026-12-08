@@ -1,0 +1,48 @@
+module origen_066015 (
+  input  [27:0] in,
+  output [21:0] d_o,
+  output [5:0]  syndrome_o,
+  output [1:0]  err_o
+);
+
+  // Syndrome calculation
+  assign syndrome_o[0] = ^{in[27:22], in[20], in[18], in[16], in[14], in[12], in[10], in[8], in[6], in[4], in[2], in[0]};
+  assign syndrome_o[1] = ^{in[27:23], in[21], in[19], in[17], in[15], in[13], in[11], in[9], in[7], in[5], in[3], in[1]};
+  assign syndrome_o[2] = ^{in[27:25], in[22:21], in[18:17], in[14:13], in[10:9], in[6:5], in[2:1]};
+  assign syndrome_o[3] = ^{in[27:26], in[24:23], in[20:19], in[16:15], in[12:11], in[8:7], in[4:3]};
+  assign syndrome_o[4] = ^{in[27], in[26], in[25], in[24], in[21], in[20], in[19], in[18], in[13], in[12], in[11], in[10], in[5], in[4], in[3], in[2]};
+  assign syndrome_o[5] = ^{in[27], in[26], in[25], in[24], in[23], in[22], in[17], in[16], in[15], in[14], in[9], in[8], in[7], in[6], in[1], in[0]};
+
+  // Error correction
+  wire [21:0] error_mask;
+  assign error_mask[0]  = syndrome_o == 6'b110011;
+  assign error_mask[1]  = syndrome_o == 6'b110101;
+  assign error_mask[2]  = syndrome_o == 6'b110110;
+  assign error_mask[3]  = syndrome_o == 6'b111001;
+  assign error_mask[4]  = syndrome_o == 6'b111010;
+  assign error_mask[5]  = syndrome_o == 6'b111100;
+  assign error_mask[6]  = syndrome_o == 6'b000111;
+  assign error_mask[7]  = syndrome_o == 6'b001011;
+  assign error_mask[8]  = syndrome_o == 6'b001101;
+  assign error_mask[9]  = syndrome_o == 6'b001110;
+  assign error_mask[10] = syndrome_o == 6'b010011;
+  assign error_mask[11] = syndrome_o == 6'b010101;
+  assign error_mask[12] = syndrome_o == 6'b010110;
+  assign error_mask[13] = syndrome_o == 6'b011001;
+  assign error_mask[14] = syndrome_o == 6'b011010;
+  assign error_mask[15] = syndrome_o == 6'b011100;
+  assign error_mask[16] = syndrome_o == 6'b100011;
+  assign error_mask[17] = syndrome_o == 6'b100101;
+  assign error_mask[18] = syndrome_o == 6'b100110;
+  assign error_mask[19] = syndrome_o == 6'b101001;
+  assign error_mask[20] = syndrome_o == 6'b101010;
+  assign error_mask[21] = syndrome_o == 6'b101100;
+
+  // Data output
+  assign d_o = in[21:0] ^ error_mask;
+
+  // Error status
+  assign err_o[0] = |syndrome_o & ^syndrome_o;  // Single error (odd number of 1's in syndrome)
+  assign err_o[1] = |syndrome_o & ~err_o[0];    // Double error (non-zero syndrome, but not single error)
+
+endmodule

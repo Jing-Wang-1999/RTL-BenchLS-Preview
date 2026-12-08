@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/fe2b1fd60d7610a7947b2618059a1f04f335d2fc2846dfb32f142e7c063e32b2.txt","{\n  \"top_module\": \"two_hex\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

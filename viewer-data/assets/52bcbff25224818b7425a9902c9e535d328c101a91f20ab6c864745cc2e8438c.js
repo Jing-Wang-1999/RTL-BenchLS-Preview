@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/52bcbff25224818b7425a9902c9e535d328c101a91f20ab6c864745cc2e8438c.txt","{\n  \"required_files\": [\n    \"rtl/verilog/gpio_top.v\"\n  ],\n  \"masked_file\": \"rtl/verilog/gpio_top.v\",\n  \"masked_module\": \"gpio_top\",\n  \"mask_kind\": \"process\",\n  \"collected_output\": \"project/completion.v\"\n}\n");

@@ -1,0 +1,39 @@
+module origen_107035 (
+    input wire [3:0] OP_CODE,
+    input wire C_FLAG,
+    output reg [3:0] LOAD_N,
+    output reg SEL_A,
+    output reg SEL_B
+);
+
+    reg sel_a_r, sel_b_r;
+    reg [3:0] load_n_r;
+
+    always @* begin
+        if (OP_CODE == 4'b1110) begin
+            sel_a_r = 1'b1;
+            sel_b_r = 1'b1;
+            load_n_r = C_FLAG ? 4'b1111 : 4'b0111;
+        end else begin
+            case (OP_CODE)
+                4'b0000: begin sel_a_r = 1'b0; sel_b_r = 1'b0; load_n_r = 4'b1110; end
+                4'b0001: begin sel_a_r = 1'b0; sel_b_r = 1'b1; load_n_r = 4'b1110; end
+                4'b0010: begin sel_a_r = 1'b1; sel_b_r = 1'b0; load_n_r = 4'b1110; end
+                4'b0011: begin sel_a_r = 1'b1; sel_b_r = 1'b1; load_n_r = 4'b1110; end
+                4'b0100: begin sel_a_r = 1'b0; sel_b_r = 1'b0; load_n_r = 4'b1101; end
+                4'b0101: begin sel_a_r = 1'b0; sel_b_r = 1'b1; load_n_r = 4'b1101; end
+                4'b0110: begin sel_a_r = 1'b1; sel_b_r = 1'b0; load_n_r = 4'b1101; end
+                4'b0111: begin sel_a_r = 1'b1; sel_b_r = 1'b1; load_n_r = 4'b1101; end
+                4'b1001: begin sel_a_r = 1'b0; sel_b_r = 1'b1; load_n_r = 4'b1011; end
+                4'b1011: begin sel_a_r = 1'b1; sel_b_r = 1'b1; load_n_r = 4'b1011; end
+                4'b1111: begin sel_a_r = 1'b1; sel_b_r = 1'b1; load_n_r = 4'b0111; end
+                default: begin sel_a_r = 1'b1; sel_b_r = 1'b1; load_n_r = 4'b1111; end
+            endcase
+        end
+
+        SEL_A = sel_a_r;
+        SEL_B = sel_b_r;
+        LOAD_N = load_n_r;
+    end
+
+endmodule

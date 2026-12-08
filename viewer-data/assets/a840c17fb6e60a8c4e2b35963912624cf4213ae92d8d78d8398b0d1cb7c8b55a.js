@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/a840c17fb6e60a8c4e2b35963912624cf4213ae92d8d78d8398b0d1cb7c8b55a.txt","#!/bin/bash\n_GET_TRACES=$(find . -type f -iregex '.*trace_core.*\\.log')\nfor trace in $_GET_TRACES; do\n    column -t -s $'\\t' -o ' ' -R 1,2,3,4,5 \"$trace\" > \"$(dirname \"$trace\")\"/trace_pretty.log\ndone\n");

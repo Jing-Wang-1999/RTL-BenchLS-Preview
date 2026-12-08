@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7a5b572da6d655668e63b25c98ad3763c2bcf56670aa1648f4c996dc174e8800.txt","---\ntitle: \"JTAG DV UVM Agent\"\n---\n\nJTAG UVM Agent is extended from DV library agent classes.\n");

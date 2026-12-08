@@ -1,0 +1,51 @@
+module origen_085934 (
+    input [15:0] A,
+    input [15:0] B,
+    input [3:0] FunctionSelect,
+    output reg [15:0] Result,
+    output reg Overflow,
+    output reg CarryOut,
+    output reg Negative,
+    output reg Zero
+);
+
+    parameter UNDEFINE = 16'h0000;
+
+    wire [15:0] B_mux;
+    wire Cin;
+    reg [16:0] sum;
+
+    assign B_mux = (FunctionSelect[2] | FunctionSelect[1]) ? 
+                   ((FunctionSelect[2:1] == 2'b10) ? B : ~B) : 16'h0000;
+    assign Cin = (FunctionSelect[2:0] == 3'b011) | (FunctionSelect[2:0] == 3'b101) | 
+                 (FunctionSelect[2:0] == 3'b001);
+
+    always @(*) begin
+        case(FunctionSelect)
+            4'b0000: Result = A;
+            4'b0001: Result = A + 16'h0001;
+            4'b0010: Result = A + B;
+            4'b0011: Result = A + B + 16'h0001;
+            4'b0100: Result = A + (~B);
+            4'b0101: Result = A + (~B) + 16'h0001;
+            4'b0110: Result = A - 16'h0001;
+            4'b0111: Result = A;
+            4'b1000: Result = A & B;
+            4'b1001: Result = A | B;
+            4'b1010: Result = A ^ B;
+            4'b1011: Result = ~A;
+            4'b1100: Result = B;
+            default: Result = UNDEFINE;
+        endcase
+
+        sum = {1'b0, A} + {1'b0, B_mux} + {16'b0, Cin};
+        CarryOut = sum[16];
+        
+        Overflow = (FunctionSelect[3:1] == 3'b000) & 
+                   ((A[15] & B_mux[15] & ~Result[15]) | (~A[15] & ~B_mux[15] & Result[15]));
+        
+        Negative = Result[15];
+        Zero = (Result == 16'h0000);
+    end
+
+endmodule

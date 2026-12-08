@@ -1,0 +1,116 @@
+module origen_199321 (
+    input [7:0] ir_addr,
+    input [3:0] op,
+    input [7:0] ac,
+    input [7:0] dr,
+    input [3:0] seq,
+
+    output reg mem_ref_dir,
+    output reg mem_ref_ind,
+    output reg r,
+    output reg r_ac,
+
+    output reg ac_enable_reg,
+    output reg ac_enable_mem,
+    output reg ac_enable,
+
+    output reg pc_inc_reg,
+    output reg pc_inc_mem,
+    output reg pc_inc,
+    output reg pc_load,
+
+    output reg ar_inc,
+    output reg ar_load,
+
+    output reg ir_inc,
+    output reg ir_load,
+
+    output reg dr_inc,
+    output reg dr_load,
+
+    output reg sc_clr,
+    output reg sc_inc,
+
+    output reg mem_read,
+    output reg mem_wrt,
+
+    output reg alu_and,
+    output reg alu_add,
+    output reg alu_lda,
+    output reg alu_cla,
+    output reg alu_cle,
+    output reg alu_cma,
+    output reg alu_cme,
+    output reg alu_cir,
+    output reg alu_cil,
+    output reg alu_inc,
+
+    output reg pc_sel,
+    output reg ar_sel,
+    output reg dr_sel,
+    output reg mem_sel,
+    output reg ac_sel,
+    output reg ir_sel,
+    output reg tr_sel
+);
+
+    always @(*) begin
+        // Memory Reference Signals
+        mem_ref_dir = (ir_addr[7:4] == 4'b0010 || ir_addr[7:4] == 4'b0011);
+        mem_ref_ind = (ir_addr[7:4] == 4'b0100 || ir_addr[7:4] == 4'b0101);
+        r = (ir_addr[7:4] == 4'b0110 || ir_addr[7:4] == 4'b0111);
+        r_ac = (ir_addr[7:4] == 4'b0111);
+
+        // Accumulator Enable
+        ac_enable_reg = r;
+        ac_enable_mem = mem_ref_dir || mem_ref_ind;
+        ac_enable = ac_enable_reg || ac_enable_mem;
+
+        // Program Counter (PC) Control
+        pc_inc_reg = r && (ac[7] || ac == 8'h00);
+        pc_inc_mem = mem_ref_dir || mem_ref_ind;
+        pc_inc = pc_inc_reg || pc_inc_mem || seq[1];
+        pc_load = (op == 4'b1000) || (op == 4'b1001) || (op == 4'b1010);
+
+        // Address Register (AR) Control
+        ar_inc = (op == 4'b1010) || (op == 4'b1011);
+        ar_load = mem_ref_ind || (seq[3] && seq[2]);
+
+        // Instruction Register (IR) Control
+        ir_inc = 1'b0;
+        ir_load = seq[1];
+
+        // Data Register (DR) Control
+        dr_inc = (op == 4'b1000) || (op == 4'b1001) || (op == 4'b1011);
+        dr_load = (seq[3] && seq[2]) || (op == 4'b1010);
+
+        // Sequence Control (SC) Signals
+        sc_clr = r || mem_ref_dir || mem_ref_ind || (op == 4'b1000) || (op == 4'b1001) || (op == 4'b1010);
+        sc_inc = ~sc_clr;
+
+        // Memory Control Signals
+        mem_read = (seq[3] && seq[2]) || (op == 4'b1010);
+        mem_wrt = (seq[3] && seq[2]) || (op == 4'b1011);
+
+        // Arithmetic Logic Unit (ALU) Control Signals
+        alu_and = (op == 4'b0100);
+        alu_add = (op == 4'b0101) || (op == 4'b1001);
+        alu_lda = (op == 4'b0110) || (op == 4'b0111) || (op == 4'b1010);
+        alu_cla = (ir_addr[3:0] == 4'b0000);
+        alu_cle = (ir_addr[3:0] == 4'b0001);
+        alu_cma = (ir_addr[3:0] == 4'b0010);
+        alu_cme = (ir_addr[3:0] == 4'b0011);
+        alu_cir = (ir_addr[3:0] == 4'b0100);
+        alu_cil = (ir_addr[3:0] == 4'b0101);
+        alu_inc = (ir_addr[3:0] == 4'b0111);
+
+        // Multiplexer Control Signals
+        pc_sel = (op == 4'b1000) || (op == 4'b1001) || (op == 4'b1010);
+        ar_sel = (seq[3] && seq[2]) || (op == 4'b1010);
+        dr_sel = (seq[3] && seq[2]) || (op == 4'b1001) || (op == 4'b1010) || (op == 4'b1011);
+        mem_sel = (seq[3] && seq[2]) || (op == 4'b1010) || (op == 4'b1011);
+        ac_sel = (op == 4'b0100) || (op == 4'b0101) || (op == 4'b0110) || (op == 4'b0111) || (op == 4'b1001) || (op == 4'b1010);
+        ir_sel = seq[1];
+        tr_sel = (seq[3] && seq[2]) || (op == 4'b1001) || (op == 4'b1010) || (op == 4'b1011);
+    end
+endmodule

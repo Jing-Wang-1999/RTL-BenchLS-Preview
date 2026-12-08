@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/650447d4635807d86d91a24ecd1837a38d45cf9ad1c75de13db8dd35e040e3ab.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n#define UJSON_SERDE_IMPL\n#include \"sw/device/lib/ujson/private_status.h\"\n");

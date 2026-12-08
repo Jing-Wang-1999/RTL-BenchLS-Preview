@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/722f882a438b99dbeacf8ae47bdccd258944a8acd011b630ec0fef37a4121ee3.txt","module xor21 (\n    a,\n    b,\n    z\n);\n  input a, b;\n  output z;\n  assign z = a ^ b;\nendmodule");

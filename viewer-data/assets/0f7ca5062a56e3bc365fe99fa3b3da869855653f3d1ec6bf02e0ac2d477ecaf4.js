@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/0f7ca5062a56e3bc365fe99fa3b3da869855653f3d1ec6bf02e0ac2d477ecaf4.txt","# Copyright lowRISC contributors.\n# Licensed under the Apache License, Version 2.0, see LICENSE for details.\n# SPDX-License-Identifier: Apache-2.0\n#\n# waiver file for prim_generic_flash\n");

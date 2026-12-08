@@ -1,0 +1,49 @@
+module origen_153752(
+    input [5:0] opcode,
+    input [5:0] funct,
+    output reg RegRead,
+    output reg RegWrite,
+    output reg MemRead,
+    output reg MemWrite,
+    output reg RegDst,
+    output reg Branch
+);
+
+    always @(*) begin
+        // Initialize all output signals to 0
+        RegRead = 0;
+        RegWrite = 0;
+        MemRead = 0;
+        MemWrite = 0;
+        RegDst = 0;
+        Branch = 0;
+
+        // Set control signals based on opcode
+        case (opcode)
+            6'b000000: begin // R-type instruction
+                RegRead = 1;
+                RegDst = 1;
+            end
+            6'b000001: begin // Jump instruction
+                // Do nothing, as jump does not require register read/write
+            end
+            6'b000100, 6'b000101: begin // Branch instructions
+                RegRead = 1;
+                Branch = 1;
+            end
+            6'b100011, 6'b100001, 6'b100101, 6'b101011: begin // Load/Store instructions
+                RegRead = 1;
+                if (opcode[0]) begin // Store instructions
+                    MemWrite = 1;
+                end else begin // Load instructions
+                    MemRead = 1;
+                end
+            end
+            default: begin // Other instructions
+                RegRead = 1;
+                RegWrite = 1;
+            end
+        endcase
+    end
+
+endmodule

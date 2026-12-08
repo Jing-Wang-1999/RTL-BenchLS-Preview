@@ -1,0 +1,22 @@
+module rtlpp_02446(
+    input wire [31:0] data,
+    output wire parity
+);
+
+    wire [3:0] partParity;
+
+    // Helper logic for bottom instance
+    assign partParity[0] = ^data[7:0];
+    
+    // Helper logic for bottomMid instance
+    assign partParity[1] = ^data[15:8];
+    
+    // Helper logic for Wrapper1 (topMid instance) which contains a Helper instance
+    assign partParity[2] = ^data[23:16];
+
+    // Helper logic for Wrapper2 (top instance) which contains a Helper instance
+    assign partParity[3] = ^data[31:24];
+
+    assign parity = ^partParity;
+
+endmodule

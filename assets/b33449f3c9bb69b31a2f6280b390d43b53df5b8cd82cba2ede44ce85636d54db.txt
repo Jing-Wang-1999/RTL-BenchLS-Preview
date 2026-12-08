@@ -1,0 +1,59 @@
+
+module cia_irq(
+    input clk_i,   
+    input rst_i,   
+
+    
+    input ta_i,    
+    input tb_i,    
+    input alrm_i,  
+    input sp_i,    
+    input flg_i,   
+
+    
+    input [4:0] msk_i,  
+    input       clr_i,  
+
+    
+    output reg [4:0] icr_o, 
+    output           irq_o  
+  );
+
+  
+  reg clr_r;
+  wire clr_pls = clr_r & ~clr_i; 
+
+  
+  wire [4:0] irq_w = icr_o & msk_i;
+
+  
+  assign irq_o = |irq_w;
+
+  
+  always @(posedge clk_i)
+  begin
+    if (rst_i)
+      clr_r <= 1'b0;
+    else
+      clr_r <= clr_i;
+  end
+
+  
+  always @(posedge clk_i)
+  begin
+    if (rst_i)
+    begin
+      icr_o <= 5'b0;
+    end
+    else if (clr_pls)
+    begin
+      
+      icr_o <= { flg_i, sp_i, alrm_i, tb_i, ta_i };
+    end
+    else
+    begin
+      
+      icr_o <= icr_o | { flg_i, sp_i, alrm_i, tb_i, ta_i };
+    end
+  end
+endmodule

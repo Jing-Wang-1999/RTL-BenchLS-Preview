@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/9149d632b0a8935fb56d3fe092d89fb760ef8ecc5ee61ac832017717a4265f94.txt","module asic_nor4 #(parameter PROP = \"DEFAULT\")   (\n    input  a,\n    input  b,\n    input  c,\n    input  d,\n    output z\n    );\n\n   /* RTL_BENCHLS_MASK: restore missing functional block */\n\nendmodule");

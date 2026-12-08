@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3747e7fa0e1f5c16a2f938bb8a86fc467584877e50d537c64c49030d6844bc79.txt","{\n  \"top_module\": \"HLS_fp17_add_core_chn_a_rsci_chn_a_wait_dp\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

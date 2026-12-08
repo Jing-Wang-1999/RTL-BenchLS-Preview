@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/0254b6b1b349c8677e6f7f71f0499d39dc83ca6ea2c92f9f3d94993784f97204.txt","module mg_00446(input DOA, DOB, DOC, DOD,output DOA_OUT, DOB_OUT, DOC_OUT, DOD_OUT);\nassign DOA_OUT = DOA; \n  assign DOB_OUT = DOB; \n  assign DOC_OUT = DOC; \n  assign DOD_OUT = DOD; \n endmodule");

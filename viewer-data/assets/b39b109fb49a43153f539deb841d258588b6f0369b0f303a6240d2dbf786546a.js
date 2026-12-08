@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b39b109fb49a43153f539deb841d258588b6f0369b0f303a6240d2dbf786546a.txt","{\n  \"required_files\": [\n    \"rtl/verilog/fifo4.v\",\n    \"rtl/verilog/simple_spi_top.v\"\n  ],\n  \"masked_file\": \"rtl/verilog/fifo4.v\",\n  \"masked_module\": \"fifo4\",\n  \"mask_kind\": \"process\",\n  \"collected_output\": \"project/completion.v\"\n}\n");

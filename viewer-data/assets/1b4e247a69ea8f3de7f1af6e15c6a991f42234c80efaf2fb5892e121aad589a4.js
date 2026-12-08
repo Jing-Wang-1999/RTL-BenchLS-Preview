@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1b4e247a69ea8f3de7f1af6e15c6a991f42234c80efaf2fb5892e121aad589a4.txt","{\n  \"top_module\": \"uart_tx\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

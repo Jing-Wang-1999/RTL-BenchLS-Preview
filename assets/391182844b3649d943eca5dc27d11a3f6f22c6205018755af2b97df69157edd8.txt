@@ -1,0 +1,6 @@
+# Compressed ADD hints decode as breakpoints
+
+A compressed ADD with a nonzero second source and destination x0 is a hint.
+The decoder instead reports a breakpoint expansion and marks the encoding
+illegal. Preserve the compressed ADD expansion for these hints and preserve
+the behavior of standard compressed ADD, EBREAK and JALR encodings.

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f513e993810f1cd967796e4a0054408d91b9a0a33cf3dcaf7503b73da84c5663.txt","---\ntitle: \"CSRNG UVM Agent\"\n---\n\nCSRNG UVM Agent is extended from DV library agent classes.\nModels host or device csrng functionality.\nContains 2 push_pull_agents, one for cmd_req and one for genbits.\n");

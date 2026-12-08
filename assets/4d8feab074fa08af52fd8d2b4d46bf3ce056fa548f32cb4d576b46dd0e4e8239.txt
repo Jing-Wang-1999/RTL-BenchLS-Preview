@@ -1,0 +1,52 @@
+module origen_107853 (
+    input [3:0] i_tens,
+    input [3:0] i_ones,
+    output reg [6:0] segL,
+    output reg [6:0] segR
+);
+
+    always @* begin
+        case (i_tens)
+            4'h0: segL = 7'b1000000;
+            4'h1: segL = 7'b1111001;
+            4'h2: segL = 7'b0100100;
+            4'h3: segL = 7'b0110000;
+            4'h4: segL = 7'b0011001;
+            4'h5: segL = 7'b0010010;
+            4'h6: segL = 7'b0000010;
+            4'h7: segL = 7'b1111000;
+            4'h8: segL = 7'b0000000;
+            4'h9: segL = 7'b0010000;
+            4'hA: segL = 7'b0001000;
+            4'hB: segL = 7'b0000011;
+            4'hC: segL = 7'b1000110;
+            4'hD: segL = 7'b0100001;
+            4'hE: segL = 7'b0000110;
+            4'hF: segL = 7'b0001110;
+            default: segL = 7'b1111111;
+        endcase
+    end
+
+    always @* begin
+        case (i_ones)
+            4'h0: segR = 7'b1000000;
+            4'h1: segR = 7'b1111001;
+            4'h2: segR = 7'b0100100;
+            4'h3: segR = 7'b0110000;
+            4'h4: segR = 7'b0011001;
+            4'h5: segR = 7'b0010010;
+            4'h6: segR = 7'b0000010;
+            4'h7: segR = 7'b1111000;
+            4'h8: segR = 7'b0000000;
+            4'h9: segR = 7'b0010000;
+            4'hA: segR = 7'b0001000;
+            4'hB: segR = 7'b0000011;
+            4'hC: segR = 7'b1000110;
+            4'hD: segR = 7'b0100001;
+            4'hE: segR = 7'b0000110;
+            4'hF: segR = 7'b0001110;
+            default: segR = 7'b1111111;
+        endcase
+    end
+
+endmodule

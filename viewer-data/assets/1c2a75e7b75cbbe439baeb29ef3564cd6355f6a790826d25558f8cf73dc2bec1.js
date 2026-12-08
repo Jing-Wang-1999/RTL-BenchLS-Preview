@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1c2a75e7b75cbbe439baeb29ef3564cd6355f6a790826d25558f8cf73dc2bec1.txt","module twosCompliment(\n    input [31:0] in,\n    output [31:0] out\n);\n    assign out = ~in + 1;\nendmodule");

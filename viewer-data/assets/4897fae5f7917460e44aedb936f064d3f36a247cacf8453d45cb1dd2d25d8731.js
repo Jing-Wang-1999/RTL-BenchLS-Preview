@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4897fae5f7917460e44aedb936f064d3f36a247cacf8453d45cb1dd2d25d8731.txt","{\n  \"top_module\": \"asic_tiehi\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

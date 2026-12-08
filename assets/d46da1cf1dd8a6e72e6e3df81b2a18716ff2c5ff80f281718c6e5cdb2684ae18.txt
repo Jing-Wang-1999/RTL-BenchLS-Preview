@@ -1,0 +1,38 @@
+module origen_108957 (
+    input logic [1:0] sel,
+    output logic [6:0] Seg0, Seg1, Seg2, Seg3, Seg4, Seg5
+);
+
+    // Define 7-segment display patterns for letters
+    localparam logic [6:0] N = 7'b0101011;
+    localparam logic [6:0] E = 7'b0000110;
+    localparam logic [6:0] S = 7'b0010010;
+    localparam logic [6:0] P = 7'b0001100;
+    localparam logic [6:0] EMPTY = 7'b1111111;
+
+    always_comb begin
+        case (sel)
+            2'b00: begin
+                Seg5 = N; Seg4 = E; Seg3 = S;
+                Seg2 = EMPTY; Seg1 = EMPTY; Seg0 = EMPTY;
+            end
+            2'b01: begin
+                Seg5 = S; Seg4 = N; Seg3 = E; Seg2 = S;
+                Seg1 = EMPTY; Seg0 = EMPTY;
+            end
+            2'b10: begin
+                Seg5 = P; Seg4 = S;
+                Seg3 = EMPTY; Seg2 = EMPTY; Seg1 = EMPTY; Seg0 = EMPTY;
+            end
+            2'b11: begin
+                Seg5 = EMPTY; Seg4 = EMPTY; Seg3 = EMPTY;
+                Seg2 = EMPTY; Seg1 = EMPTY; Seg0 = EMPTY;
+            end
+            default: begin
+                Seg5 = EMPTY; Seg4 = EMPTY; Seg3 = EMPTY;
+                Seg2 = EMPTY; Seg1 = EMPTY; Seg0 = EMPTY;
+            end
+        endcase
+    end
+
+endmodule

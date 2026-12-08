@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/9296c2cb14a84b419bcf4a493f3505868b9af416ad99faa23d94e94bc5a5191e.txt","{\n  \"top_module\": \"SDP_Y_CORE_Y_mul_core_chn_mul_out_rsci_chn_mul_out_wait_dp\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

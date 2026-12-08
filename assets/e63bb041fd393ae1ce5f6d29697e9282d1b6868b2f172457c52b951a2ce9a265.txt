@@ -1,0 +1,37 @@
+module origen_095946 (
+    input wire mode,
+    input wire rs_en,
+    input wire [2:0] a,
+    output reg [7:0] an_l
+);
+
+    always @* begin
+        if (!rs_en) begin
+            an_l = 8'hFF;  // All outputs inactive when reset is enabled
+        end else begin
+            if (mode) begin
+                // 3-to-3 decoder mode
+                case (a)
+                    3'b000: an_l = 8'b11111110;
+                    3'b001: an_l = 8'b11111101;
+                    3'b010: an_l = 8'b11111011;
+                    default: an_l = 8'b11111111;
+                endcase
+            end else begin
+                // Full 3-to-8 decoder mode
+                case (a)
+                    3'b000: an_l = 8'b11111110;
+                    3'b001: an_l = 8'b11111101;
+                    3'b010: an_l = 8'b11111011;
+                    3'b011: an_l = 8'b11110111;
+                    3'b100: an_l = 8'b11101111;
+                    3'b101: an_l = 8'b11011111;
+                    3'b110: an_l = 8'b10111111;
+                    3'b111: an_l = 8'b01111111;
+                    default: an_l = 8'b11111111;
+                endcase
+            end
+        end
+    end
+
+endmodule

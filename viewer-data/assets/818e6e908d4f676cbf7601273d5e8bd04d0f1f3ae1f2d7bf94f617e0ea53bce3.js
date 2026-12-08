@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/818e6e908d4f676cbf7601273d5e8bd04d0f1f3ae1f2d7bf94f617e0ea53bce3.txt","module mg_00553 (input [31:0] i,output [16:0] o1,output [14:0] o0);\nassign o1 = i[31:15]; \n  assign o0 = i[14:0]; \n endmodule");

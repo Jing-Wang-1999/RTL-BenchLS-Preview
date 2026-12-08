@@ -1,0 +1,47 @@
+module origen_081945(
+    input [2:0] exp,
+    input [3:0] sig,
+    input fifth,
+    output reg [2:0] E,
+    output reg [3:0] F
+);
+
+    reg [2:0] temp_exp;
+    reg [4:0] temp_sig;
+    reg [4:0] temp_temp_sig;
+
+    always @(*) begin
+        // Initialize temporary variables
+        temp_exp = exp;
+        temp_sig = {1'b0, sig};
+        temp_temp_sig = temp_sig;
+
+        // Exponent handling
+        if (fifth && sig == 4'b1111) begin
+            if (exp != 3'b111) begin
+                temp_exp = exp + 1;
+            end
+        end
+
+        // Significand rounding
+        if (fifth) begin
+            temp_sig = temp_sig + 1;
+            if (temp_sig == 5'b10000) begin
+                temp_sig = 5'b01000;
+                if (temp_exp != 3'b111) begin
+                    temp_exp = temp_exp + 1;
+                end
+            end
+        end
+
+        // Special case handling
+        if (sig == 4'b1111 && exp == 3'b111 && fifth) begin
+            temp_sig = 5'b01111;
+        end
+
+        // Assign outputs
+        E = temp_exp;
+        F = temp_sig[3:0];
+    end
+
+endmodule

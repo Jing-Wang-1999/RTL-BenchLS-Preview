@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f631b1c39647eac70379adac9688127d3d10b90b20b23feb84ad3dbd4f96b597.txt","TAGS\nmemory_dump.bin\nmodelsim.ini\n*.o\nwork/*\n*.vstf\n*.wlf\n*.log\nobjdump\n.build-rtl\n.lib-rtl\n.opt-rtl\n*.elf\n*.hex\nriscv-dbg\ncommon_cells\ntech_cells_generic\nfpnew\ntranscript\n.nfs*\nsimv*\nucli.key\nDVEfiles\n");

@@ -1,0 +1,51 @@
+module origen_126421 (
+    input [6:0] lfo_mod,
+    input amsen,
+    input [1:0] ams,
+    input [6:0] tl,
+    input [9:0] eg_pure_in,
+    input ssg_inv,
+    output reg [9:0] eg_limited
+);
+
+    reg [6:0] am_inverted;
+    reg [10:0] am_final;
+    reg [9:0] eg_pream;
+    reg [10:0] sum_eg_tl;
+    reg [11:0] sum_eg_tl_am;
+
+    always @(*) begin
+        // Invert lfo_mod if MSB is 1
+        am_inverted = lfo_mod[6] ? ~lfo_mod : lfo_mod;
+
+        // Create am_final based on amsen and ams
+        if (amsen) begin
+            am_final = {5'b0, am_inverted[6:2]};
+        end else begin
+            am_final = {5'b0, am_inverted};
+        end
+
+        case (ams)
+            2'b10: am_final = {am_final, 3'b0};
+            2'b11: am_final = {am_final, 2'b0};
+            default: am_final = {1'b0, am_final};
+        endcase
+
+        // Invert eg_pure_in if ssg_inv is 1
+        eg_pream = ssg_inv ? ~eg_pure_in : eg_pure_in;
+
+        // Add tl to eg_pream
+        sum_eg_tl = {1'b0, eg_pream} + {4'b0, tl};
+
+        // Add am_final to sum_eg_tl
+        sum_eg_tl_am = {1'b0, sum_eg_tl} + am_final;
+
+        // Set eg_limited based on sum_eg_tl_am
+        if (sum_eg_tl_am[11:10] == 2'b00) begin
+            eg_limited = sum_eg_tl_am[9:0];
+        end else begin
+            eg_limited = 10'h3ff;
+        end
+    end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/fa7d1878c1ce51a433eb3c67691a6ab29efe3d882d4c729f478793e86ed33ecd.txt","blank_issues_enabled: false\ncontact_links:\n  - name: FreeRTOS Community Support Forum\n    url: https://forums.freertos.org/\n    about: Please ask and answer questions about FreeRTOS here.\n\n");

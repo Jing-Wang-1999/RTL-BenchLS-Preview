@@ -1,0 +1,16 @@
+`include "defines.v"
+module reg_pc (
+	input  wire                clk        ,
+	input  wire                rst        ,
+	input  wire [         5:0] stall      ,
+	input  wire                br         ,
+	input  wire [`InstAddrBus] br_addr    ,
+	output reg  [`InstAddrBus] pc_o       ,
+	output reg                 right_one_o
+);
+	reg [`InstAddrBus] pc       ;
+	reg                right_one;
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+endmodule

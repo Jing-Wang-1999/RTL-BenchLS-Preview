@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/dbeab3b35d3d8b5d2a93a3783438bbedf3e2b2460285cc464d37ec110c77ccff.txt","{\n  \"top_module\": \"asic_mux3\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

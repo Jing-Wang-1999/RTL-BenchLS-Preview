@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/56e92dbb0ad46c25eacc62dd2f6167e63bbceb7eac3a8908a70f156b9dc4c8c9.txt","# Copyright lowRISC contributors (OpenTitan project).\n# Licensed under the Apache License, Version 2.0, see LICENSE for details.\n# SPDX-License-Identifier: Apache-2.0\n#\n[verilog]\ninclude_paths = [\"hw/ip/prim/rtl\"]\n\n[option]\nlinter = true\n");

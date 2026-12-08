@@ -1,0 +1,54 @@
+module origen_181317 (
+    input state_decode,
+    input state_mmu,
+    input state_read,
+    input state_write,
+    input vma,
+    input [31:0] ir,
+    input destmdr,
+    input destmem,
+    input destvma,
+    input dispwr,
+    input dmapbenb,
+    input ifetch,
+    input irdisp,
+    input loadmd,
+    input memprepare,
+    input memstart,
+    input nopa,
+    input srcmap,
+    input srcmd,
+    output mdsel,
+    output memdrive,
+    output memrd,
+    output memwr,
+    output vm0rp,
+    output vm0wp,
+    output vm1rp,
+    output vm1wp,
+    output vmaenb,
+    output vmasel,
+    output wmap
+);
+
+wire early_vm0_rd, early_vm1_rd, normal_vm0_rd, normal_vm1_rd, use_md;
+
+assign mdsel = (destmdr | destmem) & ~destvma;
+assign memdrive = mdsel | memrd | memwr;
+assign memrd = state_read & memprepare;
+assign memwr = state_write & memprepare;
+assign vm0rp = early_vm0_rd | normal_vm0_rd;
+assign vm0wp = state_mmu & dmapbenb & ~nopa & srcmap;
+assign vm1rp = early_vm1_rd | normal_vm1_rd;
+assign vm1wp = state_mmu & dmapbenb & ~nopa & ~srcmap;
+assign vmaenb = state_mmu | state_decode | state_read | state_write;
+assign vmasel = state_mmu | state_decode;
+assign wmap = state_mmu & dmapbenb & ~nopa;
+
+assign early_vm0_rd = state_mmu & ifetch & ~srcmap;
+assign early_vm1_rd = state_mmu & ifetch & srcmap;
+assign normal_vm0_rd = state_read & ~srcmd & ~loadmd;
+assign normal_vm1_rd = state_read & srcmd & ~loadmd;
+assign use_md = (state_read & ~loadmd) | (state_write & ~dispwr);
+
+endmodule

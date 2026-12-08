@@ -1,0 +1,41 @@
+module origen_102293 (
+    input wire RegWrite_Mem, RegWrite_WB, RegWrite_EX,
+    input wire [4:0] RegisterRS1_EX, RegisterRS2_EX, RegisterRS1_ID, RegisterRS2_ID,
+    input wire [4:0] Waddr_Mem, Waddr_WB, Waddr_EX,
+    input wire [1:0] mhartID_EX, mhartID_Mem, mhartID_WB, mhartID_ID,
+    output reg [1:0] ForwardA, ForwardB, ForwardRS1, ForwardRS2
+);
+
+    always @(*) begin
+        // Default: No forwarding
+        ForwardA = 2'b00;
+        ForwardB = 2'b00;
+        ForwardRS1 = 2'b00;
+        ForwardRS2 = 2'b00;
+
+        // Forwarding for Execute stage (ForwardA)
+        if (RegWrite_Mem && (Waddr_Mem != 5'b0) && (Waddr_Mem == RegisterRS1_EX) && (mhartID_Mem == mhartID_EX))
+            ForwardA = 2'b10;
+        else if (RegWrite_WB && (Waddr_WB != 5'b0) && (Waddr_WB == RegisterRS1_EX) && (mhartID_WB == mhartID_EX))
+            ForwardA = 2'b01;
+
+        // Forwarding for Execute stage (ForwardB)
+        if (RegWrite_Mem && (Waddr_Mem != 5'b0) && (Waddr_Mem == RegisterRS2_EX) && (mhartID_Mem == mhartID_EX))
+            ForwardB = 2'b10;
+        else if (RegWrite_WB && (Waddr_WB != 5'b0) && (Waddr_WB == RegisterRS2_EX) && (mhartID_WB == mhartID_EX))
+            ForwardB = 2'b01;
+
+        // Forwarding for Decode stage (ForwardRS1)
+        if (RegWrite_EX && (Waddr_EX != 5'b0) && (Waddr_EX == RegisterRS1_ID) && (mhartID_EX == mhartID_ID))
+            ForwardRS1 = 2'b11;
+        else if (RegWrite_Mem && (Waddr_Mem != 5'b0) && (Waddr_Mem == RegisterRS1_ID) && (mhartID_Mem == mhartID_ID))
+            ForwardRS1 = 2'b10;
+
+        // Forwarding for Decode stage (ForwardRS2)
+        if (RegWrite_EX && (Waddr_EX != 5'b0) && (Waddr_EX == RegisterRS2_ID) && (mhartID_EX == mhartID_ID))
+            ForwardRS2 = 2'b11;
+        else if (RegWrite_Mem && (Waddr_Mem != 5'b0) && (Waddr_Mem == RegisterRS2_ID) && (mhartID_Mem == mhartID_ID))
+            ForwardRS2 = 2'b10;
+    end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/df2f1f39496a459e2779adc61b86d852ff5501798a8dc4dc20e5e4bc41d7baea.txt","{\n  \"repository\": \"lowRISC/opentitan\",\n  \"revision\": \"47e856187ae49dcf5e4976d52f4c9649b7eb8828\",\n  \"required_files\": [\n    \"hw/ip/pwm/rtl/pwm_chan.sv\"\n  ]\n}\n");

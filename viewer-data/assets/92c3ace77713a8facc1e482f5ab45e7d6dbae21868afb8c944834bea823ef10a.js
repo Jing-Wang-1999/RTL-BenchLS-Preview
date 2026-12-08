@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/92c3ace77713a8facc1e482f5ab45e7d6dbae21868afb8c944834bea823ef10a.txt","# Copyright lowRISC contributors (OpenTitan project).\n# Licensed under the Apache License, Version 2.0, see LICENSE for details.\n# SPDX-License-Identifier: Apache-2.0\n\"\"\"Common module for mdbook pre-processors.\"\"\"\n");

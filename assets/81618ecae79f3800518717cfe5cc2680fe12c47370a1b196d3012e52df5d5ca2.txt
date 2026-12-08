@@ -1,0 +1,37 @@
+module rtlpp_10492 (
+  input wire aclk,
+  input wire aresetn,
+  input wire [31:0] S_AXIS_dds_in_tdata,
+  input wire S_AXIS_dds_in_tvalid,
+  input wire measure,
+  output wire [31:0] M_AXIS_dds_out_tdata,
+  output wire M_AXIS_dds_out_tvalid,
+  output wire is_measure
+);
+  
+  // Internal registers and wires
+  reg [31:0] data_reg;
+  reg valid_reg;
+  reg measure_reg;
+  
+  always @(posedge aclk) begin
+    if (!aresetn) begin
+      data_reg <= 0;
+      valid_reg <= 0;
+      measure_reg <= 0;
+    end else begin
+      if (S_AXIS_dds_in_tvalid) begin
+        data_reg <= S_AXIS_dds_in_tdata;
+        valid_reg <= 1;
+      end else begin
+        valid_reg <= 0;
+      end
+      measure_reg <= measure;
+    end
+  end
+
+  assign M_AXIS_dds_out_tdata = data_reg;
+  assign M_AXIS_dds_out_tvalid = valid_reg;
+  assign is_measure = measure_reg;
+
+endmodule

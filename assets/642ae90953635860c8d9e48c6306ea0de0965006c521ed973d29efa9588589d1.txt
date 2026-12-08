@@ -1,0 +1,6 @@
+# Reset may deassert at power-up before the synchronizer settles
+
+When the external reset is low at startup, the first clock edge can
+deassert the internal reset even though the synchronizer has yet to settle.
+Start with reset asserted and retain the existing asynchronous assertion
+and synchronous deassertion behavior.

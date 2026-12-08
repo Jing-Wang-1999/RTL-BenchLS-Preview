@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/04d5777ff4d2682755e56b60698605ff7216ed26974e82b58a05caaa3c718179.txt","{\n  \"top_module\": \"user_module_hamming74\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

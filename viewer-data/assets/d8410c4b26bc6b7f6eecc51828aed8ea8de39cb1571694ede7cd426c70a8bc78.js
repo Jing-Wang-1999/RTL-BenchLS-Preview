@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d8410c4b26bc6b7f6eecc51828aed8ea8de39cb1571694ede7cd426c70a8bc78.txt","module mg_04156 (op0, op1, select, result);\ninput [5:0] op0, op1; \n input select; \n output [5:0] result; \n assign result = select? op1: op0; \n endmodule");

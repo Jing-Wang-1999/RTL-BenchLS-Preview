@@ -1,0 +1,43 @@
+module origen_061081(
+    input [5:0] instr_op_i,
+    output reg RegWrite_o,
+    output reg [2:0] ALU_op_o,
+    output reg ALUSrc_o,
+    output reg RegDst_o,
+    output reg Branch_o
+);
+
+always @(*) begin
+    case(instr_op_i)
+        6'b000000: begin // R-type instructions
+            RegWrite_o = 1'b1;
+            ALU_op_o = 3'b010;
+            ALUSrc_o = 1'b0;
+            RegDst_o = 1'b1;
+            Branch_o = 1'b0;
+        end
+        6'b000100, 6'b000101: begin // Branch instructions
+            RegWrite_o = 1'b0;
+            ALU_op_o = 3'b001;
+            ALUSrc_o = 1'b0;
+            RegDst_o = 1'b0;
+            Branch_o = 1'b1;
+        end
+        6'b001000, 6'b001010, 6'b001111, 6'b001101: begin // I-type instructions
+            RegWrite_o = 1'b1;
+            ALU_op_o = 3'b000;
+            ALUSrc_o = 1'b1;
+            RegDst_o = 1'b0;
+            Branch_o = 1'b0;
+        end
+        default: begin // Default case
+            RegWrite_o = 1'b0;
+            ALU_op_o = 3'b000;
+            ALUSrc_o = 1'b0;
+            RegDst_o = 1'b0;
+            Branch_o = 1'b0;
+        end
+    endcase
+end
+
+endmodule

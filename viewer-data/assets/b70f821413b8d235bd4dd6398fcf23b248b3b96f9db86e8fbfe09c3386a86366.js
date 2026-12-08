@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b70f821413b8d235bd4dd6398fcf23b248b3b96f9db86e8fbfe09c3386a86366.txt","BasedOnStyle: Google\nAllowShortIfStatementsOnASingleLine: false\nAllowShortLoopsOnASingleLine: false\nDerivePointerAlignment: false\nPointerAlignment: Right\n");

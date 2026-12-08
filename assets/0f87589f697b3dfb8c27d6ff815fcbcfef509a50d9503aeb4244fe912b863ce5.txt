@@ -1,0 +1,49 @@
+module origen_121228 (
+    input wire [4:0] rs_d, rt_d,
+    input wire [4:0] rs_x, rt_x, write_reg_x,
+    input wire [4:0] rt_m, write_reg_m,
+    input wire [4:0] write_reg_w,
+    input wire branch_d, dmem_write_d,
+    input wire reg_write_x, mem_to_reg_x,
+    input wire reg_write_m, mem_to_reg_m,
+    input wire reg_write_w, mem_to_reg_w,
+    output wire stall_f, stall_d,
+    output wire flush_x,
+    output wire [1:0] fwd_a_d, fwd_b_d,
+    output wire [1:0] fwd_a_x, fwd_b_x,
+    output wire fwd_m
+);
+
+    // Forwarding logic for decode stage
+    assign fwd_a_d = (rs_d != 0 && rs_d == write_reg_m && reg_write_m) ? 2'b01 :
+                     (rs_d != 0 && rs_d == write_reg_w && reg_write_w) ? 2'b10 : 2'b00;
+    
+    assign fwd_b_d = (rt_d != 0 && rt_d == write_reg_m && reg_write_m) ? 2'b01 :
+                     (rt_d != 0 && rt_d == write_reg_w && reg_write_w) ? 2'b10 : 2'b00;
+
+    // Forwarding logic for execute stage
+    assign fwd_a_x = (rs_x != 0 && rs_x == write_reg_m && reg_write_m) ? 2'b10 :
+                     (rs_x != 0 && rs_x == write_reg_w && reg_write_w) ? 2'b01 : 2'b00;
+    
+    assign fwd_b_x = (rt_x != 0 && rt_x == write_reg_m && reg_write_m) ? 2'b10 :
+                     (rt_x != 0 && rt_x == write_reg_w && reg_write_w) ? 2'b01 : 2'b00;
+
+    // Forwarding logic for memory stage
+    assign fwd_m = (rt_m != 0 && rt_m == write_reg_w && reg_write_w);
+
+    // Stalling logic
+    wire lw_stall, branch_stall;
+    
+    assign lw_stall = mem_to_reg_x && 
+                      ((rt_x == rs_d) || (rt_x == rt_d));
+    
+    assign branch_stall = branch_d && 
+                          (reg_write_x && (write_reg_x == rs_d || write_reg_x == rt_d) ||
+                           mem_to_reg_m && (write_reg_m == rs_d || write_reg_m == rt_d));
+
+    // Stall and flush signals
+    assign stall_f = lw_stall || branch_stall;
+    assign stall_d = lw_stall || branch_stall;
+    assign flush_x = lw_stall || branch_stall;
+
+endmodule

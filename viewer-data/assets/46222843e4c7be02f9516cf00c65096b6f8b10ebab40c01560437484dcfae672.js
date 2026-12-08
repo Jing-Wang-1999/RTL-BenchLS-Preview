@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/46222843e4c7be02f9516cf00c65096b6f8b10ebab40c01560437484dcfae672.txt","{\n  \"top_module\": \"origen_195922\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

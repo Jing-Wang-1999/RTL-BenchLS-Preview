@@ -1,0 +1,54 @@
+module origen_222530(
+    input [31:0] a,
+    input [31:0] b,
+    input cin,
+    output [31:0] sum,
+    output cout
+);
+
+wire [15:0] sum_lo, sum_hi;
+wire carry_lo, carry_hi;
+
+// 16-bit carry-select adder for lower bits
+wire [15:0] sum_lo_0, sum_lo_1;
+wire carry_lo_0, carry_lo_1;
+
+// Instantiate two 16-bit adders for lower bits
+wire [16:0] temp_sum_lo_0, temp_sum_lo_1;
+
+assign temp_sum_lo_0 = a[15:0] + b[15:0];
+assign sum_lo_0 = temp_sum_lo_0[15:0];
+assign carry_lo_0 = temp_sum_lo_0[16];
+
+assign temp_sum_lo_1 = a[15:0] + b[15:0] + 1'b1;
+assign sum_lo_1 = temp_sum_lo_1[15:0];
+assign carry_lo_1 = temp_sum_lo_1[16];
+
+// Multiplexer to select the correct sum and carry based on cin
+assign sum_lo = cin ? sum_lo_1 : sum_lo_0;
+assign carry_lo = cin ? carry_lo_1 : carry_lo_0;
+
+// 16-bit carry-select adder for upper bits
+wire [15:0] sum_hi_0, sum_hi_1;
+wire carry_hi_0, carry_hi_1;
+
+// Instantiate two 16-bit adders for upper bits
+wire [16:0] temp_sum_hi_0, temp_sum_hi_1;
+
+assign temp_sum_hi_0 = a[31:16] + b[31:16];
+assign sum_hi_0 = temp_sum_hi_0[15:0];
+assign carry_hi_0 = temp_sum_hi_0[16];
+
+assign temp_sum_hi_1 = a[31:16] + b[31:16] + 1'b1;
+assign sum_hi_1 = temp_sum_hi_1[15:0];
+assign carry_hi_1 = temp_sum_hi_1[16];
+
+// Multiplexer to select the correct sum and carry based on carry_lo
+assign sum_hi = carry_lo ? sum_hi_1 : sum_hi_0;
+assign carry_hi = carry_lo ? carry_hi_1 : carry_hi_0;
+
+// Concatenate the sum and assign the final carry
+assign sum = {sum_hi, sum_lo};
+assign cout = carry_hi;
+
+endmodule

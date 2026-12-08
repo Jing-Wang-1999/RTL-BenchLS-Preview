@@ -1,0 +1,46 @@
+module origen_088177 (
+    input MEout, MEmemwrite,
+    input jump, branch, bne,
+    input [4:0] IDRs, IDRt,
+    input [4:0] WBDst,
+    input WBRegWrite,
+    input [4:0] EXRs, EXRt,
+    input [4:0] MEDst,
+    input MERegWrite,
+    output reg [1:0] ForwardA, ForwardB,
+    output reg WBIDRsSel, WBIDRtSel,
+    output reg forwardlw,
+    output reg ForwardbranchA, ForwardbranchB
+);
+
+    always @(*) begin
+        // Load-Word Forwarding
+        forwardlw = (MEout && MEmemwrite && (MEDst == WBDst) && WBRegWrite);
+
+        // Branch Forwarding
+        ForwardbranchA = ((branch || bne || jump) && MERegWrite && (MEDst != 0) && (MEDst == IDRs));
+        ForwardbranchB = ((branch || bne) && MERegWrite && (MEDst != 0) && (MEDst == IDRt));
+
+        // Write-Back to ID Forwarding
+        WBIDRsSel = (WBRegWrite && (WBDst != 0) && (WBDst == IDRs));
+        WBIDRtSel = (WBRegWrite && (WBDst != 0) && (WBDst == IDRt));
+
+        // Execute Stage Forwarding
+        // ForwardA
+        if (MERegWrite && (MEDst != 0) && (MEDst == EXRs))
+            ForwardA = 2'b01;
+        else if (WBRegWrite && (WBDst != 0) && (WBDst == EXRs))
+            ForwardA = 2'b10;
+        else
+            ForwardA = 2'b00;
+
+        // ForwardB
+        if (MERegWrite && (MEDst != 0) && (MEDst == EXRt))
+            ForwardB = 2'b01;
+        else if (WBRegWrite && (WBDst != 0) && (WBDst == EXRt))
+            ForwardB = 2'b10;
+        else
+            ForwardB = 2'b00;
+    end
+
+endmodule

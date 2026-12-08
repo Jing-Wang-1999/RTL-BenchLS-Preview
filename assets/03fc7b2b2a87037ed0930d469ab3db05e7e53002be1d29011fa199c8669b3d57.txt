@@ -1,0 +1,52 @@
+module origen_059470(
+    input [5:0] OP,
+    input [5:0] func,
+    output reg RegDst,
+    output reg BranchEQ,
+    output reg BranchNE,
+    output reg MemRead,
+    output reg MemtoReg,
+    output reg MemWrite,
+    output reg ALUSrc,
+    output reg RegWrite,
+    output reg [2:0] ALUOp,
+    output reg jump,
+    output reg jal,
+    output reg jr
+);
+
+    // Local parameters for instruction types
+    localparam R_TYPE = 6'b000000;
+    localparam I_TYPE_ADDI = 6'b001000;
+    localparam I_TYPE_LW = 6'b100011;
+    localparam I_TYPE_SW = 6'b101011;
+    localparam I_TYPE_BEQ = 6'b000100;
+    localparam I_TYPE_BNE = 6'b000101;
+    localparam J_TYPE_J = 6'b000010;
+    localparam J_TYPE_JAL = 6'b000011;
+
+    reg [10:0] ControlValues;
+
+    always @(*) begin
+        case(OP)
+            R_TYPE: ControlValues = 11'b10000000111;
+            I_TYPE_ADDI: ControlValues = 11'b00000001101;
+            I_TYPE_LW: ControlValues = 11'b00011001101;
+            I_TYPE_SW: ControlValues = 11'b00000110100;
+            I_TYPE_BEQ: ControlValues = 11'b00100000010;
+            I_TYPE_BNE: ControlValues = 11'b00010000010;
+            J_TYPE_J: ControlValues = 11'b00000000000;
+            J_TYPE_JAL: ControlValues = 11'b00000001001;
+            default: ControlValues = 11'b00000000000;
+        endcase
+    end
+
+    assign {RegDst, BranchEQ, BranchNE, MemRead, MemtoReg, MemWrite, ALUSrc, RegWrite, ALUOp} = ControlValues;
+
+    always @(*) begin
+        jump = (OP == J_TYPE_J) || (OP == J_TYPE_JAL);
+        jal = (OP == J_TYPE_JAL);
+        jr = (OP == R_TYPE) && (func == 6'b001000);
+    end
+
+endmodule

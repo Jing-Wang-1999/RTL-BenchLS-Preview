@@ -1,0 +1,44 @@
+module origen_149096(
+    input [4:0] hex,
+    output reg [6:0] segmentos
+);
+
+always @(*) begin
+    case (hex)
+        5'b00000: segmentos = 7'b1000000; // 0
+        5'b00001: segmentos = 7'b1111001; // 1
+        5'b00010: segmentos = 7'b0100100; // 2
+        5'b00011: segmentos = 7'b0110000; // 3
+        5'b00100: segmentos = 7'b0011001; // 4
+        5'b00101: segmentos = 7'b0010010; // 5
+        5'b00110: segmentos = 7'b0000010; // 6
+        5'b00111: segmentos = 7'b1111000; // 7
+        5'b01000: segmentos = 7'b0000000; // 8
+        5'b01001: segmentos = 7'b0010000; // 9
+        5'b01010: segmentos = 7'b0001000; // A
+        5'b01011: segmentos = 7'b0000011; // B
+        5'b01100: segmentos = 7'b1000110; // C
+        5'b01101: segmentos = 7'b0100001; // D
+        5'b01110: segmentos = 7'b0000110; // E
+        5'b01111: segmentos = 7'b0001110; // F
+        5'b10000: segmentos = 7'b0001001; // G
+        5'b10001: segmentos = 7'b0000011; // H
+        5'b10010: segmentos = 7'b1111001; // I
+        5'b10011: segmentos = 7'b0110111; // J
+        5'b10100: segmentos = 7'b0001010; // K
+        5'b10101: segmentos = 7'b1000111; // L
+        5'b10110: segmentos = 7'b0000000; // M
+        5'b10111: segmentos = 7'b0001000; // N
+        5'b11000: segmentos = 7'b0000100; // O
+        5'b11001: segmentos = 7'b0001100; // P
+        5'b11010: segmentos = 7'b0011000; // Q
+        5'b11011: segmentos = 7'b0101101; // R
+        5'b11100: segmentos = 7'b0010010; // S
+        5'b11101: segmentos = 7'b0000111; // T
+        5'b11110: segmentos = 7'b1000001; // U
+        5'b11111: segmentos = 7'b0001011; // V
+        default: segmentos = 7'b1111111; // Turn off display if input is not valid
+    endcase
+end
+
+endmodule

@@ -1,0 +1,43 @@
+module origen_030184 #(
+    parameter ADDR_WIDTH = 5
+)(
+    input wire EX_MEM_RegWrite,
+    input wire MEM_WB_RegWrite,
+    input wire [ADDR_WIDTH-1:0] EX_MEM_Rd,
+    input wire [ADDR_WIDTH-1:0] MEM_WB_Rd,
+    input wire [ADDR_WIDTH-1:0] ID_EX_Rs,
+    input wire [ADDR_WIDTH-1:0] ID_EX_Rt,
+    output reg [1:0] ForwardA,
+    output reg [1:0] ForwardB
+);
+
+    wire EX_Hazard_A, EX_Hazard_B, MEM_Hazard_A, MEM_Hazard_B;
+
+    // EX Hazard detection
+    assign EX_Hazard_A = EX_MEM_RegWrite && (EX_MEM_Rd != 0) && (EX_MEM_Rd == ID_EX_Rs);
+    assign EX_Hazard_B = EX_MEM_RegWrite && (EX_MEM_Rd != 0) && (EX_MEM_Rd == ID_EX_Rt);
+
+    // MEM Hazard detection
+    assign MEM_Hazard_A = MEM_WB_RegWrite && (MEM_WB_Rd != 0) && (MEM_WB_Rd == ID_EX_Rs) && ~EX_Hazard_A;
+    assign MEM_Hazard_B = MEM_WB_RegWrite && (MEM_WB_Rd != 0) && (MEM_WB_Rd == ID_EX_Rt) && ~EX_Hazard_B;
+
+    // Forwarding logic
+    always @(*) begin
+        // ForwardA
+        if (EX_Hazard_A)
+            ForwardA = 2'b10;
+        else if (MEM_Hazard_A)
+            ForwardA = 2'b01;
+        else
+            ForwardA = 2'b00;
+
+        // ForwardB
+        if (EX_Hazard_B)
+            ForwardB = 2'b10;
+        else if (MEM_Hazard_B)
+            ForwardB = 2'b01;
+        else
+            ForwardB = 2'b00;
+    end
+
+endmodule

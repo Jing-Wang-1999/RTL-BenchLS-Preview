@@ -1,0 +1,18 @@
+# [prim_sha2_pad, hmac] Don't allow skipping the padding after stopping a hash operation
+
+### Description
+
+During coverage closure for V2S, @martin-velay  and @gdessouky noted that there are some uncovered FSM transitions inside `prim_sha2_pad`:
+- StLenHi -> StFifoReceive
+- StLenLo -> StFifoReceive
+- StPad00 -> StFifoReceive
+- StPad80 -> StFifoReceive
+
+An inspection of the RTL reveals that these transtions can be covered by something like the following sequence:
+ 1.  Trigger and message and make `prim_sha2_pad` go into any the `StPad80` / `StPad00` / `StLenHi` / `StLenLo` states. As a result of this `cfg_block` will assert and any future `reg_hash_start` / `reg_hash_continue` won't be forwarded to `prim_sha2_pad`.
+ 2. Trigger a `reg_hash_stop`. This will make `cfg_block` go low again in the next clock cycle.
+ 3. In the next clock cycle, trigger again a `reg_hash_start` / `reg_hash_continue`. This will trigger the uncovered transition.
+
+The problematic thing with this is that after Step 2, the design should finish the hashing and then append the padding. By triggering another `reg_hash_start` or `reg_hash_continue`, software can cause the hardware to abort the padding and restart the hashing. This is not intended behavior, but software is also not expected to start another operation directly after stopping one. Instead, software is expected to wait for the `hmac_done` interrupt or to poll the status register to wait for the hashing and padding to finish before triggering further operations as outlined in the [HMAC programmer's guide](https://opentitan.org/book/hw/ip/hmac/doc/programmers_guide.html#saving-and-restoring-the-context) .
+
+@andreaskurth and I concluded that this is NOT a terrible bug for Earlgrey-PROD and we will exclude the missing / buggy transitions from FSM coverage. But we should still fix this in a future release. The FSM should only be able to go back into the `StFifoReceive` state after finishing the padding.

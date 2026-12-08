@@ -1,0 +1,48 @@
+module origen_176372 (
+    input [4:0] rsD, rsE, rtD, rtE, WriteRegE, WriteRegM, WriteRegW,
+    input RegWriteM, RegWriteW, RegWriteE, MemtoRegE, MemtoRegM,
+    input BranchD,
+    input rst,
+    output reg ForwardAE, ForwardBE, StallF, StallD, FlushE, ForwardAD, ForwardBD
+);
+
+    wire lwstall, branchstall;
+
+    // Forwarding logic for Execute stage
+    always @(*) begin
+        ForwardAE = 2'b00;
+        ForwardBE = 2'b00;
+        if (RegWriteM && WriteRegM != 0 && WriteRegM == rsE)
+            ForwardAE = 2'b10;
+        else if (RegWriteW && WriteRegW != 0 && WriteRegW == rsE)
+            ForwardAE = 2'b01;
+        if (RegWriteM && WriteRegM != 0 && WriteRegM == rtE)
+            ForwardBE = 2'b10;
+        else if (RegWriteW && WriteRegW != 0 && WriteRegW == rtE)
+            ForwardBE = 2'b01;
+    end
+
+    // Load-use hazard detection
+    assign lwstall = MemtoRegE && (WriteRegE == rsD || WriteRegE == rtD);
+
+    // Branch hazard detection
+    assign branchstall = BranchD && (RegWriteE && WriteRegE == rsD || RegWriteE && WriteRegE == rtD || RegWriteM && WriteRegM == rsD || RegWriteM && WriteRegM == rtD);
+
+    // Stall and flush logic
+    always @(*) begin
+        StallF = lwstall || branchstall;
+        StallD = lwstall || branchstall;
+        FlushE = branchstall;
+    end
+
+    // Forwarding logic for Decode stage
+    always @(*) begin
+        ForwardAD = 2'b00;
+        ForwardBD = 2'b00;
+        if (RegWriteM && WriteRegM != 0 && WriteRegM == rsD)
+            ForwardAD = 2'b10;
+        if (RegWriteM && WriteRegM != 0 && WriteRegM == rtD)
+            ForwardBD = 2'b10;
+    end
+
+endmodule

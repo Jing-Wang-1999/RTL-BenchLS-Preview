@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/54de4ddef792a655ce947d498e2080b9f07a6c05af737f61c179bd96107c70bd.txt","{\n  \"top_module\": \"reg_based_cam\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d42eae210778bc846482aad7d5ab8955aa3b0a319b9959fde0a28565cd2005d6.txt","module arriav_io_ibuf (\n  input  i,\n  output o,\n  input  dynamicterminationcontrol,\n  input  ibar\n);\n  // Internal logic for arriav_io_ibuf\n  assign o = i; // Simplified logic representation\nendmodule");

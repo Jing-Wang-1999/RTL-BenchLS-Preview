@@ -1,0 +1,18 @@
+# 32-bit adder with flags
+
+Implement the combinational module `mg_01574` in `solution.v`.
+
+Declare the ports in the order below.
+
+| Port | Direction | Width |
+| --- | --- | ---: |
+| `A_in` | input | 32 |
+| `B_in` | input | 32 |
+| `Cin` | input | 1 |
+| `Zero` | output | 1 |
+| `Carry` | output | 1 |
+| `Overflow` | output | 1 |
+| `Negative` | output | 1 |
+| `Output` | output | 32 |
+
+Add A_in, B_in, and Cin as unsigned operands into 33 bits. Output is the low 32 bits and Carry is the high bit. Negative is bit 31 of Output. Zero is high when Output equals zero. Overflow is the AND of two conditions. The input sign bits compare equal by XNOR, and B_in bit 31 differs from Output bit 31 by XOR. Use ordinary four-state arithmetic and bitwise operations.

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/8db0f04072d4c158bd7e4421015f9155bae589c538caa9ea9335a0294936283f.txt","{\n  \"top_module\": \"cordic\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

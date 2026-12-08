@@ -1,0 +1,55 @@
+module origen_002543 (
+    input [7:0] inst,
+    input [31:0] a,
+    input [31:0] b,
+    output reg [31:0] o,
+    output reg statupd8
+);
+
+    // Parameter constants for operations
+    parameter NOP = 8'd0;
+    parameter EQZ = 8'd1;
+    parameter LTZ = 8'd2;
+    parameter ADD = 8'd3;
+    parameter SUB = 8'd4;
+
+    always @(*) begin
+        case (inst)
+            EQZ: begin
+                if (a == 32'd0) begin
+                    o = 32'd0;
+                    statupd8 = 1'b1;
+                end else begin
+                    o = 32'd0;
+                    statupd8 = 1'b0;
+                end
+            end
+
+            LTZ: begin
+                if (a[31] == 1'b1) begin
+                    o = 32'd0;
+                    statupd8 = 1'b1;
+                end else begin
+                    o = 32'd0;
+                    statupd8 = 1'b0;
+                end
+            end
+
+            ADD: begin
+                o = a + b;
+                statupd8 = 1'b0;
+            end
+
+            SUB: begin
+                o = a - b;
+                statupd8 = 1'b0;
+            end
+
+            default: begin
+                o = 32'd0;
+                statupd8 = 1'b0;
+            end
+        endcase
+    end
+
+endmodule

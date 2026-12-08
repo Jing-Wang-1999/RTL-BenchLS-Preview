@@ -1,0 +1,44 @@
+module autovcoder_145314 (
+    input A1,
+    input A0,
+    output reg Y0,
+    output reg Y1,
+    output reg Y2,
+    output reg Y3
+);
+    
+    always @(*) begin
+        case ({A1, A0})
+            2'b00: begin
+                Y0 = 1;
+                Y1 = 0;
+                Y2 = 0;
+                Y3 = 0;
+            end
+            2'b01: begin
+                Y0 = 0;
+                Y1 = 1;
+                Y2 = 0;
+                Y3 = 0;
+            end
+            2'b10: begin
+                Y0 = 0;
+                Y1 = 0;
+                Y2 = 1;
+                Y3 = 0;
+            end
+            2'b11: begin
+                Y0 = 0;
+                Y1 = 0;
+                Y2 = 0;
+                Y3 = 1;
+            end
+            default: begin
+                Y0 = 0;
+                Y1 = 0;
+                Y2 = 0;
+                Y3 = 0;
+            end
+        endcase
+    end
+endmodule

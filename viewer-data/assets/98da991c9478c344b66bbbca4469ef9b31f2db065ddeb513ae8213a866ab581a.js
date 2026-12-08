@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/98da991c9478c344b66bbbca4469ef9b31f2db065ddeb513ae8213a866ab581a.txt","module eight_bit_adder(input_1, input_2, adder_output);\n\ninput [7:0] input_1;\ninput [7:0] input_2;\n\noutput [7:0] adder_output;\n\nassign adder_output = input_1 + input_2;\n\nendmodule");

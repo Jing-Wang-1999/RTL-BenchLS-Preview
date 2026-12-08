@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/24aabe72d8bdb19dcf41a6bc6fb3239156a4b2340478621a3e3c82ec910afdb5.txt","{\n  \"top_module\": \"mg_08836\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

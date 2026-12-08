@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/0348c2442f3d970a8336d72b4e041bd03309b99cb941ee6997361418999654b3.txt","{\n  \"top_module\": \"ad_edge_detect\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

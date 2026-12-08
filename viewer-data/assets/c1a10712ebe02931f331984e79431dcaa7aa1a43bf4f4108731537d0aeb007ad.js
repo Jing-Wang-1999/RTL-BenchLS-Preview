@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c1a10712ebe02931f331984e79431dcaa7aa1a43bf4f4108731537d0aeb007ad.txt","{\n  \"top_module\": \"FP32_TO_FP16_mgc_shift_l_v4\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

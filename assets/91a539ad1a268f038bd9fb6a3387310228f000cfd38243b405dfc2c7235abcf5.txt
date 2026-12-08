@@ -1,0 +1,43 @@
+module origen_103192 (
+    input  wire [4:0] Addr,
+    output reg  [9:0] Target
+);
+
+always @* begin
+    case (Addr)
+        5'b00000: Target = 10'h3FF;
+        5'b00001: Target = 10'h0F0;
+        5'b00010: Target = 10'h1E1;
+        5'b00011: Target = 10'h2D2;
+        5'b00100: Target = 10'h3C3;
+        5'b00101: Target = 10'h0A4;
+        5'b00110: Target = 10'h1B5;
+        5'b00111: Target = 10'h2C6;
+        5'b01000: Target = 10'h3D7;
+        5'b01001: Target = 10'h0E8;
+        5'b01010: Target = 10'h1F9;
+        5'b01011: Target = 10'h2AA;
+        5'b01100: Target = 10'h3BB;
+        5'b01110: Target = 10'h1DD;
+        5'b01111: Target = 10'h2EE;
+        5'b10000: Target = 10'h3FF;
+        5'b10001: Target = 10'h0A0;
+        5'b10010: Target = 10'h1B1;
+        5'b10011: Target = 10'h2C2;
+        5'b10100: Target = 10'h3D3;
+        5'b10101: Target = 10'h0E4;
+        5'b10110: Target = 10'h1F5;
+        5'b10111: Target = 10'h2A6;
+        5'b11000: Target = 10'h3B7;
+        5'b11001: Target = 10'h0C8;
+        5'b11010: Target = 10'h1D9;
+        5'b11011: Target = 10'h2EA;
+        5'b11100: Target = 10'h3FB;
+        5'b11101: Target = 10'h0AC;
+        5'b11110: Target = 10'h1BD;
+        5'b11111: Target = 10'h2CE;
+        default:  Target = 10'h001;
+    endcase
+end
+
+endmodule

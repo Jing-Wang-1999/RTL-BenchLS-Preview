@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c72c79e0e5d656d538c82f3fb32863bfafce8e38df4b1b503d3ec5c86a9a13f5.txt","#include <stdio.h>\n#include <stdlib.h>\n#include \"mem_stall.h\"\n\nint main(int argc, char *argv[])\n{\n#ifdef RANDOM_MEM_STALL\n    activate_random_stall();\n#endif\n    /* write something to stdout */\n    printf(\"hello world!\\n\");\n    return EXIT_SUCCESS;\n}\n");

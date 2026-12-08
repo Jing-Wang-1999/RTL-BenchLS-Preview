@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d71003273de5b8de5c950d9e318d6c9b84c818c5d54ec452c57ce552ce87eaeb.txt","{\n  \"top_module\": \"permute\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

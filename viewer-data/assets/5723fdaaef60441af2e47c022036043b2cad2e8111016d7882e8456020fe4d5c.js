@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5723fdaaef60441af2e47c022036043b2cad2e8111016d7882e8456020fe4d5c.txt","\nsource ../common/adrv9364z7020_bd.tcl\nsource ../common/ccbob_bd.tcl\n\ncfg_ad9361_interface LVDS\n\nset_property CONFIG.ADC_INIT_DELAY 30 [get_bd_cells axi_ad9361]\n\n");

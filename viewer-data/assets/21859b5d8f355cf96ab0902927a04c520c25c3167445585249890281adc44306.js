@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/21859b5d8f355cf96ab0902927a04c520c25c3167445585249890281adc44306.txt","{\n  \"top_module\": \"blockram\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

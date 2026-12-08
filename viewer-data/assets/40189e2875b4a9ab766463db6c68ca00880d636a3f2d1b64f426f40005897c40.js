@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/40189e2875b4a9ab766463db6c68ca00880d636a3f2d1b64f426f40005897c40.txt","module mg_04826(input A, input B, input Cin, output Q, output Cout);\nassign Q = A ^ B ^ Cin; \n  assign Cout = A&B | A&Cin | B&Cin; \n endmodule");

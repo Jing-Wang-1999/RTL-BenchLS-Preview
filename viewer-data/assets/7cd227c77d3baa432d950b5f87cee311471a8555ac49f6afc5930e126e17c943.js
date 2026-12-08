@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7cd227c77d3baa432d950b5f87cee311471a8555ac49f6afc5930e126e17c943.txt","module mg_02752 ( A, Q );\ninput [1:0] A; \n  output [1:0] Q; \n  assign Q = { A[0], A[1] }; \n endmodule");

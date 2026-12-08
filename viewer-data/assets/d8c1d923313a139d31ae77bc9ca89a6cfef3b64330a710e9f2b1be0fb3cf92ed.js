@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d8c1d923313a139d31ae77bc9ca89a6cfef3b64330a710e9f2b1be0fb3cf92ed.txt","always @(posedge clk_i or negedge rstn_i)\n        if (rstn_i == 1'b0)\n            err_o <= 1'b0;\n        else if (err_clr_i)\n       \t    err_o <= 1'b0;\n        else if (set_error)\n       \t    err_o <= 1'b1;");

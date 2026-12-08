@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b936ce08184e5ab74c15ace7b06fe607a16139f5a16bbd893bf6db3994baf0b8.txt","module Mux4to1b4(I0, I1, I2, I3, s, o);\n    input [3:0] I0, I1, I2, I3;\n    input [1:0] s;\n    output [3:0] o;\n    \n    assign o = (s == 2'b00) ? I0 : \n               (s == 2'b01) ? I1 : \n               (s == 2'b10) ? I2 : I3;\nendmodule");

@@ -1,0 +1,32 @@
+module fnd_control(
+  input [3:0]btn,
+  input clk,
+  output [6:0]fnd,
+  output [3:0]fndsel,
+  output [7:0]led_out,
+  input mode,
+  input reset);
+
+  // Logic for fnd_control
+  reg [6:0] fnd_reg;
+  reg [3:0] fndsel_reg;
+  reg [7:0] led_out_reg;
+  
+  always @(posedge clk or posedge reset) begin
+    if (reset) begin
+      fnd_reg <= 7'b0000000;
+      fndsel_reg <= 4'b0000;
+      led_out_reg <= 8'b00000000;
+    end else begin
+      // Example logic for fnd control
+      fnd_reg <= btn;
+      fndsel_reg <= btn;
+      led_out_reg <= btn;
+    end
+  end
+  
+  assign fnd = fnd_reg;
+  assign fndsel = fndsel_reg;
+  assign led_out = led_out_reg;
+  
+endmodule

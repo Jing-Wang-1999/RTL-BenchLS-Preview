@@ -1,0 +1,28 @@
+module router_wrap(reset, clk, router_address, channel_in_ip, flow_ctrl_in_op, error, channel_out_op, flow_ctrl_out_ip);
+    input [0:0] reset;
+    input [0:0] clk;
+    input [0:5] router_address;
+    input [0:339] channel_in_ip;
+    input [0:9] flow_ctrl_in_op;
+    output [0:0] error;
+    output [0:339] channel_out_op;
+    output [0:9] flow_ctrl_out_ip;
+
+    reg [0:0] error;
+    reg [0:339] channel_out_op;
+    reg [0:9] flow_ctrl_out_ip;
+
+    // Internal logic would be added here
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
+            error <= 1'b0;
+            channel_out_op <= 340'b0;
+            flow_ctrl_out_ip <= 10'b0;
+        end else begin
+            // Simplified logic for illustration purposes
+            error <= 1'b1;  // Example assignment
+            channel_out_op <= channel_in_ip;  // Pass-through
+            flow_ctrl_out_ip <= flow_ctrl_in_op;  // Pass-through
+        end
+    end
+endmodule

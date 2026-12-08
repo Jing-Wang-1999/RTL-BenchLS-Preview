@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/802992b4368eaa32f60f23a0fddd42d599fe862c4fe266a9812d14f6d127bad8.txt","{\n  \"top_module\": \"start_stage\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

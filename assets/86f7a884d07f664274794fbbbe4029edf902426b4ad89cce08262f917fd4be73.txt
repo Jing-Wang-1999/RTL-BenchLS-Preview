@@ -1,0 +1,55 @@
+module origen_064280(
+    input [7:0] a,
+    input [7:0] b,
+    input cin,
+    output [8:0] sum,
+    output cout
+);
+
+    wire [7:0] g, p;
+    wire [7:0] cg, cp;
+    wire [7:0] ccg, ccp;
+    wire [7:0] cccg, cccp;
+    wire [7:0] c;
+    wire [7:0] y;
+
+    // Generate and Propagate
+    assign g = a & b;
+    assign p = a ^ b;
+
+    // Level 1: Carry Generation Network
+    assign cg[0] = g[0] | (p[0] & cin);
+    assign cg[7:1] = g[7:1] | (p[7:1] & g[6:0]);
+
+    // Level 1: Carry Propagation Network
+    assign cp[0] = p[0];
+    assign cp[7:1] = p[7:1] & p[6:0];
+
+    // Level 2: Carry Generation Network
+    assign ccg[1:0] = cg[1:0];
+    assign ccg[7:2] = cg[7:2] | (cp[7:2] & cg[5:0]);
+
+    // Level 2: Carry Propagation Network
+    assign ccp[1:0] = cp[1:0];
+    assign ccp[7:2] = cp[7:2] & cp[5:0];
+
+    // Level 3: Carry Generation Network
+    assign cccg[3:0] = ccg[3:0];
+    assign cccg[7:4] = ccg[7:4] | (ccp[7:4] & ccg[3:0]);
+
+    // Level 3: Carry Propagation Network
+    assign cccp[3:0] = ccp[3:0];
+    assign cccp[7:4] = ccp[7:4] & ccp[3:0];
+
+    // Final Carry Computation
+    assign c[0] = cin;
+    assign c[7:1] = cccg[6:0];
+
+    // Sum Computation
+    assign y = p ^ c;
+
+    // Output Formation
+    assign sum = {c[7], y};
+    assign cout = c[7];
+
+endmodule

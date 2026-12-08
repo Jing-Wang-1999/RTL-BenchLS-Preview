@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/560915c20a443c27f56ebaf161ff5f4802faa6460e5d72507c93865314b49c19.txt","module OSCH(OSC, STDBY, SEDSTDBY);\noutput OSC;\ninput STDBY, SEDSTDBY;\nassign OSC = ~STDBY; // Placeholder logic for internal oscillator.\n\nendmodule");

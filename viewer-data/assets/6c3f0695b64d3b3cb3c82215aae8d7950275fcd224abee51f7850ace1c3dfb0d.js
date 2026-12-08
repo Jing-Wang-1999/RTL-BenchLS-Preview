@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/6c3f0695b64d3b3cb3c82215aae8d7950275fcd224abee51f7850ace1c3dfb0d.txt","{\n  \"top_module\": \"SDP_Y_CORE_Y_alu_core_cfg_alu_src_rsc_triosy_obj_cfg_alu_src_rsc_triosy_wait_ctrl\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/739025a44190d9f38f2757ef7a1656fa3506ba4de72a03049eb69731601842ab.txt","{\n  \"top_module\": \"mix_one_column\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

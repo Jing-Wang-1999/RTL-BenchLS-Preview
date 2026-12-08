@@ -1,0 +1,43 @@
+module origen_220763(
+    i_ALUOp,
+    i_Function_code,
+    o_Operation
+);
+
+    input  [2:0] i_ALUOp;
+    input  [5:0] i_Function_code;
+    output reg [3:0] o_Operation;
+
+    parameter F_SLL = 6'b000000;
+    parameter F_SRL = 6'b000010;
+    parameter F_SRA = 6'b000011;
+    parameter F_ADDU = 6'b100001;
+    parameter F_SUBU = 6'b100011;
+    parameter F_AND = 6'b100100;
+    parameter F_OR = 6'b100101;
+    parameter F_XOR = 6'b100110;
+    parameter F_NOR = 6'b100111;
+    parameter F_SLT = 6'b101010;
+
+    always @(*) begin
+        case ({i_ALUOp, i_Function_code})
+            {3'b000, F_SLL}: o_Operation = 4'b0000;
+            {3'b000, F_SRL}: o_Operation = 4'b0001;
+            {3'b000, F_SRA}: o_Operation = 4'b0010;
+            {3'b000, F_ADDU}: o_Operation = 4'b0011;
+            {3'b000, F_SUBU}: o_Operation = 4'b0100;
+            {3'b000, F_AND}: o_Operation = 4'b0101;
+            {3'b000, F_OR}: o_Operation = 4'b0110;
+            {3'b000, F_XOR}: o_Operation = 4'b0111;
+            {3'b000, F_NOR}: o_Operation = 4'b1000;
+            {3'b000, F_SLT}: o_Operation = 4'b1001;
+            {3'b001, 6'b??????}: o_Operation = 4'b1010;
+            {3'b010, 6'b??????}: o_Operation = 4'b1011;
+            {3'b011, 6'b??????}: o_Operation = 4'b1100;
+            {3'b100, 6'b??????}: o_Operation = 4'b1101;
+            {3'b101, 6'b??????}: o_Operation = 4'b1110;
+            default: o_Operation = 4'b0000;
+        endcase
+    end
+
+endmodule

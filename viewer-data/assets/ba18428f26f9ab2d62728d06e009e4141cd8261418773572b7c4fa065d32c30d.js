@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ba18428f26f9ab2d62728d06e009e4141cd8261418773572b7c4fa065d32c30d.txt","`timescale 1ns / 1ps\nmodule aludec(\n\tinput wire[5:0] funct,\n\tinput wire[1:0] aluop,\n\toutput reg[2:0] alucontrol\n    );\n/* RTL_BENCHLS_MASK_BEGIN */\n/* Supply this region in project/completion.v. */\n/* RTL_BENCHLS_MASK_END */\nendmodule");

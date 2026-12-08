@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/87b992bea3e7b70cb9fd872c22552bf380cb384e74f8afda3f9b5b4f198cedf6.txt","{\n  \"required_files\": [\n    \"RTL/uart2axi4.v\",\n    \"RTL/uart_rx.v\",\n    \"RTL/uart_tx.v\"\n  ],\n  \"masked_file\": \"RTL/uart_rx.v\",\n  \"masked_module\": \"uart_rx\",\n  \"mask_kind\": \"process\",\n  \"collected_output\": \"project/completion.v\"\n}\n");

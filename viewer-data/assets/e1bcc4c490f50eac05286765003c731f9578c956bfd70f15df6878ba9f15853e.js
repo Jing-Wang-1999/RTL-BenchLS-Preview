@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e1bcc4c490f50eac05286765003c731f9578c956bfd70f15df6878ba9f15853e.txt","{\n  \"top_module\": \"comparator_0\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

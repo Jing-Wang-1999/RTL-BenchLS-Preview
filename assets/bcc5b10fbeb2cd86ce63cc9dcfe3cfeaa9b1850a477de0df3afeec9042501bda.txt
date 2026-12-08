@@ -1,0 +1,6 @@
+# Packed complex subtraction rotates the wrong halfwords
+
+The packed subtract-and-rotate operation mixes halves of its source operands
+and returns incorrect lane differences. For 16-bit operands (7, 4) and
+(2, 9), the unshifted packed result should contain 5 in each halfword.
+Preserve the other ALU operations and the existing result timing.

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/310031595a3e2cf59f0d7548026377b8a41468dacd3a504bcd025c32bf0dafef.txt","---\ntitle: \"KMAC_APP UVM Agent\"\n---\n\nKMAC_APP UVM Agent is extended from DV library agent classes.\n");

@@ -1,0 +1,54 @@
+module origen_044142(
+    input [7:0] A,
+    input DA_1,
+    input DA_2,
+    output reg [3:0] NUM,
+    output reg [2:0] OPR,
+    output reg CLR
+);
+
+reg [3:0] num_r;
+reg [2:0] opr_r;
+reg clr_r;
+
+always @(*) begin
+    case ({DA_1, DA_2})
+        2'b10: begin
+            case (A[7:4])
+                4'b0000: begin num_r = 4'd0; opr_r = 3'd0; clr_r = 1'b1; end
+                4'b0001: begin num_r = 4'd1; opr_r = 3'd0; clr_r = 1'b0; end
+                4'b0010: begin num_r = 4'd2; opr_r = 3'd0; clr_r = 1'b0; end
+                4'b0011: begin num_r = 4'd3; opr_r = 3'd0; clr_r = 1'b0; end
+                4'b0100: begin num_r = 4'd4; opr_r = 3'd0; clr_r = 1'b0; end
+                4'b0101: begin num_r = 4'd5; opr_r = 3'd1; clr_r = 1'b0; end
+                4'b0110: begin num_r = 4'd6; opr_r = 3'd1; clr_r = 1'b0; end
+                4'b0111: begin num_r = 4'd7; opr_r = 3'd2; clr_r = 1'b0; end
+                4'b1000: begin num_r = 4'd8; opr_r = 3'd3; clr_r = 1'b0; end
+                4'b1001: begin num_r = 4'd9; opr_r = 3'd4; clr_r = 1'b0; end
+                default: begin num_r = 4'd15; opr_r = 3'd7; clr_r = 1'b0; end
+            endcase
+        end
+        2'b01: begin
+            case (A[3:0])
+                4'b0000: begin num_r = 4'd0; opr_r = 3'd5; clr_r = 1'b0; end
+                4'b0001: begin num_r = 4'd1; opr_r = 3'd5; clr_r = 1'b0; end
+                4'b0010: begin num_r = 4'd2; opr_r = 3'd6; clr_r = 1'b0; end
+                4'b0011: begin num_r = 4'd3; opr_r = 3'd6; clr_r = 1'b0; end
+                default: begin num_r = 4'd15; opr_r = 3'd7; clr_r = 1'b0; end
+            endcase
+        end
+        default: begin
+            num_r = 4'd15;
+            opr_r = 3'd7;
+            clr_r = 1'b0;
+        end
+    endcase
+end
+
+always @(*) begin
+    NUM = num_r;
+    OPR = opr_r;
+    CLR = clr_r;
+end
+
+endmodule

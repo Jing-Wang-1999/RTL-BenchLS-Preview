@@ -1,0 +1,118 @@
+module origen_043363(
+    input [15:0] instruction,
+    output reg [3:0] opcode,
+    output reg [1:0] rs_addr, rt_addr, rd_addr,
+    output reg [7:0] immediate,
+    output reg RegDst, RegWrite, ALUSrc1, ALUSrc2, MemWrite, MemToReg,
+    output reg [2:0] ALUOp
+);
+
+always @(*) begin
+    // Extract instruction fields
+    opcode = instruction[15:12];
+    rs_addr = instruction[11:10];
+    rt_addr = instruction[9:8];
+    rd_addr = instruction[7:6];
+    immediate = instruction[7:0];
+
+    // Default control signals
+    RegDst = 0;
+    RegWrite = 0;
+    ALUSrc1 = 0;
+    ALUSrc2 = 0;
+    ALUOp = 3'b000;
+    MemWrite = 0;
+    MemToReg = 0;
+
+    // Decode instruction
+    case(opcode)
+        4'b0000: begin // Instruction 0
+            RegDst = 1;
+            RegWrite = 1;
+            ALUOp = 3'b000;
+        end
+        4'b0001: begin // Instruction 1
+            RegWrite = 1;
+            ALUSrc2 = 1;
+            ALUOp = 3'b001;
+        end
+        4'b0010: begin // Instruction 2
+            RegDst = 1;
+            RegWrite = 1;
+            ALUOp = 3'b010;
+        end
+        4'b0011: begin // Instruction 3
+            RegWrite = 1;
+            ALUSrc1 = 1;
+            ALUSrc2 = 1;
+            ALUOp = 3'b011;
+        end
+        4'b0100: begin // Instruction 4
+            RegWrite = 1;
+            ALUSrc2 = 1;
+            ALUOp = 3'b100;
+            MemToReg = 1;
+        end
+        4'b0101: begin // Instruction 5
+            ALUSrc2 = 1;
+            ALUOp = 3'b101;
+            MemWrite = 1;
+        end
+        4'b0110: begin // Instruction 6
+            RegDst = 1;
+            RegWrite = 1;
+            ALUOp = 3'b110;
+        end
+        4'b0111: begin // Instruction 7
+            RegWrite = 1;
+            ALUSrc1 = 1;
+            ALUOp = 3'b111;
+        end
+        4'b1000: begin // Instruction 8
+            RegDst = 1;
+            RegWrite = 1;
+            ALUSrc2 = 1;
+            ALUOp = 3'b000;
+        end
+        4'b1001: begin // Instruction 9
+            RegWrite = 1;
+            ALUSrc1 = 1;
+            ALUSrc2 = 1;
+            ALUOp = 3'b001;
+        end
+        4'b1010: begin // Instruction 10
+            RegDst = 1;
+            ALUSrc1 = 1;
+            ALUOp = 3'b010;
+        end
+        4'b1011: begin // Instruction 11
+            RegWrite = 1;
+            ALUSrc2 = 1;
+            ALUOp = 3'b011;
+            MemToReg = 1;
+        end
+        4'b1100: begin // Instruction 12
+            RegDst = 1;
+            RegWrite = 1;
+            ALUSrc1 = 1;
+            ALUSrc2 = 1;
+            ALUOp = 3'b100;
+        end
+        4'b1101: begin // Instruction 13
+            ALUSrc1 = 1;
+            ALUOp = 3'b101;
+            MemWrite = 1;
+        end
+        default: begin // Undefined opcodes
+            RegDst = 0;
+            RegWrite = 0;
+            ALUSrc1 = 0;
+            ALUSrc2 = 0;
+            ALUOp = 3'b000;
+            MemWrite = 0;
+            MemToReg = 0;
+        end
+    endcase
+end
+
+endmodule

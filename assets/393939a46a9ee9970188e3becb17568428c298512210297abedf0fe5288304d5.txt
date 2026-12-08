@@ -1,0 +1,42 @@
+module origen_165106(
+    // Inputs
+    input [4:0] rsD, rtD,
+    input [4:0] rsE, rtE, rdE,
+    input [4:0] rdM, rdW,
+    input l_s_type,
+    input i_stall, d_stall,
+    input div_stallE, mult_stallE,
+    input flush_exceptionM,
+    input flush_pred_failedM,
+    input flush_branch_likely_M,
+    // Outputs
+    output reg forward_aE, forward_bE,
+    output reg stall_ltypeD,
+    output reg stallF, stallD, stallE, stallM, stallW,
+    output reg flushF, flushD, flushE, flushM, flushW
+);
+
+always @(*) begin
+    // Data Forwarding
+    forward_aE = (rsE != 5'b0 && (rdM == rsE || rdE == rsE)) ? 1'b1 : 1'b0;
+    forward_bE = (rtE != 5'b0 && (rdM == rtE || rdE == rtE)) ? 1'b1 : 1'b0;
+
+    // Load/Store Hazard Detection
+    stall_ltypeD = (l_s_type && ((rsD == rdE) || (rtD == rdE))) ? 1'b1 : 1'b0;
+
+    // Stall Control
+    stallF = i_stall || d_stall || stall_ltypeD;
+    stallD = i_stall || d_stall || stall_ltypeD;
+    stallE = i_stall || d_stall || div_stallE || mult_stallE;
+    stallM = i_stall || d_stall;
+    stallW = i_stall || d_stall;
+
+    // Pipeline Flushing
+    flushF = flush_exceptionM || flush_pred_failedM || flush_branch_likely_M;
+    flushD = flush_exceptionM || flush_pred_failedM || flush_branch_likely_M;
+    flushE = flush_exceptionM || flush_pred_failedM || flush_branch_likely_M;
+    flushM = flush_exceptionM || flush_pred_failedM || flush_branch_likely_M;
+    flushW = flush_exceptionM || flush_pred_failedM || flush_branch_likely_M;
+end
+
+endmodule

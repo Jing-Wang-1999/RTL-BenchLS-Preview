@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/fb03531cf12ecc582da4174e55f3825f176f3cec724fdd778a6d9d9358b678cb.txt","{\n  \"top_module\": \"oh_xnor3\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

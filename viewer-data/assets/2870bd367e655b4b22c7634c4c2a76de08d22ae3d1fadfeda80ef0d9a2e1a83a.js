@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2870bd367e655b4b22c7634c4c2a76de08d22ae3d1fadfeda80ef0d9a2e1a83a.txt","{\n  \"top_module\": \"baud_rate_gen\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,134 @@
+module origen_168462(
+    input [5:0] op,
+    input zero,
+    output reg RegWre,
+    output reg ALUSrcA,
+    output reg [1:0] ALUSrcB,
+    output reg InsMemRw,
+    output reg [1:0] PcSrc,
+    output reg ExtSel,
+    output reg RegDst,
+    output reg PCWre,
+    output reg mRD,
+    output reg mWR,
+    output reg DBDataSrc,
+    output reg [2:0] ALUOp
+);
+
+    // Internal flags
+    reg addi, add, sub, ori, orx, andx, slti, sll, lw, sw, beq, bne, subi, j, halt;
+
+    always @(*) begin
+        // Initialize all flags to 0
+        addi = 0; add = 0; sub = 0; ori = 0; orx = 0; andx = 0; slti = 0; sll = 0; lw = 0; sw = 0; beq = 0; bne = 0; subi = 0; j = 0; halt = 0;
+
+        // Assign values to output control signals
+        RegWre = 0;
+        ALUSrcA = 0;
+        ALUSrcB = 2'b00;
+        InsMemRw = 1;
+        PcSrc = 2'b00;
+        ExtSel = 0;
+        RegDst = 0;
+        PCWre = ~halt;
+        mRD = 0;
+        mWR = 0;
+        DBDataSrc = 0;
+        ALUOp = 3'b000;
+
+        case (op)
+            6'b100000: begin // add
+                add = 1;
+                RegWre = 1;
+                RegDst = 1;
+                ALUOp = 3'b010;
+            end
+            6'b100010: begin // sub
+                sub = 1;
+                RegWre = 1;
+                RegDst = 1;
+                ALUOp = 3'b110;
+            end
+            6'b001000: begin // addi
+                addi = 1;
+                RegWre = 1;
+                ALUSrcB = 2'b01;
+                ExtSel = 1;
+                ALUOp = 3'b010;
+            end
+            6'b001100: begin // ori
+                ori = 1;
+                RegWre = 1;
+                ALUSrcB = 2'b01;
+                ExtSel = 0;
+                ALUOp = 3'b001;
+            end
+            6'b100101: begin // orx
+                orx = 1;
+                RegWre = 1;
+                RegDst = 1;
+                ALUOp = 3'b001;
+            end
+            6'b100100: begin // andx
+                andx = 1;
+                RegWre = 1;
+                RegDst = 1;
+                ALUOp = 3'b000;
+            end
+            6'b001010: begin // slti
+                slti = 1;
+                RegWre = 1;
+                ALUSrcB = 2'b01;
+                ExtSel = 1;
+                ALUOp = 3'b111;
+            end
+            6'b000000: begin // sll
+                sll = 1;
+                RegWre = 1;
+                RegDst = 1;
+                ALUSrcA = 1;
+                ALUOp = 3'b100;
+            end
+            6'b100011: begin // lw
+                lw = 1;
+                RegWre = 1;
+                ALUSrcB = 2'b01;
+                ExtSel = 1;
+                mRD = 1;
+                DBDataSrc = 1;
+                ALUOp = 3'b010;
+            end
+            6'b101011: begin // sw
+                sw = 1;
+                ALUSrcB = 2'b01;
+                ExtSel = 1;
+                mWR = 1;
+                ALUOp = 3'b010;
+            end
+            6'b000100: begin // beq
+                beq = 1;
+                PcSrc[0] = zero;
+                ALUOp = 3'b110;
+            end
+            6'b000101: begin // bne
+                bne = 1;
+                PcSrc[0] = ~zero;
+                ALUOp = 3'b110;
+            end
+            6'b100011: begin // subi
+                subi = 1;
+                RegWre = 1;
+                ALUSrcB = 2'b01;
+                ExtSel = 1;
+                ALUOp = 3'b110;
+            end
+            6'b000010: begin // j
+                j = 1;
+                PcSrc = 2'b10;
+            end
+            default: begin
+                halt = 1;
+            end
+        endcase
+    end
+endmodule

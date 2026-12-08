@@ -1,0 +1,41 @@
+module origen_123103 (
+    input wire valid0, valid1, valid2, valid3,
+    input wire tagcmp0, tagcmp1, tagcmp2, tagcmp3,
+    input wire mem_write,
+    input wire pmem_resp,
+    input wire [1:0] lru,
+    input wire idling,
+    input wire alloc,
+    output wire hit0, hit1, hit2, hit3,
+    output wire hit_any,
+    output wire tag_n_valid0_w_enable, tag_n_valid1_w_enable, tag_n_valid2_w_enable, tag_n_valid3_w_enable,
+    output wire data_n_dirty0_w_enable, data_n_dirty1_w_enable, data_n_dirty2_w_enable, data_n_dirty3_w_enable
+);
+
+    // Hit detection
+    assign hit0 = valid0 & tagcmp0 & idling;
+    assign hit1 = valid1 & tagcmp1 & idling;
+    assign hit2 = valid2 & tagcmp2 & idling;
+    assign hit3 = valid3 & tagcmp3 & idling;
+    assign hit_any = hit0 | hit1 | hit2 | hit3;
+
+    // Allocation logic
+    wire [3:0] alloc_way;
+    assign alloc_way[0] = alloc & pmem_resp & (~valid0 | (valid0 & valid1 & valid2 & valid3 & (lru == 2'b00)));
+    assign alloc_way[1] = alloc & pmem_resp & (valid0 & ~valid1 | (valid0 & valid1 & valid2 & valid3 & (lru == 2'b01)));
+    assign alloc_way[2] = alloc & pmem_resp & (valid0 & valid1 & ~valid2 | (valid0 & valid1 & valid2 & valid3 & (lru == 2'b10)));
+    assign alloc_way[3] = alloc & pmem_resp & (valid0 & valid1 & valid2 & ~valid3 | (valid0 & valid1 & valid2 & valid3 & (lru == 2'b11)));
+
+    // Tag and valid bits write enable
+    assign tag_n_valid0_w_enable = alloc_way[0];
+    assign tag_n_valid1_w_enable = alloc_way[1];
+    assign tag_n_valid2_w_enable = alloc_way[2];
+    assign tag_n_valid3_w_enable = alloc_way[3];
+
+    // Data and dirty bits write enable
+    assign data_n_dirty0_w_enable = (hit0 & mem_write) | tag_n_valid0_w_enable;
+    assign data_n_dirty1_w_enable = (hit1 & mem_write) | tag_n_valid1_w_enable;
+    assign data_n_dirty2_w_enable = (hit2 & mem_write) | tag_n_valid2_w_enable;
+    assign data_n_dirty3_w_enable = (hit3 & mem_write) | tag_n_valid3_w_enable;
+
+endmodule

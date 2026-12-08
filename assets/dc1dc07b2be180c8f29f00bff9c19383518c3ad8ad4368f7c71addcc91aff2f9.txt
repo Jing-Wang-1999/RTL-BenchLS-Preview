@@ -1,0 +1,45 @@
+module origen_052473 (
+    input [5:0] Op,
+    input funct5,
+    input funct3,
+    input funct0,
+    output reg [1:0] ALUOp,
+    output reg RegDst,
+    output reg ALUSrc,
+    output reg MemToReg,
+    output reg RegWrite,
+    output reg MemRead,
+    output reg MemWrite,
+    output reg Branch,
+    output reg Jump,
+    output reg RegDst_ra,
+    output reg JumptoReg
+);
+
+    wire R_type, lw, sw, beq, jal, jalr;
+    wire I_type;
+
+    assign R_type = (Op == 6'b000000);
+    assign lw = (Op == 6'b100011);
+    assign sw = (Op == 6'b101011);
+    assign beq = (Op == 6'b000100);
+    assign jal = (Op == 6'b000011);
+    assign I_type = (Op == 6'b001000);
+    assign jalr = (Op == 6'b000000) && funct5 && !funct3 && funct0;
+
+    always @(*) begin
+        ALUOp[1] = R_type;
+        ALUOp[0] = beq | I_type;
+        RegDst = R_type;
+        ALUSrc = lw | sw | I_type;
+        MemToReg = lw;
+        RegWrite = R_type | lw | I_type | jal | jalr;
+        MemRead = lw;
+        MemWrite = sw;
+        Branch = beq;
+        Jump = jal;
+        RegDst_ra = jal | jalr;
+        JumptoReg = jalr;
+    end
+
+endmodule

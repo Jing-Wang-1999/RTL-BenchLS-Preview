@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/346651886542d498162c4960463d66bd1cf256ed654c632b32164a4b401212b4.txt","# Copyright lowRISC contributors.\n# Licensed under the Apache License, Version 2.0, see LICENSE for details.\n# SPDX-License-Identifier: Apache-2.0\n#\n[verilog]\ninclude_paths = [\"hw/ip/prim/rtl\"]\n\n[option]\nlinter = true\n");

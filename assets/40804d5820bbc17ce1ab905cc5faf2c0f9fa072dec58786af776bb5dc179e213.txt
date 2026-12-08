@@ -1,0 +1,45 @@
+module rtlpp_03805(
+    input A, 
+    input B, 
+    input C, 
+    output O0, 
+    output O1, 
+    output O2, 
+    output O3, 
+    output O4, 
+    output O5, 
+    output O6, 
+    output O7
+);
+    
+    wire A_not;
+    wire B_not;
+    wire C_not;
+    wire AB_not;
+    wire A_notB;
+    wire AB;
+    wire A_notB_not;
+
+    // Inverters
+    assign A_not = ~A;
+    assign B_not = ~B;
+    assign C_not = ~C;
+
+    // Intermediate AND gates
+    assign AB_not = B_not & A_not;
+    assign A_notB = B & A_not;
+    assign AB = B & A;
+    assign A_notB_not = B_not & A;
+
+    // Output logic
+    assign O0 = AB_not & C_not;
+    assign O1 = A_notB_not & C_not;
+    assign O2 = A_notB & C_not;
+    assign O3 = AB & C_not;
+    
+    assign O4 = AB_not & C;
+    assign O5 = A_notB_not & C;
+    assign O6 = A_notB & C;
+    assign O7 = AB & C;
+
+endmodule

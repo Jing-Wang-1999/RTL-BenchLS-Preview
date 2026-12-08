@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1254e4e891d1b874a1ade36857b4fc1f7d8cfe35e01eb140681a2c52dfec74b0.txt","{\n  \"top_module\": \"sky130_fd_sc_ls__dlxtp\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

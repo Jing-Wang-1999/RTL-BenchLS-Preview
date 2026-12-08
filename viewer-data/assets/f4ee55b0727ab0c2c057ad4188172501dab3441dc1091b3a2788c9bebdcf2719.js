@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f4ee55b0727ab0c2c057ad4188172501dab3441dc1091b3a2788c9bebdcf2719.txt","module mg_05962( sel, a, b, y );\nparameter bitwidth=32; \n  input sel; \n  input [bitwidth-1:0] a, b; \n  output [bitwidth-1:0] y; \n  assign y = sel ? b : a; \n endmodule");

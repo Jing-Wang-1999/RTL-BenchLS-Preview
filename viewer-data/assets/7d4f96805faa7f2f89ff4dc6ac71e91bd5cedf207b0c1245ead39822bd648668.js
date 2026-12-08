@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7d4f96805faa7f2f89ff4dc6ac71e91bd5cedf207b0c1245ead39822bd648668.txt","{\n  \"top_module\": \"ct_ebiu_lowpower\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

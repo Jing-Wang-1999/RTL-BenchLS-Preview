@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b10ff38641f4c0a32a2ab9db90072b1f2e0ed9be4b169834e5dd89a360cc795c.txt","{\n  \"submission_directory\": \"project\",\n  \"required_files\": [\n    \"cordic.v\"\n  ],\n  \"preserve_interfaces\": true,\n  \"fixed_context_restored\": true,\n  \"allowed_outputs\": [\n    \"cordic.v\"\n  ]\n}\n");

@@ -1,0 +1,52 @@
+module origen_010747 #(
+    parameter DATA_WIDTH = 8,
+    parameter ADDR_WIDTH = 8
+) (
+    // User interface
+    input wire rd_enable_user,
+    input wire wr_enable_user,
+    input wire wclk_user,
+    input wire rclk_user,
+    input wire [ADDR_WIDTH-1:0] raddr_user,
+    input wire [ADDR_WIDTH-1:0] waddr_user,
+    input wire [DATA_WIDTH-1:0] wdata_user,
+    output wire [DATA_WIDTH-1:0] rdata_user,
+
+    // Initialization interface
+    input wire rd_enable_init,
+    input wire wr_enable_init,
+    input wire wclk_init,
+    input wire rclk_init,
+    input wire [ADDR_WIDTH-1:0] raddr_init,
+    input wire [ADDR_WIDTH-1:0] waddr_init,
+    input wire [DATA_WIDTH-1:0] mem_data_in_init,
+    output wire [DATA_WIDTH-1:0] mem_data_out_init,
+
+    // Memory interface
+    input wire [DATA_WIDTH-1:0] rdata,
+    output wire rd_en,
+    output wire wr_en,
+    output wire wclk,
+    output wire rclk,
+    output wire [ADDR_WIDTH-1:0] raddr,
+    output wire [ADDR_WIDTH-1:0] waddr,
+    output wire [DATA_WIDTH-1:0] wdata,
+
+    // Control
+    input wire sel
+);
+
+    // Multiplexing logic
+    assign rd_en = sel ? rd_enable_user : rd_enable_init;
+    assign wr_en = sel ? wr_enable_user : wr_enable_init;
+    assign wclk = sel ? wclk_user : wclk_init;
+    assign rclk = sel ? rclk_user : rclk_init;
+    assign raddr = sel ? raddr_user : raddr_init;
+    assign waddr = sel ? waddr_user : waddr_init;
+    assign wdata = sel ? wdata_user : mem_data_in_init;
+
+    // Read data assignment
+    assign rdata_user = rdata;
+    assign mem_data_out_init = rdata;
+
+endmodule

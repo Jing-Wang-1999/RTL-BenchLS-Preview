@@ -1,0 +1,5 @@
+# Vector insert uses the wrong byte and destination lanes
+
+A byte or halfword insert must copy the low byte or halfword of the source
+operand into the selected lane of the previous destination. All other lanes
+must keep the previous destination data. Check both lane widths.

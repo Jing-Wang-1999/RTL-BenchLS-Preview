@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/444570519bd0f86566de425d5464155f1b0580ad4962f651d5dda0ff6179a37b.txt","{\n  \"top_module\": \"part3_combined\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

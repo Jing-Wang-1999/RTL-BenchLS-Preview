@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1c14b66517003e013f242c060ca8d6bc28d1b37af79574ac8f1e2a70a41d8635.txt","module mg_04675(input wire [7:0] input0,input wire [7:0] input1,output wire [7:0] out);\nassign out = input0 + input1; \n endmodule");

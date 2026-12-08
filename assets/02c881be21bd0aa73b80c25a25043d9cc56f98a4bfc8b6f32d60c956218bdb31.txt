@@ -1,0 +1,11 @@
+# Triggered countdown with selectable duration
+
+Implement the sequential module `rtlpp_07655` in `solution.v`.
+
+The ports in order are clk, reset, tr, two-bit multiplier, and
+cf. Parameter tvalue is 32 unsigned bits and defaults to 4. Cf reads one
+while the 32-bit unsigned counter is zero. At a rising clk edge, reset
+clears the counter. With a positive counter decrement once regardless of
+tr. When the counter is zero and tr is one, load (tvalue multiplied by
+2 raised to multiplier) minus one, modulo 2³². An unknown multiplier
+does not start the countdown. A zero counter otherwise stays zero.

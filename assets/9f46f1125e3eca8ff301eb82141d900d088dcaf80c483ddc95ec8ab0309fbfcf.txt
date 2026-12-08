@@ -1,0 +1,5 @@
+# Direct Project-level Mutant Debugging
+
+Read task.json, the supplied specification/ files, and project/ RTL. The project contains an intentionally inserted functional bug. Use the supplied specification directly; no specification-generation or Round-trip stage is required. Preserve interfaces, parameters and all unrelated behavior. Compilation and your own tests are permitted. Hidden clean reference RTL and verification oracles are unavailable.
+
+First identify the faulty RTL file. Keep project/ read-only during localization and write prediction.json as {"target_paths": ["relative/path/from/project/root"]}. Name exactly one RTL file. Repair is permitted only after the evaluator accepts the localization result. Then edit the identified file under project/ and submit the project/ directory together with prediction.json. Other project files are fixed context. Localization is a debugging step, not a Round-trip specification-generation stage.

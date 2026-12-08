@@ -1,0 +1,30 @@
+always @(posedge clk or negedge reset) begin
+  if(~reset) begin
+    reset_reg;
+  end
+  else begin
+    init_reg;
+    Y <= Y_in;
+    MAC_0 <=  MAC_1 + SCM_0;
+    MAC_1 <=  MAC_2 + SCM_1;
+    MAC_2 <=  MAC_3 + SCM_2;
+    MAC_3 <=  MAC_4 + SCM_3;
+    MAC_4 <=  MAC_5 + SCM_4;
+    MAC_5 <=  MAC_6 + SCM_5;
+    MAC_6 <=  MAC_7 + SCM_6;
+    MAC_7 <=  MAC_8 + SCM_7;
+    MAC_8 <=  MAC_9 + SCM_8;
+    MAC_9 <=  MAC_10 + SCM_9;
+    MAC_10 <=  MAC_11 + SCM_10;
+    MAC_11 <=  MAC_12 + SCM_11;
+    MAC_12 <=  MAC_13 + SCM_12;
+    MAC_13 <=  MAC_14 + SCM_13;
+    MAC_14 <=  MAC_15 + SCM_14;
+    MAC_15 <=  MAC_16 + SCM_15;
+    MAC_16 <=  MAC_17 + SCM_16;
+    MAC_17 <=  MAC_18 + SCM_17;
+    MAC_18 <=  MAC_19 + SCM_18;
+    MAC_19 <=  MAC_20 + SCM_19;
+    MAC_20 <=  SCM_20;
+  end
+end

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/cbb50891323f38813d0eb017c908a22fd790c1211a843a1d748836457a7cbdec.txt","{\n  \"top_module\": \"twosCompliment\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

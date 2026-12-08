@@ -1,0 +1,28 @@
+always @(*) begin
+	case(wmaster)
+		3'd0: begin
+			s_do = m0_di;
+			s_sel = m0_sel;
+		end
+		3'd1: begin
+			s_do = m1_di;
+			s_sel = m1_sel;
+		end
+		3'd2: begin
+			s_do = m2_di;
+			s_sel = m2_sel;
+		end
+		3'd3: begin
+			s_do = m3_di;
+			s_sel = m3_sel;
+		end
+		3'd4: begin
+			s_do = m4_di;
+			s_sel = m4_sel;
+		end
+		default: begin // 3'd5
+			s_do = m5_di;
+			s_sel = m5_sel;
+		end
+	endcase
+end

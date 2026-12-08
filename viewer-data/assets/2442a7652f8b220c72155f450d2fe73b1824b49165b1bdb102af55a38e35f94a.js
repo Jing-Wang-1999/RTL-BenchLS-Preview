@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2442a7652f8b220c72155f450d2fe73b1824b49165b1bdb102af55a38e35f94a.txt","module mg_00870(input wire [31 : 0] a,input wire carry_in,output wire [31 : 0] adiv2,output wire carry_out);\nassign adiv2 = {carry_in, a[31 : 1]}; \n  assign carry_out = a[0]; \n endmodule");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/76ba1d6c49617dbad897444d000a7d34e5b8e292002426dc83eef470eba92fae.txt","{\n  \"required_files\": [\n    \"rtl/verilog/wb_lpc_host.v\"\n  ],\n  \"masked_file\": \"rtl/verilog/wb_lpc_host.v\",\n  \"masked_module\": \"wb_lpc_host\",\n  \"mask_kind\": \"process\",\n  \"collected_output\": \"project/completion.v\"\n}\n");

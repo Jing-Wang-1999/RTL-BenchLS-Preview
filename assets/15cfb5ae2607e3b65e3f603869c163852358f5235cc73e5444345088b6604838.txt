@@ -1,0 +1,41 @@
+module origen_161775(
+    input [31:0] rs1_in,
+    input [31:0] rs2_in,
+    input [4:0] opcode_in,
+    input [2:0] funct3_in,
+    output reg branch_taken_out
+);
+
+    wire [31:0] rs1_signed, rs2_signed;
+    assign rs1_signed = rs1_in;
+    assign rs2_signed = rs2_in;
+
+    always @(*) begin
+        if (opcode_in == 5'b11000) begin
+            case (funct3_in)
+                3'b000: branch_taken_out = (rs1_in == rs2_in);
+                3'b001: branch_taken_out = (rs1_in != rs2_in);
+                3'b100: branch_taken_out = (rs1_signed < rs2_signed);
+                3'b101: branch_taken_out = (rs1_signed >= rs2_signed);
+                3'b110: branch_taken_out = (rs1_in < rs2_in);
+                3'b111: branch_taken_out = (rs1_in >= rs2_in);
+                default: branch_taken_out = 1'b0;
+            endcase
+        end
+        else begin
+            case (opcode_in)
+                5'b11011: branch_taken_out = 1'b1; // JAL
+                5'b11001: begin
+                    if (funct3_in == 3'b000) begin
+                        branch_taken_out = 1'b1; // JALR
+                    end
+                    else begin
+                        branch_taken_out = 1'b0;
+                    end
+                end
+                default: branch_taken_out = 1'b0;
+            endcase
+        end
+    end
+
+endmodule

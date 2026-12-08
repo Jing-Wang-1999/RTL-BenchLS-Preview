@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4ac194403a309035a06ad4af3de4add297c29578a0769b4db5b5569182532707.txt","module mg_00489 (op,din,dout);\ninput op; \n  input [7:0] din; \n  output [31:0] dout; \n  assign dout=(op==1'b0)?{24'h000000,din}: \n  {{24{din[7]}},din}; \n endmodule");

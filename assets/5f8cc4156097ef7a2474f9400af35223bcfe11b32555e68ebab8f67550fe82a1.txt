@@ -1,0 +1,62 @@
+module rtlpp_00743(
+	input [16:0] arg1, 	
+	input [15:0] arg2, 
+	input [3:0] ope, 
+	input compare,	
+	output [15:0] alu_result,
+	output alu_logical_gt,
+	output alu_arithmetic_gt,
+	output alu_flag_zero,
+	output alu_flag_carry,
+	output alu_flag_overflow,
+	output alu_flag_parity,
+	output alu_flag_parity_source
+	);
+	
+	parameter load1 = 4'h0, load2 = 4'h1, add = 4'h2, sub = 4'h3, 
+	          abs = 4'h4, aor = 4'h5, aand = 4'h6, axor = 4'h7,
+			  andn = 4'h8, coc = 4'h9, czc = 4'ha, swpb = 4'hb,
+			  sla = 4'hc, sra = 4'hd, src = 4'he, srl = 4'hf;
+				   
+	wire [16:0] alu_out;
+	
+	assign alu_out = 
+		(ope == load1) ? arg1 :
+		(ope == load2) ? { 1'b0, arg2 } :
+		(ope == add)   ? arg1 + { 1'b0, arg2 } :
+		(ope == sub)   ? arg1 - { 1'b0, arg2 } :
+		(ope == aor)   ? arg1 | { 1'b0, arg2 } :
+		(ope == aand)  ? arg1 & { 1'b0, arg2 } :
+		(ope == axor)  ? arg1 ^ { 1'b0, arg2 } :
+		(ope == andn)  ? arg1 & { 1'b0, ~arg2 } :
+		(ope == coc)   ? (arg1 ^ { 1'b0, arg2 }) & arg1 : 
+		(ope == czc)   ? (arg1 ^ { 1'b0, ~arg2 }) & arg1 : 
+		(ope == swpb)  ? { 1'b0, arg2[7:0], arg2[15:8] }: 
+		(ope == abs)   ? (arg2[15] ? arg1 - { 1'b0, arg2 } : { 1'b0, arg2 }) :
+		(ope == sla)   ? { arg2, 1'b0 } :
+		(ope == sra)   ? { arg2[0], arg2[15], arg2[15:1] } :
+		(ope == src)   ? { arg2[0], arg2[0],  arg2[15:1] } :
+		{ arg2[0], 1'b0, arg2[15:1] }; 
+	
+	assign alu_result = alu_out[15:0];
+	
+	assign alu_logical_gt = compare ? (arg2[15] && !arg1[15]) || (arg1[15]==arg2[15] && alu_result[15]) 
+									: alu_result != 16'd0;
+
+	assign alu_arithmetic_gt = compare ? (!arg2[15] && arg1[15]) || (arg1[15]==arg2[15] && alu_result[15])
+										: (ope == abs) ? arg2[15] == 1'b0 && arg2 != 16'd0
+										: alu_result[15]==1'b0 && alu_result != 16'd0;
+	
+	assign alu_flag_zero = !(|alu_result);
+	
+	assign alu_flag_carry = (ope == sub) ? !alu_out[16] : alu_out[16]; 
+	
+	assign alu_flag_overflow = (ope == sla) ? alu_result[15] != arg2[15] : 
+							   (compare || ope == sub || ope == abs) ? (arg1[15] != arg2[15] && alu_result[15] != arg1[15]) : 
+							   (arg1[15] == arg2[15] && alu_result[15] != arg1[15]);
+	
+	assign alu_flag_parity = ^alu_result[15:8];
+	
+	assign alu_flag_parity_source = ^arg2[15:8];
+	
+endmodule

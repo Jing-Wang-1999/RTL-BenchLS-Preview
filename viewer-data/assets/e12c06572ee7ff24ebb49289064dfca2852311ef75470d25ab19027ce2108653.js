@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e12c06572ee7ff24ebb49289064dfca2852311ef75470d25ab19027ce2108653.txt","{\n  \"top_module\": \"NV_NVDLA_CDMA_CVT_cell_core_staller\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

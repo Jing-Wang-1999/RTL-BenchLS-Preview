@@ -1,0 +1,40 @@
+module origen_054227(
+    input [2:0] color,
+    input rst,
+    output reg r,
+    output reg g,
+    output reg b
+);
+
+always @(*) begin
+    if (!rst) begin
+        r = 1'b1;
+        g = 1'b1;
+        b = 1'b1;
+    end else begin
+        case (color)
+            3'd1: begin
+                r = 1'b0;
+                g = 1'b1;
+                b = 1'b1;
+            end
+            3'd2: begin
+                r = 1'b1;
+                g = 1'b0;
+                b = 1'b1;
+            end
+            3'd3: begin
+                r = 1'b1;
+                g = 1'b1;
+                b = 1'b0;
+            end
+            default: begin
+                r = 1'b1;
+                g = 1'b1;
+                b = 1'b1;
+            end
+        endcase
+    end
+end
+
+endmodule

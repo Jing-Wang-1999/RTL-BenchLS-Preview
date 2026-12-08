@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/a786639ffcb8f7b1c27660818f26dc4d6cd85a9a7bd8f38367d13cddcc284ceb.txt","\nsource ../common/adrv9361z7035_bd.tcl\nsource ../common/ccfmc_bd.tcl\n\ncfg_ad9361_interface LVDS\n\ncreate_bd_port -dir O sys_cpu_clk_out\nad_connect  sys_cpu_clk sys_cpu_clk_out\n\nad_ip_parameter axi_ad9361 CONFIG.ADC_INIT_DELAY 29\n\n");

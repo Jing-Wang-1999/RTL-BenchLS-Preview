@@ -1,0 +1,89 @@
+`timescale 1ns/1ps
+module util_axis_fifo_address_generator #(
+  parameter ASYNC_CLK = 0,
+  parameter ADDRESS_WIDTH = 4,
+  parameter [ADDRESS_WIDTH-1:0] ALMOST_EMPTY_THRESHOLD = 16,
+  parameter [ADDRESS_WIDTH-1:0] ALMOST_FULL_THRESHOLD = 16
+) (
+  input m_axis_aclk,
+  input m_axis_aresetn,
+  input m_axis_ready,
+  output m_axis_valid,
+  output m_axis_empty,
+  output m_axis_almost_empty,
+  output [ADDRESS_WIDTH-1:0] m_axis_raddr,
+  output [ADDRESS_WIDTH-1:0] m_axis_level,
+  input s_axis_aclk,
+  input s_axis_aresetn,
+  output s_axis_ready,
+  input s_axis_valid,
+  output  s_axis_full,
+  output  s_axis_almost_full,
+  output [ADDRESS_WIDTH-1:0] s_axis_waddr,
+  output [ADDRESS_WIDTH-1:0] s_axis_room
+);
+  localparam FIFO_DEPTH = {ADDRESS_WIDTH{1'b1}};
+  reg [ADDRESS_WIDTH:0] s_axis_waddr_reg = 'h0;
+  reg [ADDRESS_WIDTH:0] m_axis_raddr_reg = 'h0;
+  wire [ADDRESS_WIDTH:0] s_axis_raddr_reg;
+  wire [ADDRESS_WIDTH:0] m_axis_waddr_reg;
+  wire s_axis_write_s;
+  wire s_axis_ready_s;
+  wire m_axis_read_s;
+  wire m_axis_valid_s;
+  wire [ADDRESS_WIDTH-1:0] m_axis_level_s;
+  assign s_axis_write_s = s_axis_ready && s_axis_valid && ~s_axis_full;
+  always @(posedge s_axis_aclk)
+  begin
+    if (!s_axis_aresetn)
+      s_axis_waddr_reg <= 'h0;
+    else
+      if (s_axis_write_s)
+        s_axis_waddr_reg <= s_axis_waddr_reg + 1'b1;
+  end
+  assign m_axis_read_s = m_axis_ready && m_axis_valid && ~m_axis_empty;
+  always @(posedge m_axis_aclk)
+  begin
+    if (!m_axis_aresetn)
+      m_axis_raddr_reg <= 'h0;
+    else
+      if (m_axis_read_s)
+        m_axis_raddr_reg <= m_axis_raddr_reg + 1'b1;
+  end
+  assign s_axis_waddr = s_axis_waddr_reg[ADDRESS_WIDTH-1:0];
+  assign m_axis_raddr = m_axis_raddr_reg[ADDRESS_WIDTH-1:0];
+  generate if (ASYNC_CLK == 1) begin : g_async_clock
+    sync_gray #(
+      .DATA_WIDTH(ADDRESS_WIDTH + 1)
+    ) i_waddr_sync_gray (
+      .in_clk(s_axis_aclk),
+      .in_resetn(s_axis_aresetn),
+      .out_clk(m_axis_aclk),
+      .out_resetn(m_axis_aresetn),
+      .in_count(s_axis_waddr_reg),
+      .out_count(m_axis_waddr_reg));
+    sync_gray #(
+      .DATA_WIDTH(ADDRESS_WIDTH + 1)
+    ) i_raddr_sync_gray (
+      .in_clk(m_axis_aclk),
+      .in_resetn(m_axis_aresetn),
+      .out_clk(s_axis_aclk),
+      .out_resetn(s_axis_aresetn),
+      .in_count(m_axis_raddr_reg),
+      .out_count(s_axis_raddr_reg));
+  end else begin
+    assign m_axis_waddr_reg = s_axis_waddr_reg;
+    assign s_axis_raddr_reg = m_axis_raddr_reg;
+  end
+  endgenerate
+  wire [ADDRESS_WIDTH:0] s_axis_fifo_fill = s_axis_waddr_reg - s_axis_raddr_reg;
+  assign s_axis_full = (s_axis_fifo_fill == {ADDRESS_WIDTH{1'b1}});
+  assign s_axis_almost_full = s_axis_fifo_fill > {1'b0, ~ALMOST_FULL_THRESHOLD};
+  assign s_axis_ready = ~s_axis_full;
+  assign s_axis_room = ~s_axis_fifo_fill;
+  wire [ADDRESS_WIDTH:0] m_axis_fifo_fill = m_axis_waddr_reg - m_axis_raddr_reg;
+  assign m_axis_empty = m_axis_fifo_fill == 0;
+  assign m_axis_almost_empty = (m_axis_fifo_fill < ALMOST_EMPTY_THRESHOLD);
+  assign m_axis_valid = ~m_axis_empty;
+  assign m_axis_level = m_axis_fifo_fill;
+endmodule

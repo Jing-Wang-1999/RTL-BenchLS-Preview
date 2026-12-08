@@ -1,0 +1,141 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+module lsu_dccm_mem
+   import veer_types::*;
+(
+   input logic         clk,                                              
+   input logic         free_clk,                                         
+   input logic         rst_l,
+   input logic         lsu_freeze_dc3,                                   
+   input logic         clk_override,                                     
+
+   input logic         dccm_wren,                                        
+   input logic         dccm_rden,                                        
+   input logic [`RV_DCCM_BITS-1:0]  dccm_wr_addr,                        
+   input logic [`RV_DCCM_BITS-1:0]  dccm_rd_addr_lo,                     
+   input logic [`RV_DCCM_BITS-1:0]  dccm_rd_addr_hi,                     
+   input logic [`RV_DCCM_FDATA_WIDTH-1:0]  dccm_wr_data,                 
+
+   output logic [`RV_DCCM_FDATA_WIDTH-1:0] dccm_rd_data_lo,              
+   output logic [`RV_DCCM_FDATA_WIDTH-1:0] dccm_rd_data_hi,              
+
+   input  logic         scan_mode
+);
+
+`include "global.h"
+
+   localparam DCCM_WIDTH_BITS = $clog2(DCCM_BYTE_WIDTH);
+   localparam DCCM_INDEX_BITS = (DCCM_BITS - DCCM_BANK_BITS - DCCM_WIDTH_BITS);
+
+   logic [DCCM_NUM_BANKS-1:0]         wren_bank;
+   logic [DCCM_NUM_BANKS-1:0]         rden_bank;
+   logic [DCCM_NUM_BANKS-1:0] [DCCM_BITS-1:(DCCM_BANK_BITS+2)]   addr_bank;
+   logic [DCCM_BITS-1:(DCCM_BANK_BITS+DCCM_WIDTH_BITS)] rd_addr_even, rd_addr_odd;
+   logic                              rd_unaligned;
+   logic [DCCM_NUM_BANKS-1:0] [DCCM_FDATA_WIDTH-1:0]   dccm_bank_dout;
+   logic [DCCM_FDATA_WIDTH-1:0]       wrdata;
+
+   logic [DCCM_NUM_BANKS-1:0]         wren_bank_q;
+   logic [DCCM_NUM_BANKS-1:0]         rden_bank_q;
+   logic [DCCM_NUM_BANKS-1:0][DCCM_BITS-1:(DCCM_BANK_BITS+2)]    addr_bank_q;
+   logic [DCCM_FDATA_WIDTH-1:0]       dccm_wr_data_q;
+
+   logic [(DCCM_WIDTH_BITS+DCCM_BANK_BITS-1):DCCM_WIDTH_BITS]      dccm_rd_addr_lo_q;
+   logic [(DCCM_WIDTH_BITS+DCCM_BANK_BITS-1):DCCM_WIDTH_BITS]      dccm_rd_addr_hi_q;
+
+   logic [DCCM_NUM_BANKS-1:0]            dccm_clk;
+   logic [DCCM_NUM_BANKS-1:0]            dccm_clken;
+
+   logic [DCCM_FDATA_WIDTH-1:0]          dccm_rd_data_lo_q, dccm_rd_data_hi_q;
+   logic                                 lsu_freeze_dc3_q;
+
+   assign rd_unaligned = (dccm_rd_addr_lo[DCCM_WIDTH_BITS+:DCCM_BANK_BITS] != dccm_rd_addr_hi[DCCM_WIDTH_BITS+:DCCM_BANK_BITS]);
+
+`ifdef RV_FPGA_OPTIMIZE
+   
+   assign dccm_rd_data_lo[DCCM_FDATA_WIDTH-1:0]  = lsu_freeze_dc3_q ? dccm_rd_data_lo_q[DCCM_FDATA_WIDTH-1:0] : dccm_bank_dout[dccm_rd_addr_lo_q[DCCM_WIDTH_BITS+:DCCM_BANK_BITS]][DCCM_FDATA_WIDTH-1:0];
+   assign dccm_rd_data_hi[DCCM_FDATA_WIDTH-1:0]  = lsu_freeze_dc3_q ? dccm_rd_data_hi_q[DCCM_FDATA_WIDTH-1:0] : dccm_bank_dout[dccm_rd_addr_hi_q[DCCM_WIDTH_BITS+:DCCM_BANK_BITS]][DCCM_FDATA_WIDTH-1:0];
+
+   rvdff  #(1) lsu_freeze_dc3ff(.din(lsu_freeze_dc3), .dout(lsu_freeze_dc3_q), .clk(free_clk), .*);
+   rvdffe #(DCCM_FDATA_WIDTH) dccm_rd_data_loff(.din(dccm_rd_data_lo), .dout(dccm_rd_data_lo_q), .en(~lsu_freeze_dc3_q), .*);
+   rvdffe #(DCCM_FDATA_WIDTH) dccm_rd_data_hiff(.din(dccm_rd_data_hi), .dout(dccm_rd_data_hi_q), .en(~lsu_freeze_dc3_q), .*);
+`else
+   
+   assign dccm_rd_data_lo[DCCM_FDATA_WIDTH-1:0]  = dccm_bank_dout[dccm_rd_addr_lo_q[DCCM_WIDTH_BITS+:DCCM_BANK_BITS]][DCCM_FDATA_WIDTH-1:0];
+   assign dccm_rd_data_hi[DCCM_FDATA_WIDTH-1:0]  = dccm_bank_dout[dccm_rd_addr_hi_q[DCCM_WIDTH_BITS+:DCCM_BANK_BITS]][DCCM_FDATA_WIDTH-1:0];
+`endif
+
+   
+   
+   
+
+   
+   
+
+   
+   for (genvar i=0; i<DCCM_NUM_BANKS; i++) begin: mem_bank
+      assign  wren_bank[i]        = dccm_wren & (dccm_wr_addr[2+:DCCM_BANK_BITS] == i);
+      assign  rden_bank[i]        = dccm_rden & ((dccm_rd_addr_hi[2+:DCCM_BANK_BITS] == i) | (dccm_rd_addr_lo[2+:DCCM_BANK_BITS] == i));
+      assign  addr_bank[i][(DCCM_BANK_BITS+DCCM_WIDTH_BITS)+:DCCM_INDEX_BITS] = wren_bank[i] ? dccm_wr_addr[(DCCM_BANK_BITS+DCCM_WIDTH_BITS)+:DCCM_INDEX_BITS] :
+                                                                                (((dccm_rd_addr_hi[2+:DCCM_BANK_BITS] == i) & rd_unaligned) ?
+                                                                                                    dccm_rd_addr_hi[(DCCM_BANK_BITS+DCCM_WIDTH_BITS)+:DCCM_INDEX_BITS] :
+                                                                                                    dccm_rd_addr_lo[(DCCM_BANK_BITS+DCCM_WIDTH_BITS)+:DCCM_INDEX_BITS]);
+
+      
+      
+      
+      
+      
+      
+      
+
+      
+      assign  dccm_clken[i] = (wren_bank[i] | rden_bank[i] | clk_override) & ~lsu_freeze_dc3;
+      rvoclkhdr lsu_dccm_cgc (.en(dccm_clken[i]), .l1clk(dccm_clk[i]), .*);
+      
+
+      `RV_DCCM_DATA_CELL  dccm_bank (
+                                     
+                                     .CLK(dccm_clk[i]),
+                                     .WE(wren_bank[i]),
+                                     .ADR(addr_bank[i]),
+                                     .D(dccm_wr_data[DCCM_FDATA_WIDTH-1:0]),
+                                     .Q(dccm_bank_dout[i][DCCM_FDATA_WIDTH-1:0])
+
+                                    );
+
+   end : mem_bank
+
+   
+   rvdffs  #(DCCM_BANK_BITS) rd_addr_lo_ff (.*, .din(dccm_rd_addr_lo[DCCM_WIDTH_BITS+:DCCM_BANK_BITS]), .dout(dccm_rd_addr_lo_q[DCCM_WIDTH_BITS+:DCCM_BANK_BITS]), .en(~lsu_freeze_dc3), .clk(free_clk));
+   rvdffs  #(DCCM_BANK_BITS) rd_addr_hi_ff (.*, .din(dccm_rd_addr_hi[DCCM_WIDTH_BITS+:DCCM_BANK_BITS]), .dout(dccm_rd_addr_hi_q[DCCM_WIDTH_BITS+:DCCM_BANK_BITS]), .en(~lsu_freeze_dc3), .clk(free_clk));
+
+endmodule 
+
+

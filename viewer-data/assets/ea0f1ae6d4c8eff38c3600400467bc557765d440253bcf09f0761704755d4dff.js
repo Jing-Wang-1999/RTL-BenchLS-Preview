@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ea0f1ae6d4c8eff38c3600400467bc557765d440253bcf09f0761704755d4dff.txt","{\n  \"top_module\": \"Mux4to1b4\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

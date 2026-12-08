@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/bcc3e15471faab3aa80b8a269df60a762343d244d272e7e0f8110e35a98a0e8c.txt","{\n  \"top_module\": \"oks8_xor\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

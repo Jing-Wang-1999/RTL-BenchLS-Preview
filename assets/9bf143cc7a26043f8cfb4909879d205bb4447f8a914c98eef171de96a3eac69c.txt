@@ -1,0 +1,34 @@
+# Condition flag decoder
+
+Implement the combinational module `mg_02812` in `solution.v`.
+
+Declare the ports in the order below.
+
+| Port | Direction | Width |
+| --- | --- | ---: |
+| `cond` | input | 4 |
+| `ccr` | input | 8 |
+| `condition` | output | 1 |
+
+Use ccr bits 0, 1, 2, and 3 as C, V, Z, and N, respectively. Bits 7 through 4 do not affect the result. Resolve the table as an ordered four-state conditional selection with ordinary logical equality on cond, beginning at code 0. Merge the selected and remaining results when an equality test is unknown, and use 0 after the last row.
+
+| cond | condition |
+| --- | --- |
+| 0 | `1'b1` |
+| 1 | `1'b0` |
+| 2 | `~C & ~Z` |
+| 3 | `C  OR  Z` |
+| 4 | `~C` |
+| 5 | `C` |
+| 6 | `~Z` |
+| 7 | `Z` |
+| 8 | `~V` |
+| 9 | `V` |
+| 10 | `~N` |
+| 11 | `N` |
+| 12 | `(N & V)  OR  (~N & ~V)` |
+| 13 | `(N & ~V)  OR  (~N & V)` |
+| 14 | `(N & V & ~Z)  OR  (~N & ~V & ~Z)` |
+| 15 | `Z  OR  (N & ~V)  OR  (~N & V)` |
+
+In this table AND is written &, and ~ denotes bitwise complement.

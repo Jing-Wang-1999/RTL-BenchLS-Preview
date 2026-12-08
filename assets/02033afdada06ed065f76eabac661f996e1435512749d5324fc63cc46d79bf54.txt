@@ -1,0 +1,47 @@
+module origen_026139(
+    input wire i,
+    input wire [3:0] c,
+    input wire [1:0] s,
+    output reg [1:0] ns,
+    output reg [1:0] light13,
+    output reg [1:0] light24
+);
+
+    // Next State Logic
+    always @(*) begin
+        case (s)
+            2'b00: ns = (c == 4'b1111) ? 2'b01 : 2'b00;
+            2'b01: ns = (c == 4'b0011) ? 2'b10 : 2'b01;
+            2'b10: ns = (c == 4'b1111) ? 2'b11 : 2'b10;
+            2'b11: ns = (c == 4'b0011 || i) ? 2'b00 : 2'b11;
+            default: ns = 2'b00;
+        endcase
+    end
+
+    // Output Logic
+    always @(*) begin
+        case (s)
+            2'b00: begin
+                light13 = 2'b01;
+                light24 = 2'b10;
+            end
+            2'b01: begin
+                light13 = 2'b10;
+                light24 = 2'b10;
+            end
+            2'b10: begin
+                light13 = 2'b10;
+                light24 = 2'b01;
+            end
+            2'b11: begin
+                light13 = 2'b10;
+                light24 = 2'b10;
+            end
+            default: begin
+                light13 = 2'b10;
+                light24 = 2'b10;
+            end
+        endcase
+    end
+
+endmodule

@@ -1,0 +1,34 @@
+always @(*) begin
+	case(master)
+		3'd0: begin
+			s_adr = m0_adr;
+			s_stb = m0_stb;
+			s_we = m0_we;
+		end
+		3'd1: begin
+			s_adr = m1_adr;
+			s_stb = m1_stb;
+			s_we = m1_we;
+		end
+		3'd2: begin
+			s_adr = m2_adr;
+			s_stb = m2_stb;
+			s_we = m2_we;
+		end
+		3'd3: begin
+			s_adr = m3_adr;
+			s_stb = m3_stb;
+			s_we = m3_we;
+		end
+		3'd4: begin
+			s_adr = m4_adr;
+			s_stb = m4_stb;
+			s_we = m4_we;
+		end
+		default: begin // 3'd5
+			s_adr = m5_adr;
+			s_stb = m5_stb;
+			s_we = m5_we;
+		end
+	endcase
+end

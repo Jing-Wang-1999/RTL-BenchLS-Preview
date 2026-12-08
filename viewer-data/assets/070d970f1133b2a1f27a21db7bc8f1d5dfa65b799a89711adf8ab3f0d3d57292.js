@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/070d970f1133b2a1f27a21db7bc8f1d5dfa65b799a89711adf8ab3f0d3d57292.txt","---\ntitle: \"PWRMGR_CLK_CTRL UVM Agent\"\n---\n\nPWRMGR_CLK_CTRL UVM Agent is extended from DV library agent classes.\n");

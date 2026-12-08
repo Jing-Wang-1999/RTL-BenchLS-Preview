@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c69fc3dd14a928183555d39ab5223e027cbe4886bc3e0541979bc01d2c06567a.txt","firmware.bin\nfirmware.elf\nfirmware.hex\nfirmware.map\npicorv32_presyn.v\ntestbench.vcd\ntestbench.vvp\n");

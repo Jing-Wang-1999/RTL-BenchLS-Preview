@@ -1,0 +1,32 @@
+{
+  "repository": "lowRISC/opentitan",
+  "base_commit": "71bf7aad9531669f0cfafc923938775ae34d0562",
+  "head_commit": "116abc28855890a28010dc1a386dcbf270850083",
+  "task_id": "lowRISC_opentitan_spi_receive_pin_116abc288558",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "hw/ip/spi_host/rtl/spi_host_shift_register.sv"
+  ],
+  "additions": 1,
+  "deletions": 1,
+  "issue_info": {
+    "title": "Standard SPI receive samples the wrong input pin",
+    "body": "In Standard mode, receive serial data on SD1. After a byte completes, the\nreceive buffer must contain the bits sampled on that pin. Preserve the\nexisting order of incoming bits for Dual and Quad transfers."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/lowRISC/opentitan/commit/116abc28855890a28010dc1a386dcbf270850083"
+  },
+  "patches": [
+    {
+      "filename": "hw/ip/spi_host/rtl/spi_host_shift_register.sv",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "patch": "@@ -54,7 +54,7 @@ module spi_host_shift_register (\n   `ASSERT(SpeedValid, speed_i != RsvdSpd, clk_i, rst_ni)\n \n   assign next_bits  = full_cyc_i ? sd_i : sd_i_q;\n-  assign sr_shifted = (speed_i == Standard) ? {sr_q[6:0], next_bits[0]} :\n+  assign sr_shifted = (speed_i == Standard) ? {sr_q[6:0], next_bits[1]} :\n                       (speed_i == Dual)     ? {sr_q[5:0], next_bits[1:0]} :\n                       (speed_i == Quad)     ? {sr_q[3:0], next_bits[3:0]} :\n                       8'h00;"
+    }
+  ]
+}

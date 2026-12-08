@@ -1,0 +1,10 @@
+# Unsigned partial-product groups
+
+Implement the combinational module `U_SP_4_4` in `solution.v`.
+
+IN1 is an unsigned 4-bit input and IN2 is an unsigned four-bit input.
+Follow those two inputs with the outputs P0 through P6 in ascending order.
+P[k] is the group of one-bit products with bit indices i+j=k. Its bits from
+least to most significant correspond to increasing valid i. Each product
+is the four-state bitwise AND of IN1[i] and IN2[j]. Return the groups
+without adding or carrying between them. The output widths in order are 1, 2, 3, 4, 3, 2, 1 bits.

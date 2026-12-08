@@ -1,0 +1,41 @@
+module origen_193495(
+    input  wire [31:0] ir,
+    input  wire        alu_ovf,
+    input  wire        data_exception,
+    output wire [31:0] ir_out
+);
+
+    // Constant Assignments
+    parameter [31:0] setx_add  = 32'h00000001;
+    parameter [31:0] setx_addi = 32'h00000002;
+    parameter [31:0] setx_sub  = 32'h00000003;
+    parameter [31:0] setx_mult = 32'h00000004;
+    parameter [31:0] setx_div  = 32'h00000005;
+
+    // Internal Signal Assignments
+    wire [4:0] add, sub, mult, div, alu, addi, opcode, alu_op;
+    assign add   = ir[6:2];
+    assign sub   = ir[11:7];
+    assign mult  = ir[16:12];
+    assign div   = ir[21:17];
+    assign alu   = ir[26:22];
+    assign addi  = ir[11:7];
+    assign opcode = ir[6:0];
+    assign alu_op = ir[14:12];
+
+    wire is_mult_ovf, is_div_ovf, is_add_ovf, is_addi_ovf, is_sub_ovf;
+    assign is_mult_ovf = (opcode == 7'b0110011) && (alu_op == 3'b000) && alu_ovf;
+    assign is_div_ovf  = (opcode == 7'b0110011) && (alu_op == 3'b100) && alu_ovf;
+    assign is_add_ovf  = (opcode == 7'b0110011) && (alu_op == 3'b000) && alu_ovf;
+    assign is_addi_ovf = (opcode == 7'b0010011) && (alu_op == 3'b000) && alu_ovf;
+    assign is_sub_ovf  = (opcode == 7'b0110011) && (alu_op == 3'b000) && alu_ovf;
+
+    // Output Assignment
+    assign ir_out = (is_add_ovf)   ? setx_add  :
+                    (is_addi_ovf)  ? setx_addi :
+                    (is_sub_ovf)   ? setx_sub  :
+                    (is_mult_ovf)  ? setx_mult :
+                    (is_div_ovf)   ? setx_div  :
+                    ir;
+
+endmodule

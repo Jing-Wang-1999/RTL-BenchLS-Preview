@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f7fd79cd2979c8569930a0913776a6ece2834cfbcb6ceec4feb05ad49273db34.txt","---\ntitle: \"Common Design Verification Collateral\"\n---\nThe documentation is split into SystemVerilog reference and tools.\n\n{{% sectionContent type=\"section\" depth=\"1\" %}}\n");

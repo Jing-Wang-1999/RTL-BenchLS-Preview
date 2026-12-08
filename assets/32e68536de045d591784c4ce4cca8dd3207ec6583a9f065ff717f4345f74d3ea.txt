@@ -1,0 +1,8 @@
+# Two-stage sampled-input synchronizer
+
+Implement the sequential module `simple_synchronizer` in `solution.v`.
+
+The one-bit ports are clk, din, dout, and reset_n in that order.
+Low reset_n asynchronously clears both stages. Every rising clk edge
+captures din into the first stage and the previous first-stage value
+into dout. Preserve the stored four-state value on each transfer.

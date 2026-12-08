@@ -1,0 +1,35 @@
+module rtlpp_08188(
+    input  wire clk,
+    input  wire reset,
+    input  wire enb,
+    input  wire processDataIn,
+    input  wire validIn,
+    input  wire dumping,
+    input  wire outputData,
+    output wire processData,
+    output wire dumpOrValid
+);
+
+    wire processNull;
+    reg  validREG;
+    wire validOrDumping;
+    wire processValid;
+
+    assign processNull = 1'b0;
+
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
+            validREG <= 1'b0;
+        end else begin
+            if (enb) begin
+                validREG <= validIn;
+            end
+        end
+    end
+
+    assign validOrDumping = validREG | dumping;
+    assign processValid = processDataIn & validOrDumping;
+    assign processData = (outputData == 1'b0) ? processNull : processValid;
+    assign dumpOrValid = validOrDumping;
+
+endmodule

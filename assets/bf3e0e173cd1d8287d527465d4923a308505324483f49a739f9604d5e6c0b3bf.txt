@@ -1,0 +1,17 @@
+module rtlpp_04290 (
+    input  a,
+    input  b,
+    input  cin,
+    output s,
+    output cout
+);
+
+wire s_wire, cout_wire; 
+
+assign s_wire = a ^ b ^ cin;
+assign cout_wire = (a & b) | (a & cin) | (b & cin);
+
+assign s = s_wire;
+assign cout = cout_wire;
+
+endmodule

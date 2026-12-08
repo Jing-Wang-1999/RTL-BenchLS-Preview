@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ffe0620d4fb8981f7569cd3e3afc364c01a86538c0875eac54ad18eb45a0b071.txt","# OpenTitan topgen templates\n\nThis directory contains templates used by topgen to assembly a chip toplevel.\n\n");

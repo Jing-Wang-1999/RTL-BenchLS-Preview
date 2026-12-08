@@ -1,0 +1,48 @@
+module origen_044693(
+    input [7:0] SW,
+    output [6:0] HEX0,
+    output [3:0] LEDR
+);
+
+    // LED output
+    assign LEDR = SW[3:0];
+
+    // 7-segment display patterns (active low)
+    localparam [6:0] 
+        HEX_0 = 7'b1000000,
+        HEX_1 = 7'b1111001,
+        HEX_2 = 7'b0100100,
+        HEX_3 = 7'b0110000,
+        HEX_4 = 7'b0011001,
+        HEX_5 = 7'b0010010,
+        HEX_6 = 7'b0000010,
+        HEX_7 = 7'b1111000,
+        HEX_8 = 7'b0000000,
+        HEX_9 = 7'b0010000,
+        HEX_A = 7'b0001000,
+        HEX_B = 7'b0000011,
+        HEX_C = 7'b1000110,
+        HEX_D = 7'b0100001,
+        HEX_E = 7'b0000110,
+        HEX_F = 7'b0001110;
+
+    // 7-segment display decoder
+    assign HEX0 = (SW[3:0] == 4'h0) ? HEX_0 :
+                  (SW[3:0] == 4'h1) ? HEX_1 :
+                  (SW[3:0] == 4'h2) ? HEX_2 :
+                  (SW[3:0] == 4'h3) ? HEX_3 :
+                  (SW[3:0] == 4'h4) ? HEX_4 :
+                  (SW[3:0] == 4'h5) ? HEX_5 :
+                  (SW[3:0] == 4'h6) ? HEX_6 :
+                  (SW[3:0] == 4'h7) ? HEX_7 :
+                  (SW[3:0] == 4'h8) ? HEX_8 :
+                  (SW[3:0] == 4'h9) ? HEX_9 :
+                  (SW[3:0] == 4'hA) ? HEX_A :
+                  (SW[3:0] == 4'hB) ? HEX_B :
+                  (SW[3:0] == 4'hC) ? HEX_C :
+                  (SW[3:0] == 4'hD) ? HEX_D :
+                  (SW[3:0] == 4'hE) ? HEX_E :
+                  (SW[3:0] == 4'hF) ? HEX_F :
+                  7'b0110110; // Default pattern for invalid input
+
+endmodule

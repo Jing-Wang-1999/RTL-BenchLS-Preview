@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f3623a1941eb6da0e1c2450463dad152405e5a92a4ddd0e1c1bf298c5a33a8ef.txt","module MUX2_X2(A, B, S, Z);\n  input A;\n  wire A;\n  input B;\n  wire B;\n  input S;\n  wire S;\n  output Z;\n  wire Z;\n  wire _0_;\n  wire _1_;\n  wire _2_;\n  assign _1_ = S & B;\n  assign _2_ = A & _0_;\n  assign Z = _1_ | _2_;\n  assign _0_ = ~S;\nendmodule");

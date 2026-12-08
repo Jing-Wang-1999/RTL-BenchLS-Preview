@@ -1,0 +1,55 @@
+module origen_153653(
+    input [5:0] op,
+    input zero,
+    output reg InsMemRW,
+    output reg PCWre,
+    output reg ExtSel,
+    output reg DBDataSrc,
+    output reg nWR,
+    output reg nRD,
+    output reg [1:0] ALUSrcB,
+    output reg ALUSrcA,
+    output reg [1:0] PCSrc,
+    output reg [2:0] ALUOp,
+    output reg RegWre
+);
+
+always @(*) begin
+    // Instruction Memory Read/Write
+    InsMemRW = 1'b1;
+
+    // Program Counter Write Enable
+    PCWre = (op != 6'b111111);
+
+    // Operand Extension Selection
+    ExtSel = (op == 6'b010000) ? 1'b0 : 1'b1;
+
+    // Data Memory Read/Write Source
+    DBDataSrc = (op == 6'b100111) ? 1'b1 : 1'b0;
+
+    // Data Memory Write Enable
+    nWR = (op == 6'b100110) ? 1'b0 : 1'b1;
+
+    // Data Memory Read Enable
+    nRD = (op == 6'b100111) ? 1'b0 : 1'b1;
+
+    // ALU Source B Selection
+    ALUSrcB = (op == 6'b000001 || op == 6'b010000 || op == 6'b011011 || op == 6'b100110 || op == 6'b100111) ? 2'b01 : 2'b00;
+
+    // ALU Source A Selection
+    ALUSrcA = (op == 6'b011000) ? 1'b1 : 1'b0;
+
+    // Program Counter Source
+    PCSrc[1] = (op == 6'b111000) ? 1'b1 : 1'b0;
+    PCSrc[0] = ((op == 6'b110000 && zero) || (op == 6'b110001 && ~zero)) ? 1'b1 : 1'b0;
+
+    // ALU Operation
+    ALUOp[2] = (op == 6'b010001 || op == 6'b011011) ? 1'b1 : 1'b0;
+    ALUOp[1] = (op == 6'b011000 || op == 6'b011011 || op == 6'b010000 || op == 6'b010010) ? 1'b1 : 1'b0;
+    ALUOp[0] = (op == 6'b000010 || op == 6'b010000 || op == 6'b010010 || op == 6'b110000 || op == 6'b110001) ? 1'b1 : 1'b0;
+
+    // Register File Write Enable
+    RegWre = (op == 6'b110000 || op == 6'b110001 || op == 6'b100110 || op == 6'b111111 || op == 6'b111000) ? 1'b0 : 1'b1;
+end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/8f7588e1ab9858df7ecd3ed334981603748b8fed12d484321d6e3b039d323ba8.txt","{\n  \"top_module\": \"vdu_char_rom\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/702cc252b7bd91309ae6a5f39b351ab0435d0e68928348320a44501b1cece842.txt","Content:\n\n* vendor.py\n  - vendorization script\n  - copied from https://github.com/openhwgroup/cv32e40p/blob/master/util/vendor.py, commit 69e839e\n");

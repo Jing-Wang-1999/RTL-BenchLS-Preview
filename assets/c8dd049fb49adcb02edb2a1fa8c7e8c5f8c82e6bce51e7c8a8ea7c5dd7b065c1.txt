@@ -1,0 +1,47 @@
+module origen_142276 (
+    input [7:0] notRomMIptr,
+    output EntryPoint,
+    output s_mov,
+    output s_dyadic,
+    output s_sqrt,
+    output s_cmp,
+    output s_conv
+);
+
+    wire [7:0] RomMIptr;
+    wire s_0, s_1, s_2, s_3, s_4, s_5, s_6, s_7, s_8, s_9, s_10, s_11, s_12, s_13, s_14, s_16;
+
+    // Invert notRomMIptr to get RomMIptr
+    assign RomMIptr = ~notRomMIptr;
+
+    // EntryPoint logic
+    assign s_0 = ~(RomMIptr[3] | RomMIptr[2] | RomMIptr[1] | RomMIptr[0]);
+    assign s_1 = ~(RomMIptr[7] | RomMIptr[6] | RomMIptr[5] | RomMIptr[4]);
+    assign EntryPoint = s_0 & s_1;
+
+    // s_mov logic
+    assign s_mov = ~(RomMIptr[7] & RomMIptr[6] & RomMIptr[5] & RomMIptr[4]);
+
+    // Additional logic for s_3 to s_16
+    assign s_2 = ~(RomMIptr[2] | RomMIptr[1] | RomMIptr[0]);
+    assign s_3 = s_2 & RomMIptr[3];
+    assign s_4 = ~(RomMIptr[5] | RomMIptr[4]);
+    assign s_5 = ~(RomMIptr[7] | RomMIptr[6]);
+    assign s_6 = ~(RomMIptr[7] | RomMIptr[6]);
+    assign s_7 = ~(RomMIptr[5] | RomMIptr[4]);
+    assign s_8 = ~(RomMIptr[1] & RomMIptr[0]);
+    assign s_9 = ~(RomMIptr[3] & RomMIptr[2]);
+    assign s_10 = ~(s_8 | s_9);
+    assign s_11 = RomMIptr[7] ^ RomMIptr[6];
+    assign s_12 = RomMIptr[5] ^ RomMIptr[4];
+    assign s_13 = ~(s_11 & s_12);
+    assign s_14 = ~(s_10 | s_13);
+    assign s_16 = ~(RomMIptr[2] & RomMIptr[1] & RomMIptr[0]);
+
+    // Output logic
+    assign s_dyadic = s_0 ^ s_3;
+    assign s_sqrt = ~(s_4 & s_5 & s_3);
+    assign s_cmp = ~(s_6 & s_7 & s_3);
+    assign s_conv = ~(s_14 & s_16 & s_mov & ~notRomMIptr[0] & RomMIptr[3] & RomMIptr[7]);
+
+endmodule

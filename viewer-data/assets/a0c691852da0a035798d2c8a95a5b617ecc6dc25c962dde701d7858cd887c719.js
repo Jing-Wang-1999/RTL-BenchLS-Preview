@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/a0c691852da0a035798d2c8a95a5b617ecc6dc25c962dde701d7858cd887c719.txt","{\n  \"top_module\": \"rot_word\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

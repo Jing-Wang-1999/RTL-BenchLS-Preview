@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5991908ef48566f269248aa0578f28d9141dd162f62d705aa32864b4a9e4f21f.txt","module oks8_xor (\n   c_o, \n   a_i, b_i\n) ;\n   parameter dw = 8; // Assuming a default value for W_DATA\n   input [dw-1:0] a_i,b_i;\n   output [dw-1:0]  c_o;\n   assign c_o = a_i ^ b_i;\nendmodule");

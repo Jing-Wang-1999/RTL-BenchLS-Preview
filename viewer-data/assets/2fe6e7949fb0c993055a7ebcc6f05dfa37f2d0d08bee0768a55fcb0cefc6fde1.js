@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2fe6e7949fb0c993055a7ebcc6f05dfa37f2d0d08bee0768a55fcb0cefc6fde1.txt","set_false_path  -from [get_cells -hier -filter {name =~ *up_drp_locked_reg && IS_SEQUENTIAL}] -to   [get_cells -hier -filter {name =~ *adc_status_m1_reg && IS_SEQUENTIAL}]\n");

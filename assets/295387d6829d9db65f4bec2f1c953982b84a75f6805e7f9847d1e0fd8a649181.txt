@@ -1,0 +1,52 @@
+module origen_091546 (
+    input wire [4:0] rsD, rtD, rsE, rtE, rf_waE, rf_waM, rf_waW,
+    input wire pc_srcD, jumpD, jr_selD, branchD, we_regE, dm2regE, dm2regM, we_regM, we_regW,
+    output reg stallIF, stallID, flushID, flushE,
+    output reg [1:0] forwardAD, forwardBD, forwardAE, forwardBE
+);
+
+    // Forwarding logic for Execute stage
+    always @(*) begin
+        forwardAE = 2'b00;
+        forwardBE = 2'b00;
+        
+        if (we_regM && (rf_waM != 5'b0) && (rf_waM == rsE))
+            forwardAE = 2'b10;
+        else if (we_regW && (rf_waW != 5'b0) && (rf_waW == rsE))
+            forwardAE = 2'b01;
+            
+        if (we_regM && (rf_waM != 5'b0) && (rf_waM == rtE))
+            forwardBE = 2'b10;
+        else if (we_regW && (rf_waW != 5'b0) && (rf_waW == rtE))
+            forwardBE = 2'b01;
+    end
+
+    // Forwarding logic for Decode stage (branch operations)
+    always @(*) begin
+        forwardAD = 1'b0;
+        forwardBD = 1'b0;
+        
+        if (we_regM && (rf_waM != 5'b0) && (rf_waM == rsD))
+            forwardAD = 1'b1;
+        if (we_regM && (rf_waM != 5'b0) && (rf_waM == rtD))
+            forwardBD = 1'b1;
+    end
+
+    // Hazard detection logic
+    wire lwstall, branchstall, jumpstall;
+
+    assign lwstall = ((rsD == rtE) || (rtD == rtE)) && dm2regE;
+    assign branchstall = (branchD && we_regE && (rf_waE == rsD || rf_waE == rtD)) ||
+                         (branchD && dm2regM && (rf_waM == rsD || rf_waM == rtD));
+    assign jumpstall = jr_selD && ((we_regE && (rf_waE == rsD)) ||
+                                   (dm2regM && (rf_waM == rsD)));
+
+    // Stall and flush control
+    always @(*) begin
+        stallIF = lwstall || branchstall || jumpstall;
+        stallID = lwstall || branchstall || jumpstall;
+        flushID = pc_srcD || jumpD;
+        flushE = lwstall || branchstall || jumpstall || pc_srcD || jumpD;
+    end
+
+endmodule

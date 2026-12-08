@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/279cfd084c4a0dee5fa063694cd96dcde3624dba671ca142fdbc3fd2c772bc1c.txt","module mg_04359(fast_sig_buf,fast_sig);\noutput [39:0] fast_sig_buf; \n input [39:0] fast_sig; \n assign fast_sig_buf = fast_sig ; \n endmodule");

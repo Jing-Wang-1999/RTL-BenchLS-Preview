@@ -1,0 +1,43 @@
+module origen_202830(
+    input wire [7:0] ird,
+    input wire reset,
+    output reg [2:0] ib,
+    output reg [2:0] sb
+);
+
+always @(*) begin
+    if (reset) begin
+        ib = 3'b000;
+        sb = 3'b000;
+    end
+    else if (ird[7:6] == 2'b11) begin
+        ib = 3'b001;
+        sb = 3'b010;
+    end
+    else begin
+        case (ird[3:2])
+            2'b00: begin
+                ib = 3'b000;
+                sb = 3'b000;
+            end
+            2'b01: begin
+                ib = 3'b111;
+                sb = 3'b000;
+            end
+            2'b10: begin
+                ib = 3'b110;
+                sb = 3'b101;
+            end
+            2'b11: begin
+                ib = 3'b011;
+                sb = 3'b101;
+            end
+            default: begin
+                ib = 3'b000;
+                sb = 3'b000;
+            end
+        endcase
+    end
+end
+
+endmodule

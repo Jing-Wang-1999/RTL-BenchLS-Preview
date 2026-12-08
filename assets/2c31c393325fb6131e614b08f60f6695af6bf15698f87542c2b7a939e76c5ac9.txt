@@ -1,0 +1,47 @@
+module origen_026377(
+    input wire [4:0] RsD, RtD, RsE, RtE, WriteRegE, WriteRegM, WriteRegW,
+    input wire RegWriteE, RegWriteM, RegWriteW, MemtoRegE, MemtoRegM, BranchD, BNED,
+    output wire ForwardaD, ForwardbD,
+    output reg [1:0] ForwardaE, ForwardbE,
+    output wire stallF, stallD, flushE
+);
+
+    // Decode stage forwarding
+    assign ForwardaD = (RsD != 0) && (RsD == WriteRegM) && RegWriteM;
+    assign ForwardbD = (RtD != 0) && (RtD == WriteRegM) && RegWriteM;
+
+    // Execute stage forwarding
+    always @(*) begin
+        // ForwardaE
+        if ((RsE != 0) && (RsE == WriteRegM) && RegWriteM)
+            ForwardaE = 2'b10;
+        else if ((RsE != 0) && (RsE == WriteRegW) && RegWriteW)
+            ForwardaE = 2'b01;
+        else
+            ForwardaE = 2'b00;
+
+        // ForwardbE
+        if ((RtE != 0) && (RtE == WriteRegM) && RegWriteM)
+            ForwardbE = 2'b10;
+        else if ((RtE != 0) && (RtE == WriteRegW) && RegWriteW)
+            ForwardbE = 2'b01;
+        else
+            ForwardbE = 2'b00;
+    end
+
+    // Load-use hazard detection
+    wire lwstallD;
+    assign lwstallD = MemtoRegE && ((RtE == RsD) || (RtE == RtD));
+
+    // Branch hazard detection
+    wire branchstallD;
+    assign branchstallD = (BranchD || BNED) && 
+                          (RegWriteE && (WriteRegE == RsD || WriteRegE == RtD) ||
+                           MemtoRegM && (WriteRegM == RsD || WriteRegM == RtD));
+
+    // Stalling and flushing
+    assign stallF = lwstallD || branchstallD;
+    assign stallD = lwstallD || branchstallD;
+    assign flushE = lwstallD || branchstallD;
+
+endmodule

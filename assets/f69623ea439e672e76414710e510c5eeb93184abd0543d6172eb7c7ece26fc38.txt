@@ -1,0 +1,53 @@
+module origen_047065 (
+    input [4:0] IfIdRegRs, IfIdRegRt,
+    input [4:0] IdExRegRs, IdExRegRt,
+    input [4:0] ExMemRegRd, MemWbRegRd,
+    input ExMemRegWrite, MemWbRegWrite,
+    input Branch,
+    output reg [1:0] ForwardA_ALU, ForwardB_ALU,
+    output reg [1:0] ForwardA_EQ, ForwardB_EQ
+);
+
+    always @(*) begin
+        // ALU Forwarding
+        // ForwardA_ALU
+        if (ExMemRegWrite && (ExMemRegRd != 0) && (ExMemRegRd == IdExRegRs))
+            ForwardA_ALU = 2'b10;
+        else if (MemWbRegWrite && (MemWbRegRd != 0) && (MemWbRegRd == IdExRegRs))
+            ForwardA_ALU = 2'b01;
+        else
+            ForwardA_ALU = 2'b00;
+
+        // ForwardB_ALU
+        if (ExMemRegWrite && (ExMemRegRd != 0) && (ExMemRegRd == IdExRegRt))
+            ForwardB_ALU = 2'b10;
+        else if (MemWbRegWrite && (MemWbRegRd != 0) && (MemWbRegRd == IdExRegRt))
+            ForwardB_ALU = 2'b01;
+        else
+            ForwardB_ALU = 2'b00;
+
+        // Branch Equality Comparison Forwarding
+        if (Branch) begin
+            // ForwardA_EQ
+            if (ExMemRegWrite && (ExMemRegRd != 0) && (ExMemRegRd == IfIdRegRs))
+                ForwardA_EQ = 2'b10;
+            else if (MemWbRegWrite && (MemWbRegRd != 0) && (MemWbRegRd == IfIdRegRs))
+                ForwardA_EQ = 2'b01;
+            else
+                ForwardA_EQ = 2'b00;
+
+            // ForwardB_EQ
+            if (ExMemRegWrite && (ExMemRegRd != 0) && (ExMemRegRd == IfIdRegRt))
+                ForwardB_EQ = 2'b10;
+            else if (MemWbRegWrite && (MemWbRegRd != 0) && (MemWbRegRd == IfIdRegRt))
+                ForwardB_EQ = 2'b01;
+            else
+                ForwardB_EQ = 2'b00;
+        end
+        else begin
+            ForwardA_EQ = 2'b00;
+            ForwardB_EQ = 2'b00;
+        end
+    end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/dad1b16d3f68210b66cefb6517eb72ba2bd1e15e5fa35107ade6236c75bb44f9.txt","/* Copyright lowRISC contributors. */\n/* Licensed under the Apache License, Version 2.0, see LICENSE for details. */\n/* SPDX-License-Identifier: Apache-2.0 */\n/*\n  Underflow call stack and double increment\n*/\n  bn.sid x0++, 0(x1++)\n");

@@ -1,0 +1,49 @@
+module origen_147971(
+    input [1:0] i_0r0,
+    input [1:0] i_0r1,
+    input i_0a,
+    input reset,
+    output o_0r,
+    output o_0a,
+    output o_1r,
+    output o_1a,
+    output o_2r,
+    output o_2a
+);
+
+    wire icomplete_0;
+    wire sel_0, sel_1, sel_2;
+    wire gsel_0, gsel_1, gsel_2;
+    wire oack_0;
+    wire match0_0, match1_0, match2_0;
+    wire [1:0] comp_0;
+
+    // Connect outputs
+    assign o_0r = gsel_0;
+    assign o_1r = gsel_1;
+    assign o_2r = gsel_2;
+
+    // Connect oack_0 to o_0a, o_1a, and o_2a
+    assign o_0a = oack_0;
+    assign o_1a = oack_0;
+    assign o_2a = oack_0;
+
+    // Connect i_0a to oack_0 and icomplete_0
+    assign oack_0 = i_0a;
+    assign icomplete_0 = i_0a;
+
+    // Additional logic (placeholder, actual implementation may vary)
+    assign comp_0 = i_0r0 ^ i_0r1;
+    assign match0_0 = ~|comp_0;
+    assign match1_0 = comp_0[0] & ~comp_0[1];
+    assign match2_0 = comp_0[1] & ~comp_0[0];
+
+    assign sel_0 = match0_0 & ~reset;
+    assign sel_1 = match1_0 & ~reset;
+    assign sel_2 = match2_0 & ~reset;
+
+    assign gsel_0 = sel_0 & ~icomplete_0;
+    assign gsel_1 = sel_1 & ~icomplete_0;
+    assign gsel_2 = sel_2 & ~icomplete_0;
+
+endmodule

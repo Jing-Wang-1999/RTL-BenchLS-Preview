@@ -1,0 +1,50 @@
+module origen_161612(
+    input [31:0] A,
+    input [31:0] B,
+    input [2:0] aluOp,
+    output reg [31:0] result,
+    output reg Zero,
+    output reg Sign
+);
+
+always @(*) begin
+    case (aluOp)
+        3'b000: begin // Addition
+            result = A + B;
+            Zero = (result == 32'b0);
+            Sign = result[31];
+        end
+        3'b001: begin // Subtraction
+            result = A - B;
+            Zero = (result == 32'b0);
+            Sign = result[31];
+        end
+        3'b010: begin // Bitwise AND
+            result = A & B;
+            Zero = (result == 32'b0);
+            Sign = result[31];
+        end
+        3'b011: begin // Bitwise OR
+            result = A | B;
+            Zero = (result == 32'b0);
+            Sign = result[31];
+        end
+        3'b100: begin // Left Shift
+            result = A << B[4:0];
+            Zero = (result == 32'b0);
+            Sign = result[31];
+        end
+        3'b101: begin // Comparison
+            result = (A < B) || (A[31] && !B[31]) ? 32'b1 : 32'b0;
+            Zero = (result == 32'b0);
+            Sign = result[31];
+        end
+        default: begin
+            result = 32'b0;
+            Zero = 1'b0;
+            Sign = 1'b0;
+        end
+    endcase
+end
+
+endmodule

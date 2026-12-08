@@ -1,0 +1,47 @@
+module origen_170089(
+    input resetb,
+    input [2:0] cur_speed,
+    output reg [6:0] HEX1,
+    output reg [6:0] HEX0
+);
+
+always @(*) begin
+    if (!resetb) begin
+        HEX1 = 7'h40;
+        HEX0 = 7'h40;
+    end
+    else begin
+        case (cur_speed)
+            3'b000: begin
+                HEX1 = 7'h79;
+                HEX0 = 7'h40;
+            end
+            3'b001: begin
+                HEX1 = 7'h24;
+                HEX0 = 7'h40;
+            end
+            3'b010: begin
+                HEX1 = 7'h30;
+                HEX0 = 7'h40;
+            end
+            3'b011: begin
+                HEX1 = 7'h19;
+                HEX0 = 7'h40;
+            end
+            3'b100: begin
+                HEX1 = 7'h12;
+                HEX0 = 7'h40;
+            end
+            3'b101: begin
+                HEX1 = 7'h02;
+                HEX0 = 7'h40;
+            end
+            default: begin
+                HEX1 = 7'h40;
+                HEX0 = 7'h40;
+            end
+        endcase
+    end
+end
+
+endmodule

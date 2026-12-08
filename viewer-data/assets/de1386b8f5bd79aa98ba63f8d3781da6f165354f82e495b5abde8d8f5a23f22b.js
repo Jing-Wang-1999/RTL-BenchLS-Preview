@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/de1386b8f5bd79aa98ba63f8d3781da6f165354f82e495b5abde8d8f5a23f22b.txt","module HA_X1(A, B, CO, S);\n  input A;\n  wire A;\n  input B;\n  wire B;\n  output CO;\n  wire CO;\n  output S;\n  wire S;\n  assign CO = A & B;\n  assign S = A ^ B;\nendmodule");

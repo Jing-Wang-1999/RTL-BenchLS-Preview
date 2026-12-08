@@ -1,0 +1,49 @@
+module origen_184068 (
+    // Debug Interface Signals
+    input  wire SWCLKTCK,
+    input  wire DPRESETn,
+    input  wire nTRST,
+    input  wire TDI,
+    output wire TDO,
+    output wire nTDOEN,
+    input  wire SWDITMS,
+    output wire SWDO,
+    output wire SWDOEN,
+    output wire CDBGPWRUPREQ,
+    input  wire CDBGPWRUPACK,
+
+    // AHB-Lite Slave Interface Signals
+    input  wire DCLK,
+    input  wire APRESETn,
+    output wire DEVICEEN,
+    output wire [31:0] SLVADDR,
+    output wire [31:0] SLVWDATA,
+    output wire [1:0]  SLVTRANS,
+    output wire        SLVWRITE,
+    input  wire [31:0] SLVRDATA,
+    input  wire        SLVREADY,
+    input  wire [1:0]  SLVRESP,
+    output wire [2:0]  SLVSIZE,
+    input  wire [15:0] BASEADDR,
+
+    // Miscellaneous Signals
+    input  wire [3:0]  ECOREVNUM,
+    input  wire        SE
+);
+
+    // Output assignments
+    assign TDO = 1'b0;
+    assign nTDOEN = 1'b1;
+    assign SWDO = 1'b0;
+    assign SWDOEN = 1'b1;
+    assign CDBGPWRUPREQ = 1'b0;
+    assign SLVADDR = 32'h0;
+    assign SLVWDATA = 32'h0;
+    assign SLVTRANS = 2'b0;
+    assign SLVWRITE = 1'b0;
+    assign SLVSIZE = 3'b0;
+
+    // Assign DEVICEEN based on BASEADDR
+    assign DEVICEEN = (BASEADDR == 16'h0) ? 1'b1 : 1'b0;
+
+endmodule

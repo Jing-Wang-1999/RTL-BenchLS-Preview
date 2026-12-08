@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e5f1d327daee18a3a68344b0e169181ca0abe112207895afc47eea32417e4573.txt","module mg_03029(g, p, c_in, g_out, p_out, c_out);\ninput [1:0] g, p; \n  input c_in; \n  output g_out, p_out, c_out; \n  assign g_out = g[1] | p[1] & g[0]; \n  assign p_out = p[1] & p[0]; \n  assign c_out = g[0] | p[0] & c_in; \n endmodule");

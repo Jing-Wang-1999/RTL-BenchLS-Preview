@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/0082d546154815fcdcefc1a6d887943494ded4c62750f23b74519bc251125a29.txt","# ${name.upper()} UVM Agent\n\n${name.upper()} UVM Agent is extended from DV library agent classes.\n");

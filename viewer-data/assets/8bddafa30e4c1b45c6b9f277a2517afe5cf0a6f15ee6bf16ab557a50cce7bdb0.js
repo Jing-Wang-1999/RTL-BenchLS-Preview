@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/8bddafa30e4c1b45c6b9f277a2517afe5cf0a6f15ee6bf16ab557a50cce7bdb0.txt","\nset_false_path  -from [get_registers *up_*rst_async*] -to [get_registers *ad_rst:i_core_rst_reg|rst_sync_d]\nset_false_path  -from [get_registers *up_*rst_async*] -to [get_registers *ad_rst:i_core_rst_reg|rstn]\n\n");

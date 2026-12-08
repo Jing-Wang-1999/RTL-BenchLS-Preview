@@ -1,0 +1,43 @@
+module origen_204171 (
+    input [15:0] request_IN,
+    output Dispatch_OUT,
+    output [3:0] grant_index_OUT
+);
+
+    wire [15:0] request;
+    wire [15:0] grant;
+    wire [3:0] grant_index;
+
+    assign request = request_IN;
+
+    // Generate the granted request signal based on priority
+    assign grant[0] = request[0];
+    assign grant[1] = request[1] & ~grant[0];
+    assign grant[2] = request[2] & ~grant[1] & ~grant[0];
+    assign grant[3] = request[3] & ~grant[2] & ~grant[1] & ~grant[0];
+    assign grant[4] = request[4] & ~grant[3] & ~grant[2] & ~grant[1] & ~grant[0];
+    assign grant[5] = request[5] & ~grant[4] & ~grant[3] & ~grant[2] & ~grant[1] & ~grant[0];
+    assign grant[6] = request[6] & ~grant[5] & ~grant[4] & ~grant[3] & ~grant[2] & ~grant[1] & ~grant[0];
+    assign grant[7] = request[7] & ~grant[6] & ~grant[5] & ~grant[4] & ~grant[3] & ~grant[2] & ~grant[1] & ~grant[0];
+    assign grant[8] = request[8] & ~grant[7] & ~grant[6] & ~grant[5] & ~grant[4] & ~grant[3] & ~grant[2] & ~grant[1] & ~grant[0];
+    assign grant[9] = request[9] & ~grant[8] & ~grant[7] & ~grant[6] & ~grant[5] & ~grant[4] & ~grant[3] & ~grant[2] & ~grant[1] & ~grant[0];
+    assign grant[10] = request[10] & ~grant[9] & ~grant[8] & ~grant[7] & ~grant[6] & ~grant[5] & ~grant[4] & ~grant[3] & ~grant[2] & ~grant[1] & ~grant[0];
+    assign grant[11] = request[11] & ~grant[10] & ~grant[9] & ~grant[8] & ~grant[7] & ~grant[6] & ~grant[5] & ~grant[4] & ~grant[3] & ~grant[2] & ~grant[1] & ~grant[0];
+    assign grant[12] = request[12] & ~grant[11] & ~grant[10] & ~grant[9] & ~grant[8] & ~grant[7] & ~grant[6] & ~grant[5] & ~grant[4] & ~grant[3] & ~grant[2] & ~grant[1] & ~grant[0];
+    assign grant[13] = request[13] & ~grant[12] & ~grant[11] & ~grant[10] & ~grant[9] & ~grant[8] & ~grant[7] & ~grant[6] & ~grant[5] & ~grant[4] & ~grant[3] & ~grant[2] & ~grant[1] & ~grant[0];
+    assign grant[14] = request[14] & ~grant[13] & ~grant[12] & ~grant[11] & ~grant[10] & ~grant[9] & ~grant[8] & ~grant[7] & ~grant[6] & ~grant[5] & ~grant[4] & ~grant[3] & ~grant[2] & ~grant[1] & ~grant[0];
+    assign grant[15] = request[15] & ~grant[14] & ~grant[13] & ~grant[12] & ~grant[11] & ~grant[10] & ~grant[9] & ~grant[8] & ~grant[7] & ~grant[6] & ~grant[5] & ~grant[4] & ~grant[3] & ~grant[2] & ~grant[1] & ~grant[0];
+
+    // Calculate the index of the highest priority granted request
+    assign grant_index[0] = grant[0] | grant[1] | grant[2] | grant[3];
+    assign grant_index[1] = grant[1] | grant[3] | grant[5] | grant[7] | grant[9] | grant[11] | grant[13] | grant[15];
+    assign grant_index[2] = grant[2] | grant[3] | grant[6] | grant[7] | grant[10] | grant[11] | grant[14] | grant[15];
+    assign grant_index[3] = grant[3] | grant[7] | grant[11] | grant[15];
+
+    // Generate the Dispatch_OUT signal
+    assign Dispatch_OUT = |grant;
+
+    // Assign the grant_index_OUT signal
+    assign grant_index_OUT = grant_index;
+
+endmodule

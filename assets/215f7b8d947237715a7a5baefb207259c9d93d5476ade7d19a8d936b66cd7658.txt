@@ -1,0 +1,48 @@
+module origen_018456 (
+    input [4:0] IDEXRs, IDEXRt, EXMEMDst, MEMWBDst, IFIDRs, IFIDRt,
+    input MEMWBMemRead, MEMWBRegWrite, EXMEMRegWrite, EXMEMMemWrite, IFIDBeq,
+    output reg MemSrc,
+    output reg [1:0] AluA, AluB,
+    output reg [1:0] EqA, EqB
+);
+
+    always @(*) begin
+        // ALU Operand Forwarding
+        // For AluA (Rs)
+        if (EXMEMRegWrite && (EXMEMDst != 0) && (EXMEMDst == IDEXRs))
+            AluA = 2'b10;  // Forward from EX/MEM
+        else if (MEMWBRegWrite && (MEMWBDst != 0) && (MEMWBDst == IDEXRs))
+            AluA = 2'b01;  // Forward from MEM/WB
+        else
+            AluA = 2'b00;  // No forwarding
+
+        // For AluB (Rt)
+        if (EXMEMRegWrite && (EXMEMDst != 0) && (EXMEMDst == IDEXRt))
+            AluB = 2'b10;  // Forward from EX/MEM
+        else if (MEMWBRegWrite && (MEMWBDst != 0) && (MEMWBDst == IDEXRt))
+            AluB = 2'b01;  // Forward from MEM/WB
+        else
+            AluB = 2'b00;  // No forwarding
+
+        // Memory-to-Memory Forwarding
+        MemSrc = MEMWBMemRead && EXMEMMemWrite && (MEMWBDst == IDEXRt);
+
+        // Branch Equality Comparison Forwarding
+        // For EqA (Rs)
+        if (IFIDBeq && EXMEMRegWrite && (EXMEMDst != 0) && (EXMEMDst == IFIDRs))
+            EqA = 2'b10;  // Forward from EX/MEM
+        else if (IFIDBeq && MEMWBRegWrite && (MEMWBDst != 0) && (MEMWBDst == IFIDRs))
+            EqA = 2'b01;  // Forward from MEM/WB
+        else
+            EqA = 2'b00;  // No forwarding
+
+        // For EqB (Rt)
+        if (IFIDBeq && EXMEMRegWrite && (EXMEMDst != 0) && (EXMEMDst == IFIDRt))
+            EqB = 2'b10;  // Forward from EX/MEM
+        else if (IFIDBeq && MEMWBRegWrite && (MEMWBDst != 0) && (MEMWBDst == IFIDRt))
+            EqB = 2'b01;  // Forward from MEM/WB
+        else
+            EqB = 2'b00;  // No forwarding
+    end
+
+endmodule

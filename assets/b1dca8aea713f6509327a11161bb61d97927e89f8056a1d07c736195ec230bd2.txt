@@ -1,0 +1,38 @@
+module origen_104498(
+    input [2:0] route_case,
+    output reg [1:0] a_mux, b_mux, c_mux,
+    output reg [1:0] a_demux, b_demux, c_demux
+);
+
+always @(*) begin
+    case(route_case)
+        3'b000: begin // Default case
+            {a_mux, b_mux, c_mux, a_demux, b_demux, c_demux} = 12'b000000000000;
+        end
+        3'b001: begin // A to B and C
+            a_mux = 2'b00; b_mux = 2'b01; c_mux = 2'b01;
+            a_demux = 2'b11; b_demux = 2'b00; c_demux = 2'b00;
+        end
+        3'b010: begin // B to A and C
+            a_mux = 2'b10; b_mux = 2'b00; c_mux = 2'b10;
+            a_demux = 2'b00; b_demux = 2'b11; c_demux = 2'b00;
+        end
+        3'b011: begin // B to A, C to B
+            a_mux = 2'b10; b_mux = 2'b11; c_mux = 2'b00;
+            a_demux = 2'b00; b_demux = 2'b01; c_demux = 2'b10;
+        end
+        3'b100: begin // C to A and B
+            a_mux = 2'b11; b_mux = 2'b11; c_mux = 2'b00;
+            a_demux = 2'b00; b_demux = 2'b00; c_demux = 2'b11;
+        end
+        3'b101: begin // A to C, B to A and C
+            a_mux = 2'b10; b_mux = 2'b00; c_mux = 2'b01;
+            a_demux = 2'b01; b_demux = 2'b11; c_demux = 2'b10;
+        end
+        default: begin // Invalid cases
+            {a_mux, b_mux, c_mux, a_demux, b_demux, c_demux} = 12'b000000000000;
+        end
+    endcase
+end
+
+endmodule

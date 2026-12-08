@@ -1,0 +1,9 @@
+# [spi_device] Read Buffer raises watermark event while not in Active
+
+Read buffer raises the watermark event even if the address points to the mailbox buffer.
+
+It is due to that the logic does not refer `active` signal while raising the event but only uses the signal when latching the event. So that `watermark_crossed` is not set but `event_watermark_o` becomes high.
+
+Found in pre_dv tests.
+
+CC: @weicaiyang

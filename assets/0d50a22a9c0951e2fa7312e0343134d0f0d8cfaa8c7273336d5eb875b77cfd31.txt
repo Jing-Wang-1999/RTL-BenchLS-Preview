@@ -1,0 +1,46 @@
+module autovcoder_024029 (
+    input selectCounters,
+    input [5:0] xcounter,
+    input [5:0] ycounter,
+    input [7:0] startX,
+    input [6:0] startY,
+    input [5:0] xcounterL,
+    input [5:0] ycounterL,
+    input [7:0] startXL,
+    input [6:0] startYL,
+    output reg [5:0] xcounterF,
+    output reg [5:0] ycounterF,
+    output reg [7:0] startXF,
+    output reg [6:0] startYF
+
+);
+
+  always @(*) begin
+    case (selectCounters)
+      1'd0: begin
+        xcounterF = xcounter;
+        ycounterF = ycounter;
+        startXF   = startX;
+        startYF   = startY;
+      end
+      1'd1: begin
+        xcounterF = xcounterL;
+        ycounterF = ycounterL;
+        startXF   = startXL;
+        startYF   = startYL;
+      end
+
+      default: begin
+
+        xcounterF = xcounter;
+        ycounterF = ycounter;
+        startXF   = startX;
+        startYF   = startY;
+
+
+      end
+    endcase
+  end
+
+endmodule
+

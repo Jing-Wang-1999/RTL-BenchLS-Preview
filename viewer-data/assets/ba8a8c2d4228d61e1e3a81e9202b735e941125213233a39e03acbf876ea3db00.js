@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ba8a8c2d4228d61e1e3a81e9202b735e941125213233a39e03acbf876ea3db00.txt","{\n  \"top_module\": \"BUFGCE\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

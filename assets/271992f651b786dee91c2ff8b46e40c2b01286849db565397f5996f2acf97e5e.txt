@@ -1,0 +1,43 @@
+module origen_086590 (
+    input wire [1:0] LMStart,
+    input wire JUMPER_RR,
+    input wire W_REG_RR, W_REG_EX, W_REG_MEM, W_REG_WB,
+    input wire W_MEM_RR,
+    input wire [2:0] RDest_EX, RDest_MEM, RDest_WB,
+    input wire [2:0] RA_RR, RB_RR,
+    output reg [1:0] FWD_RA_N_EX_MEM_WB,
+    output reg [1:0] FWD_RB_N_EX_MEM_WB
+);
+
+    wire fwd_active;
+    assign fwd_active = W_REG_RR | LMStart[1] | W_MEM_RR | JUMPER_RR;
+
+    always @(*) begin
+        if (fwd_active) begin
+            // Forwarding logic for RA
+            if (W_REG_WB && (RA_RR == RDest_WB))
+                FWD_RA_N_EX_MEM_WB = 2'b11;
+            else if (W_REG_MEM && (RA_RR == RDest_MEM))
+                FWD_RA_N_EX_MEM_WB = 2'b10;
+            else if (W_REG_EX && (RA_RR == RDest_EX))
+                FWD_RA_N_EX_MEM_WB = 2'b01;
+            else
+                FWD_RA_N_EX_MEM_WB = 2'b00;
+
+            // Forwarding logic for RB
+            if (W_REG_WB && (RB_RR == RDest_WB))
+                FWD_RB_N_EX_MEM_WB = 2'b11;
+            else if (W_REG_MEM && (RB_RR == RDest_MEM))
+                FWD_RB_N_EX_MEM_WB = 2'b10;
+            else if (W_REG_EX && (RB_RR == RDest_EX))
+                FWD_RB_N_EX_MEM_WB = 2'b01;
+            else
+                FWD_RB_N_EX_MEM_WB = 2'b00;
+        end
+        else begin
+            FWD_RA_N_EX_MEM_WB = 2'b00;
+            FWD_RB_N_EX_MEM_WB = 2'b00;
+        end
+    end
+
+endmodule

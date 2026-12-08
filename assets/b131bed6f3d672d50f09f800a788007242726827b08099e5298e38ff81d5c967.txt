@@ -1,0 +1,23 @@
+`default_nettype none
+`timescale 1ns/1ns
+module alu (
+    input wire clk,
+    input wire reset,
+    input wire enable,
+    input reg [2:0] core_state,
+    input reg [1:0] decoded_alu_arithmetic_mux,
+    input reg decoded_alu_output_mux,
+    input reg [7:0] rs,
+    input reg [7:0] rt,
+    output wire [7:0] alu_out
+);
+    localparam ADD = 2'b00,
+        SUB = 2'b01,
+        MUL = 2'b10,
+        DIV = 2'b11;
+    reg [7:0] alu_out_reg;
+    assign alu_out = alu_out_reg;
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+endmodule

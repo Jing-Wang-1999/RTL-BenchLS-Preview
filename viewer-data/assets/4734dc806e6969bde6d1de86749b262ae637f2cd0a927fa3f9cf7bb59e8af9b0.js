@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4734dc806e6969bde6d1de86749b262ae637f2cd0a927fa3f9cf7bb59e8af9b0.txt","module fiftyfivenm_io_ibuf (\n\tinput i,\n\tinput ibar,\n\tinput nsleep,\n\toutput o\n);\nparameter bus_hold = \"false\";\nparameter listen_to_nsleep_signal = \"false\";\nparameter simulate_z_as = \"z\";\n\nassign o = i;\n\nendmodule");

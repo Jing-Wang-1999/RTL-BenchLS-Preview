@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/61a4a7313305df6d7220c2aea119140a8558ff0f762cf18f0fd5926435d0b236.txt","module mg_00454 (reset, chip_resetb,hard_reset, soft_reset);\ninput hard_reset; \n  input soft_reset; \n  output reset; \n  output chip_resetb; \n  assign reset = hard_reset | soft_reset; \n  assign chip_resetb = ~(hard_reset | soft_reset); \n endmodule");

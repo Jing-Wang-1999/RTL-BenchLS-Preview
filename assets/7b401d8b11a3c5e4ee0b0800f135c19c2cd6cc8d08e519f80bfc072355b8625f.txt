@@ -1,0 +1,32 @@
+{
+  "repository": "openhwgroup/cv32e40p",
+  "base_commit": "6d7d8d667e0b1a4fe9bb12e76b6ab29bd40c39d7",
+  "head_commit": "489fc057c3d40525deaeca1f0833f788804624d9",
+  "task_id": "openhwgroup_cv32e40p_ordinary_dot_product_489fc057c3d4",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "rtl/riscv_mult.sv"
+  ],
+  "additions": 2,
+  "deletions": 2,
+  "issue_info": {
+    "title": "Ordinary packed halfword dot product changes with the complex lane selector",
+    "body": "With the local DSP multiplier enabled, an ordinary halfword dot product\nshould multiply corresponding lanes and add the accumulator. Changing the\ncomplex imaginary selector during an ordinary operation can swap the lanes\nand give an incorrect sum. Preserve the complex operations and interface."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/openhwgroup/cv32e40p/commit/489fc057c3d40525deaeca1f0833f788804624d9"
+  },
+  "patches": [
+    {
+      "filename": "rtl/riscv_mult.sv",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "patch": "@@ -282,8 +282,8 @@ module riscv_mult\n         assign dot_short_op_a[1]    = {dot_signed_i[1] & dot_op_a_i[31], dot_op_a_i[31:16]};\n         assign dot_short_op_a_1_neg = dot_short_op_a[1] ^ {17{(is_clpx_i & ~clpx_img_i)}}; //negates whether clpx_img_i is 0 or 1, only REAL PART needs to be negated\n \n-        assign dot_short_op_b[0] = clpx_img_i ? {dot_signed_i[0] & dot_op_b_i[31], dot_op_b_i[31:16]} : {dot_signed_i[0] & dot_op_b_i[15], dot_op_b_i[15: 0]};\n-        assign dot_short_op_b[1] = clpx_img_i ? {dot_signed_i[0] & dot_op_b_i[15], dot_op_b_i[15: 0]} : {dot_signed_i[0] & dot_op_b_i[31], dot_op_b_i[31:16]};\n+        assign dot_short_op_b[0] = (is_clpx_i & clpx_img_i) ? {dot_signed_i[0] & dot_op_b_i[31], dot_op_b_i[31:16]} : {dot_signed_i[0] & dot_op_b_i[15], dot_op_b_i[15: 0]};\n+        assign dot_short_op_b[1] = (is_clpx_i & clpx_img_i) ? {dot_signed_i[0] & dot_op_b_i[15], dot_op_b_i[15: 0]} : {dot_signed_i[0] & dot_op_b_i[31], dot_op_b_i[31:16]};\n \n         assign dot_short_mul[0]  = $signed(dot_short_op_a[0]) * $signed(dot_short_op_b[0]);\n         assign dot_short_mul[1]  = $signed(dot_short_op_a_1_neg) * $signed(dot_short_op_b[1]);"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/65386322794f4a8a145abf46e5b6af61ffc734220819633d008cd87a3277fd4a.txt","module mg_00646 ( A, B, out );\nparameter width = 16; \n input [width:1] A,B; \n output [width:1] out; \n assign out = A + B; \n endmodule");

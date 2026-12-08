@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3eb23f3cf78746492e1412efa0985df57d6fb2efc0b8c218cf44f3c5394c6758.txt","module counter_0(\n   input clk,\n   input en,\n   input rst,\n   output reg [26:0] cnt\n);\n  always @(posedge clk or posedge rst) begin\n    if (rst)\n      cnt <= 0;\n    else if (en)\n      cnt <= cnt + 1;\n  end\nendmodule");

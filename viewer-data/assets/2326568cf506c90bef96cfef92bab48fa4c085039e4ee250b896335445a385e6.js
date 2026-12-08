@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2326568cf506c90bef96cfef92bab48fa4c085039e4ee250b896335445a385e6.txt","{\n  \"top_module\": \"oh_reg1\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4af15269d7720ed88d4f5ad4b806e4f552e1ecf2089588e23d363e7f30a1e71b.txt","---\ntitle: \"Example Programs\"\n---\n\n## Documentation Index\n\n{{% sectionContent %}}\n");

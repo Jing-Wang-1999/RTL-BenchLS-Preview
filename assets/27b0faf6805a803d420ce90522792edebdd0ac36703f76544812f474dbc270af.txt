@@ -1,0 +1,99 @@
+module origen_064271(
+    input [2:0] opcode,
+    input [7:0] operand1, operand2,
+    output reg [15:0] result,
+    output reg flagC, flagZ
+);
+
+    // Operation parameters
+    parameter ADD   = 3'b000;
+    parameter ADDC  = 3'b001;
+    parameter SUB   = 3'b010;
+    parameter SUBB  = 3'b011;
+    parameter INC   = 3'b100;
+    parameter DEC   = 3'b101;
+    parameter AND   = 3'b110;
+    parameter OR    = 3'b111;
+    parameter XOR   = 3'b000;
+    parameter NOT   = 3'b001;
+    parameter SHIFTL = 3'b010;
+    parameter SHIFTR = 3'b011;
+
+    reg [8:0] temp;
+
+    always @(*) begin
+        result = 16'h0000;
+        flagC = 1'b0;
+        flagZ = 1'b0;
+        temp = 9'h000;
+
+        case(opcode)
+            ADD: begin
+                temp = operand1 + operand2;
+                result = {7'b0000000, temp};
+                flagC = temp[8];
+                flagZ = (result == 16'h0000);
+            end
+            ADDC: begin
+                temp = operand1 + operand2 + flagC;
+                result = {7'b0000000, temp};
+                flagC = temp[8];
+                flagZ = (result == 16'h0000);
+            end
+            SUB: begin
+                temp = operand1 - operand2;
+                result = {7'b0000000, temp};
+                flagC = temp[8];
+                flagZ = (result == 16'h0000);
+            end
+            SUBB: begin
+                temp = operand1 - operand2 - flagC;
+                result = {7'b0000000, temp};
+                flagC = temp[8];
+                flagZ = (result == 16'h0000);
+            end
+            INC: begin
+                temp = operand1 + 1;
+                result = {7'b0000000, temp};
+                flagC = temp[8];
+                flagZ = (result == 16'h0000);
+            end
+            DEC: begin
+                temp = operand1 - 1;
+                result = {7'b0000000, temp};
+                flagC = temp[8];
+                flagZ = (result == 16'h0000);
+            end
+            AND: begin
+                result = {8'h00, operand1 & operand2};
+                flagZ = (result == 16'h0000);
+            end
+            OR: begin
+                result = {8'h00, operand1 | operand2};
+                flagZ = (result == 16'h0000);
+            end
+            XOR: begin
+                result = {8'h00, operand1 ^ operand2};
+                flagZ = (result == 16'h0000);
+            end
+            NOT: begin
+                result = {8'h00, ~operand1};
+                flagZ = (result == 16'h0000);
+            end
+            SHIFTL: begin
+                result = {8'h00, operand1 << 1};
+                flagZ = (result == 16'h0000);
+            end
+            SHIFTR: begin
+                result = {8'h00, operand1 >> 1};
+                flagZ = (result == 16'h0000);
+            end
+            default: begin
+                result = 16'h0000;
+                flagC = 1'b0;
+                flagZ = 1'b0;
+            end
+        endcase
+    end
+
+endmodule

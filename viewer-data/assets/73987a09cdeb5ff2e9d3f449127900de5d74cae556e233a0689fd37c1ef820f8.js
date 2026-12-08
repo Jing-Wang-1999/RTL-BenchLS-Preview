@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/73987a09cdeb5ff2e9d3f449127900de5d74cae556e233a0689fd37c1ef820f8.txt","{\n  \"repository\": \"lowRISC/opentitan\",\n  \"revision\": \"1518dc864134bb8a23aa77bd000d6319f2bf1c8d\",\n  \"required_files\": [\n    \"hw/ip/prim/rtl/prim_sha2_pad.sv\"\n  ]\n}\n");

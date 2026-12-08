@@ -1,0 +1,43 @@
+module origen_157156(
+    input [7:0] SW,
+    output [6:0] HEX0,
+    output [3:0] LEDR
+);
+
+    localparam [6:0] ZERO  = 7'b1000000;
+    localparam [6:0] ONE   = 7'b1111001;
+    localparam [6:0] TWO   = 7'b0100100;
+    localparam [6:0] THREE = 7'b0110000;
+    localparam [6:0] FOUR  = 7'b0011001;
+    localparam [6:0] FIVE  = 7'b0010010;
+    localparam [6:0] SIX   = 7'b0000010;
+    localparam [6:0] SEVEN = 7'b1111000;
+    localparam [6:0] EIGHT = 7'b0000000;
+    localparam [6:0] NINE  = 7'b0010000;
+    localparam [6:0] A     = 7'b0001000;
+    localparam [6:0] B     = 7'b0000011;
+    localparam [6:0] C     = 7'b1000110;
+    localparam [6:0] D     = 7'b0100001;
+    localparam [6:0] E     = 7'b0000110;
+    localparam [6:0] F     = 7'b0001110;
+
+    assign LEDR = SW[3:0];
+
+    assign HEX0 = (SW[3:0] == 4'b0000) ? ZERO :
+                  (SW[3:0] == 4'b0001) ? ONE :
+                  (SW[3:0] == 4'b0010) ? TWO :
+                  (SW[3:0] == 4'b0011) ? THREE :
+                  (SW[3:0] == 4'b0100) ? FOUR :
+                  (SW[3:0] == 4'b0101) ? FIVE :
+                  (SW[3:0] == 4'b0110) ? SIX :
+                  (SW[3:0] == 4'b0111) ? SEVEN :
+                  (SW[3:0] == 4'b1000) ? EIGHT :
+                  (SW[3:0] == 4'b1001) ? NINE :
+                  (SW[3:0] == 4'b1010) ? A :
+                  (SW[3:0] == 4'b1011) ? B :
+                  (SW[3:0] == 4'b1100) ? C :
+                  (SW[3:0] == 4'b1101) ? D :
+                  (SW[3:0] == 4'b1110) ? E :
+                  (SW[3:0] == 4'b1111) ? F :
+                  7'b0110110;
+endmodule

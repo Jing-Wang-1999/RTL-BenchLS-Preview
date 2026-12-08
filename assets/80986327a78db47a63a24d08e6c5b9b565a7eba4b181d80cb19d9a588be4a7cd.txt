@@ -1,0 +1,45 @@
+module origen_191177(
+    input [3:0] in,
+    input [1:0] sel,
+    output reg [3:0] out1,
+    output reg [3:0] out2,
+    output reg [3:0] out3,
+    output reg [3:0] out4
+);
+
+    always @(*) begin
+        case (sel)
+            2'b00: begin
+                out1 = in;
+                out2 = 4'b0;
+                out3 = 4'b0;
+                out4 = 4'b0;
+            end
+            2'b01: begin
+                out1 = 4'b0;
+                out2 = in;
+                out3 = 4'b0;
+                out4 = 4'b0;
+            end
+            2'b10: begin
+                out1 = 4'b0;
+                out2 = 4'b0;
+                out3 = in;
+                out4 = 4'b0;
+            end
+            2'b11: begin
+                out1 = 4'b0;
+                out2 = 4'b0;
+                out3 = 4'b0;
+                out4 = in;
+            end
+            default: begin
+                out1 = 4'bxxxx;
+                out2 = 4'bxxxx;
+                out3 = 4'bxxxx;
+                out4 = 4'bxxxx;
+            end
+        endcase
+    end
+
+endmodule

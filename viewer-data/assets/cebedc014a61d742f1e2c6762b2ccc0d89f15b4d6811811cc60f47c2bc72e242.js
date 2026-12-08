@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/cebedc014a61d742f1e2c6762b2ccc0d89f15b4d6811811cc60f47c2bc72e242.txt","module asic_dmux3 #(parameter PROP = \"DEFAULT\")   (\n    input  sel2,\n    input  sel1,\n    input  sel0,\n    input  in2,\n    input  in1,\n    input  in0,\n    output out\n    );\n\n   /* RTL_BENCHLS_MASK: restore missing functional block */\n\nendmodule");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d6238ce5c5476521046e4f06ee03ef9f08f902d9887e5ce47b9dad95c24a048c.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n#include \"sw/device/lib/arch/boot_stage.h\"\n\nconst boot_stage_t kBootStage = kBootStageRom;\n");

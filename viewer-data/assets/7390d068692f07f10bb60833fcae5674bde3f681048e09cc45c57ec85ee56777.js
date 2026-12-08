@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7390d068692f07f10bb60833fcae5674bde3f681048e09cc45c57ec85ee56777.txt","setuptools_scm\n# sphinxcontrib-wavedrom isn't yet ready for Sphinx 4. Relax this requirements\n# once https://github.com/bavovanachte/sphinx-wavedrom/pull/32 is released.\nsphinx~=3.0\nsphinx_rtd_theme\nsphinxcontrib-wavedrom\nwavedrom>=1.9.0rc1\n");

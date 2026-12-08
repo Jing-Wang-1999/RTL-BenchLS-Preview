@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e23956cd0909c9d003012b67b8e0723836a331eabd7033becb35748206d82043.txt","---\ntitle: \"I2C DV UVM Agent\"\n---\n\nI2C UVM Agent is extended from DV library agent classes.\n");

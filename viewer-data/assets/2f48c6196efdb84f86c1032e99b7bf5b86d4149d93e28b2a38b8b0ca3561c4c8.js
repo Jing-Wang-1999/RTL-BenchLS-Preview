@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2f48c6196efdb84f86c1032e99b7bf5b86d4149d93e28b2a38b8b0ca3561c4c8.txt","{\n  \"top_module\": \"Altera_PLL\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

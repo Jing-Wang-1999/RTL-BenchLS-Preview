@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b6fa2cca6b847b7dc63cd13d473f75a6306d0ec5d66066c40a7bc566016599d5.txt","{\n  \"top_module\": \"multiplyAllBits\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/bbb0e7de970b31e5af46eb2dec70fe6ba0cd1ae76e94c24ad8eae2e8cd953208.txt","# Bug report: fence instruction raises instruction trap\n\nHi there!\r\n\r\nThe `fence` instruction is part of the base rv32i ISA and is incorrectly decoded in picorv32 since it systematically raises an instruction trap.\n");

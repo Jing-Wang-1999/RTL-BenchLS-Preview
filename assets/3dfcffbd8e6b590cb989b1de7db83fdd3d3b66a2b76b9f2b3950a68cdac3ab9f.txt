@@ -1,0 +1,44 @@
+module origen_051235(
+    input [2:0] keyset,
+    output [7:0] left,
+    output [7:0] right,
+    output [7:0] up,
+    output [7:0] down
+);
+
+    wire [7:0] left_0, right_0, up_0, down_0;
+    wire [7:0] left_1, right_1, up_1, down_1;
+    wire [7:0] left_2, right_2, up_2, down_2;
+    wire [7:0] left_3, right_3, up_3, down_3;
+
+    // Stage 0: Default mapping
+    assign left_0 = 8'h1c;
+    assign right_0 = 8'h23;
+    assign up_0 = 8'h1d;
+    assign down_0 = 8'h1b;
+
+    // Stage 1: Keyset 1 mapping
+    assign left_1 = (keyset[0]) ? 8'h2b : left_0;
+    assign right_1 = (keyset[0]) ? 8'h33 : right_0;
+    assign up_1 = (keyset[0]) ? 8'h2c : up_0;
+    assign down_1 = (keyset[0]) ? 8'h34 : down_0;
+
+    // Stage 2: Keyset 2 mapping
+    assign left_2 = (keyset[1]) ? 8'h3b : left_1;
+    assign right_2 = (keyset[1]) ? 8'h4b : right_1;
+    assign up_2 = (keyset[1]) ? 8'h43 : up_1;
+    assign down_2 = (keyset[1]) ? 8'h42 : down_1;
+
+    // Stage 3: Keyset 3 mapping
+    assign left_3 = (keyset[2]) ? 8'h6b : left_2;
+    assign right_3 = (keyset[2]) ? 8'h74 : right_2;
+    assign up_3 = (keyset[2]) ? 8'h75 : up_2;
+    assign down_3 = (keyset[2]) ? 8'h73 : down_2;
+
+    // Final output assignment
+    assign left = left_3;
+    assign right = right_3;
+    assign up = up_3;
+    assign down = down_3;
+
+endmodule

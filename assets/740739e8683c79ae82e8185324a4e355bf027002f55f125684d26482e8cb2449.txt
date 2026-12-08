@@ -1,0 +1,12 @@
+always @ (posedge clk or negedge rstn)
+    if(~rstn) begin
+        pwm_en <= 1'b0;
+        pwm_a <= 1'b1;
+        pwm_b <= 1'b1;
+        pwm_c <= 1'b1;
+    end else begin
+        pwm_en <= pwm_act;
+        pwm_a <= ~pwm_act || cnt<=pwma_lb || cnt>pwma_ub;
+        pwm_b <= ~pwm_act || cnt<=pwmb_lb || cnt>pwmb_ub;
+        pwm_c <= ~pwm_act || cnt<=pwmc_lb || cnt>pwmc_ub;
+    end

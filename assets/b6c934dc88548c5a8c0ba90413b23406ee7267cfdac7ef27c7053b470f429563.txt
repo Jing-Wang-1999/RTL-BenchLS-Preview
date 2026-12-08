@@ -1,0 +1,93 @@
+module origen_059216 (
+    input wire [3:0] dtw_state,
+    input wire rst,
+    output reg temp_mem_write_enable,
+    output reg test_mem_write_enable,
+    output reg odd_mem_write_enable,
+    output reg even_mem_write_enable
+);
+
+    // State definitions
+    localparam INITIAL_STATE = 4'd0;
+    localparam TEMP_FILL_STATE = 4'd1;
+    localparam TEST_FILL_STATE = 4'd2;
+    localparam CALCULATE_FIRST_CELL = 4'd3;
+    localparam CALCULATE_FIRST_ROW = 4'd4;
+    localparam CALCULATE_ODD_FIRST_CELL = 4'd5;
+    localparam CALCULATE_ODD_ROW = 4'd6;
+    localparam CALCULATE_EVEN_FIRST_CELL = 4'd7;
+    localparam CALCULATE_EVEN_ROW = 4'd8;
+
+    always @(*) begin
+        if (rst) begin
+            temp_mem_write_enable = 1'b0;
+            test_mem_write_enable = 1'b0;
+            odd_mem_write_enable = 1'b0;
+            even_mem_write_enable = 1'b0;
+        end else begin
+            case (dtw_state)
+                INITIAL_STATE: begin
+                    temp_mem_write_enable = 1'b0;
+                    test_mem_write_enable = 1'b0;
+                    odd_mem_write_enable = 1'b0;
+                    even_mem_write_enable = 1'b0;
+                end
+                TEMP_FILL_STATE: begin
+                    temp_mem_write_enable = 1'b1;
+                    test_mem_write_enable = 1'b0;
+                    odd_mem_write_enable = 1'b0;
+                    even_mem_write_enable = 1'b0;
+                end
+                TEST_FILL_STATE: begin
+                    temp_mem_write_enable = 1'b0;
+                    test_mem_write_enable = 1'b1;
+                    odd_mem_write_enable = 1'b0;
+                    even_mem_write_enable = 1'b0;
+                end
+                CALCULATE_FIRST_CELL: begin
+                    temp_mem_write_enable = 1'b0;
+                    test_mem_write_enable = 1'b0;
+                    odd_mem_write_enable = 1'b0;
+                    even_mem_write_enable = 1'b1;
+                end
+                CALCULATE_FIRST_ROW: begin
+                    temp_mem_write_enable = 1'b0;
+                    test_mem_write_enable = 1'b0;
+                    odd_mem_write_enable = 1'b0;
+                    even_mem_write_enable = 1'b1;
+                end
+                CALCULATE_ODD_FIRST_CELL: begin
+                    temp_mem_write_enable = 1'b0;
+                    test_mem_write_enable = 1'b0;
+                    odd_mem_write_enable = 1'b1;
+                    even_mem_write_enable = 1'b0;
+                end
+                CALCULATE_ODD_ROW: begin
+                    temp_mem_write_enable = 1'b0;
+                    test_mem_write_enable = 1'b0;
+                    odd_mem_write_enable = 1'b1;
+                    even_mem_write_enable = 1'b0;
+                end
+                CALCULATE_EVEN_FIRST_CELL: begin
+                    temp_mem_write_enable = 1'b0;
+                    test_mem_write_enable = 1'b0;
+                    odd_mem_write_enable = 1'b0;
+                    even_mem_write_enable = 1'b1;
+                end
+                CALCULATE_EVEN_ROW: begin
+                    temp_mem_write_enable = 1'b0;
+                    test_mem_write_enable = 1'b0;
+                    odd_mem_write_enable = 1'b0;
+                    even_mem_write_enable = 1'b1;
+                end
+                default: begin
+                    temp_mem_write_enable = 1'b0;
+                    test_mem_write_enable = 1'b0;
+                    odd_mem_write_enable = 1'b0;
+                    even_mem_write_enable = 1'b0;
+                end
+            endcase
+        end
+    end
+
+endmodule

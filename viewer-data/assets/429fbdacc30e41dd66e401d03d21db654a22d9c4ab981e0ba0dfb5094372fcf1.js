@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/429fbdacc30e41dd66e401d03d21db654a22d9c4ab981e0ba0dfb5094372fcf1.txt","{\n  \"top_module\": \"CSC_mgc_in_wire_v1\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/8775b345461076890e766a901e38492e977d63ee8259fa82c5deb9ac3230cc63.txt","{\n  \"top_module\": \"BoothBase\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

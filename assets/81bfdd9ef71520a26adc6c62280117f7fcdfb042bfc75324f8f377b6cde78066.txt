@@ -1,0 +1,51 @@
+module origen_029503 (
+    input wire [7:0] Ain, Bin,
+    input wire Cin,
+    input wire SUM_en, AND_en, EOR_en, OR_en, LSR_en, ASL_en, INV_en, ROL_en, ROR_en,
+    output reg [7:0] RES,
+    output reg Cout,
+    output reg OVFout
+);
+
+    reg [7:0] Bint;
+    reg [8:0] sum;
+
+    always @(*) begin
+        // Handle inversion
+        Bint = INV_en ? ~Bin : Bin;
+
+        // Default values
+        RES = 8'b0;
+        Cout = 1'b0;
+        sum = 9'b0;
+
+        // ALU operations
+        if (SUM_en) begin
+            sum = Ain + Bint + Cin;
+            RES = sum[7:0];
+            Cout = sum[8];
+        end else if (AND_en) begin
+            RES = Ain & Bin;
+        end else if (EOR_en) begin
+            RES = Ain ^ Bin;
+        end else if (OR_en) begin
+            RES = Ain | Bin;
+        end else if (LSR_en) begin
+            RES = {1'b0, Ain[7:1]};
+            Cout = Ain[0];
+        end else if (ASL_en) begin
+            RES = {Ain[6:0], 1'b0};
+            Cout = Ain[7];
+        end else if (ROL_en) begin
+            RES = {Ain[6:0], Cin};
+            Cout = Ain[7];
+        end else if (ROR_en) begin
+            RES = {Cin, Ain[7:1]};
+            Cout = Ain[0];
+        end
+
+        // Overflow calculation for addition
+        OVFout = (Ain[7] == Bint[7]) && (Ain[7] != sum[7]);
+    end
+
+endmodule

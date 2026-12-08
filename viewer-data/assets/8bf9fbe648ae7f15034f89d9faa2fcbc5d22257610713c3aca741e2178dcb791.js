@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/8bf9fbe648ae7f15034f89d9faa2fcbc5d22257610713c3aca741e2178dcb791.txt","// Copyright lowRISC contributors (OpenTitan project).\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n#define UJSON_SERDE_IMPL 1\n#include \"sw/device/lib/testing/json/spi_passthru.h\"\n");

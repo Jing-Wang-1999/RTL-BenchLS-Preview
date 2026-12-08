@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c8236b9f0a8025ec31d780bd95ad9acad96c527a74b1ee92cbadf088ab018c85.txt","module XOR2X1(A, B, Y);\n  input A;\n  wire A;\n  input B;\n  wire B;\n  output Y;\n  wire Y;\n  assign Y = A ^ B;\nendmodule");

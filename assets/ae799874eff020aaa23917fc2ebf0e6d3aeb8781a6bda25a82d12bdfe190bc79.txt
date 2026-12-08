@@ -1,0 +1,44 @@
+module origen_210020(
+    input wire [31:0] instrument,
+    output reg [5:0] opcode,
+    output reg [5:0] func,
+    output reg [4:0] rs,
+    output reg [4:0] rt,
+    output reg [4:0] rd,
+    output reg [4:0] sa,
+    output reg [15:0] immediate,
+    output reg [25:0] address
+);
+
+always @(*) begin
+    opcode = instrument[31:26];
+    func = instrument[5:0];
+    rs = instrument[25:21];
+    rt = instrument[20:16];
+    rd = instrument[15:11];
+    sa = instrument[10:6];
+    immediate = instrument[15:0];
+    address = instrument[25:0];
+
+    case (opcode)
+        6'b000000: begin // R-type instructions
+            rs = instrument[25:21];
+            rt = instrument[20:16];
+            rd = instrument[15:11];
+            sa = instrument[10:6];
+            func = instrument[5:0];
+        end
+        6'b001000, 6'b001100, 6'b001101, 6'b001110, 6'b100011, 6'b101011, 6'b000100, 6'b000101, 6'b001111: begin // Instructions with rs, rt, immediate fields
+            rs = instrument[25:21];
+            rt = instrument[20:16];
+            immediate = instrument[15:0];
+        end
+        6'b000010, 6'b000011: begin // Jump instructions
+            address = instrument[25:0];
+        end
+        default: begin
+            rs = 5'b00000;
+        end
+    endcase
+end
+endmodule

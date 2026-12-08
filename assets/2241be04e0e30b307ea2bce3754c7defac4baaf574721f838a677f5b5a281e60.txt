@@ -1,0 +1,37 @@
+module autovcoder_073819 (
+    input [4:0] rs1D,
+    rs2D,
+    rs1E,
+    rs2E,
+    rdE,
+    rdM,
+    rdW,
+    input ResultSrcE0,
+    RegWriteM,
+    RegWriteW,
+    output StallF,
+    StallD,
+    FlushE,
+    FlushD,
+    output reg [1:0] ForwardAE,
+    ForwardBE,
+    input PCSrcE
+);
+  always @(*) begin
+    if (((rs1E == rdM) & RegWriteM) & (rs1E != 0)) ForwardAE = 2'b10;
+    else if (((rs1E == rdW) & RegWriteW) & (rs1E != 0)) ForwardAE = 2'b01;
+    else ForwardAE = 2'b00;
+    if (((rs2E == rdM) & RegWriteM) & (rs2E != 0)) ForwardBE = 2'b10;
+    else if (((rs2E == rdW) & RegWriteW) & (rs2E != 0)) ForwardBE = 2'b01;
+    else ForwardBE = 2'b00;
+  end
+
+  wire lwStall;
+  assign lwStall = ResultSrcE0 & ((rs1D == rdE) | (rs2D == rdE));
+  assign StallF  = lwStall;
+  assign StallD  = lwStall;
+
+  assign FlushD  = PCSrcE;
+  assign FlushE  = lwStall | PCSrcE;
+endmodule
+

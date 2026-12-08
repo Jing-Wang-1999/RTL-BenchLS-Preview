@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/9b42110822838c2502a75c2b1499bbcd85b85b8b508ad7fab98217a2ddc7e862.txt","module mg_00486(x, y, Cout, s);\ninput x, y; \n  output Cout, s; \n  assign s = x ^ y; \n  assign Cout = x & y; \n endmodule");

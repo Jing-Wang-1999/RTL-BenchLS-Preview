@@ -1,0 +1,44 @@
+module origen_183476(
+    input [5:0] opcode,
+    input [5:0] funct,
+    output reg instruction_class,
+    output reg reg_write,
+    output reg shift,
+    output reg [3:0] alu_control
+);
+
+always @(*) begin
+    // Instruction Classification
+    if (opcode == 6'b000000) begin
+        instruction_class = 1'b0; // Standard arithmetic/logical operation
+    end else begin
+        instruction_class = 1'b1; // Non-standard operation
+    end
+
+    // Register Write
+    reg_write = 1'b1; // Writing the result to a register
+
+    // Shift Operation
+    if (funct[5:3] == 3'b000) begin
+        shift = 1'b1; // Shift operation
+    end else begin
+        shift = 1'b0; // No shift operation
+    end
+
+    // ALU Control
+    if (opcode == 6'b000000) begin // Standard arithmetic/logical operation
+        case (funct)
+            6'b100000: alu_control = 4'b0010; // ADD
+            6'b100010: alu_control = 4'b0100; // SUBTRACT
+            6'b100100: alu_control = 4'b0000; // AND
+            6'b100101: alu_control = 4'b0001; // OR
+            6'b000000: alu_control = 4'b1000; // SLL
+            6'b000010: alu_control = 4'b1001; // SRL
+            default:   alu_control = 4'b0010; // ADD (default case)
+        endcase
+    end else begin // Non-standard operation
+        alu_control = 4'b0010; // ADD
+    end
+end
+
+endmodule

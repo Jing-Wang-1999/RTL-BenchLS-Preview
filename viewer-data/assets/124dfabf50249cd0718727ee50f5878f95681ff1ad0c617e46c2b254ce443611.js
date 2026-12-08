@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/124dfabf50249cd0718727ee50f5878f95681ff1ad0c617e46c2b254ce443611.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\nformal_tb tb_i (.*);\n");

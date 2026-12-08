@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b96076defcf93679ab4ce7af8aada04200ee4a3c59b3c8afbccfdc30aa219b22.txt","{\n  \"top_module\": \"BUFGDLL\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

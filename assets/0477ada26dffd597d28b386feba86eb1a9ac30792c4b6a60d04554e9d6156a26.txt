@@ -1,0 +1,43 @@
+module origen_205791(
+    input wire MemRead,
+    input wire [2:0] funct3,
+    input wire [6:0] funct7,
+    input wire [2:0] ALUOp,
+    output reg [4:0] ALUCtrl
+);
+
+    parameter ALU_ADD  = 5'b00000;
+    parameter ALU_SUB  = 5'b00001;
+    parameter ALU_AND  = 5'b00010;
+    parameter ALU_OR   = 5'b00011;
+    parameter ALU_XOR  = 5'b00100;
+    parameter ALU_SLL  = 5'b00101;
+    parameter ALU_SRL  = 5'b00110;
+    parameter ALU_SRA  = 5'b00111;
+    parameter ALU_SLT  = 5'b01000;
+    parameter ALU_SLTU = 5'b01001;
+
+    always @(*) begin
+        case ({MemRead, funct3, funct7[5]})
+            // Load/Store instructions
+            {1'b1, 3'b010, 1'b0}: ALUCtrl = ALU_ADD;
+            {1'b1, 3'b010, 1'b1}: ALUCtrl = ALU_SUB;
+
+            // R-type instructions
+            {1'b0, 3'b000, 1'b0}: ALUCtrl = ALU_ADD;
+            {1'b0, 3'b000, 1'b1}: ALUCtrl = ALU_SUB;
+            {1'b0, 3'b111, 1'b0}: ALUCtrl = ALU_AND;
+            {1'b0, 3'b110, 1'b0}: ALUCtrl = ALU_OR;
+            {1'b0, 3'b100, 1'b0}: ALUCtrl = ALU_XOR;
+            {1'b0, 3'b001, 1'b0}: ALUCtrl = ALU_SLL;
+            {1'b0, 3'b101, 1'b0}: ALUCtrl = ALU_SRL;
+            {1'b0, 3'b101, 1'b1}: ALUCtrl = ALU_SRA;
+            {1'b0, 3'b010, 1'b0}: ALUCtrl = ALU_SLT;
+            {1'b0, 3'b011, 1'b0}: ALUCtrl = ALU_SLTU;
+
+            // Default case
+            default: ALUCtrl = ALU_ADD;
+        endcase
+    end
+
+endmodule

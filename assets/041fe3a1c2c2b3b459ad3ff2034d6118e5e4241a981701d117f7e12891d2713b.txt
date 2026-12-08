@@ -1,0 +1,29 @@
+module fifo4 # (
+    parameter            DW = 8
+) (
+    input  wire          rstn,
+    input  wire          clk,
+    output wire          i_almost_full,
+    output wire          i_rdy,
+    input  wire          i_en,
+    input  wire [DW-1:0] i_data,
+    input  wire          o_rdy,
+    output wire          o_en,
+    output wire [DW-1:0] o_data
+);
+reg       data1_en   = 1'b0;
+reg       data2_en   = 1'b0;
+reg       data3_en   = 1'b0;
+reg       data4_en   = 1'b0;
+reg [DW-1:0] data1   = 0;
+reg [DW-1:0] data2   = 0;
+reg [DW-1:0] data3   = 0;
+reg [DW-1:0] data4   = 0;
+assign    i_rdy          = data4_en;
+assign    i_almost_full  = data2_en;
+assign    o_en           = data1_en;
+assign    o_data         = data1;
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+endmodule

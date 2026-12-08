@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1ccfe7d43e4f4c59e87086019bbebbb4d74153dfa235ec73fb28679b07c7bd3c.txt","#!/bin/bash\n\nSOURCE=\"scrambler_tb.v\"\nSOURCE+=\" ../jesd204_common/jesd204_scrambler.v\"\n\ncd `dirname $0`\nsource run_tb.sh\n");

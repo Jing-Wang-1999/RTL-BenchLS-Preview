@@ -1,0 +1,38 @@
+module origen_175230(
+    input  [31:0] srcIns,
+    output [3:0]  opcode,
+    output [5:0]  cell1,
+    output [5:0]  cell2,
+    output [5:0]  cell3,
+    output [5:0]  cell4,
+    output [2:0]  barx1,
+    output [2:0]  barx2,
+    output [3:0]  func,
+    output [15:0] limm,
+    output        IorR1,
+    output        IorR2,
+    output        IorR3,
+    output        IorR4,
+    output        RorWM,
+    output        TorF,
+    output        AorM
+);
+
+    assign opcode = srcIns[31:28];
+    assign cell1  = srcIns[27:22];
+    assign cell2  = srcIns[21:16];
+    assign cell3  = srcIns[15:10];
+    assign cell4  = srcIns[9:4];
+    assign barx1  = srcIns[31:29];
+    assign barx2  = srcIns[28:26];
+    assign func   = srcIns[3:0];
+    assign limm   = srcIns[15:0];
+    assign IorR1  = srcIns[27];
+    assign IorR2  = srcIns[21];
+    assign IorR3  = srcIns[15];
+    assign IorR4  = srcIns[9];
+    assign RorWM  = srcIns[31];
+    assign TorF   = srcIns[31];
+    assign AorM   = srcIns[31];
+
+endmodule

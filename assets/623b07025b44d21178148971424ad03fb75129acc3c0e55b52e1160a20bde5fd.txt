@@ -1,0 +1,9 @@
+# Registered zero-extended button outputs
+
+Implement the sequential module `fnd_control` in `solution.v`.
+
+The ports are btn, clk, fnd, fndsel, led_out, mode, and reset.
+Btn and fndsel are four bits, fnd is seven bits, and led_out is eight bits.
+High reset asynchronously clears all outputs. On each rising clk edge
+outside reset, sample btn into fndsel and zero-extend the same four
+sampled bits to fnd and led_out. Mode is unused.

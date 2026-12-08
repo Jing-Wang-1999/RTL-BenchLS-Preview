@@ -1,0 +1,48 @@
+module origen_057840(
+    input [14:0] m,
+    input [1:0] c,
+    output reg [15:0] p,
+    output reg s
+);
+
+    wire [15:0] m_ext, m2_ext;
+    wire code_0, code_x, code_m2x, code_mx;
+
+    // Sign extend m to 16 bits
+    assign m_ext = {{1{m[14]}}, m};
+    
+    // Calculate 2m with sign extension
+    assign m2_ext = {m_ext[14], m_ext[14:0]} + m_ext;
+
+    // Decode Booth encoding
+    assign code_0 = (c == 2'b00);
+    assign code_x = (c == 2'b01);
+    assign code_m2x = (c == 2'b10);
+    assign code_mx = (c == 2'b11);
+
+    always @(*) begin
+        case (1'b1)
+            code_0: begin
+                p = 16'h0001;
+                s = 1'b0;
+            end
+            code_x: begin
+                p = m_ext;
+                s = 1'b0;
+            end
+            code_m2x: begin
+                p = ~m2_ext + 1'b1;
+                s = 1'b1;
+            end
+            code_mx: begin
+                p = ~m_ext + 1'b1;
+                s = 1'b1;
+            end
+            default: begin
+                p = 16'h0000;
+                s = 1'b0;
+            end
+        endcase
+    end
+
+endmodule

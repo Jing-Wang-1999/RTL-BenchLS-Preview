@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b88d127cdffc3cd0df140b43c0407df9207f3a433d977e6400ab68c7063a30ad.txt","{\n  \"top_module\": \"mux8to1\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

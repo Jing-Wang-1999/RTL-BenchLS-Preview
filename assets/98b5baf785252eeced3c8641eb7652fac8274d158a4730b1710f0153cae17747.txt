@@ -1,0 +1,52 @@
+module origen_160526(
+    input [7:0] Input,
+    input Ein,
+    output reg Eout,
+    output reg GS,
+    output reg [2:0] Number
+);
+
+always @(*) begin
+    if (Ein == 0) begin
+        Eout = 0;
+        GS = 0;
+        Number = 3'b000;
+    end
+    else begin
+        if (Input == 8'b00000000) begin
+            GS = 0;
+            Eout = 1;
+            Number = 3'b000;
+        end
+        else begin
+            GS = 1;
+            Eout = 0;
+            if (Input[7] == 1) begin
+                Number = 3'b111;
+            end
+            else if (Input[6] == 1) begin
+                Number = 3'b110;
+            end
+            else if (Input[5] == 1) begin
+                Number = 3'b101;
+            end
+            else if (Input[4] == 1) begin
+                Number = 3'b100;
+            end
+            else if (Input[3] == 1) begin
+                Number = 3'b011;
+            end
+            else if (Input[2] == 1) begin
+                Number = 3'b010;
+            end
+            else if (Input[1] == 1) begin
+                Number = 3'b001;
+            end
+            else begin
+                Number = 3'b000;
+            end
+        end
+    end
+end
+
+endmodule

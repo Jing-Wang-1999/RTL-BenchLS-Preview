@@ -1,0 +1,44 @@
+module origen_123114(
+    input wire [4:0] match,
+    input wire PCSrcW, PCWrPendingF,
+    input wire RegWriteM, RegWriteW,
+    input wire MemtoRegE,
+    input wire BranchTakenE,
+    output reg [1:0] forwardAE, forwardBE,
+    output wire stallD, stallF,
+    output wire flushD, flushE
+);
+
+    wire LDRstall;
+
+    // Forwarding logic
+    always @(*) begin
+        // Forward A
+        if (match[3] & RegWriteM)
+            forwardAE = 2'b10;
+        else if (match[2] & RegWriteW)
+            forwardAE = 2'b01;
+        else
+            forwardAE = 2'b00;
+
+        // Forward B
+        if (match[1] & RegWriteM)
+            forwardBE = 2'b10;
+        else if (match[0] & RegWriteW)
+            forwardBE = 2'b01;
+        else
+            forwardBE = 2'b00;
+    end
+
+    // Load-use hazard detection
+    assign LDRstall = match[4] & MemtoRegE;
+
+    // Stalling logic
+    assign stallD = LDRstall;
+    assign stallF = LDRstall | PCWrPendingF;
+
+    // Flushing logic
+    assign flushE = LDRstall | BranchTakenE;
+    assign flushD = PCWrPendingF | PCSrcW | BranchTakenE;
+
+endmodule

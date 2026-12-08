@@ -1,0 +1,42 @@
+module origen_198123(
+    input [5:0] E_Control,
+    input [47:0] D_Data,
+    input [15:0] npc,
+    output reg [15:0] aluout,
+    output reg [15:0] pcout
+);
+
+    wire [15:0] IR, VSR1, VSR2;
+    wire [15:0] imm5, offset6, offset9, offset11;
+
+    // Extract and store the respective fields from the D_Data bus
+    assign IR = D_Data[47:32];
+    assign VSR1 = D_Data[31:16];
+    assign VSR2 = D_Data[15:0];
+    assign imm5 = {{11{D_Data[4]}}, D_Data[4:0]};
+    assign offset6 = {{10{D_Data[5]}}, D_Data[5:0]};
+    assign offset9 = {{7{D_Data[8]}}, D_Data[8:0]};
+    assign offset11 = {{5{D_Data[10]}}, D_Data[10:0]};
+
+    always @(*) begin
+        case (E_Control[5:3])
+            3'b000: aluout = VSR1 + VSR2;
+            3'b001: aluout = VSR1 - VSR2;
+            3'b010: aluout = VSR1 & VSR2;
+            3'b011: aluout = ~VSR1;
+            default: aluout = 16'b0;
+        endcase
+    end
+
+    always @(*) begin
+        case (E_Control[2:0])
+            3'b000: pcout = npc;
+            3'b001: pcout = npc + offset6;
+            3'b010: pcout = npc + offset9;
+            3'b011: pcout = npc + offset11;
+            3'b100: pcout = VSR1;
+            default: pcout = 16'b0;
+        endcase
+    end
+
+endmodule

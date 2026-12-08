@@ -1,0 +1,24 @@
+module rtlpp_00914 (
+    X   ,
+    A_N ,
+    B   ,
+    C   ,
+    D   ,
+    VPWR,
+    VGND
+);
+
+    output X   ;
+    input  A_N ;
+    input  B   ;
+    input  C   ;
+    input  D   ;
+    input  VPWR;
+    input  VGND;
+
+    // Logic for sky130_fd_sc_hs__and4b
+    wire and_result;
+    assign and_result = B & C & D;
+    assign X = ~(A_N) & and_result;
+
+endmodule

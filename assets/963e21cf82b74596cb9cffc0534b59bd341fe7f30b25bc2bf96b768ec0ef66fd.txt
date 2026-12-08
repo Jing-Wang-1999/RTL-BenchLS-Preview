@@ -1,0 +1,53 @@
+module origen_107901 (
+    input wire [15:0] pic_width, pic_height,
+    input wire [15:0] ctu_x, ctu_y,
+    input wire [7:0] X, Y,
+    input wire [1:0] cIdx,
+    input wire [3:0] ctu_size,
+    output reg isAboveAvail, isLeftAvail, isLeftAboveAvail,
+    output reg isLeftMergeAvail, isUpperMergeAvail,
+    output reg [4:0] X_len, Y_len
+);
+
+    reg [15:0] pic_width_in_ctu, pic_height_in_ctu;
+    reg [15:0] curr_ctu_x, curr_ctu_y;
+    reg [7:0] block_x, block_y;
+
+    always @(*) begin
+        // Calculate picture dimensions in CTUs
+        pic_width_in_ctu = pic_width >> ctu_size;
+        pic_height_in_ctu = pic_height >> ctu_size;
+
+        // Adjust coordinates for chroma components
+        if (cIdx != 0) begin
+            curr_ctu_x = ctu_x >> 1;
+            curr_ctu_y = ctu_y >> 1;
+            block_x = X >> 1;
+            block_y = Y >> 1;
+        end else begin
+            curr_ctu_x = ctu_x;
+            curr_ctu_y = ctu_y;
+            block_x = X;
+            block_y = Y;
+        end
+
+        // Determine availability flags
+        isLeftAvail = (block_x != 0) || (curr_ctu_x != 0);
+        isAboveAvail = (block_y != 0) || (curr_ctu_y != 0);
+        isLeftAboveAvail = isLeftAvail && isAboveAvail;
+
+        // Determine merge availability
+        isLeftMergeAvail = (curr_ctu_x != 0);
+        isUpperMergeAvail = (curr_ctu_y != 0);
+
+        // Set block dimensions
+        if (cIdx == 0) begin
+            X_len = 28;
+            Y_len = 29;
+        end else begin
+            X_len = 13;
+            Y_len = 14;
+        end
+    end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4a2e3bbabe0b2de940f330503d6b82c9e3d58e8d78aa815c4fa04b3329cac6b1.txt","{\n  \"top_module\": \"or_cell\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

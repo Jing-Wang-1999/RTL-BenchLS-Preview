@@ -1,0 +1,39 @@
+module origen_065637(
+    input A,
+    input B,
+    input C,
+    input D,
+    output O0N,
+    output O1N,
+    output O2N,
+    output O3N,
+    output O4N,
+    output O5N,
+    output O6N,
+    output O7N,
+    output O8N,
+    output O9N
+);
+
+    wire SYNTHESIZED_WIRE_25;
+    wire SYNTHESIZED_WIRE_26;
+    wire SYNTHESIZED_WIRE_27;
+    wire SYNTHESIZED_WIRE_28;
+
+    assign SYNTHESIZED_WIRE_25 = ~A;
+    assign SYNTHESIZED_WIRE_26 = ~B;
+    assign SYNTHESIZED_WIRE_27 = ~C;
+    assign SYNTHESIZED_WIRE_28 = ~D;
+
+    assign O0N = ~(SYNTHESIZED_WIRE_25 & SYNTHESIZED_WIRE_26 & SYNTHESIZED_WIRE_27 & SYNTHESIZED_WIRE_28);
+    assign O1N = ~(A & SYNTHESIZED_WIRE_26 & SYNTHESIZED_WIRE_27 & SYNTHESIZED_WIRE_28);
+    assign O2N = ~(SYNTHESIZED_WIRE_25 & B & SYNTHESIZED_WIRE_27 & SYNTHESIZED_WIRE_28);
+    assign O3N = ~(A & B & SYNTHESIZED_WIRE_27 & SYNTHESIZED_WIRE_28);
+    assign O4N = ~(SYNTHESIZED_WIRE_25 & SYNTHESIZED_WIRE_26 & C & SYNTHESIZED_WIRE_28);
+    assign O5N = ~(A & SYNTHESIZED_WIRE_26 & C & SYNTHESIZED_WIRE_28);
+    assign O6N = ~(SYNTHESIZED_WIRE_25 & B & C & SYNTHESIZED_WIRE_28);
+    assign O7N = ~(A & B & C & SYNTHESIZED_WIRE_28);
+    assign O8N = ~(SYNTHESIZED_WIRE_25 & SYNTHESIZED_WIRE_26 & SYNTHESIZED_WIRE_27 & D);
+    assign O9N = ~(A & SYNTHESIZED_WIRE_26 & SYNTHESIZED_WIRE_27 & D);
+
+endmodule

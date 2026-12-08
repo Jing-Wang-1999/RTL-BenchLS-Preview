@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7c8a231cc9e30d9904bca25774769a924f4dffe57e4eaa3fecc197360149b197.txt","{\n  \"top_module\": \"ov7670_capture_verilog\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

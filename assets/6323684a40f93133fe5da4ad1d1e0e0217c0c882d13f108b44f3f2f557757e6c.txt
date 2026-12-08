@@ -1,0 +1,18 @@
+`default_nettype none
+module divider (
+  input         clk,
+  input         reset,
+  input [23:0]  div,
+  input         use_divider,
+  output        penable,
+  output        pclk
+);
+  reg [23:0] div_counter;
+  reg        pen;
+  reg        old_pen;
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+  assign penable = pen & ~old_pen;
+  assign pclk = pen;
+endmodule

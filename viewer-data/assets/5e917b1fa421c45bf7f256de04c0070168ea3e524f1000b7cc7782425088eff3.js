@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5e917b1fa421c45bf7f256de04c0070168ea3e524f1000b7cc7782425088eff3.txt","{\n  \"top_module\": \"three_two_comp\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

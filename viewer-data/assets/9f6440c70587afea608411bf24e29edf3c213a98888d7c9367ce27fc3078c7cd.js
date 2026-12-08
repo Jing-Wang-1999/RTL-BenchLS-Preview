@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/9f6440c70587afea608411bf24e29edf3c213a98888d7c9367ce27fc3078c7cd.txt","{\n  \"top_module\": \"sirv_AsyncResetReg\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

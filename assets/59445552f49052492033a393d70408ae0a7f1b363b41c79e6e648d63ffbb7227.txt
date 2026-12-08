@@ -1,0 +1,8 @@
+# Three toggling registered clock outputs
+
+Implement the sequential module `rtlpp_00677` in `solution.v`.
+
+The ports in order are locked, outclk_0, outclk_1, outclk_2,
+refclk, and rst. All are one bit. High rst asynchronously clears the four
+outputs. On each rising refclk edge outside reset, drive locked high
+and invert each of the three prior clock-output bits independently.

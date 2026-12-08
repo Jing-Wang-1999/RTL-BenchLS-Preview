@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/87249ddd0e5f57b608deba1217d631a9cdb4ad9dc3d8a8531846bf6be52a4b3f.txt","// Copyright lowRISC contributors (OpenTitan project).\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n#define UJSON_SERDE_IMPL 1\n#include \"sw/device/lib/testing/json/i2c_target.h\"\n");

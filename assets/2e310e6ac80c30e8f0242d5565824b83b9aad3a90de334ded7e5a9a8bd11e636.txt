@@ -1,0 +1,47 @@
+module origen_093700(
+    input [3:0] i,
+    output o
+);
+
+    wire fix0, res1, res2, res3, res4, res5, res6;
+    wire fix1, fix2, fix3, fix4;
+    wire x1, x2, x3, x4, x5;
+    wire y1, y2, y3;
+    wire z1, z2;
+
+    assign fix0 = i[0] & 1'b1;
+
+    // First level of logic
+    assign res1 = i[0] & i[1] & ~i[2];
+    assign res2 = i[0] & ~i[1] & i[2];
+    assign res3 = i[0] & ~i[1] & i[3];
+    assign res4 = i[1] & i[2] & ~i[3];
+    assign res5 = ~i[0] & i[1] & i[3];
+    assign res6 = ~i[0] & i[2] & i[3];
+
+    // Second level of logic
+    assign fix1 = i[0] & i[2] & ~i[3];
+    assign fix2 = i[1] & ~i[2] & i[3];
+    assign fix3 = i[0] & ~i[2] & i[3];
+    assign fix4 = ~i[0] & i[1] & i[2];
+
+    // Third level of logic
+    assign x1 = res1 | res2;
+    assign x2 = res3 | res4;
+    assign x3 = res5 | res6;
+    assign x4 = fix1 | fix2;
+    assign x5 = fix3 | fix4;
+
+    // Fourth level of logic
+    assign y1 = x1 | x2;
+    assign y2 = x3 | x4;
+    assign y3 = x5;
+
+    // Fifth level of logic
+    assign z1 = y1 | y2;
+    assign z2 = y3;
+
+    // Final output
+    assign o = z1 | z2;
+
+endmodule

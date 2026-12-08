@@ -1,0 +1,272 @@
+
+
+
+
+`resetall
+`timescale 1ns / 1ps
+`default_nettype none
+
+
+module stats_dma_if_axi #
+(
+    
+    parameter LEN_WIDTH = 16,
+    
+    parameter READ_OP_TABLE_SIZE = 64,
+    
+    parameter WRITE_OP_TABLE_SIZE = 64,
+    
+    parameter STAT_INC_WIDTH = 24,
+    
+    parameter STAT_ID_WIDTH = 5,
+    
+    parameter UPDATE_PERIOD = 1024
+)
+(
+    input  wire                                   clk,
+    input  wire                                   rst,
+
+    
+    input wire [$clog2(READ_OP_TABLE_SIZE)-1:0]   stat_rd_op_start_tag,
+    input wire [LEN_WIDTH-1:0]                    stat_rd_op_start_len,
+    input wire                                    stat_rd_op_start_valid,
+    input wire [$clog2(READ_OP_TABLE_SIZE)-1:0]   stat_rd_op_finish_tag,
+    input wire [3:0]                              stat_rd_op_finish_status,
+    input wire                                    stat_rd_op_finish_valid,
+    input wire [$clog2(READ_OP_TABLE_SIZE)-1:0]   stat_rd_req_start_tag,
+    input wire [12:0]                             stat_rd_req_start_len,
+    input wire                                    stat_rd_req_start_valid,
+    input wire [$clog2(READ_OP_TABLE_SIZE)-1:0]   stat_rd_req_finish_tag,
+    input wire [3:0]                              stat_rd_req_finish_status,
+    input wire                                    stat_rd_req_finish_valid,
+    input wire                                    stat_rd_op_table_full,
+    input wire                                    stat_rd_tx_stall,
+    input wire [$clog2(WRITE_OP_TABLE_SIZE)-1:0]  stat_wr_op_start_tag,
+    input wire [LEN_WIDTH-1:0]                    stat_wr_op_start_len,
+    input wire                                    stat_wr_op_start_valid,
+    input wire [$clog2(WRITE_OP_TABLE_SIZE)-1:0]  stat_wr_op_finish_tag,
+    input wire [3:0]                              stat_wr_op_finish_status,
+    input wire                                    stat_wr_op_finish_valid,
+    input wire [$clog2(WRITE_OP_TABLE_SIZE)-1:0]  stat_wr_req_start_tag,
+    input wire [12:0]                             stat_wr_req_start_len,
+    input wire                                    stat_wr_req_start_valid,
+    input wire [$clog2(WRITE_OP_TABLE_SIZE)-1:0]  stat_wr_req_finish_tag,
+    input wire [3:0]                              stat_wr_req_finish_status,
+    input wire                                    stat_wr_req_finish_valid,
+    input wire                                    stat_wr_op_table_full,
+    input wire                                    stat_wr_tx_stall,
+
+    
+    output wire [STAT_INC_WIDTH-1:0]              m_axis_stat_tdata,
+    output wire [STAT_ID_WIDTH-1:0]               m_axis_stat_tid,
+    output wire                                   m_axis_stat_tvalid,
+    input  wire                                   m_axis_stat_tready,
+
+    
+    input  wire                                   update
+);
+
+wire [$clog2(READ_OP_TABLE_SIZE)-1:0]   stat_rd_op_tag;
+wire [LEN_WIDTH-1:0]                    stat_rd_op_len;
+wire [3:0]                              stat_rd_op_status;
+wire [15:0]                             stat_rd_op_latency;
+wire                                    stat_rd_op_valid;
+wire [$clog2(READ_OP_TABLE_SIZE)-1:0]   stat_rd_req_tag;
+wire [12:0]                             stat_rd_req_len;
+wire [3:0]                              stat_rd_req_status;
+wire [15:0]                             stat_rd_req_latency;
+wire                                    stat_rd_req_valid;
+wire [$clog2(WRITE_OP_TABLE_SIZE)-1:0]  stat_wr_op_tag;
+wire [LEN_WIDTH-1:0]                    stat_wr_op_len;
+wire [3:0]                              stat_wr_op_status;
+wire [15:0]                             stat_wr_op_latency;
+wire                                    stat_wr_op_valid;
+wire [$clog2(WRITE_OP_TABLE_SIZE)-1:0]  stat_wr_req_tag;
+wire [12:0]                             stat_wr_req_len;
+wire [3:0]                              stat_wr_req_status;
+wire [15:0]                             stat_wr_req_latency;
+wire                                    stat_wr_req_valid;
+
+stats_dma_latency #(
+    .COUNT_WIDTH(16),
+    .TAG_WIDTH($clog2(READ_OP_TABLE_SIZE)),
+    .LEN_WIDTH(LEN_WIDTH),
+    .STATUS_WIDTH(4)
+)
+stats_dma_latency_rd_op_inst (
+    .clk(clk),
+    .rst(rst),
+
+    
+    .in_start_tag(stat_rd_op_start_tag),
+    .in_start_len(stat_rd_op_start_len),
+    .in_start_valid(stat_rd_op_start_valid),
+    .in_finish_tag(stat_rd_op_finish_tag),
+    .in_finish_status(stat_rd_op_finish_status),
+    .in_finish_valid(stat_rd_op_finish_valid),
+
+    
+    .out_tag(stat_rd_op_tag),
+    .out_len(stat_rd_op_len),
+    .out_status(stat_rd_op_status),
+    .out_latency(stat_rd_op_latency),
+    .out_valid(stat_rd_op_valid)
+);
+
+stats_dma_latency #(
+    .COUNT_WIDTH(16),
+    .TAG_WIDTH($clog2(READ_OP_TABLE_SIZE)),
+    .LEN_WIDTH(13),
+    .STATUS_WIDTH(4)
+)
+stats_dma_latency_rd_req_inst (
+    .clk(clk),
+    .rst(rst),
+
+    
+    .in_start_tag(stat_rd_req_start_tag),
+    .in_start_len(stat_rd_req_start_len),
+    .in_start_valid(stat_rd_req_start_valid),
+    .in_finish_tag(stat_rd_req_finish_tag),
+    .in_finish_status(stat_rd_req_finish_status),
+    .in_finish_valid(stat_rd_req_finish_valid),
+
+    
+    .out_tag(stat_rd_req_tag),
+    .out_len(stat_rd_req_len),
+    .out_status(stat_rd_req_status),
+    .out_latency(stat_rd_req_latency),
+    .out_valid(stat_rd_req_valid)
+);
+
+stats_dma_latency #(
+    .COUNT_WIDTH(16),
+    .TAG_WIDTH($clog2(WRITE_OP_TABLE_SIZE)),
+    .LEN_WIDTH(LEN_WIDTH),
+    .STATUS_WIDTH(4)
+)
+stats_dma_latency_wr_op_inst (
+    .clk(clk),
+    .rst(rst),
+
+    
+    .in_start_tag(stat_wr_op_start_tag),
+    .in_start_len(stat_wr_op_start_len),
+    .in_start_valid(stat_wr_op_start_valid),
+    .in_finish_tag(stat_wr_op_finish_tag),
+    .in_finish_status(stat_wr_op_finish_status),
+    .in_finish_valid(stat_wr_op_finish_valid),
+
+    
+    .out_tag(stat_wr_op_tag),
+    .out_len(stat_wr_op_len),
+    .out_status(stat_wr_op_status),
+    .out_latency(stat_wr_op_latency),
+    .out_valid(stat_wr_op_valid)
+);
+
+stats_dma_latency #(
+    .COUNT_WIDTH(16),
+    .TAG_WIDTH($clog2(WRITE_OP_TABLE_SIZE)),
+    .LEN_WIDTH(13),
+    .STATUS_WIDTH(4)
+)
+stats_dma_latency_wr_req_inst (
+    .clk(clk),
+    .rst(rst),
+
+    
+    .in_start_tag(stat_wr_req_start_tag),
+    .in_start_len(stat_wr_req_start_len),
+    .in_start_valid(stat_wr_req_start_valid),
+    .in_finish_tag(stat_wr_req_finish_tag),
+    .in_finish_status(stat_wr_req_finish_status),
+    .in_finish_valid(stat_wr_req_finish_valid),
+
+    
+    .out_tag(stat_wr_req_tag),
+    .out_len(stat_wr_req_len),
+    .out_status(stat_wr_req_status),
+    .out_latency(stat_wr_req_latency),
+    .out_valid(stat_wr_req_valid)
+);
+
+wire [15:0] stat_rd_op_count_inc = stat_rd_op_valid;
+wire [15:0] stat_rd_op_bytes_inc = stat_rd_op_len;
+wire [15:0] stat_rd_op_latency_inc = stat_rd_op_latency;
+wire [15:0] stat_rd_op_error_inc = stat_rd_op_valid && (stat_rd_op_status != 0);
+wire [15:0] stat_rd_req_count_inc = stat_rd_req_valid;
+wire [15:0] stat_rd_req_latency_inc = stat_rd_req_latency;
+wire [15:0] stat_rd_op_table_full_inc = stat_rd_op_table_full;
+wire [15:0] stat_rd_tx_stall_inc = stat_rd_tx_stall;
+
+wire [15:0] stat_wr_op_count_inc = stat_wr_op_valid;
+wire [15:0] stat_wr_op_bytes_inc = stat_wr_op_len;
+wire [15:0] stat_wr_op_latency_inc = stat_wr_op_latency;
+wire [15:0] stat_wr_op_error_inc = stat_wr_op_valid && (stat_wr_op_status != 0);
+wire [15:0] stat_wr_req_count_inc = stat_wr_req_valid;
+wire [15:0] stat_wr_req_latency_inc = stat_wr_req_latency;
+wire [15:0] stat_wr_op_table_full_inc = stat_wr_op_table_full;
+wire [15:0] stat_wr_tx_stall_inc = stat_wr_tx_stall;
+
+stats_collect #(
+    .COUNT(32),
+    .INC_WIDTH(16),
+    .STAT_INC_WIDTH(STAT_INC_WIDTH),
+    .STAT_ID_WIDTH(5),
+    .UPDATE_PERIOD(UPDATE_PERIOD)
+)
+stats_collect_tx_inst (
+    .clk(clk),
+    .rst(rst),
+
+    
+    .stat_inc({
+        16'd0,                     
+        16'd0,                     
+        16'd0,                     
+        16'd0,                     
+        16'd0,                     
+        stat_wr_tx_stall_inc,      
+        16'd0,                     
+        16'd0,                     
+        stat_wr_op_table_full_inc, 
+        16'd0,                     
+        stat_wr_req_latency_inc,   
+        stat_wr_req_count_inc,     
+        stat_wr_op_error_inc,      
+        stat_wr_op_latency_inc,    
+        stat_wr_op_bytes_inc,      
+        stat_wr_op_count_inc,      
+        16'd0,                     
+        16'd0,                     
+        16'd0,                     
+        16'd0,                     
+        16'd0,                     
+        stat_rd_tx_stall_inc,      
+        16'd0,                     
+        16'd0,                     
+        stat_rd_op_table_full_inc, 
+        16'd0,                     
+        stat_rd_req_latency_inc,   
+        stat_rd_req_count_inc,     
+        stat_rd_op_error_inc,      
+        stat_rd_op_latency_inc,    
+        stat_rd_op_bytes_inc,      
+        stat_rd_op_count_inc       
+    }),
+    .stat_valid({32{1'b1}}),
+
+    
+    .m_axis_stat_tdata(m_axis_stat_tdata),
+    .m_axis_stat_tid(m_axis_stat_tid),
+    .m_axis_stat_tvalid(m_axis_stat_tvalid),
+    .m_axis_stat_tready(m_axis_stat_tready),
+
+    
+    .update(update)
+);
+
+endmodule
+
+`resetall

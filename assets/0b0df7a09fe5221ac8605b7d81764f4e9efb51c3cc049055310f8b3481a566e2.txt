@@ -1,0 +1,26 @@
+`default_nettype none
+module isr (
+  input         clk,
+  input         penable,
+  input         reset,
+  input         stalled,
+  input [31:0]  din,
+  input [4:0]   shift,
+  input         dir,
+  input         set,
+  input         do_shift,
+  input [5:0]   bit_count,
+  output [31:0] dout,
+  output [5:0]  shift_count
+);
+  reg [31:0] shift_reg;
+  reg [5:0]  count;
+  wire [5:0] shift_val = shift == 0 ? 32 : shift;
+  wire [63:0] new_shift = dir ? {din, shift_reg} >> shift_val
+                              : {shift_reg, din << (32 - shift_val)} << shift_val;
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+  assign dout = shift_reg;
+  assign shift_count = count;
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e004db61d79479da42297e4e5156ca2f3b5178dabbae105e41476496c03950a0.txt","# Add custom initialization assembly code here\n# This file will be included at the very beginning of the program\n");

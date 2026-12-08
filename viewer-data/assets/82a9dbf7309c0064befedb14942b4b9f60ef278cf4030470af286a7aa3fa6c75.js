@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/82a9dbf7309c0064befedb14942b4b9f60ef278cf4030470af286a7aa3fa6c75.txt","* text=auto\n\n*.c text\n*.h text\n*.prj\n*.tcl text\n*.txt text\n*.ucf text\n*.v text\n*.vhd text\n*.xdc text\n*.xml text\n*.qsys text\n*.xise text\nMakefile text\n");

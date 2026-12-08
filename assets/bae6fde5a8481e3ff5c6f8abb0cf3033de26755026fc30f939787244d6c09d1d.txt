@@ -1,0 +1,41 @@
+module origen_155611 (
+    input  [31:0] insn,
+    output [31:0] imm_x,
+    output        lui_o,
+    output        auipc_o,
+    output        jal_o,
+    output        jalr_o,
+    output        branch_o,
+    output        load_o,
+    output        store_o,
+    output        imm_o
+);
+
+    parameter OPCODE_U_LUI   = 7'b0110111;
+    parameter OPCODE_U_AUIPC = 7'b0010111;
+    parameter OPCODE_J_JAL   = 7'b1101111;
+    parameter OPCODE_I_JALR  = 7'b1100111;
+    parameter OPCODE_B_BRANCH= 7'b1100011;
+    parameter OPCODE_I_LOAD  = 7'b0000011;
+    parameter OPCODE_S_STORE = 7'b0100011;
+    parameter OPCODE_I_IMM   = 7'b0010011;
+
+    assign lui_o   = (insn[6:0] == OPCODE_U_LUI);
+    assign auipc_o = (insn[6:0] == OPCODE_U_AUIPC);
+    assign jal_o   = (insn[6:0] == OPCODE_J_JAL);
+    assign jalr_o  = (insn[6:0] == OPCODE_I_JALR);
+    assign branch_o= (insn[6:0] == OPCODE_B_BRANCH);
+    assign load_o  = (insn[6:0] == OPCODE_I_LOAD);
+    assign store_o = (insn[6:0] == OPCODE_S_STORE);
+    assign imm_o   = (insn[6:0] == OPCODE_I_IMM);
+
+    assign imm_x = (lui_o)   ? {insn[31:12], {12{1'b0}}}
+                : (auipc_o) ? {insn[31:12], {12{1'b0}}}
+                : (jal_o)   ? {{11{insn[31]}}, insn[31], insn[19:12], insn[20], insn[30:21], 1'b0}
+                : (jalr_o)  ? {{20{insn[31]}}, insn[31:20]}
+                : (branch_o)? {{19{insn[31]}}, insn[31], insn[7], insn[30:25], insn[11:8], 1'b0}
+                : (load_o)  ? {{20{insn[31]}}, insn[31:20]}
+                : (store_o) ? {{20{insn[31]}}, insn[31:25], insn[11:7]}
+                : {{20{insn[31]}}, insn[31:20]};
+
+endmodule

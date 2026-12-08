@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/08a28c371762df054231115253672d69cf79b200ea38ce4ec5c8bf4afbafb85d.txt","module and21 (\n    a,\n    b,\n    z\n);\n  input a, b;\n  output z;\n  assign z = a & b;\nendmodule");

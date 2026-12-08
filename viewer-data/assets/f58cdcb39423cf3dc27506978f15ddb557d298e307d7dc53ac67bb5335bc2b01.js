@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f58cdcb39423cf3dc27506978f15ddb557d298e307d7dc53ac67bb5335bc2b01.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n#define UJSON_SERDE_IMPL 1\n#include \"kmac_commands.h\"\n");

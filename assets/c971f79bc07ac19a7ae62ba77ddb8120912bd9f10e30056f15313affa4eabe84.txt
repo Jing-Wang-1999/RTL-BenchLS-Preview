@@ -1,0 +1,10 @@
+# Gated bitwise partial product
+
+Implement the combinational module `rtlpp_00896` in `solution.v`.
+
+The inputs are twelve-bit Inp0, twelve-bit Inp1, and one-bit
+S_0, followed by the sixteen-bit Output. Bits 0 through 2 are the
+corresponding bits of Inp0 AND S_0. For bits 3 through 11, bit k is
+Inp0[k] AND the OR of S_0 and Inp1[k-3]. Bits 12 through 14 use
+Inp0[11] in place of Inp0[k] and still use Inp1[k-3]. Bit 15 copies
+Inp0[11] directly. Evaluate the gates with Verilog four-state semantics.

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3d6e0d04b87557566a722cbd277d7b3160b867892bb5fc1339d5655a7081d409.txt","{\n  \"top_module\": \"ddr12_replacement\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,39 @@
+module origen_000442(
+    input [15:0] A,
+    input [15:0] B,
+    input Cin,
+    input [1:0] Select,
+    output reg [15:0] S,
+    output reg Cout
+);
+
+    wire [15:0] xor_result;
+    wire [16:0] add_result;
+    wire [15:0] sub_result;
+
+    assign xor_result = A ^ B;
+    assign add_result = {1'b0, A} + {1'b0, B} + Cin;
+    assign sub_result = A - B;
+
+    always @(*) begin
+        case(Select)
+            2'b01: begin
+                S = xor_result;
+                Cout = 1'b0;
+            end
+            2'b10: begin
+                S = add_result[15:0];
+                Cout = add_result[16];
+            end
+            2'b11: begin
+                S = sub_result;
+                Cout = 1'b0;
+            end
+            default: begin
+                S = 16'b0;
+                Cout = 1'b0;
+            end
+        endcase
+    end
+
+endmodule

@@ -1,0 +1,28 @@
+# Bus and status buffer
+
+Implement the combinational module `mg_02272` in `solution.v`.
+
+Declare the ports in the order below.
+
+| Port | Direction | Width |
+| --- | --- | ---: |
+| `jbi_sctag_req_buf` | output | 32 |
+| `scbuf_jbi_data_buf` | output | 32 |
+| `jbi_scbuf_ecc_buf` | output | 7 |
+| `jbi_sctag_req_vld_buf` | output | 1 |
+| `scbuf_jbi_ctag_vld_buf` | output | 1 |
+| `scbuf_jbi_ue_err_buf` | output | 1 |
+| `sctag_jbi_iq_dequeue_buf` | output | 1 |
+| `sctag_jbi_wib_dequeue_buf` | output | 1 |
+| `sctag_jbi_por_req_buf` | output | 1 |
+| `jbi_sctag_req` | input | 32 |
+| `scbuf_jbi_data` | input | 32 |
+| `jbi_scbuf_ecc` | input | 7 |
+| `jbi_sctag_req_vld` | input | 1 |
+| `scbuf_jbi_ctag_vld` | input | 1 |
+| `scbuf_jbi_ue_err` | input | 1 |
+| `sctag_jbi_iq_dequeue` | input | 1 |
+| `sctag_jbi_wib_dequeue` | input | 1 |
+| `sctag_jbi_por_req` | input | 1 |
+
+Copy each input directly to the output with the same name and suffix _buf. Propagate all four-state values unchanged.

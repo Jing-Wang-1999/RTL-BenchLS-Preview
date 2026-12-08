@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/dd8dd222b5778243b8ca06ebd43c10ababddb3e95db22b1b988aece7915930a1.txt","module XORCY(O, CI, LI);\n  input CI, LI;\n  output O;\n  assign O = CI ^ LI;\nendmodule");

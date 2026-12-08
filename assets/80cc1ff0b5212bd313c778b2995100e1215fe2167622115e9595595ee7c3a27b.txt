@@ -1,0 +1,51 @@
+module autovcoder_005313 (
+    alufun,
+    a,
+    b,
+    carryin,
+    result,
+    carryout
+);
+  input a, b, alufun, carryin;
+  output reg result, carryout;
+
+  always @(*) begin
+    if(alufun == 1)//减法
+		begin
+      if (a == 1 && b == 0) begin
+        result   = carryin;
+        carryout = 1;
+      end else if (a == 0 && b == 1) begin
+        result   = carryin;
+        carryout = 0;
+      end else begin
+        if (carryin == 1) begin
+          result   = 0;
+          carryout = 1;
+        end else begin
+          result   = 1;
+          carryout = 0;
+        end
+
+      end
+    end else begin
+      if (a == 1 && b == 1) begin
+        result   = carryin;
+        carryout = 1;
+      end else if (a == 0 && b == 0) begin
+        result   = carryin;
+        carryout = 0;
+      end else begin
+        if (carryin == 1) begin
+          result   = 0;
+          carryout = 1;
+        end else begin
+          result   = 1;
+          carryout = 0;
+        end
+
+      end
+    end
+  end
+endmodule
+

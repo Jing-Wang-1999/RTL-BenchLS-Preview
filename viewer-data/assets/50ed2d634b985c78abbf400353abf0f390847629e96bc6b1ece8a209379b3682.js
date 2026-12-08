@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/50ed2d634b985c78abbf400353abf0f390847629e96bc6b1ece8a209379b3682.txt","# Final SPI byte indication is off by one\n\nAssert the final-read handshake with the last accepted receive byte. Mark the\nlast write using the updated transmit byte count and retain the configured\nidle delay when switching chip select.\n");

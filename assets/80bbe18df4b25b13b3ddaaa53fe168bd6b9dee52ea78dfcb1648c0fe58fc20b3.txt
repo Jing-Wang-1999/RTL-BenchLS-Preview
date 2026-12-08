@@ -1,0 +1,40 @@
+module origen_056264 (
+    input [4:0] EX_MEM_Reg_RD, MEM_WB_Reg_RD,
+    input [4:0] ID_EX_Reg_RS, ID_EX_Reg_RT,
+    input EX_MEM_RegWrite, MEM_WB_RegWrite,
+    output reg [1:0] ForwardA, ForwardB
+);
+
+reg if_ex_hazardA, if_ex_hazardB;
+
+always @(*) begin
+    // Initialize outputs and flags
+    ForwardA = 2'b00;
+    ForwardB = 2'b00;
+    if_ex_hazardA = 1'b0;
+    if_ex_hazardB = 1'b0;
+
+    // EX/MEM Forwarding
+    if (EX_MEM_RegWrite && (EX_MEM_Reg_RD != 5'b0)) begin
+        if (EX_MEM_Reg_RD == ID_EX_Reg_RS) begin
+            ForwardA = 2'b10;
+            if_ex_hazardA = 1'b1;
+        end
+        if (EX_MEM_Reg_RD == ID_EX_Reg_RT) begin
+            ForwardB = 2'b10;
+            if_ex_hazardB = 1'b1;
+        end
+    end
+
+    // MEM/WB Forwarding
+    if (MEM_WB_RegWrite && (MEM_WB_Reg_RD != 5'b0)) begin
+        if ((MEM_WB_Reg_RD == ID_EX_Reg_RS) && !if_ex_hazardA) begin
+            ForwardA = 2'b01;
+        end
+        if ((MEM_WB_Reg_RD == ID_EX_Reg_RT) && !if_ex_hazardB) begin
+            ForwardB = 2'b01;
+        end
+    end
+end
+
+endmodule

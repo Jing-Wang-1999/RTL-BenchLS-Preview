@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7465a2eac6e88e4dd8b8e766480b82d344c0d035dcc515a63e1b68b603b56054.txt","---\ntitle: \"JTAG RISCV DV UVM Agent\"\n---\n\nJTAG RISCV UVM Agent is extended from DV library agent classes.\nThis is a high-level agent that builds on top of the JTAG agent.\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/958c64340ec7c42df15e6eece4b0d7585170ce84b5208aee8592a01b81f126b6.txt","{\n  \"mode\": \"hard\",\n  \"required_files\": [\n    \"cordic.v\"\n  ],\n  \"protocol\": \"direct\",\n  \"instruction\": \"Identify the faulty file before repair.\",\n  \"max_target_paths\": 1,\n  \"localization_read_only\": true\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/116ca1b00e7bbfa459ea5db7b8215f45d15293bc09855176ac2db0217e0d941c.txt","{\n  \"top_module\": \"CLA_MUSER_ACLA4\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

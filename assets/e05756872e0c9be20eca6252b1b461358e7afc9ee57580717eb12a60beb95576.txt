@@ -1,0 +1,47 @@
+module origen_091964 (
+    input wire in,
+    input wire enable,
+    input wire [1:0] selector,
+    output reg Tx_out,
+    output reg p_out,
+    output reg i_d_out
+);
+
+    // Parameters for routing modes
+    localparam DIRECT_TO_IDLE = 2'b00;
+    localparam DIRECT_TO_Rx   = 2'b01;
+    localparam DIRECT_TO_P    = 2'b10;
+    localparam DIRECT_TO_Tx   = 2'b11;
+
+    always @(*) begin
+        if (!enable) begin
+            Tx_out  = 1'b1;
+            p_out   = 1'b1;
+            i_d_out = 1'b1;
+        end else begin
+            case (selector)
+                DIRECT_TO_IDLE, DIRECT_TO_Rx: begin
+                    Tx_out  = 1'b1;
+                    p_out   = 1'b1;
+                    i_d_out = in;
+                end
+                DIRECT_TO_P: begin
+                    Tx_out  = 1'b1;
+                    p_out   = in;
+                    i_d_out = 1'b1;
+                end
+                DIRECT_TO_Tx: begin
+                    Tx_out  = in;
+                    p_out   = 1'b1;
+                    i_d_out = 1'b1;
+                end
+                default: begin
+                    Tx_out  = 1'b1;
+                    p_out   = 1'b1;
+                    i_d_out = 1'b1;
+                end
+            endcase
+        end
+    end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/fc24e9a3ba6e913a49409b2b2e3e8474927fb69656150608cbd595009b3a9526.txt","#define CRYPTO_VERSION \"1.2.7\"\n#define CRYPTO_KEYBYTES 16\n#define CRYPTO_NSECBYTES 0\n#define CRYPTO_NPUBBYTES 16\n#define CRYPTO_ABYTES 16\n#define CRYPTO_NOOVERLAP 1\n#define ASCON_AEAD_RATE 8\n");

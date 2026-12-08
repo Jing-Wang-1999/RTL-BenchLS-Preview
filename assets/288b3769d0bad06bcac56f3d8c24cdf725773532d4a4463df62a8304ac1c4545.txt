@@ -1,0 +1,44 @@
+module origen_220582(
+    input A, B,
+    input A_in, B_in,
+    input less,
+    input c_in,
+    input [1:0] op,
+    output reg result,
+    output reg c_out
+);
+
+    wire a, b;
+
+    // Determine the operands based on A_in and B_in
+    assign a = A_in ? ~A : A;
+    assign b = B_in ? ~B : B;
+
+    always @(*) begin
+        case (op)
+            2'b00: begin
+                // Bitwise AND
+                result = a & b;
+                c_out = 1'b0;
+            end
+            2'b01: begin
+                // Bitwise OR
+                result = a | b;
+                c_out = 1'b0;
+            end
+            2'b10: begin
+                // Bitwise XOR
+                {c_out, result} = a ^ b ^ c_in;
+            end
+            2'b11: begin
+                // Less than
+                {c_out, result} = (a < b) ^ less;
+            end
+            default: begin
+                result = 1'b0;
+                c_out = 1'b0;
+            end
+        endcase
+    end
+
+endmodule

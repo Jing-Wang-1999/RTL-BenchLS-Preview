@@ -1,0 +1,47 @@
+module origen_068617(
+    input [3:0] data,
+    output reg [6:0] segments
+);
+
+    // Parameters for each hexadecimal digit (active low)
+    parameter ZERO  = 7'b1000000;
+    parameter ONE   = 7'b1111001;
+    parameter TWO   = 7'b0100100;
+    parameter THREE = 7'b0110000;
+    parameter FOUR  = 7'b0011001;
+    parameter FIVE  = 7'b0010010;
+    parameter SIX   = 7'b0000010;
+    parameter SEVEN = 7'b1111000;
+    parameter EIGHT = 7'b0000000;
+    parameter NINE  = 7'b0010000;
+    parameter A     = 7'b0001000;
+    parameter B     = 7'b0000011;
+    parameter C     = 7'b1000110;
+    parameter D     = 7'b0100001;
+    parameter E     = 7'b0000110;
+    parameter F     = 7'b0001110;
+    parameter BLANK = 7'b1111111;
+
+    always @(*) begin
+        case(data)
+            4'h0: segments = ZERO;
+            4'h1: segments = ONE;
+            4'h2: segments = TWO;
+            4'h3: segments = THREE;
+            4'h4: segments = FOUR;
+            4'h5: segments = FIVE;
+            4'h6: segments = SIX;
+            4'h7: segments = SEVEN;
+            4'h8: segments = EIGHT;
+            4'h9: segments = NINE;
+            4'hA: segments = A;
+            4'hB: segments = B;
+            4'hC: segments = C;
+            4'hD: segments = D;
+            4'hE: segments = E;
+            4'hF: segments = F;
+            default: segments = BLANK;
+        endcase
+    end
+
+endmodule

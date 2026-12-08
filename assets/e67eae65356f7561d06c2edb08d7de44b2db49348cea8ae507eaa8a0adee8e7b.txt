@@ -1,0 +1,42 @@
+module origen_049904 (
+    input [4:0] address,
+    input chip_select,
+    output reg [31:0] data_out
+);
+
+always @(*) begin
+    if (chip_select) begin
+        case (address)
+            5'h00: data_out = 32'h00000001;
+            5'h01: data_out = 32'h00000002;
+            5'h02: data_out = 32'h00000003;
+            5'h03: data_out = 32'h00000004;
+            5'h04: data_out = 32'h00000005;
+            5'h05: data_out = 32'h00000006;
+            5'h06: data_out = 32'h00000007;
+            5'h07: data_out = 32'h00000008;
+            5'h08: data_out = 32'h00000009;
+            5'h09: data_out = 32'h0000000A;
+            5'h0A: data_out = 32'h0000000B;
+            5'h0B: data_out = 32'h0000000C;
+            5'h0C: data_out = 32'h0000000D;
+            5'h0D: data_out = 32'h0000000E;
+            5'h0E: data_out = 32'h0000000F;
+            5'h0F: data_out = 32'h00000010;
+            5'h10: data_out = 32'h00000011;
+            5'h11: data_out = 32'h00000012;
+            5'h12: data_out = 32'h00000013;
+            5'h13: data_out = 32'h00000014;
+            5'h14: data_out = 32'h00000015;
+            5'h15: data_out = 32'h00000016;
+            5'h16: data_out = 32'h00000017;
+            5'h17: data_out = 32'h0000002A;
+            default: data_out = 32'h00000000;
+        endcase
+    end
+    else begin
+        data_out = 32'h00000000;
+    end
+end
+
+endmodule

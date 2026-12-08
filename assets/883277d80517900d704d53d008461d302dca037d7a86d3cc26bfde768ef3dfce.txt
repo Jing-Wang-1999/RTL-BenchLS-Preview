@@ -1,0 +1,43 @@
+module origen_159766 (
+    input wire pwm_ah_0_i,
+    input wire pwm_al_0_i,
+    input wire pwm_bh_0_i,
+    input wire pwm_bl_0_i,
+    input wire pwm_ch_0_i,
+    input wire pwm_cl_0_i,
+
+    input wire pwm_ah_1_i,
+    input wire pwm_al_1_i,
+    input wire pwm_bh_1_i,
+    input wire pwm_bl_1_i,
+    input wire pwm_ch_1_i,
+    input wire pwm_cl_1_i,
+
+    input wire fmc_en_0_i,
+    input wire fmc_en_1_i,
+
+    input wire gpo_0_i,
+    input wire gpo_1_i,
+
+    output wire pwm_ah_o,
+    output wire pwm_al_o,
+    output wire pwm_bh_o,
+    output wire pwm_bl_o,
+    output wire pwm_ch_o,
+    output wire pwm_cl_o,
+
+    output wire fmc_en_o,
+    output wire gpo_o
+);
+
+    assign pwm_ah_o = fmc_en_0_i ? pwm_ah_0_i : (fmc_en_1_i ? pwm_ah_1_i : 1'b0);
+    assign pwm_al_o = fmc_en_0_i ? pwm_al_0_i : (fmc_en_1_i ? pwm_al_1_i : 1'b0);
+    assign pwm_bh_o = fmc_en_0_i ? pwm_bh_0_i : (fmc_en_1_i ? pwm_bh_1_i : 1'b0);
+    assign pwm_bl_o = fmc_en_0_i ? pwm_bl_0_i : (fmc_en_1_i ? pwm_bl_1_i : 1'b0);
+    assign pwm_ch_o = fmc_en_0_i ? pwm_ch_0_i : (fmc_en_1_i ? pwm_ch_1_i : 1'b0);
+    assign pwm_cl_o = fmc_en_0_i ? pwm_cl_0_i : (fmc_en_1_i ? pwm_cl_1_i : 1'b0);
+
+    assign fmc_en_o = fmc_en_0_i | fmc_en_1_i;
+    assign gpo_o = gpo_0_i | gpo_1_i;
+
+endmodule

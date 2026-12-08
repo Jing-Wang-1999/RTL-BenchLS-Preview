@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/909e6028e677b727c1e6d2d4bf934451896e2f903fe7dd23297311af450a056d.txt","{\n  \"top_module\": \"CARRY4\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

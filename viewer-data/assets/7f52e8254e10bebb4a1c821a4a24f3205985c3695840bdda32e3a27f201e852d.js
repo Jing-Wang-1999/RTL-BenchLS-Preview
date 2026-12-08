@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7f52e8254e10bebb4a1c821a4a24f3205985c3695840bdda32e3a27f201e852d.txt","{\n  \"top_module\": \"hex_decoder\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

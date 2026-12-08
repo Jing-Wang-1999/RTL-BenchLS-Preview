@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c0f0a0c6528959e42709756447d4af0c0bb4565565c1e143e7a615c45f86fff8.txt","# Improve interrupt latency\n\nInterrupt latency on CV32E40P seems longer than needed. Specifically the following transition seems to add an unneeded cycle: DECODE -> IRQ_FLUSH -> IRQ_TAKEN_ID.\r\n\r\nOn a next core consider if a cycle can be saved here.\n");

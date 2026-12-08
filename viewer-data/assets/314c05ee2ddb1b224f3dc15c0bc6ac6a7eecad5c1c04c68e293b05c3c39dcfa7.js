@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/314c05ee2ddb1b224f3dc15c0bc6ac6a7eecad5c1c04c68e293b05c3c39dcfa7.txt","{\n  \"top_module\": \"asic_dmux3\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

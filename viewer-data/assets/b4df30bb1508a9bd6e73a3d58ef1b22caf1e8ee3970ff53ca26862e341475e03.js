@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b4df30bb1508a9bd6e73a3d58ef1b22caf1e8ee3970ff53ca26862e341475e03.txt","#!/bin/bash\n# Copyright lowRISC contributors (OpenTitan project).\n# Licensed under the Apache License, Version 2.0, see LICENSE for details.\n# SPDX-License-Identifier: Apache-2.0\n\nreadonly HSMTOOL=sw/host/hsmtool/hsmtool\n${HSMTOOL} \"$@\"\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/6de3fa364a6847fb76e909ac9f2c3a4e6dd7161a8405a2e8f146fb099370b61d.txt","{\n  \"top_module\": \"oh_datagate\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

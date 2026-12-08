@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/dcc85ca16fe6572bad1da1f2419f86efaf560b71ba3f40334efe17be0fb92df6.txt","{\n  \"top_module\": \"gearbox_20_67\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

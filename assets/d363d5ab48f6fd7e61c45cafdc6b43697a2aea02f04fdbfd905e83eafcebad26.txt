@@ -1,0 +1,45 @@
+module origen_055676(
+    input [5:0] instr_op_i,
+    output reg RegWrite_o,
+    output reg [2:0] ALU_op_o,
+    output reg ALUSrc_o,
+    output reg [1:0] RegDst_o,
+    output reg Branch_o,
+    output reg Jump_o,
+    output reg MemRead_o,
+    output reg MemWriite_o,
+    output reg [1:0] MemtoReg_o
+);
+
+    // Instruction type flags
+    reg is_rtype, is_addi, is_slti, is_beq, is_lw, is_sw, is_jump, is_jal;
+
+    always @(*) begin
+        // Decode instruction type
+        is_rtype = (instr_op_i == 6'b000000);
+        is_addi  = (instr_op_i == 6'b001000);
+        is_slti  = (instr_op_i == 6'b001010);
+        is_beq   = (instr_op_i == 6'b000100);
+        is_lw    = (instr_op_i == 6'b100011);
+        is_sw    = (instr_op_i == 6'b101011);
+        is_jump  = (instr_op_i == 6'b000010);
+        is_jal   = (instr_op_i == 6'b000011);
+
+        // Set ALU operation code
+        if (is_rtype)      ALU_op_o = 3'b010;
+        else if (is_beq)   ALU_op_o = 3'b001;
+        else if (is_slti)  ALU_op_o = 3'b011;
+        else               ALU_op_o = 3'b000;
+
+        // Set control signals
+        RegWrite_o = is_rtype | is_addi | is_slti | is_lw | is_jal;
+        ALUSrc_o   = is_addi | is_slti | is_lw | is_sw;
+        RegDst_o   = is_jal ? 2'b10 : (is_rtype ? 2'b01 : 2'b00);
+        Branch_o   = is_beq;
+        Jump_o     = is_jump | is_jal;
+        MemRead_o  = is_lw;
+        MemWriite_o = is_sw;
+        MemtoReg_o = is_jal ? 2'b10 : (is_lw ? 2'b01 : 2'b00);
+    end
+
+endmodule

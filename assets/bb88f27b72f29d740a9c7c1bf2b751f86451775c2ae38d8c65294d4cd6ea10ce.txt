@@ -1,0 +1,44 @@
+module origen_181958(
+    input [16:1] in,
+    output [10:0] out,
+    output [3:0] error_index,
+    output error,
+    output uncorrectable
+);
+
+    wire [16:1] my_in;
+    assign my_in = in;
+
+    wire P1, P2, P4, P8;
+
+    // Parity bit calculation
+    assign P1 = my_in[1] ^ my_in[3] ^ my_in[5] ^ my_in[7] ^ my_in[9] ^ my_in[11] ^ my_in[13] ^ my_in[15];
+    assign P2 = my_in[2] ^ my_in[3] ^ my_in[6] ^ my_in[7] ^ my_in[10] ^ my_in[11] ^ my_in[14] ^ my_in[15];
+    assign P4 = my_in[4] ^ my_in[5] ^ my_in[6] ^ my_in[7] ^ my_in[12] ^ my_in[13] ^ my_in[14] ^ my_in[15];
+    assign P8 = my_in[8] ^ my_in[9] ^ my_in[10] ^ my_in[11] ^ my_in[12] ^ my_in[13] ^ my_in[14] ^ my_in[15];
+
+    wire [10:0] D;
+    assign D[0] = my_in[1];
+    assign D[1] = my_in[2];
+    assign D[2] = my_in[4];
+    assign D[3] = my_in[5];
+    assign D[4] = my_in[6];
+    assign D[5] = my_in[8];
+    assign D[6] = my_in[9];
+    assign D[7] = my_in[10];
+    assign D[8] = my_in[11];
+    assign D[9] = my_in[12];
+    assign D[10] = my_in[14];
+
+    // Error detection and correction
+    wire [3:0] syndrome;
+    assign syndrome = {P8, P4, P2, P1};
+
+    assign error_index = syndrome;
+    assign error = (syndrome != 4'b0000);
+    assign uncorrectable = (in[16] != P8 || in[15] != P4 || in[14] != P2 || in[13] != P1);
+
+    // Output generation
+    assign out = D;
+
+endmodule

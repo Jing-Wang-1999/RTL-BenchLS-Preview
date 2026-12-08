@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2aea16ae4168668153220ef77af7777ce14073acfc9260c3c0a959117b24396a.txt","/* Copyright lowRISC contributors. */\n/* Licensed under the Apache License, Version 2.0, see LICENSE for details. */\n/* SPDX-License-Identifier: Apache-2.0 */\n/*\n  Underflow call stack for grs2 and bad address\n*/\n  addi   x2, x0, 1\n  bn.sid x1, 0(x2)\n");

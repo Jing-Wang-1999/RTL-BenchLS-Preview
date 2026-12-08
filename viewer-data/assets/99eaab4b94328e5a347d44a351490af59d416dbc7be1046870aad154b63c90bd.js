@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/99eaab4b94328e5a347d44a351490af59d416dbc7be1046870aad154b63c90bd.txt","{\n  \"top_module\": \"LOGIC1_X1\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

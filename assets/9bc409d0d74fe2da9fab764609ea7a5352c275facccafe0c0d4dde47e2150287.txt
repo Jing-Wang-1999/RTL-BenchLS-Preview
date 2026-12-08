@@ -1,0 +1,33 @@
+module autovcoder_023664 (
+    IMMEDIATE,
+    OPERAND2,
+    SELECT,
+    RESULT
+);
+  /*This module works as a mux. If the current operation is a loading, this assigns the immediate value as the operand, otherwise the value taken from the register file*/
+  input [7:0] IMMEDIATE,OPERAND2,SELECT;  //These are the inputs which takes immediate value, value taken from register file and the operator
+  output reg [7:0] RESULT;  //this is the output chich sends the result
+
+  always @* begin
+    if (SELECT == 8'b00000000)  //If operation is loading
+      RESULT = IMMEDIATE;  //Assigning the immediate value
+    else if (SELECT == 8'b00001101)  //If operation is logical shift left
+      RESULT = IMMEDIATE;  //Assigning the immediate value
+    else if (SELECT == 8'b00001110)  //If operation is logical shift right
+      RESULT = IMMEDIATE;  //Assigning the immediate value
+    else if (SELECT == 8'b00001111)  //If operation is arithmetic shift right
+      RESULT = IMMEDIATE;  //Assigning the immediate value
+    else if (SELECT == 8'b00010000)  //If operation is rotate right
+      RESULT = IMMEDIATE;  //Assigning the immediate value
+
+    // for lwi & swi immediate value is used
+    else if (SELECT == 8'b00001011)  //If operation is swi
+      RESULT = IMMEDIATE;  //Assigning the immediate value
+    else if (SELECT == 8'b00011111)  //If operation is lwi
+      RESULT = IMMEDIATE;  //Assigning the immediate value
+
+    else RESULT = OPERAND2;  //Otherwise, assigning the value taken out from register file
+  end
+
+endmodule
+

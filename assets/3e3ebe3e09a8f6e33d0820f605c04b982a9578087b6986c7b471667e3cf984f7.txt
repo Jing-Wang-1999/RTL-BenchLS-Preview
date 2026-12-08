@@ -1,0 +1,60 @@
+module autovcoder_063742 (
+    input [3:0] screen,
+    input [2:0] colour_start,
+    colour_level1_3lives,
+    colour_level1_2lives,
+    colour_level1_1life,
+    colour_level2_3lives,
+    colour_level2_2lives,
+    colour_level2_1life,
+    colour_level3_3lives,
+    colour_level3_2lives,
+    colour_level3_1life,
+    colour_level4_3lives,
+    colour_level4_2lives,
+    colour_level4_1life,
+    colour_lose,
+    colour_win,
+
+    output reg [2:0] colour
+);
+
+  always @(*) begin
+    case (screen)
+
+      4'b0000: colour = colour_start;
+
+      4'b0001: colour = colour_level1_3lives;
+
+      4'b0010: colour = colour_level1_2lives;
+
+      4'b0011: colour = colour_level1_1life;
+
+      4'b0100: colour = colour_level2_3lives;
+
+      4'b0101: colour = colour_level2_2lives;
+
+      4'b0110: colour = colour_level2_1life;
+
+      4'b0111: colour = colour_level3_3lives;
+
+      4'b1000: colour = colour_level3_2lives;
+
+      4'b1001: colour = colour_level3_1life;
+
+      4'b1010: colour = colour_level4_3lives;
+
+      4'b1011: colour = colour_level4_2lives;
+
+      4'b1100: colour = colour_level4_1life;
+
+      4'b1101: colour = colour_lose;
+
+      4'b1110: colour = colour_win;
+
+      default: colour = 3'b000;
+
+    endcase
+  end
+endmodule
+

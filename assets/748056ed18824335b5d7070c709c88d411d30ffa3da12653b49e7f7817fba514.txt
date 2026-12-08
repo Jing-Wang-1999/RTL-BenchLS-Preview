@@ -1,0 +1,54 @@
+module origen_035060 (
+    input [31:0] ID_Inst,
+    input [4:0] EX_DestReg, MEM_DestReg, WB_DestReg,
+    input WB_RegWrite, MEM_RegWrite, EX_RegWrite,
+    input EX_MEM_MemRead,
+    output reg [1:0] ForwardA, ForwardB,
+    output reg PCWrite, IF_ID_Write,
+    output reg EX_Flush
+);
+
+    wire [5:0] opcode;
+    wire [4:0] rs, rt;
+    wire is_branch;
+
+    assign opcode = ID_Inst[31:26];
+    assign rs = ID_Inst[25:21];
+    assign rt = ID_Inst[20:16];
+    assign is_branch = (opcode == 6'b000100) || (opcode == 6'b000101); // beq or bne
+
+    always @(*) begin
+        // Default values
+        ForwardA = 2'b00;
+        ForwardB = 2'b00;
+        PCWrite = 1'b1;
+        IF_ID_Write = 1'b1;
+        EX_Flush = 1'b0;
+
+        if (is_branch) begin
+            // EX hazard
+            if (EX_RegWrite && (EX_DestReg != 5'b0) && (EX_DestReg == rs || EX_DestReg == rt)) begin
+                PCWrite = 1'b0;
+                IF_ID_Write = 1'b0;
+                EX_Flush = 1'b1;
+            end
+            // MEM hazard
+            else if (MEM_RegWrite && (MEM_DestReg != 5'b0) && (MEM_DestReg == rs || MEM_DestReg == rt)) begin
+                if (EX_MEM_MemRead) begin
+                    PCWrite = 1'b0;
+                    IF_ID_Write = 1'b0;
+                    EX_Flush = 1'b1;
+                end else begin
+                    ForwardA = (MEM_DestReg == rs) ? 2'b10 : 2'b00;
+                    ForwardB = (MEM_DestReg == rt) ? 2'b10 : 2'b00;
+                end
+            end
+            // WB hazard
+            else if (WB_RegWrite && (WB_DestReg != 5'b0) && (WB_DestReg == rs || WB_DestReg == rt)) begin
+                ForwardA = (WB_DestReg == rs) ? 2'b01 : 2'b00;
+                ForwardB = (WB_DestReg == rt) ? 2'b01 : 2'b00;
+            end
+        end
+    end
+
+endmodule

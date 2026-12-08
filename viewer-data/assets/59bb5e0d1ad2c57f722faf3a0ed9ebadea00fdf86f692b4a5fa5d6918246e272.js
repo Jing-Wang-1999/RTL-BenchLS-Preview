@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/59bb5e0d1ad2c57f722faf3a0ed9ebadea00fdf86f692b4a5fa5d6918246e272.txt","(fp_lib_table\n  (lib (name footprints)(type KiCad)(uri ${KIPRJMOD}/ti-part/footprints.pretty)(options \"\")(descr \"\"))\n)\n");

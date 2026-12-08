@@ -1,0 +1,16 @@
+module addsub24s (
+	input [23:0] A, 
+	input [23:0] B, 
+	output [23:0] Q, 
+	input SUB, 
+	input CE, 
+	input CLK, 
+	input RST
+);
+	reg [23:0] sum;
+	always @ (posedge CLK) begin
+		if (RST) sum <= 0;
+		else if (CE) sum <= SUB ? A - B : A + B;
+	end
+	assign Q = sum;
+endmodule

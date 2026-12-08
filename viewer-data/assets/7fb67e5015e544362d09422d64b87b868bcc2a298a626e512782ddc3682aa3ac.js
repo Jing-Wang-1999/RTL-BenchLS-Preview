@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7fb67e5015e544362d09422d64b87b868bcc2a298a626e512782ddc3682aa3ac.txt","\nsource $ad_hdl_dir/projects/common/kc705/kc705_system_bd.tcl\nsource ../common/fmcomms2_bd.tcl\n\nad_ip_parameter axi_ad9361 CONFIG.ADC_INIT_DELAY 31\n\n");

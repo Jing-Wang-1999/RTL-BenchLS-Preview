@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/6c10db0c595b116e90aa3fef1804909d401d2b063c43a88fceb79f8d572d32dc.txt","import targets\n\nclass HiFive1Hart(targets.Hart):\n    xlen = 32\n    ram = 0x80000000\n    ram_size = 16 * 1024\n    instruction_hardware_breakpoint_count = 2\n    misa = 0x40001105\n\nclass HiFive1(targets.Target):\n    harts = [HiFive1Hart()]\n");

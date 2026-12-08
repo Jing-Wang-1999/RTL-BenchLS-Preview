@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4382b48348adac8537faf25ecc579f1422daacab9635cbdb4c0bd3000e994a93.txt","{\n  \"top_module\": \"UART_TX\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

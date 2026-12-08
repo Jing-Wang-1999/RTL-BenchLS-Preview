@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/445d6fcebe00521c903b48837362540845a1ee7c04beae081e91c5e4baf68c5c.txt","{\n  \"top_module\": \"jtag_shifter\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

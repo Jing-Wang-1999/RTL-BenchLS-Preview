@@ -1,0 +1,6 @@
+# Preserve compressed instruction validity across a halfword redirect
+
+After fetching a compressed instruction at a halfword branch target, the
+aligner enters the wrong state. If fetch_valid drops on the following cycle,
+the buffered instruction loses its valid indication. Preserve the buffered
+instruction and the existing program-counter and branch interface.

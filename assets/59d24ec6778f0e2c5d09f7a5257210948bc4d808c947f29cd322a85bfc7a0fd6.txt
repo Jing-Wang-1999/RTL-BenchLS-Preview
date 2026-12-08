@@ -1,0 +1,44 @@
+module origen_184592(
+    funct_i,
+    ALUOp_i,
+    ALUCtrl_o
+);
+
+input [5:0] funct_i;
+input [2:0] ALUOp_i;
+output reg [3:0] ALUCtrl_o;
+
+parameter add   = 6'b100000,
+          sub   = 6'b100010,
+          and_  = 6'b100100,
+          or_   = 6'b100101,
+          slt_  = 6'b101010,
+          sl_   = 6'b000000,
+          sr_   = 6'b000010,
+          srv_  = 6'b000011,
+          mul   = 6'b011000;
+
+always @(*) begin
+    case (ALUOp_i)
+        3'b010: // R-format
+            case (funct_i)
+                add: ALUCtrl_o = 4'b0010;
+                sub: ALUCtrl_o = 4'b0110;
+                and_: ALUCtrl_o = 4'b0000;
+                or_: ALUCtrl_o = 4'b0001;
+                slt_: ALUCtrl_o = 4'b0111;
+                sl_: ALUCtrl_o = 4'b1000;
+                sr_: ALUCtrl_o = 4'b0011;
+                srv_: ALUCtrl_o = 4'b0100;
+                mul: ALUCtrl_o = 4'b1001;
+                default: ALUCtrl_o = 4'b0000;
+            endcase
+        3'b000: ALUCtrl_o = 4'b0010; // addop
+        3'b001: ALUCtrl_o = 4'b0110; // subop
+        3'b111: ALUCtrl_o = 4'b0111; // sltop
+        3'b011: ALUCtrl_o = 4'b1001; // mul_
+        default: ALUCtrl_o = 4'b0000;
+    endcase
+end
+
+endmodule

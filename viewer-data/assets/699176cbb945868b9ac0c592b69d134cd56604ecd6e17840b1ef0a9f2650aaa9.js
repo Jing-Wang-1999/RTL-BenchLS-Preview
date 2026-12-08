@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/699176cbb945868b9ac0c592b69d134cd56604ecd6e17840b1ef0a9f2650aaa9.txt","{\n  \"top_module\": \"gray_plus_one\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

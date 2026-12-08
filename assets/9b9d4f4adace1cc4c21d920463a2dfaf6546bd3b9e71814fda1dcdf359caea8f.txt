@@ -1,0 +1,44 @@
+module origen_054674(
+    input src1,
+    input src2,
+    input less,
+    input A_invert,
+    input B_invert,
+    input cin,
+    input [1:0] operation,
+    output result,
+    output cout,
+    output set,
+    output overflow
+);
+
+    wire A, B;
+    wire o_and, o_or, o_sum;
+    wire o_cout;
+
+    // Input inversion
+    assign A = A_invert ? ~src1 : src1;
+    assign B = B_invert ? ~src2 : src2;
+
+    // Basic operations
+    assign o_and = A & B;
+    assign o_or = A | B;
+    assign o_sum = A ^ B ^ cin;
+    assign o_cout = (A & B) | (cin & B) | (cin & A);
+
+    // Operation selection and result
+    assign result = (operation == 2'b00) ? o_and :
+                    (operation == 2'b01) ? o_or :
+                    (operation == 2'b10) ? o_sum :
+                    less;
+
+    // Carry out
+    assign cout = o_cout;
+
+    // Set output for comparison operations
+    assign set = o_sum;
+
+    // Overflow detection
+    assign overflow = (operation == 2'b10) ? (cin ^ o_cout) : 1'b0;
+
+endmodule

@@ -1,0 +1,43 @@
+module origen_109512 (
+    input  logic [3:0] ssss,
+    output logic [3:0] len,
+    output logic [15:0] bin
+);
+
+    always_comb begin
+        len = 4'b0000;
+        case (ssss)
+            4'h0: len = 4'd2;
+            4'h1: len = 4'd3;
+            4'h2: len = 4'd3;
+            4'h3: len = 4'd3;
+            4'h4: len = 4'd3;
+            4'h5: len = 4'd3;
+            4'h6: len = 4'd4;
+            4'h7: len = 4'd5;
+            4'h8: len = 4'd6;
+            4'h9: len = 4'd7;
+            4'ha: len = 4'd8;
+            4'hb: len = 4'd9;
+        endcase
+    end
+
+    always_comb begin
+        bin = 16'b0000000000000000;
+        case (ssss)
+            4'h0: bin = 16'b0000000000000000;
+            4'h1: bin = 16'b0000000000000010;
+            4'h2: bin = 16'b0000000000000011;
+            4'h3: bin = 16'b0000000000000100;
+            4'h4: bin = 16'b0000000000000101;
+            4'h5: bin = 16'b0000000000000110;
+            4'h6: bin = 16'b0000000000001110;
+            4'h7: bin = 16'b0000000000011110;
+            4'h8: bin = 16'b0000000001111110;
+            4'h9: bin = 16'b0000000111111110;
+            4'ha: bin = 16'b0000011111111110;
+            4'hb: bin = 16'b0001111111111110;
+        endcase
+    end
+
+endmodule

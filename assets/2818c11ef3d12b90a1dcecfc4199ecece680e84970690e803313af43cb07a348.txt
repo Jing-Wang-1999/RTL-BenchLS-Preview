@@ -1,0 +1,30 @@
+module rtlpp_02443(
+    input wire [31:0] data,
+    output wire parity
+);
+
+    wire [3:0] partParity;
+
+    // Functionality of Helper module for data[7:0]
+    wire partParity0;
+    assign partParity0 = ^data[7:0];
+    assign partParity[0] = partParity0;
+
+    // Functionality of Helper module for data[15:8]
+    wire partParity1;
+    assign partParity1 = ^data[15:8];
+    assign partParity[1] = partParity1;
+
+    // Functionality of Wrapper1 which internally uses Helper
+    wire partParity2;
+    assign partParity2 = ^data[23:16];
+    assign partParity[2] = partParity2;
+
+    // Functionality of Wrapper2 which internally uses Helper
+    wire partParity3;
+    assign partParity3 = ^data[31:24];
+    assign partParity[3] = partParity3;
+
+    assign parity = ^partParity;
+
+endmodule

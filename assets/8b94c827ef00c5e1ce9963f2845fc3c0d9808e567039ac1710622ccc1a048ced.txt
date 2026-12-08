@@ -1,0 +1,32 @@
+{
+  "repository": "lowRISC/ibex",
+  "base_commit": "2a47344dd1d81a910a63d188b3485f15c42a47d0",
+  "head_commit": "501cc2bb62906eb7ebc9d638d6a42695b08871ab",
+  "task_id": "lowRISC_ibex_artya7_ram_response_501cc2bb6290",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "examples/fpga/artya7-100/rtl/ram_1p.sv"
+  ],
+  "additions": 1,
+  "deletions": 1,
+  "issue_info": {
+    "title": "Board RAM fails to acknowledge a write",
+    "body": "The Arty A7 single-port RAM accepts write requests but the bus receives no\nresponse-valid pulse for the write. Restore the registered response to an\naccepted write. Preserve reset, idle cycles, read timing and stored data."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/lowRISC/ibex/commit/501cc2bb62906eb7ebc9d638d6a42695b08871ab"
+  },
+  "patches": [
+    {
+      "filename": "examples/fpga/artya7-100/rtl/ram_1p.sv",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "patch": "@@ -42,7 +42,7 @@ module ram_1p #(\n     if (!rst_ni) begin\n       rvalid_o <= '0;\n     end else begin\n-      rvalid_o <= req_i && ~write_i;\n+      rvalid_o <= req_i;\n     end\n   end\n "
+    }
+  ]
+}

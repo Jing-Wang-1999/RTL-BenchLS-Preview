@@ -1,0 +1,27 @@
+`default_nettype none
+`timescale 1ns/1ns
+module lsu (
+    input wire clk,
+    input wire reset,
+    input wire enable,
+    input reg [2:0] core_state,
+    input reg decoded_mem_read_enable,
+    input reg decoded_mem_write_enable,
+    input reg [7:0] rs,
+    input reg [7:0] rt,
+    output reg mem_read_valid,
+    output reg [7:0] mem_read_address,
+    input reg mem_read_ready,
+    input reg [7:0] mem_read_data,
+    output reg mem_write_valid,
+    output reg [7:0] mem_write_address,
+    output reg [7:0] mem_write_data,
+    input reg mem_write_ready,
+    output reg [1:0] lsu_state,
+    output reg [7:0] lsu_out
+);
+    localparam IDLE = 2'b00, REQUESTING = 2'b01, WAITING = 2'b10, DONE = 2'b11;
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+endmodule

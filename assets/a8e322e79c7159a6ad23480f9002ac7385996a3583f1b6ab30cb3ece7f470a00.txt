@@ -1,0 +1,35 @@
+module autovcoder_034161 (  // @[:example.TestHarness.MediumBoomConfig.fir@80091.2]
+    input         auto_out_a_ready,         // @[:example.TestHarness.MediumBoomConfig.fir@80094.4]
+    output [ 8:0] auto_out_a_bits_address,  // @[:example.TestHarness.MediumBoomConfig.fir@80094.4]
+    input         auto_out_d_valid,         // @[:example.TestHarness.MediumBoomConfig.fir@80094.4]
+    input         auto_out_d_bits_denied,   // @[:example.TestHarness.MediumBoomConfig.fir@80094.4]
+    input  [31:0] auto_out_d_bits_data,     // @[:example.TestHarness.MediumBoomConfig.fir@80094.4]
+    input         auto_out_d_bits_corrupt,  // @[:example.TestHarness.MediumBoomConfig.fir@80094.4]
+    output        io_dmi_req_ready,         // @[:example.TestHarness.MediumBoomConfig.fir@80095.4]
+    input  [ 6:0] io_dmi_req_bits_addr,     // @[:example.TestHarness.MediumBoomConfig.fir@80095.4]
+    input  [ 1:0] io_dmi_req_bits_op,       // @[:example.TestHarness.MediumBoomConfig.fir@80095.4]
+    output        io_dmi_resp_valid,        // @[:example.TestHarness.MediumBoomConfig.fir@80095.4]
+    output [31:0] io_dmi_resp_bits_data,    // @[:example.TestHarness.MediumBoomConfig.fir@80095.4]
+    output [ 1:0] io_dmi_resp_bits_resp     // @[:example.TestHarness.MediumBoomConfig.fir@80095.4]
+);
+  wire [8:0] addr;  // @[DMI.scala 92:50:example.TestHarness.MediumBoomConfig.fir@80107.4]
+  wire _T_100;  // @[DMI.scala 106:30:example.TestHarness.MediumBoomConfig.fir@80240.4]
+  wire _T_101;  // @[DMI.scala 107:37:example.TestHarness.MediumBoomConfig.fir@80245.6]
+  wire [8:0] _GEN_4;  // @[DMI.scala 107:64:example.TestHarness.MediumBoomConfig.fir@80246.6]
+  wire _T_102;  // @[DMI.scala 116:53:example.TestHarness.MediumBoomConfig.fir@80256.4]
+  assign addr = {
+    io_dmi_req_bits_addr, 2'h0
+  };  // @[DMI.scala 92:50:example.TestHarness.MediumBoomConfig.fir@80107.4]
+  assign _T_100 = io_dmi_req_bits_op == 2'h2; // @[DMI.scala 106:30:example.TestHarness.MediumBoomConfig.fir@80240.4]
+  assign _T_101 = io_dmi_req_bits_op == 2'h1; // @[DMI.scala 107:37:example.TestHarness.MediumBoomConfig.fir@80245.6]
+  assign _GEN_4 = _T_101 ? addr : 9'h40; // @[DMI.scala 107:64:example.TestHarness.MediumBoomConfig.fir@80246.6]
+  assign _T_102 = auto_out_d_bits_corrupt | auto_out_d_bits_denied; // @[DMI.scala 116:53:example.TestHarness.MediumBoomConfig.fir@80256.4]
+  assign auto_out_a_bits_address = _T_100 ? addr : _GEN_4; // @[LazyModule.scala 173:49:example.TestHarness.MediumBoomConfig.fir@80103.4]
+  assign io_dmi_req_ready = auto_out_a_ready; // @[DMI.scala 112:22:example.TestHarness.MediumBoomConfig.fir@80253.4]
+  assign io_dmi_resp_valid = auto_out_d_valid; // @[DMI.scala 114:28:example.TestHarness.MediumBoomConfig.fir@80254.4]
+  assign io_dmi_resp_bits_data = auto_out_d_bits_data; // @[DMI.scala 117:28:example.TestHarness.MediumBoomConfig.fir@80259.4]
+  assign io_dmi_resp_bits_resp = {
+    {1'd0}, _T_102
+  };  // @[DMI.scala 116:28:example.TestHarness.MediumBoomConfig.fir@80258.4]
+endmodule
+

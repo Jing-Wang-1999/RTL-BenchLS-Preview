@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4b6a26af2c1600f0629cde53fbb0b347005c8d34b6e2a45af6df094e49d44ff9.txt","{\n  \"top_module\": \"USBSerial_TX\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

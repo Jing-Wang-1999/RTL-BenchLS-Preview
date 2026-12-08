@@ -1,0 +1,43 @@
+module origen_171836(
+    input [2:0] tone_tog,
+    output reg [31:0] clock_dividor
+);
+
+parameter tonedo = 32'd62500;
+parameter tonere = 32'd55556;
+parameter tonemi = 32'd50000;
+parameter tonefa = 32'd45455;
+parameter toneso = 32'd40000;
+parameter tonela = 32'd35714;
+parameter tonesi = 32'd33333;
+parameter tonedo2 = 32'd31250;
+
+reg [31:0] tone_test;
+
+always @(*) begin
+    case(tone_tog)
+        3'b000: tone_test = tonedo;
+        3'b001: tone_test = tonere;
+        3'b010: tone_test = tonemi;
+        3'b011: tone_test = tonefa;
+        3'b100: tone_test = toneso;
+        3'b101: tone_test = tonela;
+        3'b110: tone_test = tonesi;
+        3'b111: tone_test = tonedo2;
+        default: tone_test = tonedo;
+    endcase
+
+    case(tone_test)
+        tonedo: clock_dividor = 32'd1;
+        tonere: clock_dividor = 32'd2;
+        tonemi: clock_dividor = 32'd3;
+        tonefa: clock_dividor = 32'd4;
+        toneso: clock_dividor = 32'd5;
+        tonela: clock_dividor = 32'd6;
+        tonesi: clock_dividor = 32'd7;
+        tonedo2: clock_dividor = 32'd8;
+        default: clock_dividor = 32'd1;
+    endcase
+end
+
+endmodule

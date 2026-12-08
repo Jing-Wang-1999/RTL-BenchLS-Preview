@@ -1,0 +1,10 @@
+# Parallel CRC state update
+
+Implement the combinational module `fec_rot_12` in `solution.v`.
+
+The 32-bit input c precedes the 32-bit output co. Apply twelve steps
+of this GF(2) transform. Shift left by one position, put the old
+bit 31 in bit 0, and XOR the feedback into bits 2, 11, 21 and 23.
+Cancel repeated terms algebraically across all twelve steps, then
+evaluate the resulting XORs with four-state inputs and preserve any
+directly copied input bit.

@@ -1,0 +1,38 @@
+# Active-low buffer for two channels
+
+Implement the combinational module `mg_02664` in `solution.v`.
+
+Declare the ports in the order below.
+
+| Port | Direction | Width |
+| --- | --- | ---: |
+| `arbpc0_pcxdp_grant_pa` | output | 1 |
+| `arbpc0_pcxdp_q0_hold_pa_l` | output | 1 |
+| `arbpc0_pcxdp_qsel0_pa` | output | 1 |
+| `arbpc0_pcxdp_qsel1_pa_l` | output | 1 |
+| `arbpc0_pcxdp_shift_px` | output | 1 |
+| `arbpc2_pcxdp_grant_pa` | output | 1 |
+| `arbpc2_pcxdp_q0_hold_pa_l` | output | 1 |
+| `arbpc2_pcxdp_qsel0_pa` | output | 1 |
+| `arbpc2_pcxdp_qsel1_pa_l` | output | 1 |
+| `arbpc2_pcxdp_shift_px` | output | 1 |
+| `arbpc0_pcxdp_grant_bufp3_pa_l` | input | 1 |
+| `arbpc0_pcxdp_q0_hold_bufp3_pa` | input | 1 |
+| `arbpc0_pcxdp_qsel0_bufp3_pa_l` | input | 1 |
+| `arbpc0_pcxdp_qsel1_bufp3_pa` | input | 1 |
+| `arbpc0_pcxdp_shift_bufp3_px_l` | input | 1 |
+| `arbpc2_pcxdp_grant_bufp3_pa_l` | input | 1 |
+| `arbpc2_pcxdp_q0_hold_bufp3_pa` | input | 1 |
+| `arbpc2_pcxdp_qsel0_bufp3_pa_l` | input | 1 |
+| `arbpc2_pcxdp_qsel1_bufp3_pa` | input | 1 |
+| `arbpc2_pcxdp_shift_bufp3_px_l` | input | 1 |
+
+For each channel 0 and 2, prefix the names in the following pairs with arbpc followed by the channel number and _pcxdp_. Drive each output with the bitwise complement of the indicated input.
+
+| Output suffix | Input suffix |
+| --- | --- |
+| `grant_pa` | `grant_bufp3_pa_l` |
+| `q0_hold_pa_l` | `q0_hold_bufp3_pa` |
+| `qsel0_pa` | `qsel0_bufp3_pa_l` |
+| `qsel1_pa_l` | `qsel1_bufp3_pa` |
+| `shift_px` | `shift_bufp3_px_l` |

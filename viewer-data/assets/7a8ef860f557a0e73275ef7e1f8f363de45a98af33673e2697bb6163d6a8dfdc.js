@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7a8ef860f557a0e73275ef7e1f8f363de45a98af33673e2697bb6163d6a8dfdc.txt","{\n  \"top_module\": \"or1200_spram_64x14\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

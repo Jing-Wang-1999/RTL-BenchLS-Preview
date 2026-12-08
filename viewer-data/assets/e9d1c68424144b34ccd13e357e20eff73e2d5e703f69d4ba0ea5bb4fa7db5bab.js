@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e9d1c68424144b34ccd13e357e20eff73e2d5e703f69d4ba0ea5bb4fa7db5bab.txt","module FullAdderProp(X, Y, Z, S, C, P);\n  output C;\n  output S;\n  output P;\n  input X;\n  input Y;\n  input Z;\n  assign C = ( X & Y ) | ( Y & Z ) | ( Z & X );\n  assign S = X ^ Y ^ Z;\n  assign P = X ^ Y;\nendmodule");

@@ -1,0 +1,47 @@
+module origen_162065(
+    input [3:0] a,
+    input [3:0] b,
+    input cin,
+    output [3:0] sum,
+    output cout,
+    output G2,
+    output P2,
+    output overflow_bit
+);
+
+    wire [3:0] G, P;
+    wire G1_0, G1_1, P1_0, P1_1;
+
+    // Compute generate (G) and propagate (P) signals for each bit position
+    assign G[0] = a[0] & b[0];
+    assign P[0] = a[0] ^ b[0];
+    assign G[1] = a[1] & b[1];
+    assign P[1] = a[1] ^ b[1];
+    assign G[2] = a[2] & b[2];
+    assign P[2] = a[2] ^ b[2];
+    assign G[3] = a[3] & b[3];
+    assign P[3] = a[3] ^ b[3];
+
+    // Compute group generate (G1) and group propagate (P1) signals for lower and upper 2-bit groups
+    assign G1_0 = G[1] | (P[1] & G[0]);
+    assign P1_0 = P[1] & P[0];
+    assign G1_1 = G[3] | (P[3] & G[2]);
+    assign P1_1 = P[3] & P[2];
+
+    // Compute overall group generate (G2) and group propagate (P2) signals
+    assign G2 = G1_1 | (P1_1 & G1_0);
+    assign P2 = P1_1 & P1_0;
+
+    // Compute carry-out (cout)
+    assign cout = G2 | (P2 & cin);
+
+    // Compute sum signals
+    assign sum[0] = P[0] ^ cin;
+    assign sum[1] = P[1] ^ (G[0] | (P[0] & cin));
+    assign sum[2] = P[2] ^ (G1_0 | (P1_0 & cin));
+    assign sum[3] = P[3] ^ (G1_1 | (P1_1 & cin));
+
+    // Compute overflow_bit
+    assign overflow_bit = G1_1 | (P1_1 & G1_0);
+
+endmodule

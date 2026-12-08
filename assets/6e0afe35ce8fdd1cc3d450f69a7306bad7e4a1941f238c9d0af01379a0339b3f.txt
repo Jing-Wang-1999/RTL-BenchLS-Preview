@@ -1,0 +1,11 @@
+module stratixiv_pciehip_compute_bit (
+    input  wire [63:0] datain,
+    input  wire        s,
+    output wire        r
+);
+  //   begin
+  assign r = datain[0] ^ datain[1] ^ datain[2] ^ datain[3] ^ datain[4] ^ datain[5] ^ datain[6] ^ datain[7] ^ datain[10] ^ datain[13] ^ datain[14] ^ datain[17] ^
+              datain[20] ^ datain[23] ^ datain[24] ^ datain[27] ^ datain[35] ^ datain[43] ^ datain[46] ^ datain[47] ^ datain[51] ^ datain[52] ^ datain[53] ^
+              datain[56] ^ datain[57] ^ datain[58] ^ s;
+  //   end
+endmodule

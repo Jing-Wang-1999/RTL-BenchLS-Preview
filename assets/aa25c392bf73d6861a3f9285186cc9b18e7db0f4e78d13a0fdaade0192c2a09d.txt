@@ -1,0 +1,205 @@
+`resetall
+`timescale 1ns / 1ps
+`default_nettype none
+module mqnic_tx_scheduler_block #
+(
+    parameter PORTS = 1,
+    parameter INDEX = 0,
+    parameter CLK_PERIOD_NS_NUM = 4,
+    parameter CLK_PERIOD_NS_DENOM = 1,
+    parameter PTP_CLK_PERIOD_NS_NUM = 4,
+    parameter PTP_CLK_PERIOD_NS_DENOM = 1,
+    parameter PTP_CLOCK_CDC_PIPELINE = 0,
+    parameter PTP_PEROUT_ENABLE = 0,
+    parameter PTP_PEROUT_COUNT = 1,
+    parameter QUEUE_INDEX_WIDTH = 13,
+    parameter TX_SCHEDULER_OP_TABLE_SIZE = 8,
+    parameter TX_SCHEDULER_PIPELINE = 3,
+    parameter TDMA_INDEX_WIDTH = 6,
+    parameter DMA_LEN_WIDTH = 16,
+    parameter TX_REQ_TAG_WIDTH = 8,
+    parameter MAX_TX_SIZE = 9214,
+    parameter REG_ADDR_WIDTH = 16,
+    parameter REG_DATA_WIDTH = 32,
+    parameter REG_STRB_WIDTH = (REG_DATA_WIDTH/8),
+    parameter RB_BASE_ADDR = 0,
+    parameter RB_NEXT_PTR = 0,
+    parameter AXIL_DATA_WIDTH = 32,
+    parameter AXIL_ADDR_WIDTH = 16,
+    parameter AXIL_STRB_WIDTH = (AXIL_DATA_WIDTH/8),
+    parameter AXIL_OFFSET = 0,
+    parameter AXIS_TX_DEST_WIDTH = $clog2(PORTS)+4
+)
+(
+    input  wire                          clk,
+    input  wire                          rst,
+    input  wire [REG_ADDR_WIDTH-1:0]     ctrl_reg_wr_addr,
+    input  wire [REG_DATA_WIDTH-1:0]     ctrl_reg_wr_data,
+    input  wire [REG_STRB_WIDTH-1:0]     ctrl_reg_wr_strb,
+    input  wire                          ctrl_reg_wr_en,
+    output wire                          ctrl_reg_wr_wait,
+    output wire                          ctrl_reg_wr_ack,
+    input  wire [REG_ADDR_WIDTH-1:0]     ctrl_reg_rd_addr,
+    input  wire                          ctrl_reg_rd_en,
+    output wire [REG_DATA_WIDTH-1:0]     ctrl_reg_rd_data,
+    output wire                          ctrl_reg_rd_wait,
+    output wire                          ctrl_reg_rd_ack,
+    input  wire [AXIL_ADDR_WIDTH-1:0]    s_axil_awaddr,
+    input  wire [2:0]                    s_axil_awprot,
+    input  wire                          s_axil_awvalid,
+    output wire                          s_axil_awready,
+    input  wire [AXIL_DATA_WIDTH-1:0]    s_axil_wdata,
+    input  wire [AXIL_STRB_WIDTH-1:0]    s_axil_wstrb,
+    input  wire                          s_axil_wvalid,
+    output wire                          s_axil_wready,
+    output wire [1:0]                    s_axil_bresp,
+    output wire                          s_axil_bvalid,
+    input  wire                          s_axil_bready,
+    input  wire [AXIL_ADDR_WIDTH-1:0]    s_axil_araddr,
+    input  wire [2:0]                    s_axil_arprot,
+    input  wire                          s_axil_arvalid,
+    output wire                          s_axil_arready,
+    output wire [AXIL_DATA_WIDTH-1:0]    s_axil_rdata,
+    output wire [1:0]                    s_axil_rresp,
+    output wire                          s_axil_rvalid,
+    input  wire                          s_axil_rready,
+    output wire [QUEUE_INDEX_WIDTH-1:0]  m_axis_tx_req_queue,
+    output wire [TX_REQ_TAG_WIDTH-1:0]   m_axis_tx_req_tag,
+    output wire [AXIS_TX_DEST_WIDTH-1:0] m_axis_tx_req_dest,
+    output wire                          m_axis_tx_req_valid,
+    input  wire                          m_axis_tx_req_ready,
+    input  wire [DMA_LEN_WIDTH-1:0]      s_axis_tx_req_status_len,
+    input  wire [TX_REQ_TAG_WIDTH-1:0]   s_axis_tx_req_status_tag,
+    input  wire                          s_axis_tx_req_status_valid,
+    input  wire [QUEUE_INDEX_WIDTH-1:0]  s_axis_doorbell_queue,
+    input  wire                          s_axis_doorbell_valid,
+    input  wire                          ptp_clk,
+    input  wire                          ptp_rst,
+    input  wire                          ptp_sample_clk,
+    input  wire                          ptp_td_sd,
+    input  wire                          ptp_pps,
+    input  wire                          ptp_pps_str,
+    input  wire                          ptp_sync_locked,
+    input  wire [63:0]                   ptp_sync_ts_rel,
+    input  wire                          ptp_sync_ts_rel_step,
+    input  wire [96:0]                   ptp_sync_ts_tod,
+    input  wire                          ptp_sync_ts_tod_step,
+    input  wire                          ptp_sync_pps,
+    input  wire                          ptp_sync_pps_str,
+    input  wire [PTP_PEROUT_COUNT-1:0]   ptp_perout_locked,
+    input  wire [PTP_PEROUT_COUNT-1:0]   ptp_perout_error,
+    input  wire [PTP_PEROUT_COUNT-1:0]   ptp_perout_pulse,
+    input  wire [DMA_LEN_WIDTH-1:0]      mtu
+);
+parameter SCHED_COUNT = 1;
+parameter AXIL_SCHED_ADDR_WIDTH = AXIL_ADDR_WIDTH-$clog2(SCHED_COUNT);
+localparam RBB = RB_BASE_ADDR & {REG_ADDR_WIDTH{1'b1}};
+reg ctrl_reg_wr_ack_reg = 1'b0;
+reg [REG_DATA_WIDTH-1:0] ctrl_reg_rd_data_reg = 0;
+reg ctrl_reg_rd_ack_reg = 1'b0;
+reg sched_enable_reg = 1'b0;
+reg [AXIS_TX_DEST_WIDTH-1:0] sched_dest_reg = (INDEX % PORTS) << 4;
+assign ctrl_reg_wr_wait = 1'b0;
+assign ctrl_reg_wr_ack = ctrl_reg_wr_ack_reg;
+assign ctrl_reg_rd_data = ctrl_reg_rd_data_reg;
+assign ctrl_reg_rd_wait = 1'b0;
+assign ctrl_reg_rd_ack = ctrl_reg_rd_ack_reg;
+always @(posedge clk) begin
+    ctrl_reg_wr_ack_reg <= 1'b0;
+    ctrl_reg_rd_data_reg <= 0;
+    ctrl_reg_rd_ack_reg <= 1'b0;
+    if (ctrl_reg_wr_en && !ctrl_reg_wr_ack_reg) begin
+        ctrl_reg_wr_ack_reg <= 1'b1;
+        case ({ctrl_reg_wr_addr >> 2, 2'b00})
+            RBB+8'h28: begin
+                if (ctrl_reg_wr_strb[0]) begin
+                    sched_enable_reg <= ctrl_reg_wr_data[0];
+                end
+            end
+            RBB+8'h2C: begin
+                if (ctrl_reg_wr_strb[0]) begin
+                    sched_dest_reg <= ctrl_reg_wr_data[7:0];
+                end
+            end
+            default: ctrl_reg_wr_ack_reg <= 1'b0;
+        endcase
+    end
+    if (ctrl_reg_rd_en && !ctrl_reg_rd_ack_reg) begin
+        ctrl_reg_rd_ack_reg <= 1'b1;
+        case ({ctrl_reg_rd_addr >> 2, 2'b00})
+            RBB+8'h00: ctrl_reg_rd_data_reg <= 32'h0000C004;
+            RBB+8'h04: ctrl_reg_rd_data_reg <= 32'h00000300;
+            RBB+8'h08: ctrl_reg_rd_data_reg <= RB_NEXT_PTR;
+            RBB+8'h0C: ctrl_reg_rd_data_reg <= RB_BASE_ADDR+8'h10;
+            RBB+8'h10: ctrl_reg_rd_data_reg <= 32'h0000C040;
+            RBB+8'h14: ctrl_reg_rd_data_reg <= 32'h00000100;
+            RBB+8'h18: ctrl_reg_rd_data_reg <= 0;
+            RBB+8'h1C: ctrl_reg_rd_data_reg <= AXIL_OFFSET;
+            RBB+8'h20: ctrl_reg_rd_data_reg <= 2**QUEUE_INDEX_WIDTH;
+            RBB+8'h24: ctrl_reg_rd_data_reg <= 4;
+            RBB+8'h28: begin
+                ctrl_reg_rd_data_reg[0] <= sched_enable_reg;
+            end
+            RBB+8'h2C: ctrl_reg_rd_data_reg <= sched_dest_reg;
+            default: ctrl_reg_rd_ack_reg <= 1'b0;
+        endcase
+    end
+    if (rst) begin
+        ctrl_reg_wr_ack_reg <= 1'b0;
+        ctrl_reg_rd_ack_reg <= 1'b0;
+        sched_enable_reg <= 1'b0;
+        sched_dest_reg <= (INDEX % PORTS) << 4;
+    end
+end
+assign m_axis_tx_req_dest = sched_dest_reg;
+tx_scheduler_rr #(
+    .AXIL_DATA_WIDTH(AXIL_DATA_WIDTH),
+    .AXIL_ADDR_WIDTH(AXIL_SCHED_ADDR_WIDTH),
+    .AXIL_STRB_WIDTH(AXIL_STRB_WIDTH),
+    .LEN_WIDTH(DMA_LEN_WIDTH),
+    .REQ_TAG_WIDTH(TX_REQ_TAG_WIDTH),
+    .OP_TABLE_SIZE(TX_SCHEDULER_OP_TABLE_SIZE),
+    .QUEUE_INDEX_WIDTH(QUEUE_INDEX_WIDTH),
+    .PIPELINE(TX_SCHEDULER_PIPELINE),
+    .SCHED_CTRL_ENABLE(0)
+)
+tx_scheduler_inst (
+    .clk(clk),
+    .rst(rst),
+    .m_axis_tx_req_queue(m_axis_tx_req_queue),
+    .m_axis_tx_req_tag(m_axis_tx_req_tag),
+    .m_axis_tx_req_valid(m_axis_tx_req_valid),
+    .m_axis_tx_req_ready(m_axis_tx_req_ready),
+    .s_axis_tx_req_status_len(s_axis_tx_req_status_len),
+    .s_axis_tx_req_status_tag(s_axis_tx_req_status_tag),
+    .s_axis_tx_req_status_valid(s_axis_tx_req_status_valid),
+    .s_axis_doorbell_queue(s_axis_doorbell_queue),
+    .s_axis_doorbell_valid(s_axis_doorbell_valid),
+    .s_axis_sched_ctrl_queue(0),
+    .s_axis_sched_ctrl_enable(1'b0),
+    .s_axis_sched_ctrl_valid(1'b0),
+    .s_axis_sched_ctrl_ready(),
+    .s_axil_awaddr(s_axil_awaddr),
+    .s_axil_awprot(s_axil_awprot),
+    .s_axil_awvalid(s_axil_awvalid),
+    .s_axil_awready(s_axil_awready),
+    .s_axil_wdata(s_axil_wdata),
+    .s_axil_wstrb(s_axil_wstrb),
+    .s_axil_wvalid(s_axil_wvalid),
+    .s_axil_wready(s_axil_wready),
+    .s_axil_bresp(s_axil_bresp),
+    .s_axil_bvalid(s_axil_bvalid),
+    .s_axil_bready(s_axil_bready),
+    .s_axil_araddr(s_axil_araddr),
+    .s_axil_arprot(s_axil_arprot),
+    .s_axil_arvalid(s_axil_arvalid),
+    .s_axil_arready(s_axil_arready),
+    .s_axil_rdata(s_axil_rdata),
+    .s_axil_rresp(s_axil_rresp),
+    .s_axil_rvalid(s_axil_rvalid),
+    .s_axil_rready(s_axil_rready),
+    .enable(sched_enable_reg),
+    .active()
+);
+endmodule
+`resetall

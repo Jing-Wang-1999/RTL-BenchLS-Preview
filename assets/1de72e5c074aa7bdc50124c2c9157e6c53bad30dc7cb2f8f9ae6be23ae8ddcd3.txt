@@ -1,0 +1,45 @@
+module origen_001536 (
+    input [15:0] idata,
+    input [1:0] isel,
+    output reg [15:0] odata0,
+    output reg [15:0] odata1,
+    output reg [15:0] odata2,
+    output reg [15:0] odata3
+);
+
+always @(*) begin
+    case (isel)
+        2'h0: begin
+            odata0 = idata;
+            odata1 = 16'h0;
+            odata2 = 16'h0;
+            odata3 = 16'h0;
+        end
+        2'h1: begin
+            odata0 = 16'h0;
+            odata1 = idata;
+            odata2 = 16'h0;
+            odata3 = 16'h0;
+        end
+        2'h2: begin
+            odata0 = 16'h0;
+            odata1 = 16'h0;
+            odata2 = idata;
+            odata3 = 16'h0;
+        end
+        2'h3: begin
+            odata0 = 16'h0;
+            odata1 = 16'h0;
+            odata2 = 16'h0;
+            odata3 = idata;
+        end
+        default: begin
+            odata0 = 16'h0;
+            odata1 = 16'h0;
+            odata2 = 16'h0;
+            odata3 = 16'h0;
+        end
+    endcase
+end
+
+endmodule

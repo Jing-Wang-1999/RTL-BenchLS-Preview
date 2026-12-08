@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1431803132106d66817b53e64b02ba4fb6a800e649661709c17fbc89de723209.txt","{\n  \"repository\": \"YosysHQ/picorv32\",\n  \"revision\": \"f00a88c36eaab478b64ee27d8162e421049bcc66\",\n  \"required_files\": [\n    \"picorv32.v\"\n  ]\n}\n");

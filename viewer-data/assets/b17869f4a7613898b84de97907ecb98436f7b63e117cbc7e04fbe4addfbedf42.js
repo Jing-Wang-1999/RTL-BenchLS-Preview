@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b17869f4a7613898b84de97907ecb98436f7b63e117cbc7e04fbe4addfbedf42.txt","{\n  \"repository\": \"openhwgroup/cv32e40p\",\n  \"revision\": \"f20735d87fd997ea72c37d1e7d130c2fbcc573cd\",\n  \"required_files\": [\n    \"compressed_decoder.sv\"\n  ]\n}\n");

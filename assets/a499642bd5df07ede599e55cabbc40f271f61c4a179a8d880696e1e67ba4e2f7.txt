@@ -1,0 +1,42 @@
+module origen_061755(
+    input [31:0] singal,
+    output RegDst,
+    output shift,
+    output J,
+    output jal,
+    output Jr,
+    output beq,
+    output bne,
+    output MemRead,
+    output MemtoReg,
+    output MemWrite,
+    output RegWrite,
+    output ALUsrc,
+    output [3:0] ALUop,
+    output sys,
+    output srav,
+    output lui,
+    output sb,
+    output bgtz
+);
+
+    assign RegDst = singal[1];
+    assign shift = singal[2];
+    assign J = singal[3];
+    assign jal = singal[4];
+    assign Jr = singal[5];
+    assign beq = singal[6];
+    assign bne = singal[7];
+    assign MemRead = singal[8];
+    assign MemtoReg = singal[9];
+    assign MemWrite = singal[10];
+    assign RegWrite = singal[11];
+    assign ALUsrc = singal[12];
+    assign ALUop = singal[16:13];
+    assign sys = singal[17];
+    assign srav = singal[18];
+    assign lui = singal[19];
+    assign sb = singal[20];
+    assign bgtz = singal[21];
+
+endmodule

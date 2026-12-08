@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/54b2e284d37108fe382bd0028fac213e49b2573cf9020d82dcd5b70962bb0d4b.txt","module user_module_341440781874102868(\n    input  [7:0] io_in,\n    output [7:0] io_out\n    );\n\n    // Dummy logic for the user module\n    assign io_out = io_in;\nendmodule");

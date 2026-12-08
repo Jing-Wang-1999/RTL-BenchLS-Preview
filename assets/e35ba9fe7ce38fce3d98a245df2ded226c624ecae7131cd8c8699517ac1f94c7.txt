@@ -1,0 +1,43 @@
+module origen_110352(
+    input clk_2,
+    input [7:0] SWI,
+    output reg [7:0] LED,
+    output reg [7:0] SEG,
+    output LCD_E, LCD_RS, LCD_RW,
+    output [3:0] LCD_D
+);
+
+    // Combinational logic for LED and SEG control
+    always @(*) begin
+        // Initialize all outputs to 0
+        LED = 8'b0;
+        SEG = 8'b0;
+
+        // Mode 1: SWI[7] is low
+        if (!SWI[7]) begin
+            // LED[0] and LED[1] control
+            LED[0] = !(SWI[0] & SWI[1] & SWI[2]);
+            LED[1] = !(SWI[1] & SWI[2]);
+
+            // LED[6], LED[7], and SEG[7] control
+            LED[6] = !SWI[3] & !SWI[4];
+            LED[7] = SWI[3] & SWI[4];
+            SEG[7] = !SWI[3] & SWI[4];
+        end
+        // Mode 2: SWI[7] is high
+        else begin
+            // SEG[0] control
+            SEG[0] = SWI[0] & (!SWI[1] | SWI[2]);
+
+            // LED[2] control
+            LED[2] = (SWI[3] & SWI[4]) | (SWI[5] & SWI[6] & SWI[4]);
+        end
+    end
+
+    // LCD control signals (unused in this logic)
+    assign LCD_E = 1'b0;
+    assign LCD_RS = 1'b0;
+    assign LCD_RW = 1'b0;
+    assign LCD_D = 4'b0000;
+
+endmodule

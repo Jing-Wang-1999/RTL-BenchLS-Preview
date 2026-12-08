@@ -1,0 +1,39 @@
+module origen_158627(
+    input UseShamt,
+    input UseImmed,
+    input [4:0] ID_Rs,
+    input [4:0] ID_Rt,
+    input [4:0] EX_Rw,
+    input [4:0] MEM_Rw,
+    input EX_RegWrite,
+    input MEM_RegWrite,
+    output reg [1:0] AluOpCtrlA,
+    output reg [1:0] AluOpCtrlB,
+    output DataMemForwardCtrl_EX,
+    output DataMemForwardCtrl_MEM
+);
+
+    always @(*) begin
+        if (ID_Rs == EX_Rw && EX_RegWrite) begin
+            AluOpCtrlA = 2'b10;
+        end else if (ID_Rs == MEM_Rw && MEM_RegWrite) begin
+            AluOpCtrlA = 2'b01;
+        end else begin
+            AluOpCtrlA = {1'b0, UseShamt};
+        end
+    end
+
+    always @(*) begin
+        if (ID_Rt == EX_Rw && EX_RegWrite) begin
+            AluOpCtrlB = 2'b10;
+        end else if (ID_Rt == MEM_Rw && MEM_RegWrite) begin
+            AluOpCtrlB = 2'b01;
+        end else begin
+            AluOpCtrlB = {1'b0, UseImmed};
+        end
+    end
+
+    assign DataMemForwardCtrl_EX = (ID_Rt == MEM_Rw && MEM_RegWrite);
+    assign DataMemForwardCtrl_MEM = (ID_Rt == EX_Rw && EX_RegWrite);
+
+endmodule

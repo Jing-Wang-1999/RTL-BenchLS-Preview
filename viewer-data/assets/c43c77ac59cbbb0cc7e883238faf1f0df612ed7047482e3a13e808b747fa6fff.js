@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c43c77ac59cbbb0cc7e883238faf1f0df612ed7047482e3a13e808b747fa6fff.txt","{\n  \"top_module\": \"picorv32_regs\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

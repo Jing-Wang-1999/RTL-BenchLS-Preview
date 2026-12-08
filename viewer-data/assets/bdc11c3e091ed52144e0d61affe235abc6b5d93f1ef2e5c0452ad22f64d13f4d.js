@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/bdc11c3e091ed52144e0d61affe235abc6b5d93f1ef2e5c0452ad22f64d13f4d.txt","{\n  \"top_module\": \"serv_rf_ram_if\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

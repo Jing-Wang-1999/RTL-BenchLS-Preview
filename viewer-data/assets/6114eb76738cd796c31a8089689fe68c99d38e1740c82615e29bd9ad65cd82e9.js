@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/6114eb76738cd796c31a8089689fe68c99d38e1740c82615e29bd9ad65cd82e9.txt","{\n  \"repository\": \"lowRISC/ibex\",\n  \"revision\": \"2a47344dd1d81a910a63d188b3485f15c42a47d0\",\n  \"required_files\": [\n    \"examples/fpga/artya7-100/rtl/ram_1p.sv\"\n  ]\n}\n");

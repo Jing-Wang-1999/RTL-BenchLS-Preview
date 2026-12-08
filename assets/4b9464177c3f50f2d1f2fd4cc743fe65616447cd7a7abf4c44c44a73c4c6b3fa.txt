@@ -1,0 +1,125 @@
+module origen_114107(
+    input [4:0] opcode,
+    output reg Reg1Sel,
+    output reg wEn,
+    output reg B,
+    output reg BEQ,
+    output reg JMP,
+    output reg RET,
+    output reg MemInSel,
+    output reg memwr,
+    output reg WbRegSel,
+    output reg SPwe,
+    output reg memrd,
+    output reg [1:0] Reg0Sel,
+    output reg [1:0] imm_sel,
+    output reg [1:0] WbDataSel,
+    output reg [1:0] ALU_A_SEL,
+    output reg [1:0] ALU_B_SEL
+);
+
+always @(*) begin
+    // Default values
+    Reg1Sel = 0;
+    wEn = 0;
+    B = 0;
+    BEQ = 0;
+    JMP = 0;
+    RET = 0;
+    MemInSel = 0;
+    memwr = 0;
+    WbRegSel = 0;
+    SPwe = 0;
+    memrd = 0;
+    Reg0Sel = 2'b00;
+    imm_sel = 2'b00;
+    WbDataSel = 2'b00;
+    ALU_A_SEL = 2'b00;
+    ALU_B_SEL = 2'b00;
+
+    case(opcode)
+        5'b00000: begin // ADD
+            wEn = 1;
+            ALU_A_SEL = 2'b00;
+            ALU_B_SEL = 2'b00;
+            WbDataSel = 2'b00;
+        end
+        5'b00001: begin // SUB
+            wEn = 1;
+            ALU_A_SEL = 2'b00;
+            ALU_B_SEL = 2'b00;
+            WbDataSel = 2'b00;
+        end
+        5'b00010: begin // AND
+            wEn = 1;
+            ALU_A_SEL = 2'b00;
+            ALU_B_SEL = 2'b00;
+            WbDataSel = 2'b00;
+        end
+        5'b00011: begin // OR
+            wEn = 1;
+            ALU_A_SEL = 2'b00;
+            ALU_B_SEL = 2'b00;
+            WbDataSel = 2'b00;
+        end
+        5'b00100: begin // LW
+            wEn = 1;
+            memrd = 1;
+            ALU_A_SEL = 2'b00;
+            ALU_B_SEL = 2'b01;
+            WbDataSel = 2'b01;
+        end
+        5'b00101: begin // SW
+            memwr = 1;
+            ALU_A_SEL = 2'b00;
+            ALU_B_SEL = 2'b01;
+        end
+        5'b00110: begin // BEQ
+            BEQ = 1;
+            ALU_A_SEL = 2'b00;
+            ALU_B_SEL = 2'b00;
+        end
+        5'b00111: begin // JMP
+            JMP = 1;
+        end
+        5'b01000: begin // ADDI
+            wEn = 1;
+            ALU_A_SEL = 2'b00;
+            ALU_B_SEL = 2'b01;
+            WbDataSel = 2'b00;
+            imm_sel = 2'b00;
+        end
+        5'b01001: begin // LUI
+            wEn = 1;
+            ALU_A_SEL = 2'b10;
+            ALU_B_SEL = 2'b01;
+            WbDataSel = 2'b00;
+            imm_sel = 2'b01;
+        end
+        5'b01010: begin // PUSH
+            SPwe = 1;
+            memwr = 1;
+            ALU_A_SEL = 2'b01;
+            ALU_B_SEL = 2'b10;
+        end
+        5'b01011: begin // POP
+            wEn = 1;
+            SPwe = 1;
+            memrd = 1;
+            ALU_A_SEL = 2'b01;
+            ALU_B_SEL = 2'b10;
+            WbDataSel = 2'b01;
+        end
+        5'b01100: begin // RET
+            RET = 1;
+            SPwe = 1;
+            ALU_A_SEL = 2'b01;
+            ALU_B_SEL = 2'b10;
+        end
+        default: begin
+            // No operation or invalid opcode
+        end
+    endcase
+end
+
+endmodule

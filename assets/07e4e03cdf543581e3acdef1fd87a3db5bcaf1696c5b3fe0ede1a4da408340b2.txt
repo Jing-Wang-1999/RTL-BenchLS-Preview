@@ -1,0 +1,32 @@
+{
+  "repository": "pulp-platform/common_cells",
+  "base_commit": "0c00f2881a0116b987d8d56e86835f7f16515fa2",
+  "head_commit": "4f099df81e439cfebed7e0dd816ef1c2720099fa",
+  "task_id": "pulp-platform_common_cells_fifo_fallthrough_4f099df81e43",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "src/fifo_v3.sv"
+  ],
+  "additions": 6,
+  "deletions": 4,
+  "issue_info": {
+    "title": "Empty fall-through FIFO presents stale data while stalled",
+    "body": "With fall-through enabled, an empty FIFO that accepts a valid input presents\nvalid output immediately. When the consumer deasserts ready in that cycle, the\noutput data can still reflect the previous contents of the storage element.\nMake the output data agree with the newly arriving value when valid first\nasserts. Preserve the FIFO's occupancy, backpressure, and simultaneous\npush/pop behavior."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/pulp-platform/common_cells/commit/4f099df81e439cfebed7e0dd816ef1c2720099fa"
+  },
+  "patches": [
+    {
+      "filename": "src/fifo_v3.sv",
+      "additions": 6,
+      "deletions": 4,
+      "changes": 10,
+      "patch": "@@ -97,11 +97,13 @@ module fifo_v3 #(\n             status_cnt_n   = status_cnt_q;\n \n         // FIFO is in pass through mode -> do not change the pointers\n-        if (FALL_THROUGH && (status_cnt_q == 0) && push_i && pop_i) begin\n+        if (FALL_THROUGH && (status_cnt_q == 0) && push_i) begin\n             data_o = data_i;\n-            status_cnt_n = status_cnt_q;\n-            read_pointer_n = read_pointer_q;\n-            write_pointer_n = write_pointer_q;\n+            if (pop_i) begin\n+                status_cnt_n = status_cnt_q;\n+                read_pointer_n = read_pointer_q;\n+                write_pointer_n = write_pointer_q;\n+            end\n         end\n     end\n "
+    }
+  ]
+}

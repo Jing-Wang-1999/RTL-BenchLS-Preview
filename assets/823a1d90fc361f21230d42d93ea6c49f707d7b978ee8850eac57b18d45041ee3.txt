@@ -1,0 +1,50 @@
+module origen_089161 (
+    input [5:0] opcode,
+    output reg [1:0] alu_op,
+    output reg wr1, wr2, rd2, sel2, sel3, sel4, sel5, cs, branch
+);
+
+always @(*) begin
+    // Default values
+    alu_op = 2'b00;
+    wr1 = 1'b0;
+    wr2 = 1'b0;
+    rd2 = 1'b0;
+    sel2 = 1'b0;
+    sel3 = 1'b0;
+    sel4 = 1'b0;
+    sel5 = 1'b0;
+    cs = 1'b0;
+    branch = 1'b0;
+
+    case(opcode)
+        6'b000000: begin // R-type instruction
+            alu_op = 2'b10;
+            wr1 = 1'b1;
+            sel2 = 1'b1;
+        end
+        6'b100011: begin // Load word instruction
+            wr1 = 1'b1;
+            sel3 = 1'b1;
+            sel4 = 1'b1;
+            rd2 = 1'b1;
+            cs = 1'b1;
+        end
+        6'b101011: begin // Store word instruction
+            wr2 = 1'b1;
+            sel3 = 1'b1;
+            sel4 = 1'b1;
+            cs = 1'b1;
+        end
+        6'b100001: begin // Custom ALU operation
+            alu_op = 2'b01;
+            wr1 = 1'b1;
+            sel3 = 1'b1;
+        end
+        default: begin
+            // All signals are already set to their default values
+        end
+    endcase
+end
+
+endmodule

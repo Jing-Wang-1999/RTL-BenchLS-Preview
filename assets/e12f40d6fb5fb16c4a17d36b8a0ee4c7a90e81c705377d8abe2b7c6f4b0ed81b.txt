@@ -1,0 +1,30 @@
+module autovcoder_019067 (
+    in,
+    rd,
+    RegWrite,
+    DataToReg,
+    jal,
+    jalr,
+    MemRead,
+    MemWrite,
+    Alusrc,
+    beq,
+    bneq
+);  //
+  input [7:0] in;
+  input [4:0] rd;
+  output reg RegWrite, jal, jalr, MemRead, MemWrite, Alusrc, beq, bneq;
+  output reg [1:0] DataToReg;
+  always @(*) begin
+    beq = ({in[7:6], in[2]} == 3'b010) ? 1'b1 : 1'b0;
+    bneq = ({in[7:6], in[2]} == 3'b110) ? 1'b1 : 1'b0;
+    RegWrite = (({in[5:4], in[2]} == 3'b100) | (!rd)) ? 1'b0 : 1'b1;
+    DataToReg = (in[2] == 1) ? 2'b10 : ({in[4], in[2]} == 2'b00) ? 2'b01 : 2'b00;
+    jalr = (in[3:2] == 2'b01) ? 1'b1 : 1'b0;
+    jal = (in[3:2] == 2'b11) ? 1'b1 : 1'b0;
+    MemRead=({in[5:4],in[0]}==3'b001)? 1'b1:1'b0; //add in[0] to prevent when flush IF using 32'd0
+    MemWrite = (in[6:4] == 3'b010) ? 1'b1 : 1'b0;
+    Alusrc = ({{in[6] | in[4]}, in[5], in[2]} == 3'b110) ? 1'b0 : 1'b1;
+  end
+endmodule
+

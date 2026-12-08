@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/cb4ea5e6aef06dad54d0cc4624e693da7ebf9d65bbcacfacf609002331a79c9f.txt","{\n  \"top_module\": \"ColorReversal\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,30 @@
+`default_nettype none
+`timescale 1ns/1ns
+module scheduler #(
+    parameter THREADS_PER_BLOCK = 4,
+) (
+    input wire clk,
+    input wire reset,
+    input wire start,
+    input reg decoded_mem_read_enable,
+    input reg decoded_mem_write_enable,
+    input reg decoded_ret,
+    input reg [2:0] fetcher_state,
+    input reg [1:0] lsu_state [THREADS_PER_BLOCK-1:0],
+    output reg [7:0] current_pc,
+    input reg [7:0] next_pc [THREADS_PER_BLOCK-1:0],
+    output reg [2:0] core_state,
+    output reg done
+);
+    localparam IDLE = 3'b000,
+        FETCH = 3'b001,
+        DECODE = 3'b010,
+        REQUEST = 3'b011,
+        WAIT = 3'b100,
+        EXECUTE = 3'b101,
+        UPDATE = 3'b110,
+        DONE = 3'b111;
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+endmodule

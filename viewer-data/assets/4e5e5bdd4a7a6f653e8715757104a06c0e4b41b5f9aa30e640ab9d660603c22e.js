@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4e5e5bdd4a7a6f653e8715757104a06c0e4b41b5f9aa30e640ab9d660603c22e.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n#include <time.h>\nlong int get_unix_timestamp() { return time(NULL); }\n");

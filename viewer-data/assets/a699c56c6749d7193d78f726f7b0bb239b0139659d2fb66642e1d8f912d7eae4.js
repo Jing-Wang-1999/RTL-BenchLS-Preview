@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/a699c56c6749d7193d78f726f7b0bb239b0139659d2fb66642e1d8f912d7eae4.txt","module mg_05488 ( A, B, GIN, PHI, SUM );\ninput A; \n input B; \n input GIN; \n input PHI; \n output SUM; \n  assign SUM = ( ~ (A ^ B)) ^ GIN; \n endmodule");

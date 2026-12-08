@@ -1,0 +1,99 @@
+module origen_208871(
+    input [1:0] Op,
+    input [5:0] Funct,
+    input [3:0] Rd,
+    output reg [1:0] FlagW,
+    output reg PCS,
+    output reg RegW,
+    output reg MemW,
+    output reg MemtoReg,
+    output reg ALUSrc,
+    output reg [1:0] ImmSrc,
+    output reg [1:0] RegSrc,
+    output reg [2:0] ALUControl,
+    output reg ByteSrc
+);
+
+    always @(*) begin
+        case (Op)
+            2'b00: begin // Load/Store
+                FlagW = 2'b00;
+                PCS = 1'b0;
+                RegW = 1'b1;
+                MemW = 1'b0;
+                MemtoReg = 1'b1;
+                ALUSrc = 1'b1;
+                ImmSrc = 2'b00;
+                RegSrc = 2'b00;
+                ALUControl = 3'b000;
+                ByteSrc = 1'b0;
+            end
+            2'b01: begin // ALU
+                case (Funct[5:3])
+                    3'b000: begin // ADD
+                        FlagW = 2'b11;
+                        PCS = 1'b0;
+                        RegW = 1'b1;
+                        MemW = 1'b0;
+                        MemtoReg = 1'b0;
+                        ALUSrc = 1'b0;
+                        ImmSrc = 2'b00;
+                        RegSrc = 2'b00;
+                        ALUControl = 3'b000;
+                        ByteSrc = 1'b0;
+                    end
+                    3'b001: begin // SUB
+                        FlagW = 2'b11;
+                        PCS = 1'b0;
+                        RegW = 1'b1;
+                        MemW = 1'b0;
+                        MemtoReg = 1'b0;
+                        ALUSrc = 1'b0;
+                        ImmSrc = 2'b00;
+                        RegSrc = 2'b00;
+                        ALUControl = 3'b001;
+                        ByteSrc = 1'b0;
+                    end
+                    // Add more ALU operations as needed
+                    default: begin
+                        FlagW = 2'b00;
+                        PCS = 1'b0;
+                        RegW = 1'b0;
+                        MemW = 1'b0;
+                        MemtoReg = 1'b0;
+                        ALUSrc = 1'b0;
+                        ImmSrc = 2'b00;
+                        RegSrc = 2'b00;
+                        ALUControl = 3'b000;
+                        ByteSrc = 1'b0;
+                    end
+                endcase
+            end
+            2'b10: begin // Branch
+                FlagW = 2'b00;
+                PCS = 1'b1;
+                RegW = 1'b0;
+                MemW = 1'b0;
+                MemtoReg = 1'b0;
+                ALUSrc = 1'b1;
+                ImmSrc = 2'b01;
+                RegSrc = 2'b01;
+                ALUControl = 3'b001;
+                ByteSrc = 1'b0;
+            end
+            default: begin
+                FlagW = 2'b00;
+                PCS = 1'b0;
+                RegW = 1'b0;
+                MemW = 1'b0;
+                MemtoReg = 1'b0;
+                ALUSrc = 1'b0;
+                ImmSrc = 2'b00;
+                RegSrc = 2'b00;
+                ALUControl = 3'b000;
+                ByteSrc = 1'b0;
+            end
+        endcase
+    end
+
+endmodule

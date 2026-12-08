@@ -1,0 +1,40 @@
+module origen_118619 (
+    input [5:0] SW_cs,
+    input [3:0] R_in,
+    input [3:0] G_in,
+    input [3:0] B_in,
+    output reg [3:0] R_out,
+    output reg [3:0] G_out,
+    output reg [3:0] B_out
+);
+
+    always @(*) begin
+        // Blue output
+        case (SW_cs[1:0])
+            2'b00: B_out = R_in;
+            2'b01: B_out = G_in;
+            2'b10: B_out = B_in;
+            2'b11: B_out = 4'b0000;
+            default: B_out = 4'b0000;
+        endcase
+
+        // Green output
+        case (SW_cs[3:2])
+            2'b00: G_out = R_in;
+            2'b01: G_out = G_in;
+            2'b10: G_out = B_in;
+            2'b11: G_out = 4'b0000;
+            default: G_out = 4'b0000;
+        endcase
+
+        // Red output
+        case (SW_cs[5:4])
+            2'b00: R_out = R_in;
+            2'b01: R_out = G_in;
+            2'b10: R_out = B_in;
+            2'b11: R_out = 4'b0000;
+            default: R_out = 4'b0000;
+        endcase
+    end
+
+endmodule

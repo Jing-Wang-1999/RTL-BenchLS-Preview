@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3590a8856725500b791cfed477fb0ef1e3d600d3d88c41def8f980607c7c3a2a.txt","{\n  \"uarts\": [\n    {\n      \"name\": \"console\",\n      \"baudrate\": 115200,\n      \"parity\": \"None\",\n      \"stopbits\": \"Stop1\"\n    }\n  ],\n  \"provides\": {\n    \"chip\": \"h1dx\"\n  }\n}\n");

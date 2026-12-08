@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5a95b65e2ad51d582f8479c78d7f0ecf1616a341f5aec5eb1464ed1f66750c47.txt","{\n  \"interface\": \"ti50emulator\",\n  \"pins\": [\n  ],\n  \"uarts\": [\n    {\n      \"name\": \"console\",\n      \"alias_of\": \"GSC\"\n    }\n  ],\n  \"provides\": {\n    \"chip\": \"ti50emulator\"\n  }\n}\n");

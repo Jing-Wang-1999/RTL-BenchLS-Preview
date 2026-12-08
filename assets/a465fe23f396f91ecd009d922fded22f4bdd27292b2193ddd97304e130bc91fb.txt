@@ -1,0 +1,50 @@
+module origen_167319(
+    funct_i,
+    ALUOp_i,
+    ALU_operation_o,
+    FURslt_o
+);
+
+input [5:0] funct_i;
+input [2:0] ALUOp_i;
+output reg [3:0] ALU_operation_o;
+output reg [1:0] FURslt_o;
+
+always @(*) begin
+    case (ALUOp_i)
+        3'b010: begin
+            case (funct_i)
+                6'b100010: begin
+                    ALU_operation_o = 4'b0010; // addition
+                    FURslt_o = 2'b01;
+                end
+                6'b100110: begin
+                    ALU_operation_o = 4'b0110; // subtraction
+                    FURslt_o = 2'b01;
+                end
+                default: begin
+                    ALU_operation_o = 4'b0000; // default operation
+                    FURslt_o = 2'b00;
+                end
+            endcase
+        end
+        3'b100: begin
+            ALU_operation_o = 4'b0010; // addition
+            FURslt_o = 2'b00;
+        end
+        3'b000: begin
+            ALU_operation_o = 4'b0010; // addition
+            FURslt_o = 2'b00;
+        end
+        3'b101: begin
+            ALU_operation_o = 4'b0000; // default operation
+            FURslt_o = 2'b10;
+        end
+        default: begin
+            ALU_operation_o = 4'b0000; // default operation
+            FURslt_o = 2'b00;
+        end
+    endcase
+end
+
+endmodule

@@ -1,0 +1,43 @@
+module origen_152761 #(
+    parameter WORD_SZ = 16
+) (
+    input  [(WORD_SZ-1):0] i_A,
+    input  [(WORD_SZ-1):0] i_B,
+    input  [(WORD_SZ-1):0] i_C,
+    input  [(WORD_SZ-1):0] i_D,
+    output [(WORD_SZ-1):0] o_A,
+    output [(WORD_SZ-1):0] o_B,
+    output [(WORD_SZ-1):0] o_C,
+    output [(WORD_SZ-1):0] o_D
+);
+
+localparam midpoint = WORD_SZ / 2;
+
+wire [midpoint-1:0] i_A_real, i_A_imag, i_B_real, i_B_imag, i_C_real, i_C_imag, i_D_real, i_D_imag;
+wire [midpoint-1:0] o_A_real, o_A_imag, o_B_real, o_B_imag, o_C_real, o_C_imag, o_D_real, o_D_imag;
+
+assign i_A_real = i_A[(WORD_SZ-1):midpoint];
+assign i_A_imag = i_A[(midpoint-1):0];
+assign i_B_real = i_B[(WORD_SZ-1):midpoint];
+assign i_B_imag = i_B[(midpoint-1):0];
+assign i_C_real = i_C[(WORD_SZ-1):midpoint];
+assign i_C_imag = i_C[(midpoint-1):0];
+assign i_D_real = i_D[(WORD_SZ-1):midpoint];
+assign i_D_imag = i_D[(midpoint-1):0];
+
+// Perform DFT computations
+assign o_A_real = i_A_real + i_C_real;
+assign o_A_imag = i_A_imag + i_C_imag;
+assign o_B_real = i_A_real - i_C_real;
+assign o_B_imag = i_A_imag - i_C_imag;
+assign o_C_real = i_B_real + i_D_real;
+assign o_C_imag = i_B_imag + i_D_imag;
+assign o_D_real = i_B_real - i_D_real;
+assign o_D_imag = i_B_imag - i_D_imag;
+
+assign o_A = {o_A_real, o_A_imag};
+assign o_B = {o_B_real, o_B_imag};
+assign o_C = {o_C_real, o_C_imag};
+assign o_D = {o_D_real, o_D_imag};
+
+endmodule

@@ -1,0 +1,32 @@
+module autovcoder_078726 (
+    input         inpl,  // input enable
+    input         icc,   // indirect condition code
+    input  [ 7:0] psw,   // PSW flags
+    input  [15:8] mir,   // microinstruction
+    output        jump   // jump condition met
+);
+
+  wire [15:0] pl;
+  //
+  // ALU/status flags [7:0] "NB ZB C4 C8 N Z V C"
+  //
+  assign pl[0]  = (mir[15:8] == 8'h10) & ~psw[6];  // jzbf - if ZB is false
+  assign pl[1]  = (mir[15:8] == 8'h11) & psw[6];  // jzbt - if ZB is true
+  assign pl[2]  = (mir[15:8] == 8'h12) & ~psw[4];  // jc8f - if C8 is false
+  assign pl[3]  = (mir[15:8] == 8'h13) & psw[4];  // jc8t - if C8 is true
+  assign pl[4]  = (mir[15:8] == 8'h14) & ~icc;  // jif - if ICC is false
+  assign pl[5]  = (mir[15:8] == 8'h15) & icc;  // jit - if ICC is true
+  assign pl[6]  = (mir[15:8] == 8'h16) & ~psw[7];  // jnbf - if NB is false
+  assign pl[7]  = (mir[15:8] == 8'h17) & psw[7];  // jnbt - if NB is true
+  assign pl[8]  = (mir[15:8] == 8'h18) & ~psw[2];  // jzf - if Z is false
+  assign pl[9]  = (mir[15:8] == 8'h19) & psw[2];  // jzt - if Z is true
+  assign pl[10] = (mir[15:8] == 8'h1a) & ~psw[0];  // jcf - if C is false
+  assign pl[11] = (mir[15:8] == 8'h1b) & psw[0];  // jct - if C is true
+  assign pl[12] = (mir[15:8] == 8'h1c) & ~psw[1];  // jvf - if V is false
+  assign pl[13] = (mir[15:8] == 8'h1d) & psw[1];  // jvt - if V is true
+  assign pl[14] = (mir[15:8] == 8'h1e) & ~psw[3];  // jnf - if N is false
+  assign pl[15] = (mir[15:8] == 8'h1f) & psw[3];  // jnt - if N is true
+
+  assign jump   = ~inpl & |pl;
+endmodule
+

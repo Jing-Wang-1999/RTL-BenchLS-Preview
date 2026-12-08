@@ -1,0 +1,43 @@
+module origen_184497(
+    input in,
+    input [3:0] state,
+    output reg [3:0] next_state,
+    output out
+);
+
+localparam A = 4'd0, B = 4'd1, C = 4'd2, D = 4'd3;
+
+always @(*) begin
+    case (state)
+        A: begin
+            if (in == 1'b0)
+                next_state = A;
+            else
+                next_state = B;
+        end
+        B: begin
+            if (in == 1'b0)
+                next_state = C;
+            else
+                next_state = B;
+        end
+        C: begin
+            if (in == 1'b0)
+                next_state = A;
+            else
+                next_state = D;
+        end
+        D: begin
+            if (in == 1'b0)
+                next_state = C;
+            else
+                next_state = B;
+        end
+        default:
+            next_state = A;
+    endcase
+end
+
+assign out = (state == D) ? 1'b1 : 1'b0;
+
+endmodule

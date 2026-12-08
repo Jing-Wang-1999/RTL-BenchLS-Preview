@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d5658b9d061b230d3c603a2cb72730fd4f9713e9cdb31e3512bfa8fe9577d0dc.txt","obj_dir\nriscv-fesvr\nriscv-isa-sim\noutput_ref.txt\noutput_sim.txt\nplatform.info\ntest.c\ntest.ld\ntest.elf\ntest_ref\ntest.hex\ntestbench.vvp\ntestbench.vcd\n");

@@ -1,0 +1,38 @@
+module origen_063091(
+    input [3:0] A,
+    input [3:0] B,
+    input cascadeG,
+    input cascadeL,
+    input cascadeE,
+    input Signed,
+    output reg Gre,
+    output reg Les,
+    output reg Equ
+);
+
+    always @(*) begin
+        if (Signed && (A[3] != B[3])) begin
+            // Signed comparison with different signs
+            Gre = B[3];
+            Les = A[3];
+            Equ = 1'b0;
+        end else begin
+            // Unsigned comparison or signed with same sign
+            if (A > B) begin
+                Gre = 1'b1;
+                Les = 1'b0;
+                Equ = 1'b0;
+            end else if (A < B) begin
+                Gre = 1'b0;
+                Les = 1'b1;
+                Equ = 1'b0;
+            end else begin
+                // A == B, use cascade inputs
+                Gre = cascadeG;
+                Les = cascadeL;
+                Equ = cascadeE;
+            end
+        end
+    end
+
+endmodule

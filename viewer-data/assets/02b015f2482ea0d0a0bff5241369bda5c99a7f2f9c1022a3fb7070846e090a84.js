@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/02b015f2482ea0d0a0bff5241369bda5c99a7f2f9c1022a3fb7070846e090a84.txt","{\n  \"top_module\": \"axis_fifo\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

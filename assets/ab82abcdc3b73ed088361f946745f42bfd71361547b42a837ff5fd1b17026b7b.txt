@@ -1,0 +1,39 @@
+module autovcoder_100151 (
+    round_mode,
+    round,
+    roundit,
+    sign
+);
+
+  input round, sign;
+  input [1:0] round_mode;
+  output roundit;
+
+  wire roundit;
+  wire roundToZero;
+  wire roundToNearest;
+  wire roundToPos;
+  wire roundToNeg;
+
+  wire rounditToPos;
+  wire rounditToNeg;
+
+  wire either_nearest_or_zero;
+  wire either_pos_or_neg;
+
+
+  assign roundToNearest = (round_mode == 2'b00);
+  assign roundToPos = (round_mode == 2'b01);
+  assign roundToNeg = (round_mode == 2'b10);
+  assign roundToZero = (round_mode == 2'b11);
+
+  assign rounditToPos = roundToPos & round & ~sign;
+  assign rounditToNeg = roundToNeg & round & sign;
+
+  assign either_nearest_or_zero = roundToNearest ? round : 1'b0;
+  assign either_pos_or_neg = roundToPos ? rounditToPos : rounditToNeg;
+
+  assign roundit = (roundToNearest | roundToZero) ? either_nearest_or_zero : either_pos_or_neg;
+
+endmodule
+

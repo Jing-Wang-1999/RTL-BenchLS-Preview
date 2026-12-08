@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/76eaffd81972adf519d2633cee0cc7e52f91ad63aaab4babe97cfd9392830b67.txt","{\n  \"top_module\": \"asic_clkbuf\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

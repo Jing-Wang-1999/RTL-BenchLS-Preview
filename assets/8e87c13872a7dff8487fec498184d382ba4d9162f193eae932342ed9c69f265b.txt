@@ -1,0 +1,45 @@
+module origen_059942 (
+    input [2:0] Rs, Rt, Exmem_rd, Memwb_rd,
+    input Exmem_reg_write, Memwb_reg_write,
+    input [3:0] EXE_OPCode, MEM_OPCode,
+    output reg [1:0] Alu_src1, Alu_src2,
+    output reg lb_mux_sel,
+    output reg [1:0] mem_write_sel
+);
+
+    always @(*) begin
+        // Default values
+        Alu_src1 = 2'b00;
+        Alu_src2 = 2'b00;
+        lb_mux_sel = 1'b0;
+        mem_write_sel = 2'b00;
+
+        // ALU Operand Forwarding
+        if (Exmem_reg_write && (Exmem_rd != 3'b000) && (Exmem_rd == Rs))
+            Alu_src1 = 2'b10;
+        else if (Memwb_reg_write && (Memwb_rd != 3'b000) && (Memwb_rd == Rs))
+            Alu_src1 = 2'b01;
+
+        if (Exmem_reg_write && (Exmem_rd != 3'b000) && (Exmem_rd == Rt))
+            Alu_src2 = 2'b10;
+        else if (Memwb_reg_write && (Memwb_rd != 3'b000) && (Memwb_rd == Rt))
+            Alu_src2 = 2'b01;
+
+        // Immediate Operand Handling
+        if (EXE_OPCode[3:2] == 2'b00 || EXE_OPCode[3:1] == 3'b010)
+            Alu_src2 = 2'b11;
+
+        // Memory Write Data Forwarding
+        if (EXE_OPCode == 4'b0100) begin // Store instruction
+            if (Exmem_reg_write && (Exmem_rd != 3'b000) && (Exmem_rd == Rt))
+                mem_write_sel = 2'b10;
+            else if (Memwb_reg_write && (Memwb_rd != 3'b000) && (Memwb_rd == Rt))
+                mem_write_sel = 2'b01;
+        end
+
+        // Load Byte Operation
+        if (MEM_OPCode == 4'b0011) // Load byte operation
+            lb_mux_sel = 1'b1;
+    end
+
+endmodule

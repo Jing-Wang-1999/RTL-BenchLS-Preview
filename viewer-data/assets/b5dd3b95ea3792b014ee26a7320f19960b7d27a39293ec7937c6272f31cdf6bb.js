@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b5dd3b95ea3792b014ee26a7320f19960b7d27a39293ec7937c6272f31cdf6bb.txt","{\n  \"top_module\": \"compressor_32\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

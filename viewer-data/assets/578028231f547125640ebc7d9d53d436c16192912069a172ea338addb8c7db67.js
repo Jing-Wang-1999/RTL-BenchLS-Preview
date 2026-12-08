@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/578028231f547125640ebc7d9d53d436c16192912069a172ea338addb8c7db67.txt","{\n  \"top_module\": \"rst_logic\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

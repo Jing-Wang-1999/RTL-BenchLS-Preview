@@ -1,0 +1,50 @@
+module origen_150523(
+    input rst,
+    input zero,
+    input [5:0] op,
+    input [5:0] func,
+    output MemEn,
+    output JSrc,
+    output MemToReg,
+    output ALUSrcA,
+    output ALUSrcB,
+    output [1:0] PCSrc,
+    output RegDst,
+    output [3:0] ALUop,
+    output RegWrite,
+    output MemWrite
+);
+
+    wire inst_lw, inst_sw, inst_addiu, inst_beq, inst_bne, inst_j, inst_jal, inst_slti, inst_sltiu, inst_lui, inst_jr, inst_sll, inst_or, inst_slt;
+
+    assign inst_lw = (op == 6'b100011);
+    assign inst_sw = (op == 6'b101011);
+    assign inst_addiu = (op == 6'b001001);
+    assign inst_beq = (op == 6'b000100);
+    assign inst_bne = (op == 6'b000101);
+    assign inst_j = (op == 6'b000010);
+    assign inst_jal = (op == 6'b000011);
+    assign inst_slti = (op == 6'b001010);
+    assign inst_sltiu = (op == 6'b001011);
+    assign inst_lui = (op == 6'b001111);
+    assign inst_jr = (op == 6'b000000) && (func == 6'b001000);
+    assign inst_sll = (op == 6'b000000) && (func == 6'b000000);
+    assign inst_or = (op == 6'b000000) && (func == 6'b100101);
+    assign inst_slt = (op == 6'b000000) && (func == 6'b101010);
+
+    assign MemEn = inst_lw | inst_sw;
+    assign JSrc = inst_j | inst_jal | inst_jr;
+    assign MemToReg = inst_lw;
+    assign ALUSrcA = inst_sll;
+    assign ALUSrcB = inst_lui | inst_addiu | inst_slti | inst_sltiu;
+    assign PCSrc[0] = inst_beq & zero | inst_bne & ~zero;
+    assign PCSrc[1] = inst_j | inst_jal | inst_jr;
+    assign RegDst = inst_jal;
+    assign ALUop[0] = inst_or;
+    assign ALUop[1] = inst_slt | inst_slti | inst_sltiu;
+    assign ALUop[2] = inst_addiu | inst_beq | inst_bne | inst_slti | inst_sltiu;
+    assign ALUop[3] = inst_sll;
+    assign RegWrite = ~inst_sw;
+    assign MemWrite = inst_sw;
+
+endmodule

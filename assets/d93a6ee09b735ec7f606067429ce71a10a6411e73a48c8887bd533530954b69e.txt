@@ -1,0 +1,97 @@
+module origen_093279 (
+    input wire rd_en,
+    input wire wr_en,
+    input wire [2:0] state,
+    input wire [3:0] data_count,
+    output reg [2:0] next_state
+);
+
+// State encoding
+localparam INIT      = 3'b000;
+localparam NO_OP     = 3'b001;
+localparam WRITE     = 3'b010;
+localparam WR_ERROR  = 3'b011;
+localparam READ      = 3'b100;
+localparam RD_ERROR  = 3'b101;
+
+always @(*) begin
+    case (state)
+        INIT: begin
+            if (!rd_en && !wr_en)
+                next_state = NO_OP;
+            else if (rd_en && data_count == 4'b0000)
+                next_state = RD_ERROR;
+            else if (wr_en)
+                next_state = WRITE;
+            else
+                next_state = NO_OP;
+        end
+
+        NO_OP: begin
+            if (!rd_en && !wr_en)
+                next_state = NO_OP;
+            else if (wr_en && data_count == 4'b1000)
+                next_state = WR_ERROR;
+            else if (rd_en && data_count == 4'b0000)
+                next_state = RD_ERROR;
+            else if (wr_en)
+                next_state = WRITE;
+            else if (rd_en)
+                next_state = READ;
+            else
+                next_state = NO_OP;
+        end
+
+        WRITE: begin
+            if (!rd_en && !wr_en)
+                next_state = NO_OP;
+            else if (wr_en && data_count == 4'b1000)
+                next_state = WR_ERROR;
+            else if (wr_en)
+                next_state = WRITE;
+            else if (rd_en)
+                next_state = READ;
+            else
+                next_state = NO_OP;
+        end
+
+        WR_ERROR: begin
+            if (!rd_en && !wr_en)
+                next_state = NO_OP;
+            else if (wr_en)
+                next_state = WR_ERROR;
+            else if (rd_en && data_count != 4'b0000)
+                next_state = READ;
+            else
+                next_state = NO_OP;
+        end
+
+        READ: begin
+            if (!rd_en && !wr_en)
+                next_state = NO_OP;
+            else if (rd_en && data_count == 4'b0000)
+                next_state = RD_ERROR;
+            else if (rd_en)
+                next_state = READ;
+            else if (wr_en)
+                next_state = WRITE;
+            else
+                next_state = NO_OP;
+        end
+
+        RD_ERROR: begin
+            if (!rd_en && !wr_en)
+                next_state = NO_OP;
+            else if (rd_en)
+                next_state = RD_ERROR;
+            else if (wr_en)
+                next_state = WRITE;
+            else
+                next_state = NO_OP;
+        end
+
+        default: next_state = INIT;
+    endcase
+end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/fc1efdbaf4fe0cb66818e1f156ecb7469df379db5f0e86b90f9ec6cbb42d9cbb.txt","module fullAdder4(x, y, c_in, sum, c_out);\n    input x;\n    input y;\n    input c_in;\n    output c_out;\n    output sum;\n    \n    assign sum = x ^ y ^ c_in;\n    assign c_out = (x & y) | (c_in & (x ^ y));\n\nendmodule");

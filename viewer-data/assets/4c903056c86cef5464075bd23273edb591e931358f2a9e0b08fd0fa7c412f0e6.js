@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4c903056c86cef5464075bd23273edb591e931358f2a9e0b08fd0fa7c412f0e6.txt","{\n  \"top_module\": \"tern_node\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

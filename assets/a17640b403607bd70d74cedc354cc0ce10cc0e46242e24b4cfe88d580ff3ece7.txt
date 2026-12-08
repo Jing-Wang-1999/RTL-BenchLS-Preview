@@ -1,0 +1,20 @@
+# SPI HOST Direction and Speed - CMDINVAL
+
+
+Scenario: Speed is DualSPI or QuadSPI and Direction is "1" RX Only
+
+STATUS.CMDINVAL asserted when above scenario appears.
+
+RTL: hw/ip/spi_host/rtl/spi_host.sv - line 188 
+      Dual, Quad: begin
+        test_dir_inval   = (reg2hw.command.direction.q != Bidir);
+        test_speed_inval = 1'b0;
+      end
+
+Expecting :     test_dir_inval   = (reg2hw.command.direction.q == Bidir); as per specification.
+
+Reproduce: 
+PR number : #10649
+Simulation Tool : Xcelium
+Test Sequence: spi_host_speed.sv
+Command : util/dvsim/dvsim.py hw/ip/spi_host/dv/spi_host_sim_cfg.hjson -i spi_host_speed --waves --fixed-seed 3395033865

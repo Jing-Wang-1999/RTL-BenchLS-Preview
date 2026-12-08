@@ -1,0 +1,10 @@
+always @(*)
+ begin
+  byte_sel = 2'b00;
+  case(state_byte)
+   BYTE_0: byte_sel = BYTE_0;
+   BYTE_1: byte_sel = BYTE_1;
+   BYTE_2: byte_sel = BYTE_2;
+   BYTE_3: byte_sel = BYTE_3;
+  endcase
+ end

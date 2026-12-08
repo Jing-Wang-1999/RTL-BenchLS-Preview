@@ -1,0 +1,42 @@
+module origen_045271 (
+    input [3:0] f_dop1, f_dop2, d_xop1, d_xop2, x_mop2, m_wop2,
+    input branch, m_wregwrite, x_mregwrite, x_mr15write, m_wr15write,
+    output reg [2:0] alufwda, alufwdb,
+    output reg [1:0] cmpsrc
+);
+
+    always @(*) begin
+        // ALU Forwarding for operand A
+        if (d_xop1 == x_mop2 && x_mregwrite)
+            alufwda = 3'b100;
+        else if (d_xop1 == m_wop2 && m_wregwrite)
+            alufwda = 3'b011;
+        else if (d_xop1 == 4'b1111 && x_mr15write)
+            alufwda = 3'b010;
+        else if (d_xop1 == 4'b1111 && m_wr15write)
+            alufwda = 3'b001;
+        else
+            alufwda = 3'b000;
+
+        // ALU Forwarding for operand B
+        if (d_xop2 == x_mop2 && x_mregwrite)
+            alufwdb = 3'b100;
+        else if (d_xop2 == m_wop2 && m_wregwrite)
+            alufwdb = 3'b011;
+        else if (d_xop2 == 4'b1111 && x_mr15write)
+            alufwdb = 3'b010;
+        else if (d_xop2 == 4'b1111 && m_wr15write)
+            alufwdb = 3'b001;
+        else
+            alufwdb = 3'b000;
+
+        // Branch Comparison Source
+        if (branch && x_mr15write)
+            cmpsrc = 2'b10;
+        else if (branch && m_wr15write && !x_mr15write)
+            cmpsrc = 2'b01;
+        else
+            cmpsrc = 2'b00;
+    end
+
+endmodule

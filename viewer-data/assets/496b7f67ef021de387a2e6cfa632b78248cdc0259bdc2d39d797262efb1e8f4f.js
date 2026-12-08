@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/496b7f67ef021de387a2e6cfa632b78248cdc0259bdc2d39d797262efb1e8f4f.txt","{\n  \"top_module\": \"simplified_altera_std_synchronizer\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

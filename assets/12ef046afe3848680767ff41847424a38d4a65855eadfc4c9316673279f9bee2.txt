@@ -1,0 +1,6 @@
+# Compressed integer hints are reported as illegal instructions
+
+The compressed decoder rejects several valid no-effect encodings of integer
+loads of immediate values and shifts. Decode those hints as their ordinary
+RV32 expansions without an illegal-instruction flag. Keep the existing
+classification for reserved shift amounts and invalid zero immediates.

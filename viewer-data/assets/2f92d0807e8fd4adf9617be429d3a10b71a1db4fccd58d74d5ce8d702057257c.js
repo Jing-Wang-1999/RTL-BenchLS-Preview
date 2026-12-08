@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2f92d0807e8fd4adf9617be429d3a10b71a1db4fccd58d74d5ce8d702057257c.txt","{\n  \"top_module\": \"sevseg\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

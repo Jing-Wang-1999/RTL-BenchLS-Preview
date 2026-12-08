@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/bfa21e9f2ddba72f083104e17baddd92f275d1afe6b395946373f12a901a0d94.txt","`timescale 1ns / 1ps\nmodule signext(\n\tinput wire[15:0] a,\n\toutput wire[31:0] y\n    );\n\tassign y = {{16{a[15]}},a};\nendmodule");

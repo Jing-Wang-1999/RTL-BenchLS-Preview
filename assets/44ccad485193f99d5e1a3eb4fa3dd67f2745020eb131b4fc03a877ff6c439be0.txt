@@ -1,0 +1,40 @@
+module origen_049581 (
+    input [31:0] rs,
+    input [31:0] rt,
+    input [5:0] funct,
+    input [4:0] shamt,
+    output reg [31:0] rd,
+    output zflag
+);
+
+    // Function codes
+    localparam ADD = 6'b100000;
+    localparam SUB = 6'b100010;
+    localparam AND = 6'b100100;
+    localparam OR  = 6'b100101;
+    localparam XOR = 6'b100110;
+    localparam NOR = 6'b100111;
+    localparam SLL = 6'b000000;
+    localparam SRL = 6'b000010;
+    localparam SRA = 6'b000011;
+
+    // 33-bit intermediate value for arithmetic right shift
+    reg [32:0] a;
+
+    always @(*) begin
+        a = {rs[31], rs};  // Sign extension for SRA
+        rd = (funct == ADD) ? rs + rt :
+             (funct == SUB) ? rs - rt :
+             (funct == AND) ? rs & rt :
+             (funct == OR)  ? rs | rt :
+             (funct == XOR) ? rs ^ rt :
+             (funct == NOR) ? ~(rs | rt) :
+             (funct == SLL) ? rt << shamt :
+             (funct == SRL) ? rt >> shamt :
+             (funct == SRA) ? a[32:1] >> shamt :
+             32'b0;  // Default case
+    end
+
+    assign zflag = (rd == 32'b0);
+
+endmodule

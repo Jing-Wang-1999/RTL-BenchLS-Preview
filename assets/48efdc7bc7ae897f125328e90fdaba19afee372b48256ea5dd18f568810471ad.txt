@@ -1,0 +1,38 @@
+module origen_181614(
+    input [3:0] ALUop,
+    input [5:0] in,
+    output reg [3:0] out
+);
+
+always @(*) begin
+    case (ALUop)
+        4'b0010: begin
+            case (in)
+                6'b100000: out = 4'b0010;
+                6'b100010: out = 4'b0110;
+                6'b000010: out = 4'b0011;
+                6'b011010: out = 4'b0100;
+                6'b100100: out = 4'b0000;
+                6'b100101: out = 4'b0001;
+                6'b101010: out = 4'b0111;
+                6'b000000: out = 4'b0101;
+                6'b100111: out = 4'b0101;
+                6'b100110: out = 4'b1001;
+                6'b101100: out = 4'b1010;
+                default: out = 4'b0000;
+            endcase
+        end
+        4'd3: out = 4'b0010;
+        4'd4: out = 4'b0000;
+        4'd5: out = 4'b0001;
+        4'd6: out = 4'b0111;
+        4'd7: out = 4'b1001;
+        4'd8: out = 4'b0011;
+        4'd9: out = 4'b0110;
+        4'b0000: out = 4'b0010;
+        4'b0001: out = 4'b1000;
+        default: out = 4'b0000;
+    endcase
+end
+
+endmodule

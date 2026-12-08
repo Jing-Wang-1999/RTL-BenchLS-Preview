@@ -1,0 +1,10 @@
+# why mstatus accessed  by CSR instruction will flush prefetch fifo
+
+ Please refer the line 306 in “zeroriscy_controller.sv”, what purpose is for the csr_status_i (mstatus accessed  by CSR instruction) will enter the FLUSH state?
+
+              else if (~branch_set_i & ~jump_set_i & (mret_insn_i | ecall_insn_i | pipe_flush_i | ebrk_insn_i | illegal_insn_i | csr_status_i))
+              begin
+                ctrl_fsm_ns = FLUSH;
+                halt_if_o   = 1'b1;
+                halt_id_o   = 1'b1;
+              end

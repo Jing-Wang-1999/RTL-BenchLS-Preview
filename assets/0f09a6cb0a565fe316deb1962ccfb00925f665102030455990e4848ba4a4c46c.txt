@@ -1,0 +1,50 @@
+module origen_037561(
+    input [3:0] in,
+    output reg a, b, c, d, e, f, g
+);
+
+always @(*) begin
+    // Segment a
+    if (in == 4'd1 || in == 4'd4 || in == 4'd11 || in == 4'd13)
+        a = 1'b0;
+    else
+        a = 1'b1;
+
+    // Segment b
+    if (in == 4'd5 || in == 4'd6)
+        b = 1'b0;
+    else
+        b = 1'b1;
+
+    // Segment c
+    if (in == 4'd2)
+        c = 1'b0;
+    else
+        c = 1'b1;
+
+    // Segment d
+    if (in == 4'd1 || in == 4'd4 || in == 4'd7 || in == 4'd9 || in == 4'd10 || in == 4'd15)
+        d = 1'b0;
+    else
+        d = 1'b1;
+
+    // Segment e
+    if (in == 4'd1 || in == 4'd3 || in == 4'd4 || in == 4'd5 || in == 4'd7 || in == 4'd9)
+        e = 1'b0;
+    else
+        e = 1'b1;
+
+    // Segment f (active-low)
+    if (in == 4'd0 || in == 4'd2 || in == 4'd6 || in == 4'd8)
+        f = 1'b0;
+    else
+        f = 1'b1;
+
+    // Segment g
+    if (in == 4'd0 || in == 4'd1 || in == 4'd7)
+        g = 1'b0;
+    else
+        g = 1'b1;
+end
+
+endmodule

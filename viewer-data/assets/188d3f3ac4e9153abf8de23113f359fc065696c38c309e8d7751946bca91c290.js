@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/188d3f3ac4e9153abf8de23113f359fc065696c38c309e8d7751946bca91c290.txt","{\n  \"repository\": \"lowRISC/opentitan\",\n  \"revision\": \"2723ca659d32a153da6be2a50e45123d2302c319\",\n  \"required_files\": [\n    \"hw/ip/usbdev/rtl/usb_fs_nb_in_pe.sv\"\n  ]\n}\n");

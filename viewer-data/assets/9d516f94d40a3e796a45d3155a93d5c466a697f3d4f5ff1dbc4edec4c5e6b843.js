@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/9d516f94d40a3e796a45d3155a93d5c466a697f3d4f5ff1dbc4edec4c5e6b843.txt","module mg_01708(x, y, z, D, B);\ninput x, y, z; \n  output D, B; \n  assign D = x ^ y ^ z; \n  assign B = (~x & (y ^ z)) | (y & z); \n endmodule");

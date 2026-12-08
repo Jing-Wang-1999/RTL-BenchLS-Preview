@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/b7f107626232eb822ef650ac61f7f81680b91a7b2d4219e7552634ad1b41a96d.txt","{\n  \"top_module\": \"control_registers\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

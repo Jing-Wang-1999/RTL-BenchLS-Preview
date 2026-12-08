@@ -1,0 +1,55 @@
+module autovcoder_085335 (
+    y,
+    sel0,
+    d0,
+    sel1,
+    d1,
+    sel2,
+    d2,
+    sel3,
+    d3,
+    sel4,
+    d4,
+    sel5,
+    d5,
+    sel6,
+    d6,
+    sel7,
+    d7
+);
+  // synopsys template
+  parameter WIDTH = 1;
+
+  output [WIDTH-1:0] y;
+
+  input sel0;
+  input sel1;
+  input sel2;
+  input sel3;
+  input sel4;
+  input sel5;
+  input sel6;
+  input sel7;
+  input [WIDTH-1:0] d0;
+  input [WIDTH-1:0] d1;
+  input [WIDTH-1:0] d2;
+  input [WIDTH-1:0] d3;
+  input [WIDTH-1:0] d4;
+  input [WIDTH-1:0] d5;
+  input [WIDTH-1:0] d6;
+  input [WIDTH-1:0] d7;
+
+
+  assign y = 
+	{WIDTH{sel0}} & d0 |
+	{WIDTH{sel1}} & d1 |
+	{WIDTH{sel2}} & d2 |
+	{WIDTH{sel3}} & d3 |
+	{WIDTH{sel4}} & d4 |
+	{WIDTH{sel5}} & d5 |
+	{WIDTH{sel6}} & d6 |
+	{WIDTH{sel7}} & d7 ;
+
+
+endmodule
+

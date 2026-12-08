@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/02db0ebcc7557c9c6545702d70cc801638154742df503040626ff53df2baf982.txt","{\n  \"top_module\": \"D_FlipFlop_Set_Reset\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

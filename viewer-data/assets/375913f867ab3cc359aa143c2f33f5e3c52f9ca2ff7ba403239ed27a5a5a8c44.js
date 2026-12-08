@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/375913f867ab3cc359aa143c2f33f5e3c52f9ca2ff7ba403239ed27a5a5a8c44.txt","{\n  \"top_module\": \"niosII_system_nios2_qsys_0_jtag_debug_module_sysclk\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

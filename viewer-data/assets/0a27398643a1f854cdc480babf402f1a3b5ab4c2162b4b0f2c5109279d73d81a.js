@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/0a27398643a1f854cdc480babf402f1a3b5ab4c2162b4b0f2c5109279d73d81a.txt","// Copyright lowRISC contributors (OpenTitan project).\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n`include \"flash_phy_prim_base_seq.sv\"\n");

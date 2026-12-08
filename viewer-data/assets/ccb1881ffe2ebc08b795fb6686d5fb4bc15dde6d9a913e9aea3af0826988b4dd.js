@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ccb1881ffe2ebc08b795fb6686d5fb4bc15dde6d9a913e9aea3af0826988b4dd.txt","{\n  \"top_module\": \"frequency_monitor\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

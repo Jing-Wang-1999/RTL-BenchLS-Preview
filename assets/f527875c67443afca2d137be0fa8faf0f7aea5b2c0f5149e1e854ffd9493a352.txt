@@ -1,0 +1,9 @@
+# Parallel CRC state update
+
+Implement the combinational module `crc24_zer64_flat` in `solution.v`.
+
+The 24-bit current CRC c precedes the 24-bit output crc_out. Advance
+the CRC by 64 zero data bits. At each step, shift left one bit, inserting
+zero, then XOR the old bit 23 into each tap of hexadecimal mask 328B63.
+Interpret this as a parallel GF(2) transform. Cancel repeated terms
+algebraically before evaluating the remaining four-state XORs.

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d64a883e2fd1717932086dc6fc57d9401aa7b6bd0d0a3d9415fe042caab8ac02.txt","# cdc\nhw/top_*/cdc/*.tcl          cdc\nhw/cdc/tools/*/run-cdc.tcl  cdc\nhw/cdc/tools/dvsim/cdc.mk   cdc\n# common_cdc_cfg.hjson & verixcdc.hjson may affect dvsim flow, so leave it\n");

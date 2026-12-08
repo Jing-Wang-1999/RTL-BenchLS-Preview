@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2675ab4b471ffab2f208c81cfdf665e84b742067116bb92569b67e61ffc38702.txt","{\n  \"top_module\": \"sky130_fd_sc_hdll__a32o_4\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

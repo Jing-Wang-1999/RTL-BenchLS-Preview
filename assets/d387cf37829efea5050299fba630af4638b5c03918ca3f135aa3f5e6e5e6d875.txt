@@ -1,0 +1,39 @@
+module origen_071323(
+    input [7:0] switches,
+    output reg [27:0] max_count,
+    output wire [15:0] segment_num_max,
+    output wire [7:0] redundancy
+);
+
+    always @(*) begin
+        case(switches[3:0])
+            4'b0001: max_count = 27'd50000000;
+            4'b0010: max_count = 27'd25000000;
+            4'b0011: max_count = 27'd12500000;
+            4'b0100: max_count = 27'd6250000;
+            4'b0101: max_count = 27'd3125000;
+            4'b0110: max_count = 27'd1562500;
+            4'b0111: max_count = 27'd781250;
+            4'b1000: max_count = 27'd390625;
+            4'b1001: max_count = 27'd195312;
+            4'b1010: max_count = 27'd97656;
+            4'b1011: max_count = 27'd48828;
+            4'b1100: max_count = 27'd24414;
+            4'b1101: max_count = 27'd12207;
+            4'b1110: max_count = 27'd6103;
+            4'b1111: max_count = 27'd3051;
+            default: max_count = 27'd30;
+        endcase
+    end
+
+    assign segment_num_max = (switches[7:6] == 2'b00) ? 16'd1 :
+                             (switches[7:6] == 2'b01) ? 16'd3 :
+                             (switches[7:6] == 2'b10) ? 16'd100 :
+                             (switches[7:6] == 2'b11) ? 16'd150 : 16'd1;
+
+    assign redundancy = (switches[5:4] == 2'b00) ? 8'd1 :
+                        (switches[5:4] == 2'b01) ? 8'd3 :
+                        (switches[5:4] == 2'b10) ? 8'd5 :
+                        (switches[5:4] == 2'b11) ? 8'd7 : 8'd1;
+
+endmodule

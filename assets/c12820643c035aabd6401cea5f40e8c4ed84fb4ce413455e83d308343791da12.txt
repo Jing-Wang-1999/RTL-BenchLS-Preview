@@ -1,0 +1,46 @@
+module origen_012385 (
+    input [3:0] opIn, opEx, opMem, opWb,
+    input [3:0] reg1In, reg2In,
+    input [3:0] regDestEx, regDestMem, regDestWb,
+    input isLW,
+    output reg [1:0] reg1Mux, reg2Mux,
+    output reg lwStall
+);
+
+    // Parameters for forwarding sources
+    parameter REG = 2'b00, ALU = 2'b01, MEM = 2'b10, WB = 2'b11;
+
+    // Operation codes
+    parameter SW = 4'b0011, BRANCH = 4'b0010, NOP = 4'b0000;
+
+    always @(*) begin
+        // Default values
+        reg1Mux = REG;
+        reg2Mux = REG;
+        lwStall = 1'b0;
+
+        // Forwarding logic for reg1
+        if (opEx != SW && opEx != BRANCH && opEx != NOP && regDestEx == reg1In)
+            reg1Mux = ALU;
+        else if (opMem != SW && opMem != BRANCH && opMem != NOP && regDestMem == reg1In)
+            reg1Mux = MEM;
+        else if (opWb != SW && opWb != BRANCH && opWb != NOP && regDestWb == reg1In)
+            reg1Mux = WB;
+
+        // Forwarding logic for reg2
+        if (opEx != SW && opEx != BRANCH && opEx != NOP && regDestEx == reg2In)
+            reg2Mux = ALU;
+        else if (opMem != SW && opMem != BRANCH && opMem != NOP && regDestMem == reg2In)
+            reg2Mux = MEM;
+        else if (opWb != SW && opWb != BRANCH && opWb != NOP && regDestWb == reg2In)
+            reg2Mux = WB;
+
+        // Load word hazard detection
+        if (isLW && (regDestEx == reg1In || regDestEx == reg2In)) begin
+            lwStall = 1'b1;
+            reg1Mux = REG;
+            reg2Mux = REG;
+        end
+    end
+
+endmodule

@@ -1,0 +1,35 @@
+`include "defines.v"
+module regfile (
+	input  wire               clk   ,
+	input  wire               rst   ,
+	input  wire               we    ,
+	input  wire [`RegAddrBus] waddr ,
+	input  wire [    `RegBus] wdata ,
+	input  wire               re1   ,
+	input  wire [`RegAddrBus] raddr1,
+	output reg  [    `RegBus] rdata1,
+	input  wire               re2   ,
+	input  wire [`RegAddrBus] raddr2,
+	output reg  [    `RegBus] rdata2
+);
+	reg[`RegBus]  regs[0:`RegNum-1];
+	always @ (posedge clk) begin
+		if (!rst) begin
+			if (we && waddr != 0) begin
+				regs[waddr] <= wdata;
+			end
+		end
+	end
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+	always @ (*) begin
+		if (rst || !re2 || raddr2 == 0) begin
+			rdata2 <= 0;
+		end else if (we && raddr2 == waddr) begin
+			rdata2 <= wdata;
+		end else begin
+			rdata2 <= regs[raddr2];
+		end
+	end
+endmodule

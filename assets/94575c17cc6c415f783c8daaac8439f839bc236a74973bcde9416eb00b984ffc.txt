@@ -1,0 +1,38 @@
+module origen_160255(
+    input [6:0] HOUR,
+    input [2:0] W_COUNT,
+    output reg [6:0] HOUR_W
+);
+
+always @(*) begin
+    case (W_COUNT)
+        3'b000: begin
+            if (HOUR < 7'd22)
+                HOUR_W = HOUR + 7'd2;
+            else if (HOUR == 7'd23)
+                HOUR_W = 7'd1;
+            else
+                HOUR_W = 7'd0;
+        end
+        3'b001: begin
+            if (HOUR >= 7'd1)
+                HOUR_W = HOUR - 7'd1;
+            else
+                HOUR_W = 7'd23;
+        end
+        3'b010: begin
+            if (HOUR >= 7'd14)
+                HOUR_W = HOUR - 7'd14;
+            else
+                HOUR_W = HOUR + 7'd10;
+        end
+        default: begin
+            if (HOUR >= 7'd9)
+                HOUR_W = HOUR - 7'd9;
+            else
+                HOUR_W = HOUR + 7'd15;
+        end
+    endcase
+end
+
+endmodule

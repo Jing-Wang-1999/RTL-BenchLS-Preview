@@ -1,0 +1,52 @@
+module origen_038053 (
+    input wire EX_mem_write,
+    input wire ID_reg2_read_source,
+    input wire EX_reg_write_signal,
+    input wire [18:0] EX_inst,
+    input wire [18:0] ID_inst,
+    input wire MEM_reg_write_signal,
+    input wire [18:0] MEM_inst,
+    output reg [1:0] forward_A,
+    output reg [1:0] forward_B,
+    output reg forward_mem_data
+);
+
+    wire [2:0] EX_rd, ID_rs1, ID_rs2, MEM_rd;
+    assign EX_rd = EX_inst[13:11];
+    assign ID_rs1 = ID_inst[7:5];
+    assign ID_rs2 = ID_inst[4:2];
+    assign MEM_rd = MEM_inst[13:11];
+
+    always @(*) begin
+        // Default values
+        forward_A = 2'b00;
+        forward_B = 2'b00;
+        forward_mem_data = 1'b0;
+
+        // EX to ID forwarding
+        if (EX_reg_write_signal && (EX_rd != 3'b000)) begin
+            if (EX_rd == ID_rs1) begin
+                forward_A = 2'b01;
+            end
+            if (EX_rd == ID_rs2 && ID_reg2_read_source) begin
+                forward_B = 2'b01;
+            end
+        end
+
+        // MEM to ID forwarding
+        if (MEM_reg_write_signal && (MEM_rd != 3'b000)) begin
+            if (MEM_rd == ID_rs1 && !(EX_reg_write_signal && (EX_rd != 3'b000) && (EX_rd == ID_rs1))) begin
+                forward_A = 2'b10;
+            end
+            if (MEM_rd == ID_rs2 && ID_reg2_read_source && !(EX_reg_write_signal && (EX_rd != 3'b000) && (EX_rd == ID_rs2))) begin
+                forward_B = 2'b10;
+            end
+        end
+
+        // Memory data forwarding
+        if (EX_mem_write && (MEM_rd != 3'b000) && (MEM_rd == EX_inst[10:8])) begin
+            forward_mem_data = 1'b1;
+        end
+    end
+
+endmodule

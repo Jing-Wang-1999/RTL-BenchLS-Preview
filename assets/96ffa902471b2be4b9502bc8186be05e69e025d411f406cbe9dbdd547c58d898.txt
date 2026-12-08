@@ -1,0 +1,46 @@
+module origen_154862(
+    input [3:0] bcd_ht,
+    input [3:0] bcd_hu,
+    input day_night,
+    output reg [3:0] bcd_hto,
+    output reg [3:0] bcd_huo,
+    output reg day
+);
+
+wire modify, borrowu, mid_night, zero, noon;
+
+assign modify = (bcd_ht == 4'd2 && bcd_hu == 4'd4) || (bcd_ht == 4'd0 && bcd_hu == 4'd0);
+assign borrowu = (bcd_ht == 4'd0 && bcd_hu == 4'd0);
+assign mid_night = (bcd_ht == 4'd2 && bcd_hu == 4'd3);
+assign zero = (bcd_ht == 4'd0 && bcd_hu == 4'd0);
+assign noon = (bcd_ht == 4'd1 && bcd_hu == 4'd2);
+
+always @(*) begin
+    if (day_night) begin
+        bcd_hto = bcd_ht;
+        bcd_huo = bcd_hu;
+    end else begin
+        if (modify) begin
+            bcd_hto = bcd_ht - 4'd2;
+            bcd_huo = bcd_hu + 4'd4;
+        end else if (borrowu) begin
+            bcd_hto = bcd_ht + 4'd2;
+            bcd_huo = bcd_hu + 4'd10;
+        end else begin
+            bcd_hto = bcd_ht;
+            bcd_huo = bcd_hu;
+        end
+    end
+end
+
+always @(*) begin
+    if (mid_night || zero) begin
+        day = 1'b0;
+    end else if (noon) begin
+        day = 1'b1;
+    end else begin
+        day = day_night;
+    end
+end
+
+endmodule

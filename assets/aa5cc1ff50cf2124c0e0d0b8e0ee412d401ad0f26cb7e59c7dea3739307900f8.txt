@@ -1,0 +1,42 @@
+module origen_038031 (
+    input wire [4:0] IF_ID_rs_i,
+    input wire [4:0] IF_ID_rt_i,
+    input wire [4:0] ID_EX_rt_i,
+    input wire RegWrite_i,
+    input wire MemRead_i,
+    input wire jump_i,
+    input wire branch_i,
+    input wire c_branch_i,
+    output reg stall_o,
+    output reg [1:0] flush_o,
+    output reg pc_hazard_o
+);
+
+    always @(*) begin
+        // Default values
+        stall_o = 1'b0;
+        flush_o = 2'b10;
+        pc_hazard_o = 1'b0;
+
+        // Data Hazard Detection
+        if ((MemRead_i || (c_branch_i && RegWrite_i)) &&
+            ((ID_EX_rt_i == IF_ID_rs_i) || (ID_EX_rt_i == IF_ID_rt_i))) begin
+            stall_o = 1'b1;
+            flush_o = 2'b00;
+            pc_hazard_o = 1'b1;
+        end
+        // Control Hazard Detection
+        else if (jump_i || branch_i) begin
+            stall_o = 1'b1;
+            flush_o = 2'b01;
+            pc_hazard_o = 1'b0;
+        end
+        // No Hazard
+        else begin
+            stall_o = 1'b0;
+            flush_o = 2'b10;
+            pc_hazard_o = 1'b0;
+        end
+    end
+
+endmodule

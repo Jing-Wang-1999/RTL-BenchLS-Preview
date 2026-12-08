@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1953377f0dc9a34295a478800699be55e8bfef3b01dc9580d05d0938e3fc4c06.txt","{\n  \"top_module\": \"DECODER\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

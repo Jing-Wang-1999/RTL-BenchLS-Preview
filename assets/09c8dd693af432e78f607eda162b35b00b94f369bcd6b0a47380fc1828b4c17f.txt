@@ -1,0 +1,42 @@
+module origen_055969 #(
+    parameter [31:0] deviceAddress = 32'h1000_0000,
+    parameter [31:0] statusAddress = 32'h1000_0004
+)(
+    input wire memWriteIn,
+    input wire readDataIn,
+    input wire dataDeviceFinish,
+    input wire [31:0] dataIn,
+    input wire [31:0] addressIn,
+    output reg [31:0] dataOut,
+    output reg [31:0] addressOut,
+    output reg dataDeviceOut,
+    output reg memWriteOut,
+    output reg readDataOut
+);
+
+    always @(*) begin
+        if (addressIn == deviceAddress) begin
+            // Device Interaction Mode
+            memWriteOut = 1'b0;
+            dataDeviceOut = dataIn[0];
+            addressOut = statusAddress;
+            dataOut = 32'd1;
+            readDataOut = 1'b0;
+        end else if (dataDeviceFinish) begin
+            // Device Completion Mode
+            memWriteOut = 1'b1;
+            dataDeviceOut = 1'b0;
+            addressOut = statusAddress;
+            dataOut = 32'd0;
+            readDataOut = 1'b0;
+        end else begin
+            // Pass-through Mode
+            memWriteOut = memWriteIn;
+            dataDeviceOut = 1'b0;
+            addressOut = addressIn;
+            dataOut = dataIn;
+            readDataOut = readDataIn;
+        end
+    end
+
+endmodule

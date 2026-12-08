@@ -1,0 +1,32 @@
+{
+  "repository": "lowRISC/opentitan",
+  "base_commit": "11b04a9994120f17817ca7627789649127fe5c85",
+  "head_commit": "453a32028898125b241efcb110ee3bdda7f9ef3d",
+  "task_id": "lowRISC_opentitan_spi_transmit_pin_453a32028898",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "hw/ip/spi_host/rtl/spi_host_shift_register.sv"
+  ],
+  "additions": 2,
+  "deletions": 2,
+  "issue_info": {
+    "title": "Standard SPI transmit drives the wrong output pin",
+    "body": "When the shift register transmits in Standard mode, drive the leading\nbit of the outgoing byte on SD0. The other three outputs must be zero.\nPreserve the existing routing for Dual and Quad transfers."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/lowRISC/opentitan/commit/453a32028898125b241efcb110ee3bdda7f9ef3d"
+  },
+  "patches": [
+    {
+      "filename": "hw/ip/spi_host/rtl/spi_host_shift_register.sv",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "patch": "@@ -58,8 +58,8 @@ module spi_host_shift_register (\n                       (speed_i == Quad)     ? {sr_q[3:0], next_bits[3:0]} :\n                       8'h00;\n \n-  assign sd_o       = (speed_i == Standard) ? {2'b00, sr_q[7], 1'b0} :\n-                      (speed_i == Dual)     ? {2'b00, sr_q[7:6]} :\n+  assign sd_o       = (speed_i == Standard) ? {3'b000, sr_q[7]}   :\n+                      (speed_i == Dual)     ? {2'b00,  sr_q[7:6]} :\n                       (speed_i == Quad)     ? {sr_q[7:4]} :\n                       4'h00;\n "
+    }
+  ]
+}

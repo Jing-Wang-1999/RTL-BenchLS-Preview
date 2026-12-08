@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/16ea0b2037f33803c886edae29bac49c05ff72e7c416bc67a8bdcd67818e2717.txt","assign core_wen = chn_alu_in_rsci_wen_comp & chn_alu_op_rsci_wen_comp & chn_alu_out_rsci_wen_comp;");

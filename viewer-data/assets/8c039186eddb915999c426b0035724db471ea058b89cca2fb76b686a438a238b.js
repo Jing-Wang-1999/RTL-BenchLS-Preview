@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/8c039186eddb915999c426b0035724db471ea058b89cca2fb76b686a438a238b.txt","{\n  \"top_module\": \"sirv_rtc\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

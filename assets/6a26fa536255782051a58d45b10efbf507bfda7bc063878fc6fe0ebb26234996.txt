@@ -1,0 +1,42 @@
+module origen_095653 (
+    input [3:0] SEL,
+    input [7:0] A,
+    input [7:0] B,
+    input CIN,
+    output reg [7:0] RESULT,
+    output reg C,
+    output reg Z
+);
+
+    reg [8:0] temp_result;
+
+    always @(*) begin
+        case (SEL)
+            4'b0000: temp_result = A + B;
+            4'b0001: temp_result = A + B + CIN;
+            4'b0010: temp_result = A - B;
+            4'b0011: temp_result = A - B - CIN;
+            4'b0100: temp_result = A - B;
+            4'b0101: temp_result = A & B;
+            4'b0110: temp_result = A | B;
+            4'b0111: temp_result = A ^ B;
+            4'b1000: temp_result = A & B;
+            4'b1001: temp_result = {A[6:0], CIN, A[7]};
+            4'b1010: temp_result = {A[0], CIN, A[7:1]};
+            4'b1011: temp_result = {A[6:0], A[7]};
+            4'b1100: temp_result = {A[0], A[0], A[7:1]};
+            4'b1101: temp_result = {A[7], A[7], A[7:1]};
+            4'b1110: temp_result = {CIN, B};
+            default: temp_result = 9'b0;
+        endcase
+
+        RESULT = temp_result[7:0];
+        C = temp_result[8];
+        
+        if (SEL == 4'b1110)
+            Z = 1'b0;
+        else
+            Z = (RESULT == 8'b0);
+    end
+
+endmodule

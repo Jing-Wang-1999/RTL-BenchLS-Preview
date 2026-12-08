@@ -1,0 +1,55 @@
+module rtlpp_02587(
+    input A,
+    input B,
+    input C,
+    input D,
+    output a_output,
+    output b_output,
+    output c_output,
+    output d_output,
+    output e_output,
+    output f_output,
+    output g_output
+);
+
+    wire XLXN_10;
+    wire XLXN_11;
+    wire XLXN_24;
+    wire XLXN_25;
+    wire XLXN_32;
+    wire XLXN_34;
+    wire XLXN_49;
+    wire XLXN_56;
+    wire XLXN_61;
+    wire XLXN_62;
+    wire XLXN_68;
+    wire XLXN_72;
+
+    assign XLXN_10 = ~B;
+    assign XLXN_32 = ~C;
+    assign XLXN_11 = ~D;
+    assign XLXN_24 = D & B;
+    assign XLXN_25 = XLXN_11 & XLXN_10;
+    assign a_output = C | A | XLXN_25 | XLXN_24;
+
+    assign XLXN_34 = D & C;
+    assign XLXN_68 = XLXN_11 & XLXN_32;
+    assign b_output = XLXN_10 | XLXN_68 | XLXN_34;
+
+    assign c_output = D | XLXN_32 | B;
+
+    assign XLXN_62 = XLXN_11 & C;
+    assign XLXN_49 = C & XLXN_10;
+    assign XLXN_56 = XLXN_32 & B;
+    assign d_output = XLXN_61 | XLXN_49 | XLXN_62 | XLXN_25 | A;
+
+    assign e_output = XLXN_25 | XLXN_62;
+
+    assign XLXN_72 = XLXN_11 & B;
+    
+    assign f_output = XLXN_72 | XLXN_56 | XLXN_68 | A;
+
+    assign g_output = XLXN_49 | XLXN_56 | XLXN_62 | A;
+
+    assign XLXN_61 = XLXN_56 & D;
+endmodule

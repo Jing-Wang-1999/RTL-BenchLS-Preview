@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c2b4c1a168cd43c346f35824f69f9485991c79ff77bc9cb43dab54e1e7480b7e.txt","{\n  \"top_module\": \"SDP_Y_CORE_cfg_alu_algo_rsc_triosy_obj_unreg\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

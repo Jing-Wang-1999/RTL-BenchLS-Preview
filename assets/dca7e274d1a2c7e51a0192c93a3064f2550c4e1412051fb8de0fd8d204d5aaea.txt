@@ -1,0 +1,47 @@
+module origen_057560 (
+    input [25:0] In1,
+    input [12:0] In2,
+    input In3,
+    output [12:0] Quo,
+    output [12:0] Div,
+    output [12:0] Rem
+);
+
+    wire [26:0] Shift_Left_out1;
+    wire [12:0] Bit_Slice1_out1;
+    wire [12:0] Bit_Slice2_out1;
+    wire [12:0] Subtract_out1;
+    wire [12:0] Add_out1;
+    wire [12:0] Bit_Slice3_out1;
+    wire [12:0] Bit_Slice4_out1;
+    wire [12:0] Bit_Slice5_out1;
+    wire Bit_Slice6_out1;
+    wire Logical_Operator_out1;
+    wire [12:0] Bit_Slice7_out1;
+    wire [12:0] Mux1_out1;
+    wire [12:0] Mux2_out1;
+    wire [12:0] Mux3_out1;
+    wire [12:0] Mux4_out1;
+
+    assign Shift_Left_out1 = {In1, 1'b0};
+    assign Bit_Slice1_out1 = Shift_Left_out1[26:14];
+    assign Bit_Slice2_out1 = Shift_Left_out1[25:13];
+    assign Subtract_out1 = Bit_Slice1_out1 - In2;
+    assign Add_out1 = Bit_Slice2_out1 + In2;
+    assign Bit_Slice3_out1 = Shift_Left_out1[12:0];
+    assign Bit_Slice4_out1 = {1'b0, Shift_Left_out1[25:14]} | 13'h1000;
+    assign Bit_Slice5_out1 = {1'b0, Shift_Left_out1[25:14]};
+    assign Bit_Slice6_out1 = In1[25];
+    assign Logical_Operator_out1 = Bit_Slice6_out1 | In3;
+    assign Bit_Slice7_out1 = Shift_Left_out1[25:13];
+
+    assign Mux1_out1 = Logical_Operator_out1 ? Add_out1 : Subtract_out1;
+    assign Mux2_out1 = Mux1_out1[12] ? Bit_Slice2_out1 : Bit_Slice4_out1;
+    assign Mux3_out1 = Logical_Operator_out1 ? Bit_Slice5_out1 : Mux2_out1;
+    assign Mux4_out1 = Mux1_out1[12] ? Bit_Slice3_out1 : Mux1_out1;
+
+    assign Quo = Mux3_out1;
+    assign Div = In2;
+    assign Rem = Logical_Operator_out1 ? Bit_Slice7_out1 : Mux4_out1;
+
+endmodule

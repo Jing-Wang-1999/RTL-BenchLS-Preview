@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/ac45f5378285da827cae9cc9d7fd1bcdd7a323e0e279846c337dee491c165579.txt","module mg_04095(sel, d0, d1, d2, d3, q);\ninput [1:0] sel; \n  input [3:0] d0, d1, d2, d3; \n  output [3:0] q; \n  assign q = sel == 2'b00 ? d0 : \n  2'b01 ? d1 : \n  2'b10 ? d2 : d3; \n endmodule");

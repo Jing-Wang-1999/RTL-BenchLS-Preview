@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5dca023d567b0c7dc67304c587e14f2459dca43a4028141f3f87f472e3e57cf7.txt","{\n  \"top_module\": \"four_hex\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

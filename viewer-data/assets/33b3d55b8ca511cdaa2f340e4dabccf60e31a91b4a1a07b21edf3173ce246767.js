@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/33b3d55b8ca511cdaa2f340e4dabccf60e31a91b4a1a07b21edf3173ce246767.txt","module mg_04254(input [11:0] imagPart,input [11:0] realPart,output reg [11:0] maximun);\nalways @ * begin \n  if(imagPart > realPart) \n  maximun = imagPart; \n  else \n  maximun = realPart; \n  end \n endmodule");

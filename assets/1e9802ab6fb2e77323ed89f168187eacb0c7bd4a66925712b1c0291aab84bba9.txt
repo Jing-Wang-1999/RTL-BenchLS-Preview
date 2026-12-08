@@ -1,0 +1,128 @@
+module origen_153313(
+    input [3:0] select,
+    input wrmenu,
+    input down,
+    input up,
+    output reg init_menu, init_down, init_up,
+    output reg entrada0_menu, entrada0_down, entrada0_up,
+    output reg entrada1_menu, entrada1_down, entrada1_up,
+    output reg salida0_menu, salida0_down, salida0_up,
+    output reg mensaje0_menu, mensaje0_down, mensaje0_up,
+    output reg mensaje1_menu, mensaje1_down, mensaje1_up,
+    output reg mensaje2_menu, mensaje2_down, mensaje2_up,
+    output reg modul_menu, modul_down, modul_up,
+    output reg wram,
+    output reg produc_menu,
+    output reg lista_menu, lista_down, lista_up,
+    output reg compras_menu, compras_down, compras_up
+);
+
+always @(*) begin
+    case (select)
+        4'b0000: begin
+            init_menu = wrmenu;
+            init_down = down;
+            init_up = up;
+            entrada0_menu = wrmenu;
+            entrada0_down = down;
+            entrada0_up = up;
+            entrada1_menu = wrmenu;
+            entrada1_down = down;
+            entrada1_up = up;
+            salida0_menu = wrmenu;
+            salida0_down = down;
+            salida0_up = up;
+            mensaje0_menu = wrmenu;
+            mensaje0_down = down;
+            mensaje0_up = up;
+            mensaje1_menu = wrmenu;
+            mensaje1_down = down;
+            mensaje1_up = up;
+            mensaje2_menu = wrmenu;
+            mensaje2_down = down;
+            mensaje2_up = up;
+            modul_menu = wrmenu;
+            modul_down = down;
+            modul_up = up;
+            wram = 1'b1;
+            produc_menu = 1'b0;
+            lista_menu = 1'b0;
+            lista_down = 1'b0;
+            lista_up = 1'b0;
+            compras_menu = 1'b0;
+            compras_down = 1'b0;
+            compras_up = 1'b0;
+        end
+        4'b0001: begin
+            init_menu = 1'b0;
+            init_down = 1'b0;
+            init_up = 1'b0;
+            entrada0_menu = 1'b0;
+            entrada0_down = 1'b0;
+            entrada0_up = 1'b0;
+            entrada1_menu = 1'b0;
+            entrada1_down = 1'b0;
+            entrada1_up = 1'b0;
+            salida0_menu = 1'b0;
+            salida0_down = 1'b0;
+            salida0_up = 1'b0;
+            mensaje0_menu = 1'b0;
+            mensaje0_down = 1'b0;
+            mensaje0_up = 1'b0;
+            mensaje1_menu = 1'b0;
+            mensaje1_down = 1'b0;
+            mensaje1_up = 1'b0;
+            mensaje2_menu = 1'b0;
+            mensaje2_down = 1'b0;
+            mensaje2_up = 1'b0;
+            modul_menu = 1'b0;
+            modul_down = 1'b0;
+            modul_up = 1'b0;
+            wram = 1'b0;
+            produc_menu = 1'b1;
+            lista_menu = 1'b0;
+            lista_down = 1'b0;
+            lista_up = 1'b0;
+            compras_menu = 1'b0;
+            compras_down = 1'b0;
+            compras_up = 1'b0;
+        end
+        // Add more cases for other select values
+        default: begin
+            init_menu = 1'b0;
+            init_down = 1'b0;
+            init_up = 1'b0;
+            entrada0_menu = 1'b0;
+            entrada0_down = 1'b0;
+            entrada0_up = 1'b0;
+            entrada1_menu = 1'b0;
+            entrada1_down = 1'b0;
+            entrada1_up = 1'b0;
+            salida0_menu = 1'b0;
+            salida0_down = 1'b0;
+            salida0_up = 1'b0;
+            mensaje0_menu = 1'b0;
+            mensaje0_down = 1'b0;
+            mensaje0_up = 1'b0;
+            mensaje1_menu = 1'b0;
+            mensaje1_down = 1'b0;
+            mensaje1_up = 1'b0;
+            mensaje2_menu = 1'b0;
+            mensaje2_down = 1'b0;
+            mensaje2_up = 1'b0;
+            modul_menu = 1'b0;
+            modul_down = 1'b0;
+            modul_up = 1'b0;
+            wram = 1'b0;
+            produc_menu = 1'b0;
+            lista_menu = 1'b0;
+            lista_down = 1'b0;
+            lista_up = 1'b0;
+            compras_menu = 1'b0;
+            compras_down = 1'b0;
+            compras_up = 1'b0;
+        end
+    endcase
+end
+
+endmodule

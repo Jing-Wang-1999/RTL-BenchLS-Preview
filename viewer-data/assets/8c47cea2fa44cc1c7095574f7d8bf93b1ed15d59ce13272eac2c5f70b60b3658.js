@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/8c47cea2fa44cc1c7095574f7d8bf93b1ed15d59ce13272eac2c5f70b60b3658.txt","{\n  \"repository\": \"openrisc/mor1kx\",\n  \"revision\": \"22a1a853bed54f6292ec3e0734bd7562c4131f26\",\n  \"required_files\": [\n    \"rtl/verilog/mor1kx_decode.v\"\n  ]\n}\n");

@@ -1,0 +1,90 @@
+module cia_timer(
+    input clk_i,
+    input rst_i,
+    input cnt_i,
+    input omd_i,
+    input str_i,
+    input fld_i,
+    input fste_i,
+    input frle_i,
+    input      [15:0] lch_i,
+    output reg [15:0] cnt_o,
+    output     run_o,
+    output reg pls_o,
+    output     prb_o,
+    output     unfl_o
+  );
+  reg [1:0] run_s;
+  reg [1:0] pls_s;
+  reg       tgl_r;
+  reg       fst_r;
+  reg       frle_d;
+  wire   tick_n = (str_i & cnt_i) & ~frle_d & ~fld_i & run_s[1];
+  assign unfl_o = tick_n & cnt_z;
+  assign run_o = |run_s;
+  reg [16:0] cnt_n;
+  reg        cnt_z;
+  always @(*)
+  begin
+    if (fld_i)
+      cnt_n = {1'b0, lch_i};
+    else
+      cnt_n = cnt_o - tick_n;
+    cnt_z = cnt_n[16];
+  end
+  reg tgl_n;
+/* RTL_BENCHLS_MASK_BEGIN */
+/* Supply this region in project/completion.v. */
+/* RTL_BENCHLS_MASK_END */
+  wire   pls_w = pls_s[0] ^ pls_s[1];
+  assign prb_o = omd_i ? tgl_r : pls_w;
+  always @(posedge clk_i)
+  begin
+    run_s[0] <= str_i;
+    pls_o <= unfl_o;
+    fst_r <= pls_o & unfl_o;
+    frle_d <= ~frle_i & (cnt_z | fld_i);
+  end
+  always @(negedge clk_i)
+  begin
+    run_s[1] <= run_s[0];
+  end
+  always @(posedge clk_i)
+  begin
+    if (rst_i)
+    begin
+      pls_s[0] <= 1'b0;
+      cnt_o <= 16'hffff;
+    end
+    else
+    begin
+      cnt_o <= cnt_z ? lch_i : cnt_n[15:0];
+      if (fste_i & (fst_r | (pls_o & unfl_o)))
+      begin
+        pls_s[0] <= pls_s[1];
+      end
+    end
+  end
+  always @(negedge clk_i)
+  begin
+    if (rst_i)
+    begin
+      pls_s[1] <= 1'b0;
+    end
+    else
+    begin
+      pls_s[1] <= pls_o ^ pls_s[0];
+    end
+  end
+  always @(negedge clk_i)
+  begin
+    if (rst_i)
+    begin
+      tgl_r <= 1'b1;
+    end
+    else
+    begin
+      tgl_r <= tgl_n;
+    end
+  end
+endmodule

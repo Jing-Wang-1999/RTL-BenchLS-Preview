@@ -1,0 +1,50 @@
+module origen_168527(
+    input [31:0] ir,
+    output reg ctrl_Div,
+    output reg ctrl_Mult
+);
+
+    wire [4:0] opcode;
+    wire [4:0] alu_op;
+    reg [4:0] aluoperation;
+    reg [4:0] mult;
+    reg [4:0] div;
+    reg is_alu;
+    reg is_mult;
+    reg is_div;
+
+    assign opcode = ir[31:27];
+    assign alu_op = ir[6:2];
+
+    always @(*) begin
+        aluoperation = 5'b00000;
+        mult = 5'b01001;
+        div = 5'b01010;
+        is_alu = 0;
+        is_mult = 0;
+        is_div = 0;
+
+        if (opcode == aluoperation) begin
+            is_alu = 1;
+            if (alu_op == mult) begin
+                is_mult = 1;
+            end else if (alu_op == div) begin
+                is_div = 1;
+            end
+        end
+    end
+
+    always @(*) begin
+        ctrl_Div = 0;
+        ctrl_Mult = 0;
+
+        if (is_alu && is_div) begin
+            ctrl_Div = 1;
+        end
+
+        if (is_alu && is_mult) begin
+            ctrl_Mult = 1;
+        end
+    end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/96e20245f44cbb43e6249bbfd4efb350200e6bd5b93ff33d4a537410c9b95343.txt","## Physical Design files for the CV32E40P\nThis directory exists to contain the Makefiles, scripts, constraints, etc. for\nthe physical design flow for CV32E40P.   At this time is primarly synthesis scripts.\n");

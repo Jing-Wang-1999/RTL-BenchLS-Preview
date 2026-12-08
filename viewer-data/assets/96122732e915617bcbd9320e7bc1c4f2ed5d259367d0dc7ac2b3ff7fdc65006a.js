@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/96122732e915617bcbd9320e7bc1c4f2ed5d259367d0dc7ac2b3ff7fdc65006a.txt","# Copyright lowRISC contributors (OpenTitan project).\n# Licensed under the Apache License, Version 2.0, see LICENSE for details.\n# SPDX-License-Identifier: Apache-2.0\n#\n# MeridianCDC user configuration file for Earlgrey\n");

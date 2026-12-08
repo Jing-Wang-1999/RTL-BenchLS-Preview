@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/cf240e67582f2137574dfc6031725ea9cfa6a7cec3ab499e200578a097366b16.txt","{\n  \"top_module\": \"eth_phy_10g_rx_ber_mon\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

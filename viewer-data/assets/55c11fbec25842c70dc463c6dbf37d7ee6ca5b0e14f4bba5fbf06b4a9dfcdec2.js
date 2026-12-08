@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/55c11fbec25842c70dc463c6dbf37d7ee6ca5b0e14f4bba5fbf06b4a9dfcdec2.txt","{\n  \"repository\": \"openhwgroup/cvfpu\",\n  \"revision\": \"c5c513595f6c7f3965773f08a802203051e119d4\",\n  \"required_files\": [\n    \"src/fpnew_fma.sv\",\n    \"src/fpnew_fma_multi.sv\"\n  ]\n}\n");

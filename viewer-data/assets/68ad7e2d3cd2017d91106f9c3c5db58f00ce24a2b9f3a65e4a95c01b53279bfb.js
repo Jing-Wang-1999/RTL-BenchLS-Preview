@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/68ad7e2d3cd2017d91106f9c3c5db58f00ce24a2b9f3a65e4a95c01b53279bfb.txt","setuptools_scm\ngit+https://github.com/wallento/sphinx@fix-latex-figure-in-admonition#egg=sphinx\nsphinx_rtd_theme\nsphinxcontrib-wavedrom\nwavedrom>=1.9.0rc1\n");

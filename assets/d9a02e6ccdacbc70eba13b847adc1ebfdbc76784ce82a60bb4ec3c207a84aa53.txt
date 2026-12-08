@@ -1,0 +1,99 @@
+module origen_158324 #(
+    parameter XLEN = 32
+) (
+    input  [XLEN-1:0] inst,
+    output [4:0]      opcode,
+    output [2:0]      fn3,
+    output [6:0]      fn7,
+    output [4:0]      rd,
+    output [4:0]      rs1,
+    output [4:0]      rs2,
+    output [11:0]     fn12,
+    output            is_r_type,
+    output            is_i_type,
+    output            is_u_type,
+    output            is_b_type,
+    output            is_j_type,
+    output            is_s_type,
+    output [2:0]      alu_op,
+    output            alu_imm,
+    output            alu_sub,
+    output            alu_sra,
+    output            rd_w,
+    output            ld_upper,
+    output            add_pc,
+    output            jmp_reg,
+    output            is_branch,
+    output            is_jmp,
+    output            is_load,
+    output            is_store,
+    output            is_fence,
+    output            is_fencei,
+    output            exc_ecall,
+    output            exc_break,
+    output            is_mret,
+    output            is_csr,
+    output            csr_zimm,
+    output            csr_w,
+    output            csr_set,
+    output            csr_clr
+);
+
+    // Instruction fields
+    assign opcode = inst[6:2];
+    assign fn3    = inst[14:12];
+    assign fn7    = inst[31:25];
+    assign rd     = inst[11:7];
+    assign rs1    = inst[19:15];
+    assign rs2    = inst[24:20];
+    assign fn12   = inst[31:20];
+
+    // Instruction type detection
+    assign is_r_type = (opcode == 5'b01011) || (opcode == 5'b01100);
+    assign is_i_type = (opcode == 5'b00000) || (opcode == 5'b00100) || (opcode == 5'b11001) || (opcode == 5'b11100);
+    assign is_u_type = (opcode == 5'b01101) || (opcode == 5'b00101);
+    assign is_b_type = (opcode == 5'b11000);
+    assign is_j_type = (opcode == 5'b11011);
+    assign is_s_type = (opcode == 5'b01000);
+
+    // ALU control signals
+    assign alu_op = (is_r_type) ? fn3 : 
+                    (is_i_type) ? fn3 :
+                    (is_b_type) ? 3'b010 :
+                    (is_j_type) ? 3'b000 :
+                    (is_load || is_store) ? 3'b010 : 3'b000;
+    assign alu_imm = (is_i_type || is_u_type || is_b_type || is_j_type || is_s_type);
+    assign alu_sub = (is_b_type || (is_r_type && fn3 == 3'b000 && fn7 == 7'b0100000));
+    assign alu_sra = (is_r_type && fn3 == 3'b101 && fn7 == 7'b0100000);
+
+    // Register file control signals
+    assign rd_w    = (is_r_type || is_i_type || is_u_type || is_j_type);
+    assign ld_upper = (opcode == 5'b01101);
+    assign add_pc  = (opcode == 5'b00101);
+    assign jmp_reg = (opcode == 5'b11001);
+
+    // Branch and jump control signals
+    assign is_branch = (opcode == 5'b11000);
+    assign is_jmp    = (opcode == 5'b11011) || (opcode == 5'b11001);
+
+    // Memory access control signals
+    assign is_load  = (opcode == 5'b00000);
+    assign is_store = (opcode == 5'b01000);
+
+    // Fence and Fence.i control signals
+    assign is_fence  = (opcode == 5'b00011) && (fn3 == 3'b000);
+    assign is_fencei = (opcode == 5'b00011) && (fn3 == 3'b001);
+
+    // Exception control signals
+    assign exc_ecall = (opcode == 5'b11100) && (fn3 == 3'b000) && (inst[31:20] == 12'h000);
+    assign exc_break = (opcode == 5'b11100) && (fn3 == 3'b000) && (inst[31:20] == 12'h001);
+    assign is_mret   = (opcode == 5'b11100) && (fn3 == 3'b000) && (inst[31:20] == 12'h302);
+
+    // CSR control signals
+    assign is_csr    = (opcode == 5'b11100) && (fn3 != 3'b000);
+    assign csr_zimm  = (is_csr && rs1 == 5'b00000);
+    assign csr_w     = (is_csr && (fn3 == 3'b001 || fn3 == 3'b101 || fn3 == 3'b111));
+    assign csr_set   = (is_csr && fn3 == 3'b001);
+    assign csr_clr   = (is_csr && fn3 == 3'b010);
+
+endmodule

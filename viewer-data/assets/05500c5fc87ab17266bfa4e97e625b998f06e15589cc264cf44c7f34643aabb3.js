@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/05500c5fc87ab17266bfa4e97e625b998f06e15589cc264cf44c7f34643aabb3.txt","{\n  \"top_module\": \"adc_ad7928\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

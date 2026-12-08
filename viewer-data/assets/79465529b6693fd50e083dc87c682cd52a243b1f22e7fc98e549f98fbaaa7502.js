@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/79465529b6693fd50e083dc87c682cd52a243b1f22e7fc98e549f98fbaaa7502.txt","{\n  \"top_module\": \"oh_buffer\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

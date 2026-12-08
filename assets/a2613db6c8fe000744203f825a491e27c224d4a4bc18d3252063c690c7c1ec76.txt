@@ -1,0 +1,32 @@
+{
+  "repository": "lowRISC/opentitan",
+  "base_commit": "55ccb5302855bcf6bcfeda095ad18a370d89bf8f",
+  "head_commit": "3d4980cdcfebd0815c728b182d472879b1471c7e",
+  "task_id": "lowRISC_opentitan_prim_fifo_sync_depth_zero_3d4980cdcfeb",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "hw/ip/prim/rtl/prim_fifo_sync.sv"
+  ],
+  "additions": 1,
+  "deletions": 1,
+  "issue_info": {
+    "title": "A zero-depth FIFO reports an available storage slot",
+    "body": "In the zero-depth pass-through configuration, the synchronous FIFO has no\nstorage. Its full flag changes with downstream ready even though the FIFO\ncan never buffer an entry. Keep the valid, ready, and data paths transparent\nand report the absence of storage consistently. Preserve the behavior of\nthe ordinary buffered configuration."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/lowRISC/opentitan/commit/3d4980cdcfebd0815c728b182d472879b1471c7e"
+  },
+  "patches": [
+    {
+      "filename": "hw/ip/prim/rtl/prim_fifo_sync.sv",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "patch": "@@ -46,7 +46,7 @@ module prim_fifo_sync #(\n \n     // host facing\n     assign wready_o = rready_i;\n-    assign full_o = rready_i;\n+    assign full_o = 1'b1;\n \n     // this avoids lint warnings\n     logic unused_clr;"
+    }
+  ]
+}

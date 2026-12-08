@@ -1,0 +1,32 @@
+{
+  "repository": "analogdevicesinc/hdl",
+  "base_commit": "180c96bcde226aa3da50860ee44a3060b622c68f",
+  "head_commit": "ce47cf8d3030f371bb295c5b297ff14cfed833f5",
+  "task_id": "analogdevicesinc_hdl_ad_sysref_generation_ce47cf8d3030",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "library/common/ad_sysref_gen.v"
+  ],
+  "additions": 4,
+  "deletions": 2,
+  "issue_info": {
+    "title": "Periodic SYSREF emits a one-cycle pulse",
+    "body": "With periodic SYSREF enabled, the output goes high at the half-period count\nand drops on the following clock. It should stay at its new level until the\nnext half-period boundary to give a 50% duty cycle. Disabling SYSREF should\nstill clear the output."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/analogdevicesinc/hdl/commit/ce47cf8d3030f371bb295c5b297ff14cfed833f5"
+  },
+  "patches": [
+    {
+      "filename": "library/common/ad_sysref_gen.v",
+      "additions": 4,
+      "deletions": 2,
+      "changes": 6,
+      "patch": "@@ -77,8 +77,10 @@ module ad_sysref_gen (\n \n   // generate SYSREF\n   always @(posedge core_clk) begin\n-    if (counter == SYSREF_HALFPERIOD) begin\n-      sysref_out <= ~sysref_out;\n+    if (sysref_en_int) begin\n+      if (counter == SYSREF_HALFPERIOD) begin\n+        sysref_out <= ~sysref_out;\n+      end\n     end else begin\n       sysref_out <= 1'b0;\n     end"
+    }
+  ]
+}

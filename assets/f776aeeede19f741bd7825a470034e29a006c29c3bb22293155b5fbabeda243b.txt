@@ -1,0 +1,40 @@
+module origen_114652 (
+    input  [31:0] vaddr,
+    output reg [31:0] paddr,
+    output reg cached
+);
+
+always @* begin
+    case (vaddr[31:28])
+        4'h0, 4'h1, 4'h2, 4'h3, 4'h4, 4'h5, 4'h6, 4'h7: begin
+            paddr = vaddr;
+            cached = 1'b1;
+        end
+        4'h8: begin
+            paddr = {4'h0, vaddr[27:0]};
+            cached = 1'b1;
+        end
+        4'h9: begin
+            paddr = {4'h1, vaddr[27:0]};
+            cached = 1'b1;
+        end
+        4'hA: begin
+            paddr = {4'h0, vaddr[27:0]};
+            cached = 1'b0;
+        end
+        4'hB: begin
+            paddr = {4'h1, vaddr[27:0]};
+            cached = 1'b0;
+        end
+        4'hC, 4'hD, 4'hE, 4'hF: begin
+            paddr = vaddr;
+            cached = 1'b1;
+        end
+        default: begin
+            paddr = vaddr;
+            cached = 1'b1;
+        end
+    endcase
+end
+
+endmodule

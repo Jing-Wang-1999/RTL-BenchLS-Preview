@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/a31920155c370d791c857ccdbff0801a5adb3392864d62b57ecf50e4a513c3c7.txt","{\n  \"repository\": \"lowRISC/opentitan\",\n  \"revision\": \"8f679e6f35d8a25156d1613c6c58ab42b11655e5\",\n  \"required_files\": [\n    \"hw/ip/prim/rtl/prim_packer_fifo.sv\"\n  ]\n}\n");

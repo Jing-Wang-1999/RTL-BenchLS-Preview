@@ -1,0 +1,37 @@
+module origen_083995 (
+    input wire reset,
+    input wire [1:0] aluOp,
+    input wire [5:0] funcCode,
+    output reg [3:0] aluCtrl
+);
+
+    always @(*) begin
+        if (reset) begin
+            aluCtrl = 4'b1111;
+        end else begin
+            case (aluOp)
+                2'b00: aluCtrl = 4'b0010;
+                2'b01: aluCtrl = 4'b0110;
+                2'b10: begin
+                    case (funcCode[3:0])
+                        4'b0000: aluCtrl = 4'b0010;
+                        4'b0010: aluCtrl = 4'b0110;
+                        4'b0100: aluCtrl = 4'b0000;
+                        4'b0101: aluCtrl = 4'b0001;
+                        4'b1010: aluCtrl = 4'b0111;
+                        default: aluCtrl = 4'b1111;
+                    endcase
+                end
+                2'b11: begin
+                    case (funcCode[3:0])
+                        4'b0010: aluCtrl = 4'b0110;
+                        4'b1010: aluCtrl = 4'b0111;
+                        default: aluCtrl = 4'b1111;
+                    endcase
+                end
+                default: aluCtrl = 4'b1111;
+            endcase
+        end
+    end
+
+endmodule

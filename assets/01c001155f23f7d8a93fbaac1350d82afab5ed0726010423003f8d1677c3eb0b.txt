@@ -1,0 +1,42 @@
+module origen_085095(
+    input [3:0] count,
+    input [2:0] tseg1org,
+    input [4:0] tseg1mpl,
+    input [2:0] tseg2,
+    input [2:0] sjw,
+    output notnull,
+    output gtsjwp1,
+    output gttseg1p1,
+    output cpsgetseg1ptseg2p2,
+    output cetseg1ptseg2p1,
+    output countesmpltime,
+    output [4:0] tseg1p1psjw,
+    output [4:0] tseg1pcount
+);
+
+    wire [4:0] tseg1;
+    wire [4:0] tseg1m1;
+    wire [3:0] sjwp1;
+    wire [4:0] countpsjw;
+    wire [4:0] tseg1ptseg2p1;
+    wire [4:0] tseg1ptseg2p2;
+
+    // Intermediate calculations
+    assign tseg1 = tseg1mpl + {2'b0, tseg1org};
+    assign tseg1m1 = (tseg1 == 5'b0) ? 5'b11111 : tseg1 - 5'b1;
+    assign sjwp1 = {1'b0, sjw} + 4'b1;
+    assign countpsjw = {1'b0, count} + {2'b0, sjw};
+    assign tseg1ptseg2p1 = tseg1 + {2'b0, tseg2} + 5'b1;
+    assign tseg1ptseg2p2 = tseg1ptseg2p1 + 5'b1;
+
+    // Output assignments
+    assign notnull = |count;
+    assign gtsjwp1 = (count > sjwp1);
+    assign gttseg1p1 = (count > tseg1[3:0] + 4'b1);
+    assign cpsgetseg1ptseg2p2 = (countpsjw >= tseg1ptseg2p2);
+    assign cetseg1ptseg2p1 = ({1'b0, count} == tseg1ptseg2p1);
+    assign countesmpltime = (count == tseg1[3:0] + 4'b1);
+    assign tseg1p1psjw = tseg1 + {2'b0, sjw} + 5'b1;
+    assign tseg1pcount = tseg1 + {1'b0, count};
+
+endmodule

@@ -1,0 +1,44 @@
+module origen_023101 (
+    input C0,
+    input A1, A2, A3, A4,
+    input B1, B2, B3, B4,
+    output sum1, sum2, sum3, sum4,
+    output C4
+);
+
+    wire Cg1, Cg2, Cg3, Cg4;
+    wire Cp1, Cp2, Cp3, Cp4;
+    wire Cin1, Cin2, Cin3, Cin4;
+    wire Cout1, Cout2, Cout3, Cout4;
+
+    // Generate and propagate signals
+    assign Cg1 = A1 & B1;
+    assign Cg2 = A2 & B2;
+    assign Cg3 = A3 & B3;
+    assign Cg4 = A4 & B4;
+
+    assign Cp1 = A1 | B1;
+    assign Cp2 = A2 | B2;
+    assign Cp3 = A3 | B3;
+    assign Cp4 = A4 | B4;
+
+    // Carry chain
+    assign Cin1 = C0;
+    assign Cout1 = Cg1 | (Cp1 & Cin1);
+    assign Cin2 = Cout1;
+    assign Cout2 = Cg2 | (Cp2 & Cin2);
+    assign Cin3 = Cout2;
+    assign Cout3 = Cg3 | (Cp3 & Cin3);
+    assign Cin4 = Cout3;
+    assign Cout4 = Cg4 | (Cp4 & Cin4);
+
+    // Sum outputs
+    assign sum1 = A1 ^ B1 ^ Cin1;
+    assign sum2 = A2 ^ B2 ^ Cin2;
+    assign sum3 = A3 ^ B3 ^ Cin3;
+    assign sum4 = A4 ^ B4 ^ Cin4;
+
+    // Final carry output
+    assign C4 = Cout4;
+
+endmodule

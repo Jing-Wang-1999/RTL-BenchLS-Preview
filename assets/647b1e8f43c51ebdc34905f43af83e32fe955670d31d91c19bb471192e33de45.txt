@@ -1,0 +1,40 @@
+module origen_222758 (
+  input adc_clk_in,
+  input adc_data_in,
+  input adc_or_in,
+  output adc_clk,
+  output adc_valid_s,
+  output [31:0] adc_data_s,
+  output adc_or_s,
+  output adc_pn_oos_s,
+  output adc_pn_err_s,
+  output up_pn_type,
+  output up_delay_sel,
+  output up_delay_rwn,
+  output [3:0] up_delay_addr,
+  output [4:0] up_delay_wdata,
+  output delay_clk,
+  output delay_ack_s,
+  input [4:0] delay_rdata_s,
+  input delay_locked_s,
+  output adc_mon_valid,
+  output [31:0] adc_mon_data
+);
+
+assign adc_clk = adc_clk_in;
+assign adc_data_s = {32{adc_data_in}};
+assign adc_valid_s = 1'b1;
+assign adc_or_s = adc_or_in;
+assign adc_pn_oos_s = 1'b0;
+assign adc_pn_err_s = 1'b0;
+assign up_pn_type = 1'b0;
+assign up_delay_sel = 1'b0;
+assign up_delay_rwn = 1'b0;
+assign up_delay_addr = 4'b0;
+assign up_delay_wdata = 5'b0;
+assign delay_clk = adc_clk_in;
+assign delay_ack_s = 1'b0;
+assign adc_mon_valid = 1'b1;
+assign adc_mon_data = {32{adc_data_in}};
+
+endmodule

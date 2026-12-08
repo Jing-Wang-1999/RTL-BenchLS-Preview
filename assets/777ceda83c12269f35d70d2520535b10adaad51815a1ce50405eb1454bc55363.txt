@@ -1,0 +1,49 @@
+module autovcoder_076378 (
+    y,
+    s,
+    a,
+    b
+);
+
+
+
+  output y;  // Output
+
+  input s;  // Select input
+  input a;  // s==0
+  input b;  // s==1
+
+  // BEGIN Wire declarations made by MVP
+  wire y;
+  wire bterm;
+  wire sela;
+  wire aterm;
+  // END Wire declarations made by MVP
+
+
+
+
+  //---------------------------------------------------------------------------
+  // Code
+  //---------------------------------------------------------------------------
+
+  // This is simulation code of a glitch-free mux built out of NAND gates
+  // For synthesis, NAND gates from the library should be hand-instantiated here
+  // and this module should be 'don't touched' wherever it is instantiated
+  // This mux needs only to ensure, that the unselected input can not cause
+  // a glitch on the output.
+
+  assign sela = !(s && s);
+  // NAND2X2 selai (.y(sela), .a(s), .b(s));
+
+  assign aterm = !(a && sela);
+  // NAND2X2 atermi (.y(aterm), .a(sela), .b(a));
+
+  assign bterm = !(s && b);
+  // NAND2X2 btermi (.y(bterm), .a(s), .b(b));	
+
+  assign y = !(aterm && bterm);
+  // NAND2X2 yi (.y(y), .a(aterm), .b(bterm));	
+
+endmodule
+

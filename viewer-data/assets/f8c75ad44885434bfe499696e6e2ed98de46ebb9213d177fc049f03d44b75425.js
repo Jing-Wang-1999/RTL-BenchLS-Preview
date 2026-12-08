@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/f8c75ad44885434bfe499696e6e2ed98de46ebb9213d177fc049f03d44b75425.txt","module mux2x1 (\n    input  wire a,\n    input  wire b,\n    input  wire sel,\n    output wire y\n);\n    assign y = (sel) ? b : a;\nendmodule");

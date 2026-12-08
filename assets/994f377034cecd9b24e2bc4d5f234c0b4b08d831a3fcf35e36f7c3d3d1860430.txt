@@ -1,0 +1,49 @@
+module origen_105903 (
+    input [7:0] PIXEL_IN,
+    output reg [7:0] VGA_R,
+    output reg [7:0] VGA_G,
+    output reg [7:0] VGA_B
+);
+
+    wire [2:0] RED, GREEN;
+    wire [1:0] BLUE;
+
+    assign RED = PIXEL_IN[7:5];
+    assign GREEN = PIXEL_IN[4:2];
+    assign BLUE = PIXEL_IN[1:0];
+
+    always @(*) begin
+        case(RED)
+            3'b000: VGA_R = 8'h10;
+            3'b001: VGA_R = 8'h20;
+            3'b010: VGA_R = 8'h50;
+            3'b011: VGA_R = 8'h70;
+            3'b100: VGA_R = 8'h90;
+            3'b101: VGA_R = 8'hB0;
+            3'b110: VGA_R = 8'hD0;
+            3'b111: VGA_R = 8'hF0;
+            default: VGA_R = 8'hFF;
+        endcase
+
+        case(GREEN)
+            3'b000: VGA_G = 8'h10;
+            3'b001: VGA_G = 8'h20;
+            3'b010: VGA_G = 8'h50;
+            3'b011: VGA_G = 8'h70;
+            3'b100: VGA_G = 8'h90;
+            3'b101: VGA_G = 8'hB0;
+            3'b110: VGA_G = 8'hD0;
+            3'b111: VGA_G = 8'hF0;
+            default: VGA_G = 8'hFF;
+        endcase
+
+        case(BLUE)
+            2'b00: VGA_B = 8'h20;
+            2'b01: VGA_B = 8'h60;
+            2'b10: VGA_B = 8'hA0;
+            2'b11: VGA_B = 8'hE0;
+            default: VGA_B = 8'hFF;
+        endcase
+    end
+
+endmodule

@@ -1,0 +1,5 @@
+# The PWM heartbeat changes direction at the wrong cycle boundary
+
+When the duty-cycle ramp wraps in heartbeat mode, the channel can reverse on
+the wrong cycle and emit a high pulse during an off interval. Update the ramp
+direction using the completed heartbeat step and preserve regular PWM timing.

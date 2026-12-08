@@ -1,0 +1,45 @@
+module origen_122810 (
+    input wire RegWriteID, MemtoRegID, ALUSrcID, MemWriteID, MemReadID, BranchID, JALID, JALRID, AUIPCID,
+    input wire [3:0] ALU_CCID,
+    input wire [31:0] InstrID,
+    input wire [4:0] Addr1, Addr2, WriteAddr,
+    input wire EXMemRead,
+    output reg RegWrite1, MemtoReg1, ALUSrc1, MemWrite1, MemRead1, Branch1, JAL1, JALR1, AUIPC1,
+    output reg [3:0] ALU_CC1,
+    output reg [31:0] Instr1,
+    output reg hazard
+);
+
+    always @(*) begin
+        if (EXMemRead && ((Addr1 == WriteAddr) || (Addr2 == WriteAddr))) begin
+            // Load-use hazard detected
+            hazard = 1'b0;
+            RegWrite1 = 1'b0;
+            MemtoReg1 = 1'b0;
+            ALUSrc1 = 1'b0;
+            MemWrite1 = 1'b0;
+            MemRead1 = 1'b0;
+            Branch1 = 1'b0;
+            JAL1 = 1'b0;
+            JALR1 = 1'b0;
+            AUIPC1 = 1'b0;
+            ALU_CC1 = 4'b0000;
+            Instr1 = 32'h00000000;
+        end else begin
+            // No hazard
+            hazard = 1'b1;
+            RegWrite1 = RegWriteID;
+            MemtoReg1 = MemtoRegID;
+            ALUSrc1 = ALUSrcID;
+            MemWrite1 = MemWriteID;
+            MemRead1 = MemReadID;
+            Branch1 = BranchID;
+            JAL1 = JALID;
+            JALR1 = JALRID;
+            AUIPC1 = AUIPCID;
+            ALU_CC1 = ALU_CCID;
+            Instr1 = InstrID;
+        end
+    end
+
+endmodule

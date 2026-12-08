@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/6485fa7748e7e3c584a16282551e243d7518900e91f2c32d6286590b094958b8.txt","always @(*) begin\n        sum = 0;\n        for(j = 0; j < LENGTH; j = j + 1) begin\n            sum = sum + dataArray[j];\n        end\n        result = sum / LENGTH;\n    end");

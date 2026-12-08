@@ -1,0 +1,23 @@
+module mj_h_mux2 (
+    mx_out,
+    in1,
+    in0,
+    sel,
+    sel_l
+);
+
+  output mx_out;
+  input in1;
+  input in0;
+  input sel;
+  input sel_l;
+
+  mj_p_mux2 mux_0 (
+      .mx_out(mx_out),
+      .in1(in1),
+      .in0(in0),
+      .sel(sel),
+      .sel_l(sel_l)
+  );
+
+endmodule

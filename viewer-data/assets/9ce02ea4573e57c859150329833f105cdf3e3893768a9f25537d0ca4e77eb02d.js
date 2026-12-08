@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/9ce02ea4573e57c859150329833f105cdf3e3893768a9f25537d0ca4e77eb02d.txt","{\n  \"top_module\": \"SDP_X_chn_trt_out_rsci_unreg\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

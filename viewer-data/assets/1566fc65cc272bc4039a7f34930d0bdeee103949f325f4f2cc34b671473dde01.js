@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/1566fc65cc272bc4039a7f34930d0bdeee103949f325f4f2cc34b671473dde01.txt","module mg_03560 (A,B,Z);\ninput A, B; \n  output Z; \n  assign Z = ~(A^B); \n endmodule");

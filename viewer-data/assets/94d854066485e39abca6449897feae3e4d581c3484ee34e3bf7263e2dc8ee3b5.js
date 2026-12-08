@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/94d854066485e39abca6449897feae3e4d581c3484ee34e3bf7263e2dc8ee3b5.txt","(sym_lib_table\n  (lib (name dualpmod-rescue)(type Legacy)(uri ${KIPRJMOD}/dualpmod-rescue.lib)(options \"\")(descr \"\"))\n)\n");

@@ -1,0 +1,39 @@
+module rtlpp_05082 (
+    Q      ,
+    CLK    ,
+    D      ,
+    SCD    ,
+    SCE    ,
+    RESET_B,
+    VPWR   ,
+    VGND   ,
+    VPB    ,
+    VNB
+);
+
+    output Q      ;
+    input  CLK    ;
+    input  D      ;
+    input  SCD    ;
+    input  SCE    ;
+    input  RESET_B;
+    input  VPWR   ;
+    input  VGND   ;
+    input  VPB    ;
+    input  VNB    ;
+
+    // Internal registers and wires
+    reg Q_internal;
+
+    always @ (posedge CLK or negedge RESET_B) begin
+        if (!RESET_B)
+            Q_internal <= 1'b0;
+        else if (SCE)
+            Q_internal <= SCD;
+        else
+            Q_internal <= D;
+    end
+
+    assign Q = Q_internal;
+
+endmodule

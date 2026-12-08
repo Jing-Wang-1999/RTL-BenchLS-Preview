@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/96c03c5033cee67c77a26f96d0edffce1009126b815edaf535c13cff95666836.txt","{\n  \"top_module\": \"zet_othop\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

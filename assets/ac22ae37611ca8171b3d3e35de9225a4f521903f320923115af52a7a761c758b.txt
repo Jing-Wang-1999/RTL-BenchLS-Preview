@@ -1,0 +1,6 @@
+# Packer FIFO advertises input readiness during reset
+
+The packer can accept an input transfer while its storage is held clear.
+Suppress the input-ready and output-valid handshakes during reset and the
+registered clear interval. Resume normal transfers once the clear interval
+ends. Keep both packing directions and all existing port widths.

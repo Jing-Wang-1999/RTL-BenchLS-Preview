@@ -1,0 +1,26 @@
+module txchar(
+    input clk,
+    input rstn,
+    output reg tx
+);
+    reg [7:0] data = 8'b10101010; // Example data to be transmitted
+    reg [3:0] bitpos = 0;
+    reg sending = 0;
+
+    always @(posedge clk or negedge rstn) begin
+        if (!rstn) begin
+            sending <= 0;
+            bitpos <= 0;
+            tx <= 1;
+        end else if (!sending) begin
+            sending <= 1;
+            bitpos <= 0;
+        end else if (bitpos < 8) begin
+            tx <= data[bitpos];
+            bitpos <= bitpos + 1;
+        end else begin
+            sending <= 0;
+            tx <= 1;
+        end
+    end
+endmodule

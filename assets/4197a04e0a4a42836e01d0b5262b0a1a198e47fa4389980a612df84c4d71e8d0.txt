@@ -1,0 +1,5 @@
+# Standard SPI transmit drives the wrong output pin
+
+When the shift register transmits in Standard mode, drive the leading
+bit of the outgoing byte on SD0. The other three outputs must be zero.
+Preserve the existing routing for Dual and Quad transfers.

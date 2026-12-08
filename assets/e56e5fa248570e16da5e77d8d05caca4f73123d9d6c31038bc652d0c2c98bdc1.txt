@@ -1,0 +1,37 @@
+module origen_013331(
+    input [3:0] inputs,
+    input en,
+    input dir,
+    output reg [3:0] outputs,
+    output reg cout
+);
+
+always @(*) begin
+    if (!en) begin
+        outputs = inputs;
+        cout = 1'b0;
+    end else begin
+        if (inputs > 4'd9) begin
+            outputs = 4'd0;
+            cout = 1'b0;
+        end else if (dir) begin
+            if (inputs == 4'd9) begin
+                outputs = 4'd0;
+                cout = 1'b1;
+            end else begin
+                outputs = inputs + 1'b1;
+                cout = 1'b0;
+            end
+        end else begin
+            if (inputs == 4'd0) begin
+                outputs = 4'd9;
+                cout = 1'b1;
+            end else begin
+                outputs = inputs - 1'b1;
+                cout = 1'b0;
+            end
+        end
+    end
+end
+
+endmodule

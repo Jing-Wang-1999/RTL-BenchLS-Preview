@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e92889f7c465c96e2ba1250ec50ede9a714b084de256c96ca3dce49f64e18cdc.txt","# PCU: misses events\n\nThe PCU will at most increment the counters by one in a cycle. If there is more than one event enabled for a register, they are not counted. The workaround is to enable at most one event class per counter.\n");

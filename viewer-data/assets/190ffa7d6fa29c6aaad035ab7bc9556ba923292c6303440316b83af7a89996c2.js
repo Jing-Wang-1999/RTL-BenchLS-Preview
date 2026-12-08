@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/190ffa7d6fa29c6aaad035ab7bc9556ba923292c6303440316b83af7a89996c2.txt","--- a/requirements.txt\n+++ b/requirements.txt\n@@ -1,5 +1,5 @@\n PyYAML\n-bitstring\n+bitstring==3.1.9\n Sphinx\n Pallets-Sphinx-Themes\n sphinxcontrib-log-cabinet\n\n");

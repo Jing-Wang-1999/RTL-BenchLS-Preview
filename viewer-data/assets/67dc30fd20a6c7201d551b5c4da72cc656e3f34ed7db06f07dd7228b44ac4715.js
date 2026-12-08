@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/67dc30fd20a6c7201d551b5c4da72cc656e3f34ed7db06f07dd7228b44ac4715.txt","{\n  \"top_module\": \"remove_parity\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

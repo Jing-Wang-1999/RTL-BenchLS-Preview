@@ -1,0 +1,42 @@
+module origen_164477(
+    input [4:0] IDRegRs,
+    input [4:0] IDRegRt,
+    input [4:0] EXRegRt,
+    input EXMemRead,
+    input stall,
+    output reg PCWrite,
+    output reg IFIDWrite,
+    output reg HazMuxCon,
+    output reg IDEXWrite,
+    output reg EXMEMWrite,
+    output reg MEMWBWrite
+);
+
+always @(*) begin
+    if (stall) begin
+        PCWrite = 0;
+        IFIDWrite = 0;
+        HazMuxCon = 0;
+        IDEXWrite = 0;
+        EXMEMWrite = 0;
+        MEMWBWrite = 0;
+    end
+    else if (EXMemRead && ((IDRegRs == EXRegRt) || (IDRegRt == EXRegRt))) begin
+        PCWrite = 0;
+        IFIDWrite = 0;
+        HazMuxCon = 0;
+        IDEXWrite = 0;
+        EXMEMWrite = 0;
+        MEMWBWrite = 0;
+    end
+    else begin
+        PCWrite = 1;
+        IFIDWrite = 1;
+        HazMuxCon = 1;
+        IDEXWrite = 1;
+        EXMEMWrite = 1;
+        MEMWBWrite = 1;
+    end
+end
+
+endmodule

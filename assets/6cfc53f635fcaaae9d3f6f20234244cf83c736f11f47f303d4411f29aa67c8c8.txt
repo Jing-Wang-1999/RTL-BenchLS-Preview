@@ -1,0 +1,43 @@
+module origen_101804 (
+    input logic [2:0] state_i,
+    input logic [3:0] current_digit_i,
+    output logic [6:0] segment_o
+);
+
+    // Parameters for hexadecimal digits
+    localparam [3:0] DIGIT_0 = 4'h0, DIGIT_1 = 4'h1, DIGIT_2 = 4'h2, DIGIT_3 = 4'h3,
+                     DIGIT_4 = 4'h4, DIGIT_5 = 4'h5, DIGIT_6 = 4'h6, DIGIT_7 = 4'h7,
+                     DIGIT_8 = 4'h8, DIGIT_9 = 4'h9, DIGIT_A = 4'hA, DIGIT_B = 4'hB,
+                     DIGIT_C = 4'hC, DIGIT_D = 4'hD, DIGIT_E = 4'hE, DIGIT_F = 4'hF;
+
+    // Parameters for seven-segment display patterns (active low)
+    localparam [6:0] SEGMENT_0 = 7'b1000000, SEGMENT_1 = 7'b1111001, SEGMENT_2 = 7'b0100100,
+                     SEGMENT_3 = 7'b0110000, SEGMENT_4 = 7'b0011001, SEGMENT_5 = 7'b0010010,
+                     SEGMENT_6 = 7'b0000010, SEGMENT_7 = 7'b1111000, SEGMENT_8 = 7'b0000000,
+                     SEGMENT_9 = 7'b0010000, SEGMENT_A = 7'b0001000, SEGMENT_B = 7'b0000011,
+                     SEGMENT_C = 7'b1000110, SEGMENT_D = 7'b0100001, SEGMENT_E = 7'b0000110,
+                     SEGMENT_F = 7'b0001110, SEGMENT_BLANK = 7'b1111111;
+
+    always_comb begin
+        case (current_digit_i)
+            DIGIT_0: segment_o = SEGMENT_0;
+            DIGIT_1: segment_o = SEGMENT_1;
+            DIGIT_2: segment_o = SEGMENT_2;
+            DIGIT_3: segment_o = SEGMENT_3;
+            DIGIT_4: segment_o = SEGMENT_4;
+            DIGIT_5: segment_o = SEGMENT_5;
+            DIGIT_6: segment_o = SEGMENT_6;
+            DIGIT_7: segment_o = SEGMENT_7;
+            DIGIT_8: segment_o = SEGMENT_8;
+            DIGIT_9: segment_o = SEGMENT_9;
+            DIGIT_A: segment_o = SEGMENT_A;
+            DIGIT_B: segment_o = SEGMENT_B;
+            DIGIT_C: segment_o = SEGMENT_C;
+            DIGIT_D: segment_o = SEGMENT_D;
+            DIGIT_E: segment_o = SEGMENT_E;
+            DIGIT_F: segment_o = SEGMENT_F;
+            default: segment_o = SEGMENT_BLANK;
+        endcase
+    end
+
+endmodule

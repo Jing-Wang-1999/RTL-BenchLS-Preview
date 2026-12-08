@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/cc9b0b7b02df94ba446d5c986d6258dacf2470e9950af0f1022c1e0193131ce3.txt","{\n  \"top_module\": \"oh_dpram\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

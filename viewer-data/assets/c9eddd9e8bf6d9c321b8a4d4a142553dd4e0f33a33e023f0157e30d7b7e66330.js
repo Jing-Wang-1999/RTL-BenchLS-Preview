@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c9eddd9e8bf6d9c321b8a4d4a142553dd4e0f33a33e023f0157e30d7b7e66330.txt","# ADC normal scan asserts completion before both sample registers are ready\n\nSignal completion once the channel registers hold both converted samples.\nThe completion pulse must last one clock cycle.\n");

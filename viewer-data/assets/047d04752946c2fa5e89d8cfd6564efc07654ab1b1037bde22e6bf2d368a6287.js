@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/047d04752946c2fa5e89d8cfd6564efc07654ab1b1037bde22e6bf2d368a6287.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n`include \"i2c_base_seq.sv\"\n`include \"i2c_device_response_seq.sv\"\n`include \"i2c_target_base_seq.sv\"\n");

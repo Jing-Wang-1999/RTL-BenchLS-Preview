@@ -1,0 +1,49 @@
+module origen_201226(
+    input A,
+    input B,
+    input CIn,
+    output O,
+    output COut
+);
+
+wire Zero, One, true, false;
+assign Zero = 1'b0;
+assign One = 1'b1;
+assign true = 1'b1;
+assign false = 1'b0;
+
+wire Inputs_A, Inputs_B, Inputs_CIn;
+assign Inputs_A = A;
+assign Inputs_B = B;
+assign Inputs_CIn = CIn;
+
+wire P;
+wire FullAdder_L14F27T46_Expr, FullAdder_L16F26T40_Expr, FullAdder_L17F29T70_Expr, FullAdder_L17F30T49_Expr, FullAdder_L17F55T69_Expr;
+wire FullAdder_L14F27T46_Expr_1, FullAdder_L14F27T46_Expr_2, FullAdder_L16F26T40_Expr_1, FullAdder_L16F26T40_Expr_2, FullAdder_L17F29T70_Expr_1, FullAdder_L17F29T70_Expr_2, FullAdder_L17F30T49_Expr_1, FullAdder_L17F30T49_Expr_2, FullAdder_L17F55T69_Expr_1, FullAdder_L17F55T69_Expr_2;
+
+assign FullAdder_L14F27T46_Expr_1 = Inputs_A;
+assign FullAdder_L14F27T46_Expr_2 = Inputs_B;
+assign FullAdder_L14F27T46_Expr = FullAdder_L14F27T46_Expr_1 ^ FullAdder_L14F27T46_Expr_2;
+
+assign FullAdder_L16F26T40_Expr_1 = FullAdder_L14F27T46_Expr;
+assign FullAdder_L16F26T40_Expr_2 = Inputs_CIn;
+assign FullAdder_L16F26T40_Expr = FullAdder_L16F26T40_Expr_1 ^ FullAdder_L16F26T40_Expr_2;
+
+assign P = FullAdder_L16F26T40_Expr;
+
+assign FullAdder_L17F29T70_Expr_1 = Inputs_A;
+assign FullAdder_L17F29T70_Expr_2 = Inputs_B;
+assign FullAdder_L17F29T70_Expr = FullAdder_L17F29T70_Expr_1 & FullAdder_L17F29T70_Expr_2;
+
+assign FullAdder_L17F30T49_Expr_1 = FullAdder_L14F27T46_Expr;
+assign FullAdder_L17F30T49_Expr_2 = Inputs_CIn;
+assign FullAdder_L17F30T49_Expr = FullAdder_L17F30T49_Expr_1 & FullAdder_L17F30T49_Expr_2;
+
+assign FullAdder_L17F55T69_Expr_1 = FullAdder_L17F29T70_Expr;
+assign FullAdder_L17F55T69_Expr_2 = FullAdder_L17F30T49_Expr;
+assign FullAdder_L17F55T69_Expr = FullAdder_L17F55T69_Expr_1 | FullAdder_L17F55T69_Expr_2;
+
+assign O = P;
+assign COut = FullAdder_L17F55T69_Expr;
+
+endmodule

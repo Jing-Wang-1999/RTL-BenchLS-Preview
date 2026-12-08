@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e474cf5dff5fc3eb00735e897ea76817b754ba29a038ddd671b22dd694309825.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\nmerge = xmerge;\n\n// Turn on xprop for dut only\ninstance { tb.dut } { xpropOn };\n");

@@ -1,0 +1,11 @@
+# Repeating serial byte transmitter
+
+Implement the sequential module `txchar` in `solution.v`.
+
+The single-bit ports are clk, rstn, and tx. Low rstn asynchronously
+sets tx high and clears the sending flag and position counter. These two
+internal registers also start at zero before reset. On the first rising edge
+of each group, start sending, clear the position, and retain tx. On the
+next eight rising edges, drive the bits of byte 0xAA from least to most
+significant. On the following edge, set tx high and clear the sending flag.
+Tx has no power-up initialization.

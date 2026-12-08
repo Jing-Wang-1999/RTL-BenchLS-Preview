@@ -1,0 +1,42 @@
+module origen_078644(
+    input [4:0] ID_rs,
+    input [4:0] ID_rt,
+    input EXE_regwrite,
+    input [4:0] EXE_rd,
+    input EXE_MEM_regwrite,
+    input [4:0] EXE_MEM_rd,
+    output reg [1:0] op1src,
+    output reg [1:0] op2src
+);
+
+reg [4:0] rd;
+
+always @(*) begin
+    rd = EXE_rd;
+end
+
+always @(*) begin
+    // Default: Use register file values
+    op1src = 2'b00;
+    op2src = 2'b00;
+
+    // Check for forwarding from EXE stage
+    if (EXE_regwrite && (rd != 5'b0) && (rd == ID_rs)) begin
+        op1src = 2'b01;
+    end
+    if (EXE_regwrite && (rd != 5'b0) && (rd == ID_rt)) begin
+        op2src = 2'b01;
+    end
+
+    // Check for forwarding from EXE/MEM stage
+    if (EXE_MEM_regwrite && (EXE_MEM_rd != 5'b0) && (EXE_MEM_rd == ID_rs) && 
+        !(EXE_regwrite && (rd != 5'b0) && (rd == ID_rs))) begin
+        op1src = 2'b10;
+    end
+    if (EXE_MEM_regwrite && (EXE_MEM_rd != 5'b0) && (EXE_MEM_rd == ID_rt) && 
+        !(EXE_regwrite && (rd != 5'b0) && (rd == ID_rt))) begin
+        op2src = 2'b10;
+    end
+end
+
+endmodule

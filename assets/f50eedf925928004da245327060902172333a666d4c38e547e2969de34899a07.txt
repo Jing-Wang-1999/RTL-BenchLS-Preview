@@ -1,0 +1,348 @@
+
+
+
+
+`resetall
+`timescale 1ns / 1ps
+`default_nettype none
+
+
+module axil_register_rd #
+(
+    
+    parameter DATA_WIDTH = 32,
+    
+    parameter ADDR_WIDTH = 32,
+    
+    parameter STRB_WIDTH = (DATA_WIDTH/8),
+    
+    
+    parameter AR_REG_TYPE = 1,
+    
+    
+    parameter R_REG_TYPE = 1
+)
+(
+    input  wire                     clk,
+    input  wire                     rst,
+
+    
+    input  wire [ADDR_WIDTH-1:0]    s_axil_araddr,
+    input  wire [2:0]               s_axil_arprot,
+    input  wire                     s_axil_arvalid,
+    output wire                     s_axil_arready,
+    output wire [DATA_WIDTH-1:0]    s_axil_rdata,
+    output wire [1:0]               s_axil_rresp,
+    output wire                     s_axil_rvalid,
+    input  wire                     s_axil_rready,
+
+    
+    output wire [ADDR_WIDTH-1:0]    m_axil_araddr,
+    output wire [2:0]               m_axil_arprot,
+    output wire                     m_axil_arvalid,
+    input  wire                     m_axil_arready,
+    input  wire [DATA_WIDTH-1:0]    m_axil_rdata,
+    input  wire [1:0]               m_axil_rresp,
+    input  wire                     m_axil_rvalid,
+    output wire                     m_axil_rready
+);
+
+generate
+
+
+
+if (AR_REG_TYPE > 1) begin
+
+
+
+reg                    s_axil_arready_reg = 1'b0;
+
+reg [ADDR_WIDTH-1:0]   m_axil_araddr_reg   = {ADDR_WIDTH{1'b0}};
+reg [2:0]              m_axil_arprot_reg   = 3'd0;
+reg                    m_axil_arvalid_reg  = 1'b0, m_axil_arvalid_next;
+
+reg [ADDR_WIDTH-1:0]   temp_m_axil_araddr_reg   = {ADDR_WIDTH{1'b0}};
+reg [2:0]              temp_m_axil_arprot_reg   = 3'd0;
+reg                    temp_m_axil_arvalid_reg  = 1'b0, temp_m_axil_arvalid_next;
+
+
+reg store_axil_ar_input_to_output;
+reg store_axil_ar_input_to_temp;
+reg store_axil_ar_temp_to_output;
+
+assign s_axil_arready  = s_axil_arready_reg;
+
+assign m_axil_araddr   = m_axil_araddr_reg;
+assign m_axil_arprot   = m_axil_arprot_reg;
+assign m_axil_arvalid  = m_axil_arvalid_reg;
+
+
+wire s_axil_arready_early = m_axil_arready | (~temp_m_axil_arvalid_reg & (~m_axil_arvalid_reg | ~s_axil_arvalid));
+
+always @* begin
+    
+    m_axil_arvalid_next = m_axil_arvalid_reg;
+    temp_m_axil_arvalid_next = temp_m_axil_arvalid_reg;
+
+    store_axil_ar_input_to_output = 1'b0;
+    store_axil_ar_input_to_temp = 1'b0;
+    store_axil_ar_temp_to_output = 1'b0;
+
+    if (s_axil_arready_reg) begin
+        
+        if (m_axil_arready | ~m_axil_arvalid_reg) begin
+            
+            m_axil_arvalid_next = s_axil_arvalid;
+            store_axil_ar_input_to_output = 1'b1;
+        end else begin
+            
+            temp_m_axil_arvalid_next = s_axil_arvalid;
+            store_axil_ar_input_to_temp = 1'b1;
+        end
+    end else if (m_axil_arready) begin
+        
+        m_axil_arvalid_next = temp_m_axil_arvalid_reg;
+        temp_m_axil_arvalid_next = 1'b0;
+        store_axil_ar_temp_to_output = 1'b1;
+    end
+end
+
+always @(posedge clk) begin
+    if (rst) begin
+        s_axil_arready_reg <= 1'b0;
+        m_axil_arvalid_reg <= 1'b0;
+        temp_m_axil_arvalid_reg <= 1'b0;
+    end else begin
+        s_axil_arready_reg <= s_axil_arready_early;
+        m_axil_arvalid_reg <= m_axil_arvalid_next;
+        temp_m_axil_arvalid_reg <= temp_m_axil_arvalid_next;
+    end
+
+    
+    if (store_axil_ar_input_to_output) begin
+        m_axil_araddr_reg <= s_axil_araddr;
+        m_axil_arprot_reg <= s_axil_arprot;
+    end else if (store_axil_ar_temp_to_output) begin
+        m_axil_araddr_reg <= temp_m_axil_araddr_reg;
+        m_axil_arprot_reg <= temp_m_axil_arprot_reg;
+    end
+
+    if (store_axil_ar_input_to_temp) begin
+        temp_m_axil_araddr_reg <= s_axil_araddr;
+        temp_m_axil_arprot_reg <= s_axil_arprot;
+    end
+end
+
+end else if (AR_REG_TYPE == 1) begin
+
+
+
+reg                    s_axil_arready_reg = 1'b0;
+
+reg [ADDR_WIDTH-1:0]   m_axil_araddr_reg   = {ADDR_WIDTH{1'b0}};
+reg [2:0]              m_axil_arprot_reg   = 3'd0;
+reg                    m_axil_arvalid_reg  = 1'b0, m_axil_arvalid_next;
+
+
+reg store_axil_ar_input_to_output;
+
+assign s_axil_arready  = s_axil_arready_reg;
+
+assign m_axil_araddr   = m_axil_araddr_reg;
+assign m_axil_arprot   = m_axil_arprot_reg;
+assign m_axil_arvalid  = m_axil_arvalid_reg;
+
+
+wire s_axil_arready_early = !m_axil_arvalid_next;
+
+always @* begin
+    
+    m_axil_arvalid_next = m_axil_arvalid_reg;
+
+    store_axil_ar_input_to_output = 1'b0;
+
+    if (s_axil_arready_reg) begin
+        m_axil_arvalid_next = s_axil_arvalid;
+        store_axil_ar_input_to_output = 1'b1;
+    end else if (m_axil_arready) begin
+        m_axil_arvalid_next = 1'b0;
+    end
+end
+
+always @(posedge clk) begin
+    if (rst) begin
+        s_axil_arready_reg <= 1'b0;
+        m_axil_arvalid_reg <= 1'b0;
+    end else begin
+        s_axil_arready_reg <= s_axil_arready_early;
+        m_axil_arvalid_reg <= m_axil_arvalid_next;
+    end
+
+    
+    if (store_axil_ar_input_to_output) begin
+        m_axil_araddr_reg <= s_axil_araddr;
+        m_axil_arprot_reg <= s_axil_arprot;
+    end
+end
+
+end else begin
+
+    
+    assign m_axil_araddr = s_axil_araddr;
+    assign m_axil_arprot = s_axil_arprot;
+    assign m_axil_arvalid = s_axil_arvalid;
+    assign s_axil_arready = m_axil_arready;
+
+end
+
+
+
+if (R_REG_TYPE > 1) begin
+
+
+
+reg                   m_axil_rready_reg = 1'b0;
+
+reg [DATA_WIDTH-1:0]  s_axil_rdata_reg  = {DATA_WIDTH{1'b0}};
+reg [1:0]             s_axil_rresp_reg  = 2'b0;
+reg                   s_axil_rvalid_reg = 1'b0, s_axil_rvalid_next;
+
+reg [DATA_WIDTH-1:0]  temp_s_axil_rdata_reg  = {DATA_WIDTH{1'b0}};
+reg [1:0]             temp_s_axil_rresp_reg  = 2'b0;
+reg                   temp_s_axil_rvalid_reg = 1'b0, temp_s_axil_rvalid_next;
+
+
+reg store_axil_r_input_to_output;
+reg store_axil_r_input_to_temp;
+reg store_axil_r_temp_to_output;
+
+assign m_axil_rready = m_axil_rready_reg;
+
+assign s_axil_rdata  = s_axil_rdata_reg;
+assign s_axil_rresp  = s_axil_rresp_reg;
+assign s_axil_rvalid = s_axil_rvalid_reg;
+
+
+wire m_axil_rready_early = s_axil_rready | (~temp_s_axil_rvalid_reg & (~s_axil_rvalid_reg | ~m_axil_rvalid));
+
+always @* begin
+    
+    s_axil_rvalid_next = s_axil_rvalid_reg;
+    temp_s_axil_rvalid_next = temp_s_axil_rvalid_reg;
+
+    store_axil_r_input_to_output = 1'b0;
+    store_axil_r_input_to_temp = 1'b0;
+    store_axil_r_temp_to_output = 1'b0;
+
+    if (m_axil_rready_reg) begin
+        
+        if (s_axil_rready | ~s_axil_rvalid_reg) begin
+            
+            s_axil_rvalid_next = m_axil_rvalid;
+            store_axil_r_input_to_output = 1'b1;
+        end else begin
+            
+            temp_s_axil_rvalid_next = m_axil_rvalid;
+            store_axil_r_input_to_temp = 1'b1;
+        end
+    end else if (s_axil_rready) begin
+        
+        s_axil_rvalid_next = temp_s_axil_rvalid_reg;
+        temp_s_axil_rvalid_next = 1'b0;
+        store_axil_r_temp_to_output = 1'b1;
+    end
+end
+
+always @(posedge clk) begin
+    if (rst) begin
+        m_axil_rready_reg <= 1'b0;
+        s_axil_rvalid_reg <= 1'b0;
+        temp_s_axil_rvalid_reg <= 1'b0;
+    end else begin
+        m_axil_rready_reg <= m_axil_rready_early;
+        s_axil_rvalid_reg <= s_axil_rvalid_next;
+        temp_s_axil_rvalid_reg <= temp_s_axil_rvalid_next;
+    end
+
+    
+    if (store_axil_r_input_to_output) begin
+        s_axil_rdata_reg <= m_axil_rdata;
+        s_axil_rresp_reg <= m_axil_rresp;
+    end else if (store_axil_r_temp_to_output) begin
+        s_axil_rdata_reg <= temp_s_axil_rdata_reg;
+        s_axil_rresp_reg <= temp_s_axil_rresp_reg;
+    end
+
+    if (store_axil_r_input_to_temp) begin
+        temp_s_axil_rdata_reg <= m_axil_rdata;
+        temp_s_axil_rresp_reg <= m_axil_rresp;
+    end
+end
+
+end else if (R_REG_TYPE == 1) begin
+
+
+
+reg                   m_axil_rready_reg = 1'b0;
+
+reg [DATA_WIDTH-1:0]  s_axil_rdata_reg  = {DATA_WIDTH{1'b0}};
+reg [1:0]             s_axil_rresp_reg  = 2'b0;
+reg                   s_axil_rvalid_reg = 1'b0, s_axil_rvalid_next;
+
+
+reg store_axil_r_input_to_output;
+
+assign m_axil_rready = m_axil_rready_reg;
+
+assign s_axil_rdata  = s_axil_rdata_reg;
+assign s_axil_rresp  = s_axil_rresp_reg;
+assign s_axil_rvalid = s_axil_rvalid_reg;
+
+
+wire m_axil_rready_early = !s_axil_rvalid_next;
+
+always @* begin
+    
+    s_axil_rvalid_next = s_axil_rvalid_reg;
+
+    store_axil_r_input_to_output = 1'b0;
+
+    if (m_axil_rready_reg) begin
+        s_axil_rvalid_next = m_axil_rvalid;
+        store_axil_r_input_to_output = 1'b1;
+    end else if (s_axil_rready) begin
+        s_axil_rvalid_next = 1'b0;
+    end
+end
+
+always @(posedge clk) begin
+    if (rst) begin
+        m_axil_rready_reg <= 1'b0;
+        s_axil_rvalid_reg <= 1'b0;
+    end else begin
+        m_axil_rready_reg <= m_axil_rready_early;
+        s_axil_rvalid_reg <= s_axil_rvalid_next;
+    end
+
+    
+    if (store_axil_r_input_to_output) begin
+        s_axil_rdata_reg <= m_axil_rdata;
+        s_axil_rresp_reg <= m_axil_rresp;
+    end
+end
+
+end else begin
+
+    
+    assign s_axil_rdata = m_axil_rdata;
+    assign s_axil_rresp = m_axil_rresp;
+    assign s_axil_rvalid = m_axil_rvalid;
+    assign m_axil_rready = s_axil_rready;
+
+end
+
+endgenerate
+
+endmodule
+
+`resetall

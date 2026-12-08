@@ -1,0 +1,8 @@
+# Parallel CRC state update
+
+Implement the combinational module `crc_flat` in `solution.v`.
+
+The ports in order are the 58-bit current state c, one-bit input d and
+58-bit crc_out. Shift c left one bit, inserting zero at bit 0. Compute
+feedback as c[57] XOR d. Put feedback in output bit 0 and XOR it into
+output bit 39. Preserve copied input bits and use four-state XOR.

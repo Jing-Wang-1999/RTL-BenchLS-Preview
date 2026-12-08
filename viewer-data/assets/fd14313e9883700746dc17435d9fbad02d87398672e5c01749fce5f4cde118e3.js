@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/fd14313e9883700746dc17435d9fbad02d87398672e5c01749fce5f4cde118e3.txt","`timescale 1ns / 1ps\nmodule eqcmp(\n\tinput wire [31:0] a,b,\n\toutput wire y\n    );\n\tassign y = (a == b) ? 1 : 0;\nendmodule");

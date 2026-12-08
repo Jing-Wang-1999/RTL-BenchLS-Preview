@@ -1,0 +1,49 @@
+module origen_073979(
+    input [3:0] A,
+    input [3:0] B,
+    input AlB_in,
+    input AgB_in,
+    input AeqB_in,
+    output AlB_out,
+    output AgB_out,
+    output AeqB_out
+);
+
+    wire [3:0] not_A, not_B;
+    wire [3:0] xor_AB;
+    wire [3:0] nand_AB;
+    wire [3:0] or_xor;
+    wire [2:0] or_nand;
+
+    // Generate complements
+    assign not_A = ~A;
+    assign not_B = ~B;
+
+    // XOR operations
+    assign xor_AB = A ^ B;
+
+    // NAND operations
+    assign nand_AB[3] = ~(A[3] & B[3]);
+    assign nand_AB[2] = ~(A[2] & B[2]);
+    assign nand_AB[1] = ~(A[1] & B[1]);
+    assign nand_AB[0] = ~(A[0] & B[0]);
+
+    // OR operations for XOR results
+    assign or_xor[3] = xor_AB[3];
+    assign or_xor[2] = xor_AB[3] | xor_AB[2];
+    assign or_xor[1] = xor_AB[3] | xor_AB[2] | xor_AB[1];
+    assign or_xor[0] = xor_AB[3] | xor_AB[2] | xor_AB[1] | xor_AB[0];
+
+    // OR operations for NAND results
+    assign or_nand[2] = nand_AB[3];
+    assign or_nand[1] = nand_AB[3] | nand_AB[2];
+    assign or_nand[0] = nand_AB[3] | nand_AB[2] | nand_AB[1];
+
+    // Generate final outputs
+    assign AeqB_out = ~or_xor[0] & AeqB_in;
+    assign AlB_out = ~((not_A[3] & B[3]) | (or_xor[3] & not_A[2] & B[2]) | 
+                       (or_xor[2] & not_A[1] & B[1]) | (or_xor[1] & not_A[0] & B[0]) | 
+                       (or_xor[0] & AlB_in));
+    assign AgB_out = ~(AlB_out | AeqB_out);
+
+endmodule

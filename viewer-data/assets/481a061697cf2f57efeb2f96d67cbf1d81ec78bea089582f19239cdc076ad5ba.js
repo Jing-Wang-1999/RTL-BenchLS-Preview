@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/481a061697cf2f57efeb2f96d67cbf1d81ec78bea089582f19239cdc076ad5ba.txt","{\n  \"top_module\": \"arriav_io_ibuf\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

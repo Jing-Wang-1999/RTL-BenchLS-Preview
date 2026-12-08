@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/846e1e2fbc4258b0326ce28e320d6d8fa94e07b1e479ea8d5cfe427a745c820f.txt","{\n  \"repository\": \"openhwgroup/cv32e40p\",\n  \"revision\": \"5bf76abb6625ab9c5708c0de90c842b42de39ff8\",\n  \"required_files\": [\n    \"alu.sv\"\n  ]\n}\n");

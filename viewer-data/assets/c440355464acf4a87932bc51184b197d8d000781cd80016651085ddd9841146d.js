@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/c440355464acf4a87932bc51184b197d8d000781cd80016651085ddd9841146d.txt","#include <stdio.h>\n#include <stdlib.h>\n\nint main(int argc, char *argv[])\n{\n    /* inline assembly */\n    asm volatile(\"ecall\");\n    /* write something to stdout */\n    printf(\"hello world!\\n\");\n    return EXIT_SUCCESS;\n}\n");

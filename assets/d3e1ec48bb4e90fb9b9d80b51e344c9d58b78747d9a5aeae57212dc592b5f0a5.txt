@@ -1,0 +1,78 @@
+`timescale 1ns/100ps
+module src_fifo_inf #(
+  parameter ID_WIDTH = 3,
+  parameter DATA_WIDTH = 64,
+  parameter BEATS_PER_BURST_WIDTH = 4
+) (
+  input clk,
+  input resetn,
+  input enable,
+  output enabled,
+  input [ID_WIDTH-1:0] request_id,
+  output [ID_WIDTH-1:0] response_id,
+  input eot,
+  output bl_valid,
+  input bl_ready,
+  output [BEATS_PER_BURST_WIDTH-1:0] measured_last_burst_length,
+  input en,
+  input [DATA_WIDTH-1:0] din,
+  output reg overflow,
+  output xfer_req,
+  output fifo_valid,
+  output [DATA_WIDTH-1:0] fifo_data,
+  output fifo_last,
+  input req_valid,
+  output req_ready,
+  input [BEATS_PER_BURST_WIDTH-1:0] req_last_burst_length,
+  input req_sync_transfer_start,
+  input req_sync
+);
+  wire ready;
+  wire sync;
+  wire valid;
+  assign enabled = enable;
+  assign sync = req_sync;
+  assign valid = en;
+  always @(posedge clk)
+  begin
+    if (enable) begin
+      overflow <= en & ~ready;
+    end else begin
+      overflow <= en;
+    end
+  end
+  data_mover #(
+    .ID_WIDTH(ID_WIDTH),
+    .DATA_WIDTH(DATA_WIDTH),
+    .BEATS_PER_BURST_WIDTH(BEATS_PER_BURST_WIDTH)
+  ) i_data_mover (
+    .clk(clk),
+    .resetn(resetn),
+    .xfer_req(xfer_req),
+    .request_id(request_id),
+    .response_id(response_id),
+    .eot(eot),
+    .rewind_req_valid(),
+    .rewind_req_ready(1'b0),
+    .rewind_req_data(),
+    .bl_valid(bl_valid),
+    .bl_ready(bl_ready),
+    .measured_last_burst_length(measured_last_burst_length),
+    .block_descr_to_dst(),
+    .source_id(),
+    .source_eot(),
+    .req_valid(req_valid),
+    .req_ready(req_ready),
+    .req_last_burst_length(req_last_burst_length),
+    .req_sync_transfer_start(req_sync_transfer_start),
+    .req_xlast(1'b0),
+    .s_axi_ready(ready),
+    .s_axi_valid(valid),
+    .s_axi_data(din),
+    .s_axi_sync(sync),
+    .s_axi_last(1'b0),
+    .m_axi_valid(fifo_valid),
+    .m_axi_data(fifo_data),
+    .m_axi_last(fifo_last),
+    .m_axi_partial_burst());
+endmodule

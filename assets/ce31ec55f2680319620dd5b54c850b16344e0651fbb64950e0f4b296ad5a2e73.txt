@@ -1,0 +1,22 @@
+module simple_synchronizer (
+    input wire clk,
+    input wire din,
+    output reg dout,
+    input wire reset_n
+);
+  reg synch1;
+
+  always @(posedge clk or negedge reset_n)
+  begin
+    if (!reset_n)
+    begin
+      synch1 <= 0;
+      dout <= 0;
+    end
+    else
+    begin
+      synch1 <= din;
+      dout <= synch1;
+    end
+  end
+endmodule

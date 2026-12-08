@@ -1,0 +1,32 @@
+{
+  "repository": "lowRISC/opentitan",
+  "base_commit": "b4f912be80644aa817f8c10937b60fc7a20b729d",
+  "head_commit": "f71013fb5eff42692f20ce817e71c61de64fe0f8",
+  "task_id": "lowRISC_opentitan_spi_adc_done_pin_f71013fb5eff",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "hw/ip/adc_ctrl/rtl/adc_ctrl_fsm.sv"
+  ],
+  "additions": 2,
+  "deletions": 18,
+  "issue_info": {
+    "title": "ADC normal scan asserts completion before both sample registers are ready",
+    "body": "Signal completion once the channel registers hold both converted samples.\nThe completion pulse must last one clock cycle."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/lowRISC/opentitan/commit/f71013fb5eff42692f20ce817e71c61de64fe0f8"
+  },
+  "patches": [
+    {
+      "filename": "hw/ip/adc_ctrl/rtl/adc_ctrl_fsm.sv",
+      "additions": 2,
+      "deletions": 18,
+      "changes": 20,
+      "patch": "@@ -222,7 +222,7 @@ module adc_ctrl_fsm\n     fsm_state_d = fsm_state_q;\n     //outputs\n     adc_chn_sel_o = 2'b0;\n-    adc_pd_o = 1'b1;//default value\n+    adc_pd_o = 1'b0;//default value\n     pwrup_timer_cnt_clr = 1'b0;\n     pwrup_timer_cnt_en = 1'b0;\n     lp_sample_cnt_clr = 1'b0;\n@@ -237,13 +237,13 @@ module adc_ctrl_fsm\n \n     unique case (fsm_state_q)\n       PWRDN: begin\n+        adc_pd_o = 1'b1;\n         if (trigger_l2h) begin\n           fsm_state_d = PWRUP;\n         end\n       end\n \n       PWRUP: begin\n-        adc_pd_o = 1'b0;\n         if (pwrup_timer_cnt_q != cfg_pwrup_time_i) begin\n           pwrup_timer_cnt_en = 1'b1;\n         end\n@@ -254,7 +254,6 @@ module adc_ctrl_fsm\n       end\n \n       IDLE: begin\n-        adc_pd_o = 1'b0;\n         if (cfg_oneshot_mode_i) begin\n           fsm_state_d = ONEST_0;\n         end\n@@ -267,7 +266,6 @@ module adc_ctrl_fsm\n       end\n \n       ONEST_0: begin\n-        adc_pd_o = 1'b0;\n         adc_chn_sel_o = 2'b01;\n         if (adc_d_val_i) begin//sample chn0 value\n           fsm_state_d = ONEST_021;\n@@ -275,14 +273,12 @@ module adc_ctrl_fsm\n       end\n \n       ONEST_021: begin//transition between chn0 and chn1; adc_chn_sel_o=2'b0\n-        adc_pd_o = 1'b0;\n         if (!adc_d_val_i) begin\n           fsm_state_d = ONEST_1;\n         end\n       end\n \n       ONEST_1: begin\n-        adc_pd_o = 1'b0;\n         adc_chn_sel_o = 2'b10;\n         if (adc_d_val_i) begin//sample chn1 value\n           fsm_state_d = ONEST_DONE;\n@@ -297,7 +293,6 @@ module adc_ctrl_fsm\n       end\n \n       LP_0: begin\n-        adc_pd_o = 1'b0;\n         adc_chn_sel_o = 2'b01;\n         if (adc_d_val_i) begin//sample chn0 value\n           fsm_state_d = LP_021;\n@@ -305,14 +300,12 @@ module adc_ctrl_fsm\n       end\n \n       LP_021: begin//transition between chn0 and chn1; adc_chn_sel_o=2'b0\n-        adc_pd_o = 1'b0;\n         if (!adc_d_val_i) begin\n           fsm_state_d = LP_1;\n         end\n       end\n \n       LP_1: begin\n-        adc_pd_o = 1'b0;\n         adc_chn_sel_o = 2'b10;\n         if (adc_d_val_i) begin//sample chn1 value\n           fsm_state_d = LP_EVAL;\n@@ -320,7 +313,6 @@ module adc_ctrl_fsm\n       end\n \n       LP_EVAL: begin\n-        adc_pd_o = 1'b0;\n         // do not transition forward until handshake with ADC is complete\n         if (!adc_d_val_i) begin\n           ld_match = 1'b1;\n@@ -338,7 +330,6 @@ module adc_ctrl_fsm\n       end\n \n       LP_SLP: begin\n-        adc_pd_o = 1'b1;\n         if (wakeup_timer_cnt_q  != cfg_wakeup_time_i) begin\n           wakeup_timer_cnt_en = 1'b1;\n         end\n@@ -349,7 +340,6 @@ module adc_ctrl_fsm\n       end\n \n       LP_PWRUP: begin\n-        adc_pd_o = 1'b0;\n         if (pwrup_timer_cnt_q != cfg_pwrup_time_i) begin\n           pwrup_timer_cnt_en = 1'b1;\n         end\n@@ -360,7 +350,6 @@ module adc_ctrl_fsm\n       end\n \n       NP_0: begin\n-        adc_pd_o = 1'b0;\n         adc_chn_sel_o = 2'b01;\n         if (adc_d_val_i) begin//sample chn0 value\n           fsm_state_d = NP_021;\n@@ -368,14 +357,12 @@ module adc_ctrl_fsm\n       end\n \n       NP_021: begin//transition between chn0 and chn1; adc_chn_sel_o=2'b0\n-        adc_pd_o = 1'b0;\n         if (!adc_d_val_i) begin\n           fsm_state_d = NP_1;\n         end\n       end\n \n       NP_1: begin\n-        adc_pd_o = 1'b0;\n         adc_chn_sel_o = 2'b10;\n         if (adc_d_val_i) begin//sample chn1 value\n           fsm_state_d = NP_EVAL;\n@@ -383,8 +370,6 @@ module adc_ctrl_fsm\n       end\n \n       NP_EVAL: begin\n-        adc_pd_o = 1'b0;\n-\n         // do not transition forward until handshake with ADC is complete\n         if (!adc_d_val_i) begin\n           ld_match = 1'b1;\n@@ -397,7 +382,6 @@ module adc_ctrl_fsm\n           end else if (np_sample_cnt_q == np_sample_cnt_thresh) begin\n             fsm_state_d = NP_DONE;\n             np_sample_cnt_clr = 1'b1;\n-            adc_ctrl_done_o = 1'b1;\n           end\n         end\n       end"
+    }
+  ]
+}

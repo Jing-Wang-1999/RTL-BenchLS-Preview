@@ -1,0 +1,46 @@
+module origen_167531(
+    input rst_stall,
+    input RegWrite_out_IDEX, Rd_addr_out_IDEX,
+    input RegWrite_out_EXMem, Rd_addr_out_EXMem,
+    input Rs1_addr_ID, Rs2_addr_ID,
+    input Rs1_used, Rs2_used,
+    input PCSrc_MEMWB,
+
+    output reg en_IF,
+    output reg en_IFID,
+    output reg NOP_IFID, NOP_IDEX, NOP_EXMEM
+);
+
+always @(*) begin
+    if (rst_stall) begin
+        en_IF = 1;
+        en_IFID = 1;
+        NOP_IFID = 0;
+        NOP_IDEX = 0;
+        NOP_EXMEM = 0;
+    end
+    else if (PCSrc_MEMWB) begin
+        en_IF = 1;
+        en_IFID = 1;
+        NOP_IFID = 1;
+        NOP_IDEX = 1;
+        NOP_EXMEM = 1;
+    end
+    else if ((Rs1_used && (Rs1_addr_ID == Rd_addr_out_IDEX || Rs1_addr_ID == Rd_addr_out_EXMem)) ||
+             (Rs2_used && (Rs2_addr_ID == Rd_addr_out_IDEX || Rs2_addr_ID == Rd_addr_out_EXMem))) begin
+        en_IF = 0;
+        en_IFID = 0;
+        NOP_IFID = 1;
+        NOP_IDEX = 1;
+        NOP_EXMEM = 0;
+    end
+    else begin
+        en_IF = 1;
+        en_IFID = 1;
+        NOP_IFID = 0;
+        NOP_IDEX = 0;
+        NOP_EXMEM = 0;
+    end
+end
+
+endmodule

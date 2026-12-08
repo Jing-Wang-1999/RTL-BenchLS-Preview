@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d5486b0ad068a7f18d95afada6fcf315d10786a7ee4267028c0cfe05986f1efa.txt","{\n  \"top_module\": \"dcache_core_tag_ram\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,32 @@
+{
+  "repository": "lowRISC/ibex",
+  "base_commit": "65bf9c94f9611f7e0ab1db49d8181ef97cb5c4fb",
+  "head_commit": "3f9022a16d7b8e82deb1272d767d9e9e766d0e0f",
+  "task_id": "lowRISC_ibex_lsu_split_fault_address_3f9022a16d7b",
+  "issue_number": null,
+  "pr_number": null,
+  "issue_url": null,
+  "pr_url": null,
+  "verilog_files": [
+    "rtl/ibex_load_store_unit.sv"
+  ],
+  "additions": 8,
+  "deletions": 4,
+  "issue_info": {
+    "title": "A split load reports the wrong address when the second bus access faults",
+    "body": "An unaligned load can span two aligned bus accesses. If the first access\nsucceeds and the second faults, the load-store unit reports the raw\nincremented address as the fault address. Report the aligned bus address for\nthe second part while preserving the calculated address for failures on\nthe first or only access."
+  },
+  "source_info": {
+    "source_type": "upstream_git_commit",
+    "commit_url": "https://github.com/lowRISC/ibex/commit/3f9022a16d7b8e82deb1272d767d9e9e766d0e0f"
+  },
+  "patches": [
+    {
+      "filename": "rtl/ibex_load_store_unit.sv",
+      "additions": 8,
+      "deletions": 4,
+      "changes": 12,
+      "patch": "@@ -68,7 +68,7 @@ module ibex_load_store_unit\n \n   logic [31:0]  data_addr;\n   logic [31:0]  data_addr_w_aligned;\n-  logic [31:0]  addr_last_q;\n+  logic [31:0]  addr_last_q, addr_last_d;\n \n   logic         addr_update;\n   logic         ctrl_update;\n@@ -206,13 +206,17 @@ module ibex_load_store_unit\n     end\n   end\n \n-  // Store last address for mtval + AGU for misaligned transactions.\n-  // Do not update in case of errors, mtval needs the (first) failing address\n+  // Store last address for mtval + AGU for misaligned transactions.  Do not update in case of\n+  // errors, mtval needs the (first) failing address.  Where an aligned access or the first half of\n+  // a misaligned access sees an error provide the calculated access address. For the second half of\n+  // a misaligned access provide the word aligned address of the second half.\n+  assign addr_last_d = addr_incr_req_o ? data_addr_w_aligned : data_addr;\n+\n   always_ff @(posedge clk_i or negedge rst_ni) begin\n     if (!rst_ni) begin\n       addr_last_q <= '0;\n     end else if (addr_update) begin\n-      addr_last_q <= data_addr;\n+      addr_last_q <= addr_last_d;\n     end\n   end\n "
+    }
+  ]
+}

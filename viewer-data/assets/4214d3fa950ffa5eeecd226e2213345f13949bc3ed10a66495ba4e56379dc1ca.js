@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4214d3fa950ffa5eeecd226e2213345f13949bc3ed10a66495ba4e56379dc1ca.txt","{\n  \"top_module\": \"vdu_ram_2k_char\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/a51ed25834d2a2a467af6038a81506b359d59e1ef7b6ef5bd2a33b73e316a313.txt","{\n  \"top_module\": \"lab3_2\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

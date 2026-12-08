@@ -1,0 +1,43 @@
+module origen_074376 (
+    input wire iCtrl,
+    input wire [2:0] PCSrc,
+    input wire [1:0] RegDst,
+    input wire RegWr,
+    input wire ALUSrc1,
+    input wire ALUSrc2,
+    input wire [5:0] ALUFun,
+    input wire Sign,
+    input wire MemWr,
+    input wire MemRd,
+    input wire [1:0] MemToReg,
+    input wire EXTOp,
+    input wire LUOp,
+    
+    output wire [2:0] oPCSrc,
+    output wire [1:0] oRegDst,
+    output wire oRegWr,
+    output wire oALUSrc1,
+    output wire oALUSrc2,
+    output wire [5:0] oALUFun,
+    output wire oSign,
+    output wire oMemWr,
+    output wire oMemRd,
+    output wire [1:0] oMemToReg,
+    output wire oEXTOp,
+    output wire oLUOp
+);
+
+    assign oPCSrc = iCtrl ? 3'b000 : PCSrc;
+    assign oRegDst = iCtrl ? 2'b00 : RegDst;
+    assign oRegWr = iCtrl ? 1'b0 : RegWr;
+    assign oALUSrc1 = iCtrl ? 1'b0 : ALUSrc1;
+    assign oALUSrc2 = iCtrl ? 1'b0 : ALUSrc2;
+    assign oALUFun = iCtrl ? 6'b000000 : ALUFun;
+    assign oSign = iCtrl ? 1'b0 : Sign;
+    assign oMemWr = iCtrl ? 1'b0 : MemWr;
+    assign oMemRd = iCtrl ? 1'b0 : MemRd;
+    assign oMemToReg = iCtrl ? 2'b00 : MemToReg;
+    assign oEXTOp = iCtrl ? 1'b0 : EXTOp;
+    assign oLUOp = iCtrl ? 1'b0 : LUOp;
+
+endmodule

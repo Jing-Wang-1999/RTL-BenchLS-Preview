@@ -1,0 +1,45 @@
+module origen_022197 (
+    input [1:0] opcode,
+    input [15:0] Shift_In,
+    input [15:0] Shift_Val,
+    output [15:0] Shift_Out
+);
+
+    wire [15:0] s1, s2, s3, s4;
+
+    // Stage 1: Shift by 0 or 1
+    assign s1 = Shift_Val[0] ? (
+        opcode == 2'b00 ? {Shift_In[14:0], 1'b0} :
+        opcode == 2'b01 ? {Shift_In[15], Shift_In[15:1]} :
+        opcode == 2'b10 ? {Shift_In[0], Shift_In[15:1]} :
+        Shift_In
+    ) : Shift_In;
+
+    // Stage 2: Shift by 0 or 2
+    assign s2 = Shift_Val[1] ? (
+        opcode == 2'b00 ? {s1[13:0], 2'b00} :
+        opcode == 2'b01 ? {{2{s1[15]}}, s1[15:2]} :
+        opcode == 2'b10 ? {s1[1:0], s1[15:2]} :
+        s1
+    ) : s1;
+
+    // Stage 3: Shift by 0 or 4
+    assign s3 = Shift_Val[2] ? (
+        opcode == 2'b00 ? {s2[11:0], 4'b0000} :
+        opcode == 2'b01 ? {{4{s2[15]}}, s2[15:4]} :
+        opcode == 2'b10 ? {s2[3:0], s2[15:4]} :
+        s2
+    ) : s2;
+
+    // Stage 4: Shift by 0 or 8
+    assign s4 = Shift_Val[3] ? (
+        opcode == 2'b00 ? {s3[7:0], 8'b00000000} :
+        opcode == 2'b01 ? {{8{s3[15]}}, s3[15:8]} :
+        opcode == 2'b10 ? {s3[7:0], s3[15:8]} :
+        s3
+    ) : s3;
+
+    // Final output
+    assign Shift_Out = s4;
+
+endmodule

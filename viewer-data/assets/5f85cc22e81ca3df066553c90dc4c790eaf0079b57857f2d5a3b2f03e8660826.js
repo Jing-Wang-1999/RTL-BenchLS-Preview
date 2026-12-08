@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5f85cc22e81ca3df066553c90dc4c790eaf0079b57857f2d5a3b2f03e8660826.txt","# `redirector`\nThe redirector container is a minimal nginx deployment that is responsible for upgrading HTTP connections to HTTPS via a redirect and for redirecting requests to the top-level domain if they arrive on a subdomain (like www).\n");

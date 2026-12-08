@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/e726eab52287444806e34b3e82a06c86bb1be5496fa56acd3ad28b4184b7c66c.txt","#include <stdio.h>\n#include <string.h>\n#include <stdint.h>\n#include <stdlib.h>\n\nint main()\n{\n    int sum = 0;\n    int counter = 0;\n\n    while (counter < 10) {\n        counter = counter + 1;\n        sum = sum + counter;\n    }\n\n    return counter;\n}\n");

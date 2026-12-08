@@ -1,0 +1,26 @@
+always @ (posedge clock or posedge reset)
+begin 
+	if (reset)
+	begin 
+		int_read <= 1'b0;
+		read_req <= 1'b0;
+	end 
+	else if (read_op && (main_sm == 4'b0100) && new_rx_data && !data_in_hex_range)
+		read_req <= 1'b1;
+	// binary extension 
+	else if (bin_read_op && (main_sm == 4'b1011) && new_rx_data)
+		// the first read request is issued on reception of the length byte 
+		read_req <= 1'b1;
+	else if (bin_read_op && tx_end_p && !bin_last_byte)
+		// the next read requests are issued after the previous read value was transmitted and 
+		// this is not the last byte to be read.
+		read_req <= 1'b1;
+	else if (int_gnt && read_req) 
+	begin 
+		// set internal bus read and clear the read request flag 
+		int_read <= 1'b1;
+		read_req <= 1'b0;
+	end 
+	else 
+		int_read <= 1'b0;
+end

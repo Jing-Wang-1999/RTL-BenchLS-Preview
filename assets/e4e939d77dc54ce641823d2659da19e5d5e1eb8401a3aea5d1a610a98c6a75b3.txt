@@ -1,0 +1,142 @@
+module origen_187884(
+    input [7:0] a,
+    input [7:0] b,
+    input [3:0] opcode,
+    output reg [7:0] out,
+    output reg [4:0] flags
+);
+
+always @(*) begin
+    case (opcode)
+        4'b0000: begin // Addition
+            {flags[2], out} = a + b;
+            flags[4] = (a == b);
+            flags[3] = (out == 8'h00);
+            flags[1] = ~^out;
+            flags[0] = (a >= b);
+        end
+        4'b0001: begin // Subtraction
+            {flags[2], out} = a - b;
+            flags[4] = (a == b);
+            flags[3] = (out == 8'h00);
+            flags[1] = ~^out;
+            flags[0] = (a >= b);
+        end
+        4'b0010: begin // Increment
+            {flags[2], out} = a + 1;
+            flags[4] = (out == 8'h00);
+            flags[3] = (out == 8'h00);
+            flags[1] = ~^out;
+            flags[0] = 1'b1;
+        end
+        4'b0011: begin // Decrement
+            {flags[2], out} = a - 1;
+            flags[4] = (out == 8'h00);
+            flags[3] = (out == 8'h00);
+            flags[1] = ~^out;
+            flags[0] = (a != 8'h00);
+        end
+        4'b0100: begin // Left shift
+            out = a << b[2:0];
+            flags[2] = 1'b0;
+            flags[4] = (out == 8'h00);
+            flags[3] = (out == 8'h00);
+            flags[1] = ~^out;
+            flags[0] = 1'b1;
+        end
+        4'b0101: begin // Right shift
+            out = a >> b[2:0];
+            flags[2] = 1'b0;
+            flags[4] = (out == 8'h00);
+            flags[3] = (out == 8'h00);
+            flags[1] = ~^out;
+            flags[0] = 1'b1;
+        end
+        4'b0110: begin // Rotate left
+            out = {a[6:0], a[7]};
+            flags[2] = 1'b0;
+            flags[4] = (out == 8'h00);
+            flags[3] = (out == 8'h00);
+            flags[1] = ~^out;
+            flags[0] = 1'b1;
+        end
+        4'b0111: begin // Rotate right
+            out = {a[0], a[7:1]};
+            flags[2] = 1'b0;
+            flags[4] = (out == 8'h00);
+            flags[3] = (out == 8'h00);
+            flags[1] = ~^out;
+            flags[0] = 1'b1;
+        end
+        4'b1000: begin // Bitwise AND
+            out = a & b;
+            flags[2] = 1'b0;
+            flags[4] = (out == 8'h00);
+            flags[3] = (out == 8'h00);
+            flags[1] = ~^out;
+            flags[0] = 1'b1;
+        end
+        4'b1001: begin // Bitwise OR
+            out = a | b;
+            flags[2] = 1'b0;
+            flags[4] = (out == 8'h00);
+            flags[3] = (out == 8'h00);
+            flags[1] = ~^out;
+            flags[0] = 1'b1;
+        end
+        4'b1010: begin // Bitwise XOR
+            out = a ^ b;
+            flags[2] = 1'b0;
+            flags[4] = (out == 8'h00);
+            flags[3] = (out == 8'h00);
+            flags[1] = ~^out;
+            flags[0] = 1'b1;
+        end
+        4'b1011: begin // Bitwise NOR
+            out = ~(a | b);
+            flags[2] = 1'b0;
+            flags[4] = (out == 8'h00);
+            flags[3] = (out == 8'h00);
+            flags[1] = ~^out;
+            flags[0] = 1'b1;
+        end
+        4'b1100: begin // Bitwise NAND
+            out = ~(a & b);
+            flags[2] = 1'b0;
+            flags[4] = (out == 8'h00);
+            flags[3] = (out == 8'h00);
+            flags[1] = ~^out;
+            flags[0] = 1'b1;
+        end
+        4'b1101: begin // Bitwise NOT
+            out = ~a;
+            flags[2] = 1'b0;
+            flags[4] = (out == 8'h00);
+            flags[3] = (out == 8'h00);
+            flags[1] = ~^out;
+            flags[0] = 1'b1;
+        end
+        4'b1110: begin // Pass-through
+            out = a;
+            flags[2] = 1'b0;
+            flags[4] = (out == 8'h00);
+            flags[3] = (out == 8'h00);
+            flags[1] = ~^out;
+            flags[0] = 1'b1;
+        end
+        4'b1111: begin // Byte swap
+            out = {a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7]};
+            flags[2] = 1'b0;
+            flags[4] = (out == 8'h00);
+            flags[3] = (out == 8'h00);
+            flags[1] = ~^out;
+            flags[0] = 1'b1;
+        end
+        default: begin
+            out = 8'h00;
+            flags = 5'b00000;
+        end
+    endcase
+end
+
+endmodule

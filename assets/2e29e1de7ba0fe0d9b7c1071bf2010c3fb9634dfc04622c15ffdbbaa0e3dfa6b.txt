@@ -1,0 +1,37 @@
+module origen_182625(
+    input [5:0] Opcode,
+    input [5:0] Function_opcode,
+    output Jr,
+    output RegDST,
+    output ALUSrc,
+    output MemtoReg,
+    output Jmp,
+    output Jal,
+    output Branch,
+    output nBranch,
+    output RegWrite,
+    output MemWrite,
+    output I_format,
+    output Sftmd,
+    output [1:0] ALUOp,
+    output syscall
+);
+
+    assign Jr = (Opcode == 6'b000000) && (Function_opcode == 6'b001000);
+    assign RegDST = (Opcode == 6'b000000);
+    assign ALUSrc = (Opcode != 6'b000000) || ((Opcode == 6'b000000) && ((Function_opcode == 6'b000000) || (Function_opcode == 6'b000010) || (Function_opcode == 6'b000011) || (Function_opcode == 6'b000100) || (Function_opcode == 6'b000110)));
+    assign MemtoReg = (Opcode == 6'b100011) || (Opcode == 6'b100001);
+    assign Jmp = (Opcode == 6'b000010);
+    assign Jal = (Opcode == 6'b000011);
+    assign Branch = (Opcode == 6'b000100);
+    assign nBranch = (Opcode == 6'b000101);
+    assign RegWrite = (Opcode == 6'b100011) || (Opcode == 6'b001000) || (Opcode == 6'b000011) || ((Opcode == 6'b000000) && (Function_opcode != 6'b001000));
+    assign MemWrite = (Opcode == 6'b101011);
+    assign I_format = (Opcode == 6'b001000) || (Opcode == 6'b100011) || (Opcode == 6'b101011) || (Opcode == 6'b000100) || (Opcode == 6'b000101);
+    assign Sftmd = (Opcode == 6'b000000) && ((Function_opcode == 6'b000000) || (Function_opcode == 6'b000010) || (Function_opcode == 6'b000011) || (Function_opcode == 6'b000100) || (Function_opcode == 6'b000110));
+    assign ALUOp = (Opcode == 6'b000100) ? 2'b01 :
+                   (Opcode == 6'b000101) ? 2'b10 :
+                   (Opcode == 6'b000000) ? 2'b11 :
+                   2'b00;
+    assign syscall = (Opcode == 6'b000000) && (Function_opcode == 6'b001100);
+endmodule

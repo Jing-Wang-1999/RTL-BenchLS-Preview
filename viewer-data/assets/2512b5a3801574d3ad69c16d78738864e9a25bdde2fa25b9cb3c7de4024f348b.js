@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2512b5a3801574d3ad69c16d78738864e9a25bdde2fa25b9cb3c7de4024f348b.txt","module MPFA (\n    input  wire a,\n    input  wire b,\n    input  wire c,\n    output wire s,\n    output wire g_n,\n    output wire p\n\n);\n\n  xor (p, a, b);\n  nand (g_n, a, b);\n  xor (s, p, c);\n\n\nendmodule");

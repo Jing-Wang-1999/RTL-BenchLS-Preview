@@ -1,0 +1,50 @@
+module origen_015732(
+    input [31:0] command,
+    output reg [5:0] op_code,
+    output reg [4:0] rs1,
+    output reg [4:0] rs2,
+    output reg [4:0] ws,
+    output reg [15:0] imm,
+    output reg [4:0] shamt,
+    output reg [5:0] funct,
+    output reg [25:0] address
+);
+
+always @(*) begin
+    // Extract op_code from the most significant 6 bits
+    op_code = command[31:26];
+
+    // Default assignments
+    rs1 = 5'b0;
+    rs2 = 5'b0;
+    ws = 5'b0;
+    imm = 16'b0;
+    shamt = 5'b0;
+    funct = 6'b0;
+    address = 26'b0;
+
+    case(op_code)
+        6'b000000, 6'b010000: begin
+            // R-type instruction
+            rs1 = command[25:21];
+            rs2 = command[20:16];
+            ws = command[15:11];
+            shamt = command[10:6];
+            funct = command[5:0];
+        end
+
+        6'b000010, 6'b010011: begin
+            // J-type instruction
+            address = command[25:0];
+        end
+
+        default: begin
+            // I-type instruction and others
+            rs1 = command[25:21];
+            rs2 = command[20:16];
+            imm = command[15:0];
+        end
+    endcase
+end
+
+endmodule

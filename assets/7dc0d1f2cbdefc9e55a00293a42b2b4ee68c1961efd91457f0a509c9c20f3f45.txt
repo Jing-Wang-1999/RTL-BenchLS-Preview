@@ -1,0 +1,48 @@
+module origen_044590(
+    input [3:0] A,
+    input [3:0] B,
+    input [2:0] command,
+    output reg [3:0] result,
+    output reg carry,
+    output reg exit
+);
+
+    reg [4:0] q;
+
+    always @(*) begin
+        case(command)
+            3'b000: begin // Pass-through A
+                q = {1'b0, A};
+                carry = 1'b0;
+                exit = 1'b0;
+            end
+            3'b001: begin // Subtraction (A - B)
+                q = {1'b0, A} - {1'b0, B};
+                carry = q[4];
+                exit = (q[3:0] == 4'b0000);
+            end
+            3'b010: begin // Pass-through B
+                q = {1'b0, B};
+                carry = 1'b0;
+                exit = 1'b0;
+            end
+            3'b011: begin // Addition (A + B)
+                q = {1'b0, A} + {1'b0, B};
+                carry = q[4];
+                exit = (q[3:0] == 4'b0000);
+            end
+            3'b100: begin // NAND operation
+                q = {1'b0, ~(A & B)};
+                carry = 1'b0;
+                exit = 1'b0;
+            end
+            default: begin
+                q = 5'b00000;
+                carry = 1'b0;
+                exit = 1'b0;
+            end
+        endcase
+        result = q[3:0];
+    end
+
+endmodule

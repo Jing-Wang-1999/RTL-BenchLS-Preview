@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/47149146fb59b56f40be42f43b807d3f78d7d8ceafd0966131f15f2d212f598a.txt","module GTECH_XOR2 (\n    A,\n    B,\n    Z\n);\n  output Z;\n  input A, B;\n\n  xor g1 (Z, A, B);\nendmodule");

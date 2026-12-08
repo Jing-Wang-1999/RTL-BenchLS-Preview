@@ -1,0 +1,38 @@
+module origen_087131(
+    input [1:0] q,
+    output reg [1:0] La,
+    output reg [1:0] Lb
+);
+
+    // Define parameters for traffic light states
+    parameter green = 2'b00;
+    parameter yellow = 2'b01;
+    parameter red = 2'b10;
+
+    // Combinational logic for traffic light control
+    always @(*) begin
+        case(q)
+            2'b00: begin
+                La = green;
+                Lb = red;
+            end
+            2'b01: begin
+                La = yellow;
+                Lb = red;
+            end
+            2'b10: begin
+                La = red;
+                Lb = green;
+            end
+            2'b11: begin
+                La = red;
+                Lb = yellow;
+            end
+            default: begin
+                La = green;
+                Lb = red;
+            end
+        endcase
+    end
+
+endmodule

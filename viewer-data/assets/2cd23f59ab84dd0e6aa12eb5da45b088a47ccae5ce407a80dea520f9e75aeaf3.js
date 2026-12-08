@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2cd23f59ab84dd0e6aa12eb5da45b088a47ccae5ce407a80dea520f9e75aeaf3.txt","{\n  \"top_module\": \"asic_clkinv\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/d5d10be3e53b343e3d59577a6ee079c2335eb0b920f23dc6aca071eee5eefbe6.txt","{\n  \"top_module\": \"SDP_Y_CORE_mgc_io_sync_v1\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

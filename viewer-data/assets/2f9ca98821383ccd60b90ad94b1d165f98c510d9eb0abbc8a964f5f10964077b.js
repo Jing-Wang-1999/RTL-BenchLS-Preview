@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/2f9ca98821383ccd60b90ad94b1d165f98c510d9eb0abbc8a964f5f10964077b.txt","{\n  \"includes\": [\"opentitan.json\"],\n  \"interface\": \"ti50emulator\",\n  \"pins\": [\n  ],\n  \"uarts\": [\n    {\n      \"name\": \"console\",\n      \"alias_of\": \"0\"\n    }\n  ]\n}\n");

@@ -1,0 +1,43 @@
+module origen_136006 #(
+    parameter expWidth = 8,
+    parameter sigWidth = 23
+) (
+    input [expWidth+sigWidth:0] a,
+    input [expWidth+sigWidth:0] b,
+    output reg out
+);
+
+    localparam WIDTH = expWidth + sigWidth + 1;
+    
+    wire sign_a, sign_b;
+    wire [expWidth-1:0] exp_a, exp_b;
+    wire [sigWidth-1:0] sig_a, sig_b;
+    
+    assign sign_a = a[WIDTH-1];
+    assign sign_b = b[WIDTH-1];
+    assign exp_a = a[WIDTH-2:sigWidth];
+    assign exp_b = b[WIDTH-2:sigWidth];
+    assign sig_a = a[sigWidth-1:0];
+    assign sig_b = b[sigWidth-1:0];
+    
+    wire is_nan_a, is_nan_b;
+    wire is_inf_a, is_inf_b;
+    
+    assign is_nan_a = &exp_a & |sig_a;
+    assign is_nan_b = &exp_b & |sig_b;
+    assign is_inf_a = &exp_a & ~|sig_a;
+    assign is_inf_b = &exp_b & ~|sig_b;
+    
+    always @(*) begin
+        if (is_nan_a | is_nan_b) begin
+            out = 1'b0;
+        end else if (is_inf_a & is_inf_b) begin
+            out = (sign_a == sign_b);
+        end else if (sign_a != sign_b) begin
+            out = 1'b0;
+        end else begin
+            out = (exp_a == exp_b) & (sig_a == sig_b);
+        end
+    end
+
+endmodule

@@ -1,0 +1,39 @@
+module origen_100222 (
+    input wire lru,
+    input wire cmp_rst,
+    input wire set_dirty,
+    input wire clr_dirty,
+    output reg dirty_load_0,
+    output reg dirty_load_1,
+    output reg dirty_data
+);
+
+always @(*) begin
+    if (set_dirty && !cmp_rst) begin
+        dirty_load_0 = 1'b1;
+        dirty_load_1 = 1'b0;
+        dirty_data = 1'b1;
+    end
+    else if (set_dirty && cmp_rst) begin
+        dirty_load_0 = 1'b0;
+        dirty_load_1 = 1'b1;
+        dirty_data = 1'b1;
+    end
+    else if (clr_dirty && !lru) begin
+        dirty_load_0 = 1'b1;
+        dirty_load_1 = 1'b0;
+        dirty_data = 1'b0;
+    end
+    else if (clr_dirty && lru) begin
+        dirty_load_0 = 1'b0;
+        dirty_load_1 = 1'b1;
+        dirty_data = 1'b0;
+    end
+    else begin
+        dirty_load_0 = 1'b0;
+        dirty_load_1 = 1'b0;
+        dirty_data = 1'b0;
+    end
+end
+
+endmodule

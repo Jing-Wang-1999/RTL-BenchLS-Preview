@@ -1,0 +1,47 @@
+module origen_020645(
+    input [5:0] OP,
+    output reg Jump,
+    output reg RegDst,
+    output reg BranchEQ,
+    output reg BranchNE,
+    output reg MemRead,
+    output reg MemtoReg,
+    output reg MemWrite,
+    output reg ALUSrc,
+    output reg RegWrite,
+    output reg [2:0] ALUOp
+);
+
+    reg [11:0] ControlValues;
+
+    always @(*) begin
+        case(OP)
+            6'b000000: ControlValues = 12'b0_1_00_00_0_0_1_001; // R-Type
+            6'b001000: ControlValues = 12'b0_0_00_00_0_1_1_000; // ADDI
+            6'b001101: ControlValues = 12'b0_0_00_00_0_1_1_010; // ORI
+            6'b001100: ControlValues = 12'b0_0_00_00_0_1_1_011; // ANDI
+            6'b000100: ControlValues = 12'b0_0_10_00_0_0_0_100; // BEQ
+            6'b000101: ControlValues = 12'b0_0_01_00_0_0_0_100; // BNE
+            6'b001111: ControlValues = 12'b0_0_00_00_0_1_1_101; // LUI
+            6'b100011: ControlValues = 12'b0_0_00_10_1_1_1_000; // LW
+            6'b101011: ControlValues = 12'b0_0_00_01_0_1_0_000; // SW
+            6'b000010: ControlValues = 12'b1_0_00_00_0_0_0_000; // J
+            6'b000011: ControlValues = 12'b1_0_00_00_0_0_1_000; // JAL
+            default:   ControlValues = 12'b0_0_00_00_0_0_0_000; // Default
+        endcase
+    end
+
+    always @(*) begin
+        Jump = ControlValues[11];
+        RegDst = ControlValues[10];
+        BranchEQ = ControlValues[9];
+        BranchNE = ControlValues[8];
+        MemRead = ControlValues[7];
+        MemtoReg = ControlValues[6];
+        MemWrite = ControlValues[5];
+        ALUSrc = ControlValues[4];
+        RegWrite = ControlValues[3];
+        ALUOp = ControlValues[2:0];
+    end
+
+endmodule

@@ -1,0 +1,46 @@
+module origen_092873(
+    input wire switch,
+    input wire switch_mode,
+    input wire [3:0] sec0, sec1, sec2, sec3, sec4, sec5,
+    output reg [3:0] in0, in1, in2, in3
+);
+
+always @(*) begin
+    if (!switch) begin
+        in0 = sec0;
+        in1 = sec1;
+        in2 = sec2;
+        in3 = sec3;
+    end else begin
+        if (!switch_mode) begin
+            in0 = sec4;
+            in1 = sec5;
+            in2 = 4'b0000;
+            in3 = 4'b0000;
+        end else begin
+            if (sec5 == 4'b0001 && sec4 >= 4'b0011 && sec4 <= 4'b1001) begin
+                in0 = sec4 - 4'b0010;
+                in1 = 4'b0000;
+                in2 = 4'b1110;
+                in3 = 4'b1101;
+            end else if (sec5 == 4'b0010 && (sec4 == 4'b0000 || sec4 == 4'b0001)) begin
+                in0 = sec4 + 4'b1000;
+                in1 = 4'b0000;
+                in2 = 4'b1110;
+                in3 = 4'b1101;
+            end else if (sec5 == 4'b0010 && sec4 >= 4'b0010) begin
+                in0 = sec4 - 4'b0010;
+                in1 = 4'b0001;
+                in2 = 4'b1110;
+                in3 = 4'b1101;
+            end else begin
+                in0 = sec4;
+                in1 = sec5;
+                in2 = 4'b1110;
+                in3 = 4'b1111;
+            end
+        end
+    end
+end
+
+endmodule

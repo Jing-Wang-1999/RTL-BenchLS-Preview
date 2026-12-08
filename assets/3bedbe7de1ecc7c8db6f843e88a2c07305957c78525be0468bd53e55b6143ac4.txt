@@ -1,0 +1,42 @@
+module origen_111661 (
+    input wire mem_write, mem_read,
+    input wire comp0, comp1, comp2, comp3,
+    input wire [1:0] LRU,
+    input wire valid0, valid1, valid2, valid3,
+    input wire tag_comp,
+    input wire alloc_dirty0_write, alloc_dirty1_write, alloc_dirty2_write, alloc_dirty3_write,
+    input wire idling,
+    input wire pmem_resp,
+    
+    output wire way0_wr_enable, way1_wr_enable, way2_wr_enable, way3_wr_enable,
+    output wire LRU_wr_enable,
+    output wire dirty0_wr_enable, dirty1_wr_enable, dirty2_wr_enable, dirty3_wr_enable,
+    output wire way0_hit, way1_hit, way2_hit, way3_hit,
+    output wire mem_resp
+);
+
+    // Way Write Enable Logic
+    assign way0_wr_enable = (comp0 & valid0 & mem_write & tag_comp) | (pmem_resp & (LRU == 2'b00) & alloc_dirty0_write);
+    assign way1_wr_enable = (comp1 & valid1 & mem_write & tag_comp) | (pmem_resp & (LRU == 2'b01) & alloc_dirty1_write);
+    assign way2_wr_enable = (comp2 & valid2 & mem_write & tag_comp) | (pmem_resp & (LRU == 2'b10) & alloc_dirty2_write);
+    assign way3_wr_enable = (comp3 & valid3 & mem_write & tag_comp) | (pmem_resp & (LRU == 2'b11) & alloc_dirty3_write);
+
+    // LRU Update Logic
+    assign LRU_wr_enable = ((comp0 & valid0) | (comp1 & valid1) | (comp2 & valid2) | (comp3 & valid3)) & (tag_comp | pmem_resp);
+
+    // Dirty Bit Write Enable Logic
+    assign dirty0_wr_enable = mem_write & ((comp0 & valid0 & tag_comp) | (pmem_resp & (LRU == 2'b00)));
+    assign dirty1_wr_enable = mem_write & ((comp1 & valid1 & tag_comp) | (pmem_resp & (LRU == 2'b01)));
+    assign dirty2_wr_enable = mem_write & ((comp2 & valid2 & tag_comp) | (pmem_resp & (LRU == 2'b10)));
+    assign dirty3_wr_enable = mem_write & ((comp3 & valid3 & tag_comp) | (pmem_resp & (LRU == 2'b11)));
+
+    // Way Hit Logic
+    assign way0_hit = valid0 & comp0 & (tag_comp | idling);
+    assign way1_hit = valid1 & comp1 & (tag_comp | idling);
+    assign way2_hit = valid2 & comp2 & (tag_comp | idling);
+    assign way3_hit = valid3 & comp3 & (tag_comp | idling);
+
+    // Memory Response Logic
+    assign mem_resp = (way0_hit | way1_hit | way2_hit | way3_hit) & (tag_comp | idling) & (mem_read | mem_write);
+
+endmodule

@@ -1,0 +1,5 @@
+# Valid compressed integer hints are rejected as illegal instructions
+
+Decode valid no-effect C.LI, C.LUI, shift and C.ADD encodings as their RV32
+expansions. Continue rejecting reserved encodings. Preserve ordinary integer
+and optional compressed floating-point instructions in both FPU settings.

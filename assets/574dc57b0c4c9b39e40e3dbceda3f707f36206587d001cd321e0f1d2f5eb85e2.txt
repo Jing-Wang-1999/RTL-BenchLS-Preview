@@ -1,0 +1,44 @@
+module origen_019925 (
+    input [4:0] I,
+    output reg [7:0] DOUT
+);
+
+always @* begin
+    case(I)
+        5'b00000: DOUT = 8'd128;
+        5'b00001: DOUT = 8'd121;
+        5'b00010: DOUT = 8'd114;
+        5'b00011: DOUT = 8'd108;
+        5'b00100: DOUT = 8'd102;
+        5'b00101: DOUT = 8'd96;
+        5'b00110: DOUT = 8'd91;
+        5'b00111: DOUT = 8'd85;
+        5'b01000: DOUT = 8'd81;
+        5'b01001: DOUT = 8'd76;
+        5'b01010: DOUT = 8'd72;
+        5'b01011: DOUT = 8'd68;
+        5'b01100: DOUT = 8'd64;
+        5'b01101: DOUT = 8'd60;
+        5'b01110: DOUT = 8'd57;
+        5'b01111: DOUT = 8'd54;
+        5'b10000: DOUT = 8'd51;
+        5'b10001: DOUT = 8'd48;
+        5'b10010: DOUT = 8'd45;
+        5'b10011: DOUT = 8'd43;
+        5'b10100: DOUT = 8'd40;
+        5'b10101: DOUT = 8'd38;
+        5'b10110: DOUT = 8'd36;
+        5'b10111: DOUT = 8'd34;
+        5'b11000: DOUT = 8'd32;
+        5'b11001: DOUT = 8'd30;
+        5'b11010: DOUT = 8'd28;
+        5'b11011: DOUT = 8'd27;
+        5'b11100: DOUT = 8'd25;
+        5'b11101: DOUT = 8'd24;
+        5'b11110: DOUT = 8'd22;
+        5'b11111: DOUT = 8'd21;
+        default: DOUT = 8'bx;
+    endcase
+end
+
+endmodule

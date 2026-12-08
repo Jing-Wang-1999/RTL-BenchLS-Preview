@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/7a518fafac10d0dbc6026d02dafdde015cdc49c13913f08c44094dca8559f1a4.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n\n`include \"usb20_base_seq.sv\"\n");

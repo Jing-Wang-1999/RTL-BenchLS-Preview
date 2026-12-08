@@ -1,0 +1,4 @@
+# FPU power consumption
+
+FPU has its own clock gating cell in cv32e40p_top which is only disabled when the Core is in sleep mode due to wfi instruction.
+More power consumption power saving could be done by enabling its clock only when an FPU instruction is really executed.

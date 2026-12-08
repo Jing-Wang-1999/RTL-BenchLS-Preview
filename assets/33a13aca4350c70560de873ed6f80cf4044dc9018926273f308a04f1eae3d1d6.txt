@@ -1,0 +1,34 @@
+module rtlpp_02406(
+    input A,
+    input B,
+    input C,
+    input D,
+    output Y
+);
+
+wire _4_;
+wire _1_;
+wire _3_;
+wire _0_;
+wire _2_;
+
+// Using Verilog primities to replace instances
+// BUFX2 _10_ (.A(_4_), .Y(Y));
+assign Y = _4_;
+
+// INVX1 _5_ (.A(C), .Y(_0_));
+assign _0_ = ~C;
+
+// NAND2X1 _6_ (.A(B), .B(A), .Y(_1_));
+assign _1_ = ~(A & B);
+
+// NAND3X1 _7_ (.A(B), .B(A), .C(C), .Y(_2_));
+assign _2_ = ~(A & B & C);
+
+// NAND2X1 _8_ (.A(D), .B(_2_), .Y(_3_));
+assign _3_ = ~(D & _2_);
+
+// AOI21X1 _9_ (.A(_0_), .B(_1_), .C(_3_), .Y(_4_));
+assign _4_ = ~((_0_ & _1_) | _3_);
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/799bbd7430019a0bb7cf061894b8a152b700bdd7e44e751de8e330fad9a1ce6e.txt","module sub_per(data_o,data_i);\noutput wire[63:0] data_o;\ninput  wire[63:0] data_i;\nwire [63:0] s;\nsubstitution sub_per_substitution(.data_o(s)   ,.data_i(data_i));\npermutation  sub_per_permutation (.data_o(data_o),.data_i(s));\nendmodule");

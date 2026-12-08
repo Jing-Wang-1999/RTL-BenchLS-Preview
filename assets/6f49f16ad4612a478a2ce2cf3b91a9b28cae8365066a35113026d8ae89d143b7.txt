@@ -1,0 +1,41 @@
+module origen_201139 (
+    input [3:0] ctl,
+    input [31:0] a, b,
+    output reg [31:0] out,
+    output reg zero
+);
+
+always @(*) begin
+    case (ctl)
+        4'd0: begin // Addition
+            out = a + b;
+            zero = (out == 32'b0) ? 1'b1 : 1'b0;
+        end
+        4'd1: begin // Subtraction
+            out = a - b;
+            zero = (out == 32'b0) ? 1'b1 : 1'b0;
+        end
+        4'd2: begin // Bitwise AND
+            out = a & b;
+            zero = (out == 32'b0) ? 1'b1 : 1'b0;
+        end
+        4'd3: begin // Bitwise OR
+            out = a | b;
+            zero = (out == 32'b0) ? 1'b1 : 1'b0;
+        end
+        4'd4: begin // Bitwise XOR
+            out = a ^ b;
+            zero = (out == 32'b0) ? 1'b1 : 1'b0;
+        end
+        4'd5: begin // Concatenation
+            out = {b[15:0], 16'b0};
+            zero = (out == 32'b0) ? 1'b1 : 1'b0;
+        end
+        default: begin
+            out = 32'b0;
+            zero = 1'b1;
+        end
+    endcase
+end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3057af773f8b4e43e60740dc79a8d78b33481ffed905340bdf7091b1cf328c84.txt","// Copyright lowRISC contributors.\n// Licensed under the Apache License, Version 2.0, see LICENSE for details.\n// SPDX-License-Identifier: Apache-2.0\n//\n// Behavioral model of SPI Flash\n\nprogram prog_spiflash;\n\nendprogram : prog_spiflash\n");

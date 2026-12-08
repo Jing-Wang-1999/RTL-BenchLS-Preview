@@ -1,0 +1,23 @@
+module cia_handshake(
+    input clk_i,
+    input prb_i,
+    input flg_ni,
+    output     pls_o,
+    output reg pc_no
+  );
+  reg [2:0] flg_s;
+  reg       pc_s;
+  assign pls_o = ~flg_s[2] & flg_s[1];
+  always @(posedge clk_i)
+  begin
+    flg_s[0] <= ~flg_ni;
+  end
+  always @(negedge clk_i)
+  begin
+    { flg_s[2], flg_s[1] } <= { flg_s[1], flg_s[0] };
+  end
+  always @(negedge clk_i)
+  begin
+    { pc_no, pc_s } <= { ~pc_s, prb_i};
+  end
+endmodule

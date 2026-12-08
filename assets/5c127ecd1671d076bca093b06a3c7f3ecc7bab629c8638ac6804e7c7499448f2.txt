@@ -1,0 +1,52 @@
+module origen_023532(
+    input [13:0] a,
+    output [13:0] s
+);
+
+    wire c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13;
+    wire s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13;
+
+    assign s0 = ~a[0];
+    assign c1 = ~a[0];
+
+    assign s1 = a[1] ^ c1;
+    assign c2 = ~a[1] | c1;
+
+    assign s2 = a[2] ^ c2;
+    assign c3 = ~a[2] | c2;
+
+    assign s3 = a[3] ^ c3;
+    assign c4 = ~a[3] | c3;
+
+    assign s4 = a[4] ^ c4;
+    assign c5 = ~a[4] | c4;
+
+    assign s5 = a[5] ^ c5;
+    assign c6 = ~a[5] | c5;
+
+    assign s6 = a[6] ^ c6;
+    assign c7 = ~a[6] | c6;
+
+    assign s7 = a[7] ^ c7;
+    assign c8 = ~a[7] | c7;
+
+    assign s8 = a[8] ^ c8;
+    assign c9 = ~a[8] | c8;
+
+    assign s9 = a[9] ^ c9;
+    assign c10 = ~a[9] | c9;
+
+    assign s10 = a[10] ^ c10;
+    assign c11 = ~a[10] | c10;
+
+    assign s11 = a[11] ^ c11;
+    assign c12 = ~a[11] | c11;
+
+    assign s12 = a[12] ^ c12;
+    assign c13 = ~a[12] | c12;
+
+    assign s13 = a[13] ^ c13;
+
+    assign s = {s13, s12, s11, s10, s9, s8, s7, s6, s5, s4, s3, s2, s1, s0};
+
+endmodule

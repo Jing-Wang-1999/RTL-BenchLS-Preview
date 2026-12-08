@@ -1,0 +1,47 @@
+module origen_171297 (
+    input reset,
+    input clock_125MHz,
+
+    // PHY Interface Signals
+    output phy_tx_er,
+    output [7:0] phy_txd,
+    output phy_tx_en,
+    output phy_gtx_clk,
+    input phy_col,
+    input [7:0] phy_rxd,
+    input phy_rx_er,
+    input phy_rx_clk,
+    input phy_crs,
+    input phy_rx_dv,
+
+    // MAC Interface Signals
+    input mac_tx_er,
+    input [7:0] mac_txd,
+    input mac_tx_en,
+    output mac_tx_clk,
+    output mac_col,
+    output [7:0] mac_rxd,
+    output mac_rx_er,
+    output mac_rx_clk,
+    output mac_crs,
+    output mac_rx_dv
+);
+
+    // Assign PHY interface signals
+    assign phy_tx_er = mac_tx_er;
+    assign phy_txd = mac_txd;
+    assign phy_tx_en = mac_tx_en;
+    assign phy_gtx_clk = clock_125MHz;
+
+    // Assign MAC interface signals
+    assign mac_col = phy_col;
+    assign mac_rxd = phy_rxd;
+    assign mac_rx_er = phy_rx_er;
+    assign mac_rx_clk = phy_rx_clk;
+    assign mac_crs = phy_crs;
+    assign mac_rx_dv = phy_rx_dv;
+
+    // Assign MAC transmit clock
+    assign mac_tx_clk = clock_125MHz;
+
+endmodule

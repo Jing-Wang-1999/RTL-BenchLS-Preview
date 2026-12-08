@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/4197a04e0a4a42836e01d0b5262b0a1a198e47fa4389980a612df84c4d71e8d0.txt","# Standard SPI transmit drives the wrong output pin\n\nWhen the shift register transmits in Standard mode, drive the leading\nbit of the outgoing byte on SD0. The other three outputs must be zero.\nPreserve the existing routing for Dual and Quad transfers.\n");

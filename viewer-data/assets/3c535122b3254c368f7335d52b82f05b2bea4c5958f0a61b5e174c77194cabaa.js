@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/3c535122b3254c368f7335d52b82f05b2bea4c5958f0a61b5e174c77194cabaa.txt","{\n  \"top_module\": \"alt_iobuf\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

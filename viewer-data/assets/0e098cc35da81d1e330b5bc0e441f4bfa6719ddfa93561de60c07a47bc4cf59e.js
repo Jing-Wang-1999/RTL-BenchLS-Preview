@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/0e098cc35da81d1e330b5bc0e441f4bfa6719ddfa93561de60c07a47bc4cf59e.txt","{\n  \"top_module\": \"jesd204_crc12\",\n  \"required_files\": [\n    \"solution.v\"\n  ]\n}\n");

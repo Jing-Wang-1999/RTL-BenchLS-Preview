@@ -1,0 +1,43 @@
+module origen_022327 (
+    input wire mode,
+    input wire [3:0] src1,
+    input wire [3:0] src2,
+    input wire [3:0] Mem_Dest,
+    input wire [3:0] WB_Dest,
+    input wire Mem_WB_EN,
+    input wire WB_WB_EN,
+    output reg [1:0] Sel_src1,
+    output reg [1:0] Sel_src2
+);
+
+    reg [1:0] select_1, select_2;
+
+    always @(*) begin
+        if (mode) begin
+            // Forwarding logic for src1
+            if (src1 == Mem_Dest && Mem_WB_EN)
+                select_1 = 2'b01;
+            else if (src1 == WB_Dest && WB_WB_EN)
+                select_1 = 2'b10;
+            else
+                select_1 = 2'b00;
+
+            // Forwarding logic for src2
+            if (src2 == Mem_Dest && Mem_WB_EN)
+                select_2 = 2'b01;
+            else if (src2 == WB_Dest && WB_WB_EN)
+                select_2 = 2'b10;
+            else
+                select_2 = 2'b00;
+        end
+        else begin
+            select_1 = 2'b00;
+            select_2 = 2'b00;
+        end
+
+        // Assign to output signals
+        Sel_src1 = select_1;
+        Sel_src2 = select_2;
+    end
+
+endmodule

@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/6e584cf596af27f651e0a97d0a5a6eab5dc4502b543acab2c203d9675474b8d2.txt","#!/bin/bash\n\nSOURCE=\"regmap_tb.v\"\nSOURCE+=\" ../axi_dmac_regmap.v ../axi_dmac_regmap_request.v\"\nSOURCE+=\" ../../common/up_axi.v\"\n\ncd `dirname $0`\nsource run_tb.sh\n");

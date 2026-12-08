@@ -1,0 +1,1 @@
+window.RTLBenchLSData.register("assets/5dd782261cbf16b943245fc8d8a59fcbea3bdbdc9429f069524df604bd4cba55.txt","assign event_data_phase = state == STATE_CGS &&\n                            next_state == STATE_SYNCHRONIZED &&\n                            good_cnt_limit_reached_s;");

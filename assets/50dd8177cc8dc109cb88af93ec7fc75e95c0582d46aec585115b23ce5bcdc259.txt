@@ -1,0 +1,41 @@
+module origen_179515(
+    input [3:0] A,
+    input [3:0] B,
+    input Cin,
+    input [1:0] S,
+    input M,
+    output [3:0] F,
+    output Cn
+);
+
+    wire [3:0] not_a, and_result, or_result, xor_result;
+    wire [3:0] add_result;
+    wire [3:0] sub_result;
+    wire add_carry, sub_carry;
+
+    // Logical Operations
+    assign not_a = ~A;
+    assign and_result = A & B;
+    assign or_result = A | B;
+    assign xor_result = A ^ B;
+
+    // Arithmetic Operations
+    assign {add_carry, add_result} = A + B + Cin;
+    assign {sub_carry, sub_result} = A - B - !Cin;
+
+    // Output Selection
+    assign F = (M == 1'b0) ? 
+                  (S == 2'b00) ? not_a :
+                  (S == 2'b01) ? and_result :
+                  (S == 2'b10) ? or_result :
+                  xor_result
+               : (S == 2'b00) ? add_result :
+                 (S == 2'b01) ? sub_result :
+                 4'b0000;
+
+    assign Cn = (M == 1'b0) ? 1'b0 :
+                (S == 2'b00) ? add_carry :
+                (S == 2'b01) ? sub_carry :
+                1'b0;
+
+endmodule

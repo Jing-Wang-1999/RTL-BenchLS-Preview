@@ -1,0 +1,43 @@
+module origen_137393(
+    input [3:0] A,
+    input [1:0] B,
+    input C,
+    input D,
+    input E,
+    input F,
+    input G,
+    input H,
+    output reg X
+);
+
+always @(*) begin
+    if (A >= 4'b1000) begin
+        X = 1'b1;
+    end
+    else if (A < 4'b1000 && B == 2'b01) begin
+        X = 1'b1;
+    end
+    else if (A < 4'b1000 && B == 2'b10) begin
+        X = 1'b0;
+    end
+    else if (C == 1'b1 && D == 1'b0) begin
+        X = 1'b1;
+    end
+    else if (C == 1'b0 && D == 1'b1) begin
+        X = 1'b0;
+    end
+    else if (E == 1'b1 && F == 1'b1) begin
+        X = 1'b1;
+    end
+    else if (G == 1'b1 && H == 1'b0) begin
+        X = 1'b0;
+    end
+    else if (G == 1'b0 && H == 1'b1) begin
+        X = 1'b1;
+    end
+    else begin
+        X = 1'b0; // Default case
+    end
+end
+
+endmodule

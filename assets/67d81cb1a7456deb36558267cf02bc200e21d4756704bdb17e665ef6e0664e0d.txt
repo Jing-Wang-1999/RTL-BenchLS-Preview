@@ -1,0 +1,133 @@
+module origen_205305(
+    input rst,
+    input [5:0] opCode,
+    input NoOp,
+    output reg Reg_Dst,
+    output reg Branch,
+    output reg Mem_Read,
+    output reg Mem_Write,
+    output reg Mem_To_Reg,
+    output reg Jump,
+    output reg ALU_Src,
+    output reg [2:0] ALU_Op,
+    output reg Reg_Write,
+    output reg BranchN
+);
+
+    always @(*) begin
+        if (rst) begin
+            Reg_Dst = 0;
+            Branch = 0;
+            Mem_Read = 0;
+            Mem_Write = 0;
+            Mem_To_Reg = 0;
+            Jump = 0;
+            ALU_Src = 0;
+            ALU_Op = 3'b000;
+            Reg_Write = 0;
+            BranchN = 0;
+        end
+        else begin
+            case (opCode)
+                6'b000000: begin // R-type instructions
+                    Reg_Dst = 1;
+                    Branch = 0;
+                    Mem_Read = 0;
+                    Mem_Write = 0;
+                    Mem_To_Reg = 0;
+                    Jump = 0;
+                    ALU_Src = 0;
+                    ALU_Op = 3'b010;
+                    Reg_Write = 1;
+                    BranchN = 0;
+                end
+                6'b100011: begin // lw
+                    Reg_Dst = 0;
+                    Branch = 0;
+                    Mem_Read = 1;
+                    Mem_Write = 0;
+                    Mem_To_Reg = 1;
+                    Jump = 0;
+                    ALU_Src = 1;
+                    ALU_Op = 3'b000;
+                    Reg_Write = 1;
+                    BranchN = 0;
+                end
+                6'b101011: begin // sw
+                    Reg_Dst = 0;
+                    Branch = 0;
+                    Mem_Read = 0;
+                    Mem_Write = 1;
+                    Mem_To_Reg = 0;
+                    Jump = 0;
+                    ALU_Src = 1;
+                    ALU_Op = 3'b000;
+                    Reg_Write = 0;
+                    BranchN = 0;
+                end
+                6'b000100: begin // beq
+                    Reg_Dst = 0;
+                    Branch = 1;
+                    Mem_Read = 0;
+                    Mem_Write = 0;
+                    Mem_To_Reg = 0;
+                    Jump = 0;
+                    ALU_Src = 0;
+                    ALU_Op = 3'b001;
+                    Reg_Write = 0;
+                    BranchN = 0;
+                end
+                6'b000101: begin // bne
+                    Reg_Dst = 0;
+                    Branch = 1;
+                    Mem_Read = 0;
+                    Mem_Write = 0;
+                    Mem_To_Reg = 0;
+                    Jump = 0;
+                    ALU_Src = 0;
+                    ALU_Op = 3'b001;
+                    Reg_Write = 0;
+                    BranchN = 1;
+                end
+                6'b000010: begin // j
+                    Reg_Dst = 0;
+                    Branch = 0;
+                    Mem_Read = 0;
+                    Mem_Write = 0;
+                    Mem_To_Reg = 0;
+                    Jump = 1;
+                    ALU_Src = 0;
+                    ALU_Op = 3'b000;
+                    Reg_Write = 0;
+                    BranchN = 0;
+                end
+                default: begin
+                    Reg_Dst = 0;
+                    Branch = 0;
+                    Mem_Read = 0;
+                    Mem_Write = 0;
+                    Mem_To_Reg = 0;
+                    Jump = 0;
+                    ALU_Src = 0;
+                    ALU_Op = 3'b000;
+                    Reg_Write = 0;
+                    BranchN = 0;
+                end
+            endcase
+
+            if (NoOp) begin
+                Reg_Dst = 0;
+                Branch = 0;
+                Mem_Read = 0;
+                Mem_Write = 0;
+                Mem_To_Reg = 0;
+                Jump = 0;
+                ALU_Src = 0;
+                ALU_Op = 3'b000;
+                Reg_Write = 0;
+                BranchN = 0;
+            end
+        end
+    end
+
+endmodule

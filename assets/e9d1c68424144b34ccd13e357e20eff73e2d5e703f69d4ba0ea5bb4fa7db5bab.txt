@@ -1,0 +1,11 @@
+module FullAdderProp(X, Y, Z, S, C, P);
+  output C;
+  output S;
+  output P;
+  input X;
+  input Y;
+  input Z;
+  assign C = ( X & Y ) | ( Y & Z ) | ( Z & X );
+  assign S = X ^ Y ^ Z;
+  assign P = X ^ Y;
+endmodule

@@ -1,0 +1,8 @@
+module IBUFGDS (O, I, IB);
+    output O;
+    input  I, IB;
+    
+    // It's a Differential Signalling buffer, typically this would balance
+    // the positive and negative signals.
+    assign O = (I & ~IB); // Simple differential buffer logic
+endmodule
